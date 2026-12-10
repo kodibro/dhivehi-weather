@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="dv">
+<html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kodi's Weather App — GitHub v1.2.0</title>
+<title>Kodi's Weather App — GitHub v1.2.1</title>
 <meta name="description" content="Kodi's Weather App — free static GitHub Pages version. Live weather from Open-Meteo, multi-model consensus, rain, wind, map and cyclone watch.">
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <style>
@@ -15,9 +15,19 @@ body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;colo
 body.dv{font-family:'MV Faseyha',system-ui,sans-serif;font-size:17px}
 body.dv h1{font-size:clamp(24px,4.5vw,34px)}
 body.dv .card h2{font-size:20px}
-body.dv .stat .val{font-size:22px}
+body.dv .stat .val{font-size:19px}
 body.dv .bigtemp{font-size:60px}
 body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+/* RTL: Dhivehi flows right-to-left, but every number, unit and time stays LTR, unit after the number, never flipped. */
+.num{direction:ltr;unicode-bidi:isolate}
+.ver,#hourlySub,.card h2 small{direction:ltr;unicode-bidi:isolate}
+.hcard .t,.hcard .d{direction:ltr;unicode-bidi:isolate}
+.day b,.sevrow b{direction:ltr;unicode-bidi:isolate}
+.cam .ov-wx{direction:ltr;unicode-bidi:isolate;text-align:left}
+.cam .ov-top small{direction:ltr;unicode-bidi:isolate}
+.leaflet-container{direction:ltr;text-align:left}
+html[dir="rtl"] .notice{border-left:0;border-right:4px solid var(--amber)}
+html[dir="rtl"] .notice.red{border-right-color:var(--red)}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none}
 #rain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55}
 #flash{position:fixed;inset:0;z-index:1;pointer-events:none;background:#fff;opacity:0}
@@ -30,7 +40,7 @@ header img.logo{width:56px;height:56px;border-radius:14px;object-fit:cover;box-s
 h1{font-size:clamp(22px,4vw,32px);line-height:1.1}
 h1 .gold{color:var(--gold)}
 .ver{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
-.toggles{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.toggles{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
 button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
 button:hover{border-color:var(--gold)}
 button.active{background:var(--teal);border-color:var(--teal)}
@@ -48,10 +58,10 @@ button.active{background:var(--teal);border-color:var(--teal)}
 .bigtemp{font-size:56px;font-weight:700;line-height:1}
 .bigtemp small{font-size:24px}
 .cond{font-size:18px;margin:6px 0}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
 .stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
 .stat .lab{font-size:13px;color:var(--muted)}
-.stat .val{font-size:20px;font-weight:600;margin-top:2px;white-space:nowrap}
+.stat .val{font-size:20px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:rgba(255,255,255,.06)}
 .chip.live{border-color:var(--green);color:#bbf7d0}
@@ -129,7 +139,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 <header>
   <img class="logo" src="logo.webp" alt="Kodi's Weather App logo" onerror="this.style.display='none'">
   <div><h1><span class="gold">Kodi's</span> <span data-i="app">Weather App</span></h1>
-  <div class="ver">GitHub v1.2.0 · <span data-i="free">free static version</span></div></div>
+  <div class="ver">GitHub v1.2.1 · <span data-i="free">free static version</span></div></div>
   <div class="toggles">
     <button id="btnC" class="active">°C</button><button id="btnF">°F</button>
     <button id="btnKmh" class="active">km/h</button><button id="btnMph">mph</button>
@@ -271,14 +281,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </section>
 
 <footer>
-  Kodi's Weather App · GitHub v1.2.0 · <span data-i="foot">Free static version — weather fetched live in your browser from Open-Meteo (free, 10,000 calls/day). Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes by GitHub Actions into data/*.json. No server, no background refresh while closed, no account. X posts cannot be read by the feed (X rate-limits it) — shown plainly, never invented.</span><br>
+  Kodi's Weather App · GitHub v1.2.1 · <span data-i="foot">Free static version — weather fetched live in your browser from Open-Meteo (free, 10,000 calls/day). Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes by GitHub Actions into data/*.json. No server, no background refresh while closed, no account. X posts cannot be read by the feed (X rate-limits it) — shown plainly, never invented.</span><br>
   <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.2.0 */
+/* Kodi's Weather App — GitHub Pages static version v1.2.1 */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
@@ -297,7 +307,7 @@ const dir=d=>["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W"
 function fmtTime(iso){const d=new Date(iso);let h=d.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;return h+" "+ap}
 function fmtDay(iso){const d=new Date(iso);return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
 function codeText(c){if(c===0)return"Clear sky";if(c===1||c===2)return"Partly cloudy";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";if(c===51||c===53||c===55)return"Drizzle";if(c===56||c===57)return"Freezing drizzle";if(c===61)return"Light rain";if(c===63)return"Rain";if(c===65)return"Heavy rain";if(c===66||c===67)return"Freezing rain";if(c===71||c===73||c===75||c===77)return"Snow";if(c===80)return"Light showers";if(c===81)return"Showers";if(c===82)return"Heavy showers";if(c===85||c===86)return"Snow showers";if(c===95)return"Thunderstorm";if(c===96||c===99)return"Thunderstorm with hail";return"Cloudy"}
-function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#q").placeholder=lang==="dv"?"ތަނެއް ހޯދާ — މިސާލު: ހުޅުމާލެ، ކޮޗި، ލަންޑަން…":"Search a place — e.g. Hulhumalé, Kochi, London…";$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");if(place)renderAll();renderCamWx();}
+function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.documentElement.dir=lang==="dv"?"rtl":"ltr";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#q").placeholder=lang==="dv"?"ތަނެއް ހޯދާ — މިސާލު: ހުޅުމާލެ، ކޮޗި، ލަންޑަން…":"Search a place — e.g. Hulhumalé, Kochi, London…";$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");if(place)renderAll();renderCamWx();}
 function setUnits(){$("#btnC").classList.toggle("active",unitT==="C");$("#btnF").classList.toggle("active",unitT==="F");$("#btnKmh").classList.toggle("active",unitW==="kmh");$("#btnMph").classList.toggle("active",unitW==="mph");localStorage.setItem("kw-temp",unitT);localStorage.setItem("kw-wind",unitW);if(place)renderAll();renderCamWx();}
 $("#btnC").onclick=()=>{unitT="C";setUnits()};$("#btnF").onclick=()=>{unitT="F";setUnits()};
 $("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unitW="mph";setUnits()};
@@ -329,7 +339,7 @@ function consensusHour(i){const h=wx.d.hourly;const rains=wx.live.map(m=>h["prec
 function rainCall(i){const h=wx.d.hourly;const rains=wx.live.map(m=>h["precipitation_"+m.key]?.[i]).filter(v=>v!=null);const n=rains.filter(v=>v>=0.1).length;const mx=Math.max(...rains,0);if(n>=2||mx>=1.0)return{txt:"Raining now",cls:"bad"};if(n===1&&mx>0)return{txt:"Possible showers — chance, not confirmed rain",cls:"warn"};return{txt:"No rain",cls:"ok"}}
 function renderAll(){
   const d=wx.d,c=d.current,h=wx.h,raw=wx.d.hourly;
-  $("#placeName").textContent=place.name+" · "+f2(place.lat)+", "+f2(place.lon);
+  $("#placeName").innerHTML=place.name+' · <span class="num" dir="ltr">'+f2(place.lat)+", "+f2(place.lon)+"</span>";
   const nowIdx=h.time.findIndex(x=>new Date(x)>=new Date(Date.now()-3600e3));
   const ci=nowIdx<0?0:nowIdx;
   const con=consensusHour(ci);
@@ -360,8 +370,8 @@ function renderAll(){
     if(r>=0.1&&!cur)cur={s:h.time[i]};if(r<0.1&&cur){win=win||{s:cur.s,e:h.time[i]};cur=null}}
   if(cur)win=win||{s:cur.s,e:h.time[Math.min(ci+47,h.time.length-1)]};
   $("#rainBody").innerHTML=`<p style="font-size:15px;line-height:1.7">
-   <b class="num">${f2(tot)} mm</b> in the next 48h · heaviest hour <b class="num">${f2(heavy.mm)} mm</b> ${heavy.at?("at "+fmtDay(heavy.at)+", "+fmtTime(heavy.at)):""}<br>
-   ${win?("Rain window: "+fmtDay(win.s)+", "+fmtTime(win.s)+" → "+fmtDay(win.e)+", "+fmtTime(win.e)):"No rain window in the next 48h."}<br>
+   <b class="num">${f2(tot)} mm</b> in the next 48h · heaviest hour <b class="num">${f2(heavy.mm)} mm</b> ${heavy.at?('at <span dir="ltr">'+fmtDay(heavy.at)+", "+fmtTime(heavy.at)+"</span>"):""}<br>
+   ${win?('Rain window: <span dir="ltr">'+fmtDay(win.s)+", "+fmtTime(win.s)+" → "+fmtDay(win.e)+", "+fmtTime(win.e)+"</span>"):"No rain window in the next 48h."}<br>
    <span style="color:var(--muted);font-size:13px">Chances, not certainty — a single weak model signal is only “possible showers”.</span></p>
    <div class="bar"><i style="width:${Math.min(100,tot/2)}%"></i></div>`;
   renderHours();renderDays();renderSea();
@@ -376,10 +386,10 @@ function renderHours(){
   if(!wx)return;const h=wx.h;const ci=h.time.findIndex(x=>new Date(x)>=new Date(Date.now()-3600e3));const start=ci<0?0:ci;
   let html="";for(let i=start;i<Math.min(start+48,h.time.length);i++){const con=consensusHour(i);
     let main,sub;
-    if(tab==="temp"){main=temp(con.temp??h.temp[i]);sub=`${t("feels")} ${h.feels[i]!=null?temp(h.feels[i]):"—"}`}
-    else if(tab==="rain"){main=f2(con.rain||0)+" mm";sub=`${f2(h.prob?.[i]??0)} % chance`}
-    else{main=wind(h.wind[i]);sub=`${t("gust")} ${wind(h.gust[i])} · ${dir(h.wdir[i])}`}
-    html+=`<div class="hcard ${i===start?"sel":""}"><div class="t">${i===start?"Now":fmtTime(h.time[i])}</div><div style="font-size:11px;color:var(--muted)">${fmtDay(h.time[i])}</div><div class="v num">${main}</div><div class="s">${sub}</div></div>`}
+    if(tab==="temp"){main=temp(con.temp??h.temp[i]);sub=`${t("feels")} <span class="num" dir="ltr">${h.feels[i]!=null?temp(h.feels[i]):"—"}</span>`}
+    else if(tab==="rain"){main=f2(con.rain||0)+" mm";sub=`<span class="num" dir="ltr">${f2(h.prob?.[i]??0)} %</span> chance`}
+    else{main=wind(h.wind[i]);sub=`${t("gust")} <span class="num" dir="ltr">${wind(h.gust[i])}</span> · ${dir(h.wdir[i])}`}
+    html+=`<div class="hcard ${i===start?"sel":""}"><div class="t">${i===start?"Now":fmtTime(h.time[i])}</div><div class="d" style="font-size:11px;color:var(--muted)">${fmtDay(h.time[i])}</div><div class="v num">${main}</div><div class="s">${sub}</div></div>`}
   $("#hours").innerHTML=html;$("#hourlySub").textContent="· "+fmtDay(h.time[start])+" → "+fmtDay(h.time[Math.min(start+47,h.time.length-1)]);
 }
 function renderDays(){
@@ -721,7 +731,7 @@ async function loadGov(){
     $$("#atolls .atoll").forEach(x=>x.classList.remove("sel"));btn.classList.add("sel");
     const a=at[+btn.dataset.i];
     $("#atollDetail").innerHTML=`<div class="notice ${a.alertLevel==="Red"||a.alertLevel==="Orange"?"red":""}"><b>${escHtml(a.name)}</b> — <span class="${lvlClass(a.alertLevel)}">${escHtml(a.alertLevel||"No official alert level")}</span>${a.alertSource?(" · "+escHtml(a.alertSource)):""}<br>
-    Worst hour: <b>${a.worstHour?fmtDay(a.worstHour)+", "+fmtTime(a.worstHour):"—"}</b> · Peak gust: <b class="num">${a.peakGustKmh!=null?f2(a.peakGustKmh)+" km/h":"—"}</b> · Rain 48h: <b class="num">${a.rain48mm!=null?f2(a.rain48mm)+" mm":"—"}</b><br>
+    Worst hour: <b dir="ltr">${a.worstHour?fmtDay(a.worstHour)+", "+fmtTime(a.worstHour):"—"}</b> · Peak gust: <b class="num">${a.peakGustKmh!=null?f2(a.peakGustKmh)+" km/h":"—"}</b> · Rain 48h: <b class="num">${a.rain48mm!=null?f2(a.rain48mm)+" mm":"—"}</b><br>
     <span style="font-size:13px">Cyclone track passes <b class="num">${a.cycloneTrackKm!=null?f2(a.cycloneTrackKm)+" km":"—"}</b> from this atoll · ${escHtml(a.derivedNote||"")}</span></div>`;
   });
   // Dispatches
@@ -735,13 +745,13 @@ async function loadGov(){
     (i.table5day&&i.table5day.length?`<div style="font-size:13px;color:var(--muted);padding:0 4px 8px">5-day max gust &amp; rain: ${i.table5day.map(d=>fmtDay(d.date)+" "+(d.maxGustKmh!=null?f2(d.maxGustKmh)+" km/h":"—")+" · "+(d.rainMm!=null?f2(d.rainMm)+" mm":"—")).join(" | ")}</div>`:"")).join("");
   // 3-hourly + outlook + rain24
   const slots=(g.forecast3h&&g.forecast3h.slots)||[];
-  $("#fc3h").innerHTML=slots.length?`<div class="hours">${slots.map(s2=>`<div class="hcard"><div class="t">${fmtTime(s2.time)}</div><div style="font-size:11px;color:var(--muted)">${fmtDay(s2.time)}</div><div class="v num">${s2.tempC!=null?temp(s2.tempC):"—"}</div><div class="s">${s2.windKmh!=null?wind(s2.windKmh)+" "+dir(s2.directionDeg||0):"—"}<br><span class="num">${s2.rainMm!=null?f2(s2.rainMm)+" mm":"—"}</span></div></div>`).join("")}</div>`:"<p>3-hourly forecast unavailable.</p>";
+  $("#fc3h").innerHTML=slots.length?`<div class="hours">${slots.map(s2=>`<div class="hcard"><div class="t">${fmtTime(s2.time)}</div><div class="d" style="font-size:11px;color:var(--muted)">${fmtDay(s2.time)}</div><div class="v num">${s2.tempC!=null?temp(s2.tempC):"—"}</div><div class="s">${s2.windKmh!=null?'<span class="num" dir="ltr">'+wind(s2.windKmh)+"</span> "+dir(s2.directionDeg||0):"—"}<br><span class="num">${s2.rainMm!=null?f2(s2.rainMm)+" mm":"—"}</span></div></div>`).join("")}</div>`:"<p>3-hourly forecast unavailable.</p>";
   const out=g.outlook||[];
   $("#outlook").innerHTML=out.map(d=>`<div class="day"><span><b>${fmtDay(d.date)}</b></span><span class="num">${d.tmaxC!=null?temp(d.tmaxC):"—"} / ${d.tminC!=null?temp(d.tminC):"—"}</span><span class="num">${d.windMaxKmh!=null?wind(d.windMaxKmh):"—"}</span><span class="num">${d.rainMm!=null?f2(d.rainMm)+" mm":"—"}</span></div>`).join("");
   $("#rain24").textContent=g.rain24mm!=null?("Rain in the last 24 hours (Hulhumalé): "+f2(g.rain24mm)+" mm (Open-Meteo)."):"";
   // Notices = alerts as notices + bridge note
   $("#notices").innerHTML=(al.length?al.map(a=>`<div class="newsitem"><b>${escHtml(a.headline||"")}</b> — ${escHtml(a.description||"")}<div class="src">MMS · ${fmtCycTime(a.issuedAt)} · Valid ${a.onset?fmtCycTime(a.onset):"—"} → ${a.expires?fmtCycTime(a.expires):"—"}${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">Source</a>`:""}</div></div>`).join(""):"<p>No government notices right now.</p>")+
-    `<div class="newsitem"><b>Sinamalé Bridge &amp; highway</b> — close to general traffic when Malé/Hulhumalé wind reaches 40 mph (official MNDF threshold). Wind now: <b class="num">${br.windMph!=null?f2(br.windMph)+" mph / "+f2(br.windKmh)+" km/h":"—"}</b>${br.closed?" — <b style='color:#f87171'>CLOSED NOW</b>":" — open."}${br.nextReach40mph?(" Forecast to reach 40 mph at "+fmtDay(br.nextReach40mph)+", "+fmtTime(br.nextReach40mph)):""}<div class="src">NDMA emergency 115 · Coast Guard 191 · Fire 118 · Police 119 · Ambulance 102</div></div>`;
+    `<div class="newsitem"><b>Sinamalé Bridge &amp; highway</b> — close to general traffic when Malé/Hulhumalé wind reaches 40 mph (official MNDF threshold). Wind now: <b class="num">${br.windMph!=null?f2(br.windMph)+" mph / "+f2(br.windKmh)+" km/h":"—"}</b>${br.closed?" — <b style='color:#f87171'>CLOSED NOW</b>":" — open."}${br.nextReach40mph?(' Forecast to reach 40 mph at <span dir="ltr">'+fmtDay(br.nextReach40mph)+", "+fmtTime(br.nextReach40mph)+"</span>"):""}<div class="src">NDMA emergency 115 · Coast Guard 191 · Fire 118 · Police 119 · Ambulance 102</div></div>`;
   // Hotlines / volunteer / trackers
   const hl=g.hotlines||[];
   $("#hotlines").innerHTML=hl.map(h=>`<div class="hotline"><a href="tel:${h.number}">${escHtml(h.name)} — ${escHtml(h.number)}</a><div class="n"><button onclick="navigator.clipboard&&navigator.clipboard.writeText('${h.number}')" style="padding:4px 10px;font-size:12px">Copy</button></div></div>`).join("");

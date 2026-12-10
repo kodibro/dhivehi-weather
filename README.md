@@ -1,6 +1,6 @@
 # Kodi's Weather App — Free GitHub Pages Version
 
-**GitHub v1.2.0** · static site, no server, free to host.
+**GitHub v1.2.1** · static site, no server, free to host.
 
 ## What this is
 
@@ -31,8 +31,10 @@ Live weather is fetched directly in the browser from Open-Meteo (CORS `*`).
    `kodis-weather` (any name works). Tick **Public**. Tick **Add a README file**
    if you like. Click **Create repository**.
 3. **Upload these files** — on the repo page click **Add file → Upload files**,
-   drag in `index.html`, `logo.webp` and `MV_Faseyha.otf` (and this README if
-   you want it). Click **Commit changes**.
+   drag in `index.html`, `logo.webp`, `MV_Faseyha.otf`, the `scripts/`
+   folder, the `.github/` folder and the `data/` folder (with the generated
+   `cyclone.json`, `gov.json` and `news.json` inside — the page reads those
+   on first load, before the workflows have run). Click **Commit changes**.
 4. **Turn on Pages** — repo **Settings → Pages** (left sidebar). Under
    **Build and deployment → Source** choose **Deploy from a branch**, branch
    **main**, folder **/ (root)**. Click **Save**.
@@ -45,7 +47,7 @@ Live weather is fetched directly in the browser from Open-Meteo (CORS `*`).
 
 6. **Updating:** edit `index.html` (or re-upload a new copy) and commit —
    GitHub Pages redeploys automatically in about a minute. Bump the version
-   string `GitHub v1.2.0` in the header/footer of `index.html` when you do.
+   string `GitHub v1.2.1` in the header/footer of `index.html` when you do.
    To keep the cyclone/government/news feeds refreshing, the
    `.github/workflows/` folder must also be in the repo (upload it with git,
    or recreate the workflow files in the repo — the GitHub web uploader
@@ -156,7 +158,7 @@ click the workflow → **Run workflow** to run it now.
   SAMEORIGIN) and are shown as clearly-labelled external links only.
 - Background follows the current weather: rain always, darker as the storm
   gets worse, lightning flashes only when there is a real thunderstorm.
-- Version label visible in header and footer: **GitHub v1.2.0**.
+- Version label visible in header and footer: **GitHub v1.2.1**.
 
 ## What does NOT work here (honest limits)
 
@@ -169,3 +171,6 @@ click the workflow → **Run workflow** to run it now.
   30 minutes and the app never retries a 429.
 - This page is not the full app — it is the free, shareable version anyone
   can open from a link.
+
+## Dhivehi RTL (v1.2.1)
+Dhivehi is right-to-left: the page sets `dir="rtl"` on `<html>` in Dhivehi mode (and `dir="ltr"` in English), switched by `applyLang()`. Labels, headings and sentences flow RTL; every number, unit and time is pinned LTR with `direction:ltr; unicode-bidi:isolate` (`.num` class and `dir="ltr"` spans), so "20.70 km/h", "27.29 °C", "5 PM" and "130.47 mm" always read left-to-right with the unit after the number. The Leaflet map stays LTR. Stat cards are wider (150px min) with a smaller Dhivehi value size (19px) so values don't clip.
