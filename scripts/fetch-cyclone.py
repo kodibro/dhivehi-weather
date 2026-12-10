@@ -8,101 +8,120 @@ cyclone data directly. This script runs server-side in GitHub Actions
 writes it to data/cyclone.json in the repo. The page then fetches that
 same-origin JSON file — no CORS problem, no invented storm.
 
-Sources (all free, no key):
-  - GDACS RSS feed  https://www.gdacs.org/xml/rss.xml
-      lists current tropical cyclones (event id, episode id, name, position,
-      alert level, severity / peak wind, dates).
-  - GDACS geometry API
-      https://www.gdacs.org/gdacsapi/api/polygons/getgeometry
-      ?eventtype=TC&eventid=...&episodeid=...
-      returns the current centre, forecast track points (timed) and the
-      uncertainty cone for one storm.
-  - IMD / RSMC New Delhi  https://rsmcnewdelhi.imd.gov.in/
-      the official naming authority for the North Indian Ocean. Its homepage
-      warning marquee names a storm hours before GDACS swaps the numbered
-      designation (e.g. SIX-26) for the name, so a newly named storm gets
-      its real name on this very refresh. Once a storm has a name it is
-      never dropped back to a number.
+Sources (all free, no key), in priority order for a storm's CURRENT
+position — the freshest official observed centre wins, never a stale one:
+  1. IMD / RSMC New Delhi national bulletin (PDF linked from the RSMC
+     homepage warning marquee). The RSMC is the naming authority for the
+     North Indian Ocean; its bulletin gives the observed centre (lat/lon,
+     time), the movement speed/direction, and a forecast table of future
+     positions. Parsed with pdftotext when available (the workflow
+     installs poppler-utils); without it, this source is skipped.
+  2. JTWC tropical-cyclone warning (plain text, NWS TGFTP mirror):
+     https://tgftp.nws.noaa.gov/data/raw/wt/wtio31.pgtw..txt
+     Warning position + movement past 6 hours + remarks position, and a
+     forecast track. Official US agency, updated every 6 hours.
+  3. GDACS RSS + geometry API (track / cone). GDACS is the track/cone
+     source of record here, but its RSS centroid can freeze: on 10 Dec
+     2026 GDACS kept episode 5 with todate Wed 9 Dec 06:00 UTC while the
+     storm had moved ~300 km, so the centroid MUST NOT be used as "now".
+     The current GDACS position is interpolated along the timed forecast
+     track at the present time instead.
+  4. GDACS RSS centroid / seed position — last resort only.
+
+Position candidates from every available source are recorded in the JSON
+(imdLat/imdLon, jtwcLat/jtwcLon, gdacsLat/gdacsLon) with positionSource
+naming the winner, so anyone can audit why the shown position is what
+it is. All candidates are real observations/forecasts; none is invented.
 
 Honesty rules (same as the full app):
-  - If GDACS cannot be read, the previous data/cyclone.json is kept and
+  - If every source fails, the previous data/cyclone.json is kept and
     re-written with status "error" / updateFailed=true and a fresh
-    checkedAt — the page then says plainly the data is stale, with its age.
-    It never invents a storm and never pretends old data is fresh.
-  - If GDACS answers and there is no active cyclone in the region, the
-    file is written with cyclones: [] and status "ok" — the page says
+    checkedAt — the page then says plainly the data is stale, with its
+    age. It never invents a storm and never pretends old data is fresh.
+  - If the sources answer and there is no active cyclone in the region,
+    the file is written with cyclones: [] and status "ok" — the page says
     plainly "No active cyclone".
   - Only storms in the Indian Ocean region around the Maldives are kept
     (lon 35..115, lat -40..35), freshest advisory within 72 hours.
-  - Geometry (track/cone) is only re-fetched when a storm's episode
-    (advisory) changes; otherwise the previous track/cone is reused, so
-    a slow GDACS geometry reply never erases a track already fetched.
+  - Geometry (track/cone) is re-fetched when a storm's episode changes
+    OR when the RSS advisory was modified after the stored updatedAt —
+    GDACS updates advisories inside one episode, and episode-only
+    re-fetching froze the track on 10 Dec 2026.
 
 Usage:
     python3 scripts/fetch-cyclone.py [--out data/cyclone.json]
 
-Stdlib only — no pip installs, so it runs on GitHub's ubuntu-latest
-runner as-is.
+Stdlib only, except for the optional pdftotext binary for IMD PDFs.
 """
 
 import json
 import math
 import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
-UA = {"User-Agent": "KodisWeather-GitHubPages/1.1 (+https://github.com/kodibro/kodis-weather)"}
+UA = {"User-Agent": "KodisWeather-GitHubPages/1.2 (+https://github.com/kodibro/kodis-weather)"}
 GDACS_RSS_URL = "https://www.gdacs.org/xml/rss.xml"
 GDACS_GEOMETRY_URL = "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry"
 IMD_RSMC_URL = "https://rsmcnewdelhi.imd.gov.in/"
+JTWC_WARNING_URL = "https://tgftp.nws.noaa.gov/data/raw/wt/wtio31.pgtw..txt"
 
 # Hulhumale / Male — the reference point for distance / closest approach.
 HOME_LAT, HOME_LON = 4.21, 73.53
 REGION = dict(lon_min=35, lon_max=115, lat_min=-40, lat_max=35)
 MAX_AGE_HOURS = 72
+KT_TO_KMH = 1.852
 NUMBER_WORDS = {
     "ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN",
     "EIGHT", "NINE", "TEN", "ELEVEN", "TWELVE", "THIRTEEN", "FOURTEEN",
     "FIFTEEN", "SIXTEEN", "SEVENTEEN", "EIGHTEEN", "NINETEEN", "TWENTY",
 }
+COMPASS_DEG = {
+    "northwards": 0.0, "north-northeastwards": 22.5,
+    "northeastwards": 45.0, "east-northeastwards": 67.5,
+    "eastwards": 90.0, "east-southeastwards": 112.5,
+    "southeastwards": 135.0, "south-southeastwards": 157.5,
+    "southwards": 180.0, "south-southwestwards": 202.5,
+    "southwestwards": 225.0, "west-southwestwards": 247.5,
+    "westwards": 270.0, "west-northwestwards": 292.5,
+    "northwestwards": 315.0, "north-northwestwards": 337.5,
+}
 
 
-def fetch_text(url, timeout=20):
+def fetch_bytes(url, timeout=20):
+    """Fetch a URL. curl FIRST: GDACS's firewall intermittently rejects
+    or stalls urllib requests (a urllib-first fetch cost ~40 s per
+    attempt and pushed a whole run past the 5-minute workflow timeout),
+    while curl gets through in seconds. urllib is the fallback."""
+    try:
+        proc = subprocess.run(
+            ["curl", "-s", "-L", "-m", str(timeout), "-A", UA["User-Agent"], url],
+            capture_output=True, timeout=timeout + 5)
+        if proc.returncode == 0 and proc.stdout:
+            return proc.stdout
+    except Exception:
+        pass
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as res:
         if res.status != 200:
             raise RuntimeError(f"{url} returned HTTP {res.status}")
-        return res.read().decode("utf-8", errors="ignore")
+        return res.read()
+
+
+def fetch_text(url, timeout=20):
+    raw = fetch_bytes(url, timeout=timeout)
+    return raw.decode("utf-8", errors="ignore")
 
 
 def fetch_json(url, timeout=25):
-    """Fetch JSON. urllib first; GDACS's firewall intermittently rejects
-    or stalls urllib requests while curl gets through, so fall back to
-    the curl binary (present on GitHub's ubuntu runners) on any failure.
-    """
+    """Fetch JSON — curl first (see fetch_bytes), urllib fallback."""
     try:
-        req = urllib.request.Request(url, headers={**UA, "Accept": "application/json", "Accept-Encoding": "gzip"})
-        with urllib.request.urlopen(req, timeout=timeout) as res:
-            if res.status != 200:
-                raise RuntimeError(f"{url} returned HTTP {res.status}")
-            raw = res.read()
-            if res.headers.get("Content-Encoding") == "gzip":
-                import gzip as _gzip
-                raw = _gzip.decompress(raw)
-            return json.loads(raw.decode("utf-8", errors="ignore"))
-    except Exception:
-        pass
-    import subprocess
-    try:
-        proc = subprocess.run(
-            ["curl", "-s", "-m", str(timeout), "-A", UA["User-Agent"],
-             "-H", "Accept: application/json", url],
-            capture_output=True, timeout=timeout + 5)
-        if proc.returncode != 0:
-            raise RuntimeError(f"curl failed ({proc.returncode}) for {url}")
-        return json.loads(proc.stdout.decode("utf-8", errors="ignore"))
+        raw = fetch_bytes(url, timeout=timeout)
+        return json.loads(raw.decode("utf-8", errors="ignore"))
     except Exception as exc:
         raise RuntimeError(f"{url}: {exc}")
 
@@ -169,27 +188,241 @@ def haversine_km(lat1, lon1, lat2, lon2):
     return 6371.0 * 2 * math.asin(min(1.0, math.sqrt(a)))
 
 
-def fetch_imd_storms():
-    """Named storms from IMD/RSMC New Delhi homepage marquee.
+def move_position(lat, lon, direction_deg, speed_kmh, hours):
+    """Dead-reckoning: move from (lat, lon) along a heading for a time."""
+    if hours <= 0 or speed_kmh is None:
+        return round(lat, 3), round(lon, 3)
+    dist = speed_kmh * hours
+    dlat = dist * math.cos(math.radians(direction_deg)) / 111.0
+    dlon = dist * math.sin(math.radians(direction_deg)) / (111.0 * math.cos(math.radians(lat)))
+    return round(lat + dlat, 3), round(lon + dlon, 3)
 
-    Returns [{name, category}] or None when the page cannot be read.
+
+def interpolate_track(track, now):
+    """Position on a timed forecast track at `now` (linear interpolation
+    between the two bracketing points). None when the track is empty."""
+    if not track:
+        return None
+    pts = []
+    for p in track:
+        try:
+            t = datetime.fromisoformat(p["time"].replace("Z", "+00:00"))
+        except (KeyError, ValueError):
+            continue
+        pts.append((t, float(p["lat"]), float(p["lon"])))
+    if not pts:
+        return None
+    pts.sort(key=lambda x: x[0])
+    if now <= pts[0][0]:
+        return round(pts[0][1], 3), round(pts[0][2], 3)
+    if now >= pts[-1][0]:
+        return round(pts[-1][1], 3), round(pts[-1][2], 3)
+    for i in range(len(pts) - 1):
+        (t0, la0, lo0), (t1, la1, lo1) = pts[i], pts[i + 1]
+        if t0 <= now <= t1:
+            frac = (now - t0).total_seconds() / (t1 - t0).total_seconds()
+            return round(la0 + (la1 - la0) * frac, 3), round(lo0 + (lo1 - lo0) * frac, 3)
+    return None
+
+
+def fetch_imd_storms():
+    """Named storms from IMD/RSMC New Delhi homepage warning marquee.
+
+    Returns [{name, category, bulletinUrl}] or None when the page cannot
+    be read. The marquee text is e.g. "Severe Cyclonic Storm Kaani over
+    West Equatorial Indian Ocean ..." with a link to the bulletin PDF.
+    (The old regex required "(Pronounced as" and never matched, so the
+    IMD category was silently lost — fixed here.)
     """
     try:
-        html = fetch_text(IMD_RSMC_URL, timeout=10)
+        html = fetch_text(IMD_RSMC_URL, timeout=15)
     except Exception:
         return None
     out, seen = [], set()
-    pattern = re.compile(
-        r"(Super Cyclonic Storm|Extremely Severe Cyclonic Storm|"
-        r"Very Severe Cyclonic Storm|Severe Cyclonic Storm|Cyclonic Storm)"
-        r"\s+([A-Z][A-Za-z'’\-]+(?:\s+[A-Z][A-Za-z'’\-]+)?)\s*\(Pronounced as"
-    )
-    for m in pattern.finditer(html):
-        name = m.group(2).strip()
+    for m in re.finditer(
+            r'<a[^>]+href="([^"]+)"[^>]*>\s*'
+            r"(Super Cyclonic Storm|Extremely Severe Cyclonic Storm|"
+            r"Very Severe Cyclonic Storm|Severe Cyclonic Storm|Cyclonic Storm)"
+            r"\s+([A-Z][A-Za-z'’\-]+(?:\s+[A-Z][A-Za-z'’\-]+)?)\s+over\b",
+            html):
+        name = m.group(3).strip()
         if name.lower() in seen:
             continue
         seen.add(name.lower())
-        out.append({"name": name, "category": m.group(1)})
+        url = m.group(1)
+        if url.startswith("/"):
+            url = "https://rsmcnewdelhi.imd.gov.in" + url
+        elif not url.startswith("http"):
+            url = "https://rsmcnewdelhi.imd.gov.in/" + url
+        out.append({"name": name, "category": m.group(2), "bulletinUrl": url})
+    return out
+
+
+def _parse_imd_bulletin_text(text, url):
+    """Parse an IMD national bulletin (pdftotext output).
+
+    Returns a dict with bulletin number, issue/centre times (UTC),
+    observed centre, movement, and the forecast table as a track.
+    Times in the bulletin are IST (UTC+5:30)."""
+    if not text or "BULLETIN NO" not in text:
+        return None
+    out = {"bulletinUrl": url}
+    m = re.search(r"NATIONAL BULLETIN NO\.\s*(\d+)\s*\(([^)]+)\)", text)
+    if m:
+        out["bulletinNo"] = f"{m.group(1)} ({m.group(2)})"
+    m = re.search(r"DATED:\s*(\d{1,2})\.(\d{1,2})\.(\d{4})", text)
+    day = (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+    m = re.search(r"TIME OF ISSUE:\s*(\d{3,4}) HOURS IST", text)
+    if m and day:
+        hhmm = m.group(1).zfill(4)
+        ist = datetime(day[2], day[1], day[0], int(hhmm[:2]), int(hhmm[2:]),
+                       tzinfo=timezone(timedelta(hours=5, minutes=30)))
+        out["issuedAt"] = ist.astimezone(timezone.utc)
+    m = re.search(
+        r"lay centered at (\d{4}) hours IST of today, the \d+th \w+,\s*\n?\s*"
+        r"(\d{4}), over the same region, near Latitude ([\d.]+)°N and "
+        r"Longitude ([\d.]+)°E", text, re.S)
+    if not m:
+        m = re.search(
+            r"near Latitude ([\d.]+)°N and Longitude ([\d.]+)°E", text)
+    if m:
+        if len(m.groups()) >= 4:
+            hhmm = m.group(1).zfill(4)
+            year = int(m.group(2))
+            ist = datetime(year, day[1] if day else 12, day[0] if day else 10,
+                           int(hhmm[:2]), int(hhmm[2:]),
+                           tzinfo=timezone(timedelta(hours=5, minutes=30)))
+            out["centreTime"] = ist.astimezone(timezone.utc)
+            out["centreLat"], out["centreLon"] = float(m.group(3)), float(m.group(4))
+        else:
+            out["centreLat"], out["centreLon"] = float(m.group(1)), float(m.group(2))
+    m = re.search(r"moved ([\w\-]+wards) with a speed of (\d+)\s*\n?\s*kmph", text)
+    if m:
+        out["movementDir"] = COMPASS_DEG.get(m.group(1).lower())
+        out["movementKmh"] = float(m.group(2))
+        out["movementWord"] = m.group(1)
+    # Forecast table: "10.12.26/1130  1.6/75.6  105-115 gusting to 125  Severe Cyclonic Storm"
+    track = []
+    for row in re.finditer(
+            r"(\d{2})\.(\d{2})\.(\d{2})/(\d{4})\s+([\d.]+)/([\d.]+)\s+"
+            r"(\d+)-(\d+) gusting to (\d+)\s+(.+?)\s*$", text, re.M):
+        dd, mo, yy = int(row.group(1)), int(row.group(2)), int(row.group(3))
+        hhmm = row.group(4).zfill(4)
+        ist = datetime(2000 + yy, mo, dd, int(hhmm[:2]), int(hhmm[2:]),
+                       tzinfo=timezone(timedelta(hours=5, minutes=30)))
+        track.append({
+            "time": iso(ist.astimezone(timezone.utc)),
+            "lat": float(row.group(5)), "lon": float(row.group(6)),
+            "windMinKmh": int(row.group(7)), "windMaxKmh": int(row.group(8)),
+            "gustKmh": int(row.group(9)),
+            "category": row.group(10).strip(),
+        })
+    track.sort(key=lambda p: p["time"])
+    if track:
+        out["forecastTrack"] = track
+    return out if ("centreLat" in out or track) else None
+
+
+def fetch_imd_bulletin(bulletin_url):
+    """Download an IMD bulletin PDF and parse it (needs pdftotext)."""
+    if not bulletin_url or not bulletin_url.lower().endswith(".pdf"):
+        return None
+    if not shutil.which("pdftotext"):
+        return None
+    try:
+        raw = fetch_bytes(bulletin_url, timeout=30)
+    except Exception:
+        return None
+    tmp_pdf = "/tmp/imd-bulletin-now.pdf"
+    try:
+        with open(tmp_pdf, "wb") as f:
+            f.write(raw)
+        proc = subprocess.run(["pdftotext", "-layout", tmp_pdf, "-"],
+                              capture_output=True, timeout=60)
+        if proc.returncode != 0:
+            return None
+        return _parse_imd_bulletin_text(proc.stdout.decode("utf-8", errors="ignore"),
+                                        bulletin_url)
+    except Exception:
+        return None
+    finally:
+        try:
+            os.remove(tmp_pdf)
+        except OSError:
+            pass
+
+
+def _parse_jtwc_latlon(token):
+    m = re.match(r"([\d.]+)([NS])\s+([\d.]+)([EW])", token.strip())
+    if not m:
+        return None
+    lat = float(m.group(1)) * (1 if m.group(2) == "N" else -1)
+    lon = float(m.group(3)) * (1 if m.group(4) == "E" else -1)
+    return round(lat, 3), round(lon, 3)
+
+
+def _jtwc_time(code, now):
+    """JTWC '100600Z' -> datetime (day of current month, UTC)."""
+    try:
+        day, hh, mm = int(code[:2]), int(code[2:4]), int(code[4:6])
+    except ValueError:
+        return None
+    dt = datetime(now.year, now.month, day, hh, mm, tzinfo=timezone.utc)
+    if dt > now + timedelta(days=1):
+        # rolled into last month (e.g. warning issued on the 1st, code is the 31st)
+        prev = (datetime(now.year, now.month, 1) - timedelta(days=1))
+        dt = datetime(prev.year, prev.month, day, hh, mm, tzinfo=timezone.utc)
+    return dt
+
+
+def fetch_jtwc_warnings(now):
+    """JTWC tropical-cyclone warnings (plain text, NWS TGFTP mirror).
+
+    Returns {NAME: {...}} with the warning position, the fresher remarks
+    position when present, movement, winds and the forecast track."""
+    try:
+        text = fetch_text(JTWC_WARNING_URL, timeout=20)
+    except Exception:
+        return {}
+    out = {}
+    m = re.search(
+        r"SUBJ/TROPICAL CYCLONE (\w+) \(([A-Z][A-Z ]+?)\) WARNING NR (\d+)",
+        text)
+    if not m:
+        return {}
+    name = m.group(2).strip().title()
+    warn = {"warningNo": m.group(3), "source": "JTWC WTIO31 PGTW"}
+    m = re.search(r"WARNING POSITION:\s*\n\s*(\d{6})Z --- NEAR ([0-9.]+[NS] [0-9.]+[EW])", text)
+    if m:
+        warn["anchorTime"] = _jtwc_time(m.group(1), now)
+        warn["anchorLatLon"] = _parse_jtwc_latlon(m.group(2))
+    m = re.search(r"MOVEMENT PAST SIX HOURS - (\d+) DEGREES AT (\d+) KTS", text)
+    if m:
+        warn["movementDeg"] = float(m.group(1))
+        warn["movementKt"] = float(m.group(2))
+        warn["movementKmh"] = round(float(m.group(2)) * KT_TO_KMH, 2)
+    m = re.search(r"MAX SUSTAINED WINDS - (\d+) KT, GUSTS (\d+) KT", text)
+    if m:
+        warn["maxWindKt"] = int(m.group(1))
+        warn["gustKt"] = int(m.group(2))
+        warn["maxWindKmh"] = round(int(m.group(1)) * KT_TO_KMH, 1)
+        warn["gustKmh"] = round(int(m.group(2)) * KT_TO_KMH, 1)
+    m = re.search(r"REMARKS:\s*\n(\d{6})Z POSITION NEAR ([0-9.]+[NS] [0-9.]+[EW])", text)
+    if m:
+        warn["remarksTime"] = _jtwc_time(m.group(1), now)
+        warn["remarksLatLon"] = _parse_jtwc_latlon(m.group(2))
+    track = []
+    for fm in re.finditer(
+            r"(\d+)\s+HRS, VALID AT:\s*\n\s*(\d{6})Z --- ([0-9.]+[NS] [0-9.]+[EW])",
+            text):
+        when = _jtwc_time(fm.group(2), now)
+        ll = _parse_jtwc_latlon(fm.group(3))
+        if when and ll:
+            track.append({"time": iso(when), "lat": ll[0], "lon": ll[1],
+                          "hoursAhead": int(fm.group(1))})
+    if track:
+        warn["forecastTrack"] = track
+    out[name] = warn
     return out
 
 
@@ -207,10 +440,10 @@ def ring_points(coords):
 def fetch_geometry(seed):
     """Track + cone + centre for one storm. Returns {} on any failure.
 
-    GDACS geometry is intermittently slow / flaky (its firewall sometimes
-    rejects a first request), so one retry is allowed before giving up.
-    A failed fetch must never erase a track an earlier run already got —
-    the caller reuses the previous track/cone for the same episode.
+    GDACS geometry is intermittently slow / flaky; curl is tried first
+    (see fetch_bytes) and one retry is allowed before giving up. A failed
+    fetch must never erase a track an earlier run already got — the caller
+    reuses the previous track/cone for the same episode.
     """
     url = (f"{GDACS_GEOMETRY_URL}?eventtype=TC&eventid={seed['eventId']}"
            f"&episodeid={seed['episodeId']}")
@@ -315,8 +548,16 @@ def main():
             f.write("\n")
         os.replace(tmp, out_path)
 
-    # --- IMD names first (independent of GDACS) ---
+    # --- IMD names + bulletins first (independent of GDACS) ---
     imd_storms = fetch_imd_storms()
+    imd_bulletins = {}
+    for s in (imd_storms or []):
+        b = fetch_imd_bulletin(s.get("bulletinUrl"))
+        if b:
+            imd_bulletins[s["name"].lower()] = b
+
+    # --- JTWC warnings (plain text, official, every ~6 h) ---
+    jtwc = fetch_jtwc_warnings(now)
 
     # --- GDACS RSS ---
     try:
@@ -339,7 +580,7 @@ def main():
             "version": 1, "status": "error", "updateFailed": True,
             "checkedAt": checked_at, "generatedAt": checked_at,
             "error": f"GDACS fetch failed: {exc}",
-            "source": "GDACS RSS + GDACS geometry API + IMD RSMC New Delhi",
+            "source": "GDACS RSS + GDACS geometry API + IMD RSMC New Delhi + JTWC",
             "cyclones": [],
         }
         write(payload)
@@ -392,8 +633,15 @@ def main():
     cyclones = []
     for seed in chosen:
         prev = prev_by_id.get(seed["eventId"]) or {}
-        if prev.get("episodeId") == seed["episodeId"]:
-            geo = {}  # same advisory episode — reuse previous track/cone
+        # Re-fetch geometry when the episode changed OR the advisory was
+        # modified after the stored update (GDACS updates inside one
+        # episode — episode-only re-fetching froze the track on 10 Dec).
+        prev_updated = parse_dt(prev.get("updatedAt"))
+        advisory_newer = bool(
+            seed["modified"] and (not prev_updated or seed["modified"] > prev_updated))
+        if prev.get("episodeId") == seed["episodeId"] and not advisory_newer \
+                and (prev.get("track") or prev.get("cone")):
+            geo = {}  # same advisory, track/cone already stored — reuse
         else:
             geo = fetch_geometry(seed)
         name, named = display_name(seed["eventName"])
@@ -413,40 +661,149 @@ def main():
                 category = imd_match["category"]
         elif not named and imd_for_unnamed and unnamed_nio[0]["eventId"] == seed["eventId"]:
             name, named, category = imd_for_unnamed["name"], True, imd_for_unnamed["category"]
-        lat = geo.get("lat", seed["lat"])
-        lon = geo.get("lon", seed["lon"])
+
         track = geo.get("track") or prev.get("track") or []
         cone = geo.get("cone") or prev.get("cone") or []
-        ca_km, ca_time = closest_approach(track, now)
-        cyclones.append({
+        gdacs_latlon = interpolate_track(track, now)
+        centroid = (geo.get("lat"), geo.get("lon")) \
+            if geo.get("lat") is not None else (seed["lat"], seed["lon"])
+
+        # --- Position candidates: freshest official observed centre wins.
+        # IMD bulletin forecast table (observed centre is its first row);
+        # JTWC warning/remarks position extrapolated along stated movement;
+        # GDACS track interpolation; GDACS centroid last.
+        candidates = {}  # source -> (lat, lon, anchor_time, speed_kmh)
+        bulletin = imd_bulletins.get(name.lower())
+        if bulletin and bulletin.get("forecastTrack"):
+            pos = interpolate_track(bulletin["forecastTrack"], now)
+            if pos:
+                candidates["imd-bulletin"] = (
+                    pos[0], pos[1],
+                    bulletin.get("centreTime") or bulletin.get("issuedAt"),
+                    bulletin.get("movementKmh"))
+        jw = jtwc.get(name)
+        if jw:
+            anchor = None
+            if jw.get("remarksLatLon") and jw.get("remarksTime"):
+                anchor = (jw["remarksTime"], jw["remarksLatLon"])
+            elif jw.get("anchorLatLon") and jw.get("anchorTime"):
+                anchor = (jw["anchorTime"], jw["anchorLatLon"])
+            if anchor and jw.get("movementDeg") is not None and jw.get("movementKmh"):
+                hours = (now - anchor[0]).total_seconds() / 3600.0
+                if 0 <= hours <= 12:
+                    la, lo = move_position(anchor[1][0], anchor[1][1],
+                                           jw["movementDeg"], jw["movementKmh"], hours)
+                    candidates["jtwc-warning"] = (la, lo, anchor[0], jw["movementKmh"])
+        if gdacs_latlon:
+            candidates["gdacs-track"] = (
+                gdacs_latlon[0], gdacs_latlon[1],
+                geo.get("advisoryTime") and parse_dt(geo["advisoryTime"]),
+                travel_speed_kmh(track, now))
+        if centroid[0] is not None:
+            candidates["gdacs-centroid"] = (
+                round(centroid[0], 3), round(centroid[1], 3),
+                geo.get("advisoryTime") and parse_dt(geo["advisoryTime"]),
+                None)
+
+        # Priority: IMD bulletin, then JTWC, then GDACS track, then centroid.
+        # (The IMD table already embeds its observed centre, and it agreed
+        # with independent live trackers on 10 Dec 2026; JTWC is the next
+        # freshest official observation.)
+        position_source, lat, lon, anchor_time, speed = None, None, None, None, None
+        for src in ("imd-bulletin", "jtwc-warning", "gdacs-track", "gdacs-centroid"):
+            if src in candidates:
+                position_source = src
+                lat, lon, anchor_time, speed = candidates[src]
+                break
+        if lat is None:
+            lat, lon = seed["lat"], seed["lon"]
+            position_source = "gdacs-rss"
+
+        # Category / winds from the winning source's own table where possible.
+        entry = {
             "id": seed["eventId"],
             "name": name, "named": named,
             "category": category,
             "peakWindKmh": peak,
             "alertLevel": seed["alertLevel"],
-            "lat": round(lat, 3), "lon": round(lon, 3),
+            "lat": lat, "lon": lon,
+            "positionSource": position_source,
             "advisoryTime": geo.get("advisoryTime") or iso(seed["toDate"]),
             "updatedAt": geo.get("updatedAt") or iso(seed["modified"]),
             "episodeId": seed["episodeId"],
             "reportUrl": seed["reportUrl"],
             "track": track, "cone": cone,
-            "distanceKmToHulhumale": round(haversine_km(lat, lon, HOME_LAT, HOME_LON), 1),
-            "travelSpeedKmh": travel_speed_kmh(track, now),
-            "closestApproachKm": ca_km,
-            "closestApproachTime": ca_time,
-        })
+        }
+        if "gdacs-track" in candidates:
+            entry["gdacsLat"] = candidates["gdacs-track"][0]
+            entry["gdacsLon"] = candidates["gdacs-track"][1]
+        if "jtwc-warning" in candidates:
+            entry["jtwcLat"] = candidates["jtwc-warning"][0]
+            entry["jtwcLon"] = candidates["jtwc-warning"][1]
+            entry["jtwcWarningNo"] = jw.get("warningNo")
+            if jw.get("forecastTrack"):
+                entry["jtwcTrack"] = jw["forecastTrack"]
+        if bulletin:
+            entry["imdBulletinNo"] = bulletin.get("bulletinNo")
+            entry["imdBulletinUrl"] = bulletin.get("bulletinUrl")
+            if bulletin.get("issuedAt"):
+                entry["imdBulletinIssuedAt"] = iso(bulletin["issuedAt"])
+            if bulletin.get("centreTime"):
+                entry["imdCentreTime"] = iso(bulletin["centreTime"])
+                entry["imdCentreLat"] = bulletin.get("centreLat")
+                entry["imdCentreLon"] = bulletin.get("centreLon")
+            if bulletin.get("forecastTrack"):
+                entry["imdTrack"] = bulletin["forecastTrack"]
+                # The displayed track follows the winning position source,
+                # so the marker sits on the line the map draws.
+                if position_source == "imd-bulletin":
+                    entry["track"] = bulletin["forecastTrack"]
+                    entry["gdacsTrack"] = track
+                # Category / winds from the IMD table row bracketing now.
+                row = None
+                rows = bulletin["forecastTrack"]
+                for i, r in enumerate(rows):
+                    rt = datetime.fromisoformat(r["time"].replace("Z", "+00:00"))
+                    if rt <= now and (i == len(rows) - 1 or
+                            datetime.fromisoformat(rows[i + 1]["time"].replace("Z", "+00:00")) > now):
+                        row = r
+                        break
+                if row is None and rows:
+                    row = rows[0] if now < datetime.fromisoformat(rows[0]["time"].replace("Z", "+00:00")) else rows[-1]
+                if row:
+                    entry["category"] = row["category"]
+                    entry["peakWindKmh"] = round((row["windMinKmh"] + row["windMaxKmh"]) / 2, 1)
+                    entry["windRangeKmh"] = [row["windMinKmh"], row["windMaxKmh"]]
+                    entry["gustWindKmh"] = row["gustKmh"]
+                    entry["advisoryTime"] = row["time"]
+            if bulletin.get("movementKmh"):
+                entry["travelSpeedKmh"] = round(bulletin["movementKmh"], 2)
+                entry["travelSpeedSource"] = "imd-bulletin"
+        if jw and position_source == "jtwc-warning":
+            entry["peakWindKmh"] = jw.get("maxWindKmh") or peak
+            entry["gustWindKmh"] = jw.get("gustKmh")
+            entry["advisoryTime"] = iso(jw.get("anchorTime")) if jw.get("anchorTime") else entry["advisoryTime"]
+        if "travelSpeedKmh" not in entry:
+            entry["travelSpeedKmh"] = speed if speed is not None else travel_speed_kmh(entry["track"], now)
+            entry["travelSpeedSource"] = position_source
+        entry["distanceKmToHulhumale"] = round(haversine_km(lat, lon, HOME_LAT, HOME_LON), 1)
+        ca_km, ca_time = closest_approach(entry["track"], now)
+        entry["closestApproachKm"] = ca_km
+        entry["closestApproachTime"] = ca_time
+        cyclones.append(entry)
 
     payload = {
         "version": 1,
         "status": "ok", "updateFailed": False,
         "checkedAt": checked_at, "generatedAt": checked_at,
         "error": None,
-        "source": "GDACS RSS + GDACS geometry API + IMD RSMC New Delhi",
+        "source": "IMD RSMC New Delhi bulletin + JTWC warning + GDACS RSS + GDACS geometry API",
         "cyclones": cyclones,
     }
     write(payload)
     print(f"OK: {len(cyclones)} cyclone(s): " +
-          ", ".join(f"{c['name']} ({c['lat']}, {c['lon']}, peak {c['peakWindKmh']} km/h, "
+          ", ".join(f"{c['name']} ({c['lat']}, {c['lon']}, {c.get('positionSource')}, "
+                    f"peak {c['peakWindKmh']} km/h, "
                     f"{c['distanceKmToHulhumale']} km from Hulhumale)" for c in cyclones)
           or "none active in region")
     return 0
