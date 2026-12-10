@@ -95,6 +95,19 @@ body.dv #modelNote{font-size:14px}
 .hcard .v{font-size:19px;font-weight:700;margin:4px 0}
 .hcard .s{font-size:12px;color:var(--muted);line-height:1.5}
 .hcard.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+/* ---------- Mobile hourly cards (v1.3.16): Kodi — "only 3 on screen, too
+   big". Compact strip so 5-6 hours fit across a phone at once; the
+   hourly card itself also gets tighter padding on mobile. Desktop
+   untouched (86px cards). ---------- */
+@media (max-width:560px){
+  .hours{gap:5px}
+  .hcard{flex:0 0 58px;min-width:58px;padding:7px 3px;border-radius:10px}
+  .hcard .t{font-size:11.5px;white-space:nowrap}
+  .hcard .d{font-size:9.5px!important;white-space:nowrap}
+  .hcard .v{font-size:14px;margin:3px 0}
+  .hcard .s{font-size:10px;line-height:1.35}
+  .hourly-card{padding:10px}
+}
 .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0}
 .rline{font-size:15px;line-height:1.8}
 .rline .rlab{font-weight:600}
@@ -263,7 +276,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 
 </div>
 
-<section class="card">
+<section class="card hourly-card">
   <h2><span data-i="hourly">Hourly</span> <small id="hourlySub"></small></h2>
   <div class="toggles" style="margin:0 0 10px">
     <button data-tab="temp" class="active htab">🌡 <span data-i="temp">Temperature</span></button>
@@ -406,7 +419,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.3.15 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. */
+/* Kodi's Weather App — GitHub Pages static version v1.3.16 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
