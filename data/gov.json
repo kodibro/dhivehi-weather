@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-10T14:52:45.376492Z",
-  "generatedAt": "2026-12-10T14:52:45.376492Z",
+  "checkedAt": "2026-12-10T14:56:00.974834Z",
+  "generatedAt": "2026-12-10T14:56:00.974834Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -951,8 +951,7 @@
     },
     {
       "name": "Maldivian Red Crescent",
-      "note": "Join the Red Crescent volunteer network",
-      "url": "https://www.redcrescent.org.mv/"
+      "note": "Join the Red Crescent volunteer network"
     },
     {
       "name": "MNUSU Emergency Response Volunteer",
