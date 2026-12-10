@@ -1589,7 +1589,7 @@ async function loadGov(){
       const w=br.windMph, gustMph=br.gustKmh!=null?br.gustKmh/1.60934:null;
       /* Danger while the bridge is OPEN: sustained wind 25 mph is the
          danger-wind watch threshold; 35 mph is severe. A 35+ mph gust
-         alone also triggers level 1 — a sudden gust can push a bike
+         alone also triggers level 1 — a sudden gust can push a motorcycle
          sideways. Below 25 mph sustained (and no 35 mph gust) no
          warning is shown — the bridge is safe to cross. */
       let danger=0;
@@ -1600,8 +1600,8 @@ async function loadGov(){
       }
       const gustDv=gustMph!=null&&gustMph>=35?` · ގަސްޓް <span class="num nw" dir="ltr">${f2(gustMph)} mph</span>`:"";
       const gustEn=gustMph!=null&&gustMph>=35?` · Gusts <span class="num nw" dir="ltr">${f2(gustMph)} mph</span>`:"";
-      const dangerDv=danger===2?`⛔ ވަރަށް ބާރު ވައި — ބައިކު، ކާރު އަދި ބަހަށް ނުރައްކާ. ބްރިޖް ހުރަސް ނުކުރާށެވެ.${gustDv}`:`⚠️ ބާރު ވައި — ބައިކު ދުއްވާ މީހުންނަށް ނުރައްކާ. ކާރު އަދި ބަސް ދުއްވާ މީހުން މަޑުމަޑުން ދުއްވާށެވެ.${gustDv}`;
-      const dangerEn=danger===2?`⛔ Very strong wind — dangerous for bikes, cars and buses. Avoid crossing the bridge if you can.${gustEn}`:`⚠️ Strong wind — dangerous for bikes. Cars and buses: slow down, keep both hands on the wheel.${gustEn}`;
+      const dangerDv=danger===2?`⛔ ވަރަށް ބާރު ވައި — މޮޓޯސައިކަލް، ކާރު އަދި ބަހަށް ނުރައްކާ. ބްރިޖް ހުރަސް ނުކުރާށެވެ.${gustDv}`:`⚠️ ބާރު ވައި — މޮޓޯސައިކަލް ދުއްވާ މީހުންނަށް ނުރައްކާ. ކާރު އަދި ބަސް ދުއްވާ މީހުން މަޑުމަޑުން ދުއްވާށެވެ.${gustDv}`;
+      const dangerEn=danger===2?`⛔ Very strong wind — dangerous for motorcycles, cars and buses. Avoid crossing the bridge if you can.${gustEn}`:`⚠️ Strong wind — dangerous for motorcycles. Cars and buses: slow down, keep both hands on the wheel.${gustEn}`;
       const dangerHtml=danger?`<div class="bridge-danger${danger===2?" severe":""}">${lang==="dv"?dangerDv:dangerEn}</div>`:"";
       /* Official closure notice: only a live MMS alert that actually
          mentions the bridge, quoted verbatim — never invented, never
