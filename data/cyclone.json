@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-10T12:36:59.256485Z",
-  "generatedAt": "2026-12-10T12:36:59.256485Z",
+  "checkedAt": "2026-12-10T18:31:09.789808Z",
+  "generatedAt": "2026-12-10T18:31:09.789808Z",
   "error": null,
   "source": "IMD RSMC New Delhi bulletin + JTWC warning + GDACS RSS + GDACS geometry API",
   "cyclones": [
@@ -11,14 +11,14 @@
       "id": "1001355",
       "name": "Kaani",
       "named": true,
-      "category": "Very Severe Cyclonic Storm",
-      "peakWindKmh": 125.0,
+      "category": "Tropical Storm",
+      "peakWindKmh": 111.1,
       "alertLevel": "Green",
-      "lat": 1.721,
-      "lon": 74.928,
-      "positionSource": "imd-bulletin",
+      "lat": 1.6,
+      "lon": 73.254,
+      "positionSource": "jtwc-warning",
       "advisoryTime": "2026-12-10T12:00:00Z",
-      "updatedAt": "2026-12-10T12:24:46Z",
+      "updatedAt": "2026-12-10T18:13:15Z",
       "episodeId": "5",
       "reportUrl": "http://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001355",
       "track": [
@@ -407,211 +407,41 @@
           "lat": 0.5
         }
       ],
-      "gdacsLat": 1.21,
-      "gdacsLon": 75.318,
+      "gdacsLat": 1.909,
+      "gdacsLon": 74.231,
       "jtwcLat": 1.6,
-      "jtwcLon": 74.396,
-      "jtwcWarningNo": "009",
+      "jtwcLon": 73.254,
+      "jtwcWarningNo": "010",
       "jtwcTrack": [
         {
-          "time": "2026-12-10T18:00:00Z",
+          "time": "2026-12-11T00:00:00Z",
           "lat": 1.7,
-          "lon": 73.7,
+          "lon": 72.6,
           "hoursAhead": 12
         },
         {
-          "time": "2026-12-11T06:00:00Z",
+          "time": "2026-12-11T12:00:00Z",
           "lat": 1.9,
-          "lon": 72.3,
+          "lon": 71.0,
           "hoursAhead": 24
         },
         {
-          "time": "2026-11-11T18:00:00Z",
+          "time": "2026-11-12T00:00:00Z",
           "lat": 2.2,
-          "lon": 70.7,
+          "lon": 69.5,
           "hoursAhead": 36
         },
         {
-          "time": "2026-11-12T06:00:00Z",
-          "lat": 2.4,
-          "lon": 69.1,
+          "time": "2026-11-12T12:00:00Z",
+          "lat": 2.6,
+          "lon": 68.0,
           "hoursAhead": 48
-        },
-        {
-          "time": "2026-11-12T18:00:00Z",
-          "lat": 2.6,
-          "lon": 67.8,
-          "hoursAhead": 60
         }
       ],
-      "imdBulletinNo": "23 (BOB/11/2026)",
-      "imdBulletinUrl": "https://rsmcnewdelhi.imd.gov.in/uploads/archive/47/47_906a94e7129f2f004c86.pdf",
-      "imdBulletinIssuedAt": "2026-12-10T09:00:00Z",
-      "imdCentreTime": "2026-12-10T06:00:00Z",
-      "imdCentreLat": 1.6,
-      "imdCentreLon": 75.6,
-      "imdTrack": [
-        {
-          "time": "2026-12-10T06:00:00Z",
-          "lat": 1.6,
-          "lon": 75.6,
-          "windMinKmh": 105,
-          "windMaxKmh": 115,
-          "gustKmh": 125,
-          "category": "Severe Cyclonic Storm"
-        },
-        {
-          "time": "2026-12-10T12:00:00Z",
-          "lat": 1.7,
-          "lon": 75.0,
-          "windMinKmh": 120,
-          "windMaxKmh": 130,
-          "gustKmh": 140,
-          "category": "Very Severe Cyclonic Storm"
-        },
-        {
-          "time": "2026-12-10T18:00:00Z",
-          "lat": 1.9,
-          "lon": 74.3,
-          "windMinKmh": 120,
-          "windMaxKmh": 130,
-          "gustKmh": 140,
-          "category": "Very Severe Cyclonic Storm"
-        },
-        {
-          "time": "2026-12-11T00:00:00Z",
-          "lat": 2.0,
-          "lon": 73.5,
-          "windMinKmh": 110,
-          "windMaxKmh": 120,
-          "gustKmh": 130,
-          "category": "Severe Cyclonic Storm"
-        },
-        {
-          "time": "2026-12-11T06:00:00Z",
-          "lat": 2.2,
-          "lon": 72.7,
-          "windMinKmh": 110,
-          "windMaxKmh": 120,
-          "gustKmh": 130,
-          "category": "Severe Cyclonic Storm"
-        },
-        {
-          "time": "2026-12-11T18:00:00Z",
-          "lat": 2.4,
-          "lon": 71.1,
-          "windMinKmh": 90,
-          "windMaxKmh": 100,
-          "gustKmh": 110,
-          "category": "Severe Cyclonic Storm"
-        },
-        {
-          "time": "2026-12-12T06:00:00Z",
-          "lat": 2.6,
-          "lon": 69.6,
-          "windMinKmh": 70,
-          "windMaxKmh": 80,
-          "gustKmh": 90,
-          "category": "Cyclonic Storm"
-        },
-        {
-          "time": "2026-12-12T18:00:00Z",
-          "lat": 2.8,
-          "lon": 68.2,
-          "windMinKmh": 55,
-          "windMaxKmh": 65,
-          "gustKmh": 75,
-          "category": "Deep Depression"
-        },
-        {
-          "time": "2026-12-13T06:00:00Z",
-          "lat": 3.0,
-          "lon": 66.8,
-          "windMinKmh": 40,
-          "windMaxKmh": 50,
-          "gustKmh": 60,
-          "category": "Depression"
-        },
-        {
-          "time": "2026-12-13T18:00:00Z",
-          "lat": 3.2,
-          "lon": 65.3,
-          "windMinKmh": 25,
-          "windMaxKmh": 35,
-          "gustKmh": 45,
-          "category": "Well Marked Low Pressure Area"
-        }
-      ],
-      "gdacsTrack": [
-        {
-          "time": "2026-12-08T06:00:00Z",
-          "lon": 80.8,
-          "lat": 3.6
-        },
-        {
-          "time": "2026-12-08T12:00:00Z",
-          "lon": 80.1,
-          "lat": 3.4
-        },
-        {
-          "time": "2026-12-08T18:00:00Z",
-          "lon": 79.6,
-          "lat": 3.3
-        },
-        {
-          "time": "2026-12-09T00:00:00Z",
-          "lon": 79.1,
-          "lat": 2.8
-        },
-        {
-          "time": "2026-12-09T06:00:00Z",
-          "lon": 78.9,
-          "lat": 1.4
-        },
-        {
-          "time": "2026-12-09T18:00:00Z",
-          "lon": 77.8,
-          "lat": 1.0
-        },
-        {
-          "time": "2026-12-10T06:00:00Z",
-          "lon": 76.2,
-          "lat": 1.1
-        },
-        {
-          "time": "2026-12-10T18:00:00Z",
-          "lon": 74.6,
-          "lat": 1.3
-        },
-        {
-          "time": "2026-12-11T06:00:00Z",
-          "lon": 72.9,
-          "lat": 1.7
-        },
-        {
-          "time": "2026-12-11T18:00:00Z",
-          "lon": 71.1,
-          "lat": 2.1
-        },
-        {
-          "time": "2026-12-12T06:00:00Z",
-          "lon": 69.3,
-          "lat": 2.6
-        },
-        {
-          "time": "2026-12-13T06:00:00Z",
-          "lon": 66.5,
-          "lat": 2.5
-        }
-      ],
-      "windRangeKmh": [
-        120,
-        130
-      ],
-      "gustWindKmh": 140,
-      "travelSpeedKmh": 17.0,
-      "travelSpeedSource": "imd-bulletin",
-      "distanceKmToHulhumale": 317.3,
+      "gustWindKmh": 138.9,
+      "travelSpeedKmh": 20.37,
+      "travelSpeedSource": "jtwc-warning",
+      "distanceKmToHulhumale": 291.8,
       "closestApproachKm": 241.8,
       "closestApproachTime": "2026-12-11T06:00:00Z"
     },
@@ -622,11 +452,11 @@
       "category": "Intense Tropical Cyclone",
       "peakWindKmh": 242.78,
       "alertLevel": "Green",
-      "lat": -8.791,
-      "lon": 77.748,
+      "lat": -9.152,
+      "lon": 77.191,
       "positionSource": "gdacs-track",
       "advisoryTime": "2026-12-09T06:00:00Z",
-      "updatedAt": "2026-12-10T12:24:19Z",
+      "updatedAt": "2026-12-10T18:25:52Z",
       "episodeId": "28",
       "reportUrl": "http://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001353",
       "track": [
@@ -1115,11 +945,11 @@
           "lat": -20.223
         }
       ],
-      "gdacsLat": -8.791,
-      "gdacsLon": 77.748,
-      "travelSpeedKmh": 12.11,
+      "gdacsLat": -9.152,
+      "gdacsLon": 77.191,
+      "travelSpeedKmh": 15.36,
       "travelSpeedSource": "gdacs-track",
-      "distanceKmToHulhumale": 1519.4,
+      "distanceKmToHulhumale": 1540.2,
       "closestApproachKm": 1431.3,
       "closestApproachTime": "2026-12-08T18:00:00Z"
     }
