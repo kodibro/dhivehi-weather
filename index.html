@@ -37,10 +37,18 @@ body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:system-ui,-
    Desktop: map left, cameras right. Phone: stacked, wind bar first, then map, then video. */
 .windbar{background:#0b2b38;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0 10px;font-size:16px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .windbar .fw-label{color:var(--muted)}
-.maprow{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:start;margin:12px 0}
-.maprow>.card{margin:0;min-width:0}
+/* v1.3.24 — Kodi: "like can u streach the map and keep videos aranged
+   below". The forecast map is now full width on its own row, and the Live
+   cameras sit BELOW it in a grid — no more side-by-side map/cameras row,
+   so there is no tall-cameras-column / short-map-card void at all. This
+   replaces the v1.3.22 stretch fix (map stretching to row height). */
+.maprow{display:block;margin:12px 0}
+.maprow>.card{margin:0}
+/* Full-width map, tall and readable on desktop. */
+#mapFull .mapwrap{height:560px}
+@media (max-width:860px){#mapFull .mapwrap{height:420px}}
+@media (max-width:520px){#mapFull .mapwrap{height:340px}}
 .videopagelink{font-size:13px;margin-inline-start:8px}
-@media (max-width:860px){.maprow{grid-template-columns:1fr}}
 @media (max-width:560px){.windbar{font-size:14px;padding:10px 12px}.windbar .kmh,.windbar .gust{display:none}}
 html[dir="rtl"] .notice{border-left:0;border-right:4px solid var(--amber)}
 html[dir="rtl"] .notice.red{border-right-color:var(--red)}
@@ -118,8 +126,11 @@ body.dv .rnote{font-size:14px;color:var(--ink)}
 .days{display:grid;gap:8px}
 .day{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .day:last-child{border-bottom:0}
-#map{height:420px;border-radius:14px;z-index:1;touch-action:pan-y pinch-zoom}
+#map{height:100%;border-radius:14px;z-index:1;touch-action:pan-y pinch-zoom;background:#dfe9ef}
+/* Pale fallback so a tile failure shows a pale panel, never the teal page
+   background showing through as if the map were missing. */
 .mapwrap{position:relative}
+.maptile-note{margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#7f1d1d;color:#fecaca;font-size:13px;line-height:1.5}
 .maptoggles{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .maptoggles button{padding:6px 12px;font-size:13px}
 .placelab-wrap{background:none;border:none}
@@ -177,7 +188,13 @@ body.dv .rnote{font-size:14px;color:var(--ink)}
 a{color:#7dd3fc}
 footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;line-height:1.7;background:#0b2b38;border:1px solid var(--line);border-radius:12px;margin-top:12px}
 .hidden{display:none!important}
-.camgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
+/* v1.3.24 — cameras live BELOW the full-width map in a grid, not squeezed
+   into a side column: 1 per row on small phones, 2 on larger phones/tablets,
+   3 on desktop, 4 on wide desktop. */
+.camgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media (min-width:560px){.camgrid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:861px){.camgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1300px){.camgrid{grid-template-columns:repeat(4,1fr)}}
 .cam{background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cam .media{position:relative;aspect-ratio:16/9;background:#04121a}
 .cam video,.cam iframe,.cam img.snap{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
@@ -248,7 +265,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 .dispatch{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
 .dcard{min-width:260px;max-width:320px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;flex-shrink:0}
 .dcard a{color:var(--ink)}
-@media (max-width:520px){#map{height:340px}.bigtemp{font-size:46px}.wrap{padding:10px 10px 30px}}
+@media (max-width:520px){.bigtemp{font-size:46px}.wrap{padding:10px 10px 30px}}
 
 /* ---------- Desktop full width (v1.3.10): use the whole screen, like the
    live app. Phone layout (<=860px) is untouched. ---------- */
@@ -258,8 +275,6 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
   .grid2{grid-template-columns:repeat(4,1fr)}
   .wrap{padding:16px 20px 48px}
 }
-#map{height:420px}
-@media (min-width:861px){#map{height:560px}}
 </style>
 </head>
 <body>
@@ -314,7 +329,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 
 <div id="windBar" class="windbar">💨 <span class="fw-label"><span data-i="liveWind">Live wind</span>:</span> <b class="num" dir="ltr" id="windBarVal">—</b> <span id="windBarPlace" style="color:var(--muted);font-size:14px"></span></div>
 <div class="maprow">
-<section class="card">
+<section class="card" id="mapFull">
   <h2><span data-i="map">Forecast map</span> <small data-i="mapsub">Maldives · southern India · Sri Lanka</small></h2>
   <div class="maptoggles" id="mapModes">
     <button id="btnMapHome" type="button" data-i="mapHome">⌂ Region</button>
@@ -329,6 +344,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
   <div class="mapwrap">
     <div id="map"></div>
   </div>
+  <div class="maptile-note" id="mapTileNote" hidden>Map tiles are not loading — check your connection, or tap Satellite for the satellite view.</div>
   <div class="mapstrip" id="mapStrip"><div class="ms-t num" id="mapTime">—</div><div class="ms-w" id="mapStripWx">—</div></div>
   <div class="cycdist" id="cycDist" aria-live="polite"><div class="cd-main">🌀 ސައިކް޲ޯނުގެ ދުރުމިން ބަލަނީ…</div></div>
   <div class="maplegend" id="mapLegend"><b data-i="legWave">Wave (m)</b><span><i style="background:#38bdf8"></i>0.5</span><span><i style="background:#2563eb"></i>1</span><span><i style="background:#7c3aed"></i>2</span><span><i style="background:#c026d3"></i>3</span><span><i style="background:#e11d48"></i>4</span><span><i style="background:#991b1b"></i>5+</span><span><b data-i="legFlood">Flooding chance</b></span><span><i class="dot" style="background:#16a34a"></i><span data-i="legLow">Low</span></span><span><i class="dot" style="background:#eab308"></i><span data-i="legMod">Moderate</span></span><span><i class="dot" style="background:#f97316"></i><span data-i="legHigh">High</span></span><span><i class="dot" style="background:#dc2626"></i><span data-i="legVHigh">Very high</span></span><span><i class="dot" style="background:#dc2626"></i><span data-i="legCycNow">cyclone now</span></span><span>🌀 <span data-i="legCycEye">cyclone eye</span></span><span><span class="track-past"></span> <span data-i="legPast">past track</span></span><span><span class="track-future"></span> <span data-i="legFuture">forecast path</span></span><span><b data-i="legInt">Intensity</b></span><span><i style="background:#9ca3af"></i>TD</span><span><i style="background:#22d3ee"></i>TS</span><span><i style="background:#facc15"></i>Cat 1</span><span><i style="background:#fb923c"></i>Cat 2</span><span><i style="background:#ea580c"></i>Cat 3</span><span><i style="background:#ef4444"></i>Cat 4</span><span><i style="background:#ec4899"></i>Cat 5</span><span><b data-i="legWindField">Wind field (est.)</b></span><span><i style="background:rgba(34,211,238,.55)"></i>34kt</span><span><i style="background:rgba(251,146,60,.6)"></i>50kt</span><span><i style="background:rgba(239,68,68,.65)"></i>64kt</span><span><b data-i="legFcPt">Forecast points</b></span><span>+12h &middot; +24h &middot; +48h</span></div>
@@ -339,6 +355,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
   </div>
   <div class="mapnote"><span data-i="mapnote">Tap the map for a place name. Zoom out stops at this region.</span></div>
 </section>
+</div>
+
 <section class="card" id="cams">
   <h2>📷 <span data-i="cams">Live cameras</span> <a href="live-video.html" class="videopagelink" data-i="videoPage">Live video page ↗</a></h2>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
@@ -350,7 +368,6 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
   <div class="camlink" id="skylineNote">🏖 <b>SkylineWebcams — ރާއްޖޭގެ ރިސޯޓް ކެމެރާތައް</b> (މީރު ބީޗް، ވެލިގަނޑު ސަންސެޓް ބީޗް އަދި އެހެނިހެން). މި ކެމެރާތައް ފެންނާނީ Skyline ގެ ސައިޓުގައި: <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — ރާއްޖޭގެ ލައިވް ކެމެރާތައް ↗</a></div>
   <p style="font-size:13px;color:var(--muted);margin-top:8px" id="sourcesNote">މަސްދަރުތައް: <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a> · <a href="https://kaani.milandhoo.net/" target="_blank" rel="noopener">Milandhoo School</a>. ފީޑެއް ބަންދުވެއްޖެނަމަ އެކަން ފެންނާނެ — ދާދި ވީޑިއޯ ނުދައްކާ.</p>
 </section>
-</div>
 
 <section class="card">
   <h2>🌀 <span data-i="cyc">Cyclone watch</span></h2>
@@ -445,7 +462,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.3.20 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. */
+/* Kodi's Weather App — GitHub Pages static version v1.3.25 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. v1.3.22: blank-map fix — the map card was short while the cameras column is ~8 rows tall, so align-items:start left a huge empty teal void under the map card that read as a blank map; the map card now stretches to the full row height and the map grows to fill it (desktop only, phone unchanged), with a ResizeObserver calling invalidateSize on size changes, a pale #map fallback background, and a plain "tiles not loading" note after 8 failed tiles. v1.3.23: YouTube badge fix — ● LIVE only on Player API PLAYING event, onError keeps the tile OFFLINE; Retry on a dead stream no longer flips the badge to LIVE. v1.3.24: Kodi — "streach the map and keep videos aranged below" — forecast map is now full width on its own row (560px tall desktop) and Live cameras sit BELOW it in a grid (4 per row wide desktop, 3 desktop, 2 tablet/larger phone, 1 small phone); the side-by-side map/cameras row and the v1.3.22 stretch fix are gone, so the void under the map cannot come back. v1.3.25: bridge wind is LIVE — the page fetches Open-Meteo current wind for Hulhumalé/Malé every 10 minutes (Kodi: "hourly is too long", "10mins") and overrides the gov.json bridge wind, which can sit hours stale; same 40 mph closure rule and motorcycle warnings; gust + live time shown in the wind line. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
@@ -1257,6 +1274,10 @@ function initMap(){
   osmLayer=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"});
   satLayer=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar, Earthstar Geographics"});
   osmLayer.addTo(map);
+  /* v1.3.22: if the tile server is unreachable the map used to sit blank
+     with no explanation. After several failed tiles, say so plainly. */
+  let tileErrs=0;osmLayer.on("tileerror",()=>{tileErrs++;if(tileErrs>=8){const n=document.getElementById("mapTileNote");if(n)n.hidden=false;}});
+  osmLayer.on("tileload",()=>{tileErrs=0;const n=document.getElementById("mapTileNote");if(n)n.hidden=true;});
   window.__map=map;
   L.control.zoom({position:"bottomright"}).addTo(map);
   /* South bound extended to -19 (was -2) so Bertrand's track, which runs
@@ -1272,6 +1293,10 @@ function initMap(){
   map.on("moveend",()=>{updateMapChrome();renderWaveWash();});
   map.on("zoomend",()=>syncPlaceLabels());
   addEventListener("resize",()=>{if(map)map.invalidateSize()});
+  /* v1.3.22: the map now grows with its flex column (desktop), so its size
+     changes without a window resize — tell Leaflet whenever it does. */
+  if(window.ResizeObserver){new ResizeObserver(()=>{if(map)map.invalidateSize()}).observe(document.getElementById("map"));}
+  setTimeout(()=>{if(map)map.invalidateSize()},600);
   const hb=$("#btnMapHome");if(hb)hb.onclick=()=>goHome();
   const bd=$("#btnMapDrag");
   function syncDragBtn(){if(!bd)return;const on=map.dragging.enabled();bd.dataset.i=on?"mapDragOn":"mapDrag";bd.textContent=t(bd.dataset.i);bd.setAttribute("aria-pressed",on?"true":"false");}
@@ -1536,16 +1561,70 @@ async function startHls(tile,c){
   h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
   h.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal){h.destroy();tile._hls=null;if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)}});
 }
-function startYt(tile,c){
-  const fr=tile.querySelector("iframe");if(!fr||fr.src)return;
-  fr.onload=()=>setCamStatus(tile,"live");
-  fr.src=`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
+/* YouTube badge fix (v1.3.23): the old startYt() set the badge to LIVE on
+   iframe onload — but the load event fires for YouTube's "Video unavailable"
+   error page exactly like for a playing video, so tapping Retry on the dead
+   Manhattan Grand Hotel stream flipped the badge to ● LIVE while the player
+   showed an error. The badge now only goes LIVE when the YouTube IFrame
+   Player API reports the video actually PLAYING; an unavailable / removed /
+   embedding-blocked video fires onError instead and the tile stays OFFLINE
+   with its Retry button. Probing hqdefault_live.jpg cannot prove liveness:
+   an ended stream keeps serving its frozen last frame with HTTP 200 (verified
+   10 Dec 2026 — the dead MGH thumb was byte-identical 4 s apart, and a live
+   cam's thumb was too, so no client-side thumbnail check can tell). If the
+   API script itself cannot load, the badge honestly stays CONNECTING and
+   never claims LIVE. */
+let ytApiPromise=null;
+function loadYtApi(){
+  if(window.YT&&window.YT.Player)return Promise.resolve(true);
+  if(ytApiPromise)return ytApiPromise;
+  ytApiPromise=new Promise(res=>{
+    const prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{if(prev)prev();res(!!(window.YT&&window.YT.Player))};
+    const s=document.createElement("script");
+    s.src="https://www.youtube.com/iframe_api";
+    s.onerror=()=>res(false);
+    document.head.appendChild(s);
+    setTimeout(()=>res(!!(window.YT&&window.YT.Player)),15000);
+  });
+  return ytApiPromise;
+}
+function ytPlayerDestroy(tile){
+  if(tile._ytPlayer){try{tile._ytPlayer.destroy()}catch(e){} tile._ytPlayer=null}
+}
+async function startYt(tile,c){
+  const fr=tile.querySelector("iframe");if(!fr)return;
+  if(tile._ytPlayer||tile._ytStarting)return; /* already playing / starting */
+  tile._ytStarting=true;
+  fr.removeAttribute("src"); /* a real Retry after a failed start, not a no-op */
   tile.querySelector(".ytposter").classList.add("hidden");
   setCamStatus(tile,"connecting");
+  const ok=await loadYtApi();
+  tile._ytStarting=false;
+  if(!ok||!window.YT||!window.YT.Player){
+    /* API unavailable: plain embed, but NEVER claim LIVE from iframe load —
+       an error page loads exactly like a video. Badge stays CONNECTING. */
+    fr.src=`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
+    return;
+  }
+  fr.src=`https://www.youtube.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  tile._ytPlayer=new YT.Player(fr,{
+    events:{
+      onStateChange:ev=>{
+        if(ev.data===YT.PlayerState.PLAYING)setCamStatus(tile,"live");
+        else if(ev.data===YT.PlayerState.BUFFERING)setCamStatus(tile,"connecting");
+        else if(ev.data===YT.PlayerState.ENDED){ytPlayerDestroy(tile);camFail(tile)}
+      },
+      onError:()=>{ytPlayerDestroy(tile);camFail(tile)}
+    }
+  });
 }
-/* YouTube's hqdefault_live.jpg exists ONLY while the stream is actually live
-   (404 when it is not) — probe it so the badge never claims LIVE for a dead
-   stream. A failed probe only stops autoplay; tapping still tries the player. */
+/* Weak liveness gate only: hqdefault_live.jpg does NOT 404 for an ended
+   stream — YouTube keeps serving the frozen last frame with HTTP 200
+   (verified 10 Dec 2026), so a passed probe never proves the stream is
+   live. The ● LIVE badge is earned only by the Player API PLAYING event
+   in startYt(). A failed probe only stops autoplay; tapping still tries
+   the player. */
 function probeYtLive(tile,c){
   const p=new Image();
   p.onload=()=>{tile._ytLive=true};
@@ -1573,7 +1652,7 @@ function paintCamFs(){const fs=!!camFsEl();$$(".cam .fs").forEach(b=>{b.textCont
 if(!window._camFsBound){window._camFsBound=true;document.addEventListener("fullscreenchange",paintCamFs);document.addEventListener("webkitfullscreenchange",paintCamFs)}
 function buildCams(){
   const g=$("#camGrid");if(!g)return;
-  $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
+  $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();ytPlayerDestroy(tile);camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
   g.innerHTML=CAMS.map(c=>{
     const media=c.kind==="hls"
       ?`<video muted playsinline autoplay></video><img class="snap hidden" alt="">`
@@ -1741,6 +1820,22 @@ function currentAlerts(g){
   }
   return [...seen.values()].sort((x,y)=>Date.parse(y.issuedAt||0)-Date.parse(x.issuedAt||0));
 }
+/* Bridge wind LIVE (Kodi: "hourly is too long"): gov.json is only
+   rewritten when the Actions feed runs, so its bridge wind can sit
+   hours old — at 00:15 MVT the box showed 25.10 mph while live wind
+   was 27.7 mph. The page now fetches Open-Meteo CURRENT wind for
+   Hulhumalé/Malé itself every 10 minutes and overrides the feed
+   value in loadGov() below. Same 40 mph closure rule, same warnings. */
+let bridgeLive=null;
+async function loadBridgeWind(){
+  try{
+    const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=4.21&longitude=73.53&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=Indian%2FMaldives`,12000);
+    const c=d.current||{};
+    if(c.wind_speed_10m==null)return;
+    bridgeLive={windKmh:+c.wind_speed_10m,windMph:+(c.wind_speed_10m*0.621371).toFixed(2),gustKmh:c.wind_gusts_10m!=null?+c.wind_gusts_10m:null,at:new Date().toISOString()};
+    if(govData)loadGov(); /* re-render banner + notices with the live wind */
+  }catch(e){/* keep the gov.json value; never blank the bridge box on a failed fetch */}
+}
 async function loadGov(){
   try{
     const r=await fetch("data/gov.json?"+Math.floor(Date.now()/300000),{cache:"no-store",signal:AbortSignal.timeout(8000)});
@@ -1755,6 +1850,14 @@ async function loadGov(){
   $("#govAge").textContent="· "+(lang==="dv"?"އަޕްޑޭޓް":"updated")+" "+fmtCycTime(gen)+" ("+ageText(gen)+")"+(stale?(lang==="dv"?" · ދާދި":" · STALE"):"");
   // NOW IN EFFECT banner + bridge
   const top=g.nowInEffect, br=g.bridge||{};
+  /* Live bridge wind overrides the feed value (see loadBridgeWind
+     above): the feed wind can be hours stale, the live one is at most
+     10 minutes old. Closure is re-decided from the live wind too. */
+  if(bridgeLive){
+    br.windKmh=bridgeLive.windKmh; br.windMph=bridgeLive.windMph;
+    br.gustKmh=bridgeLive.gustKmh; br.closed=bridgeLive.windMph>=40;
+    br.liveAt=bridgeLive.at;
+  }
   const b=$("#banner");
   const topLive=!top||!top.expires||Date.parse(top.expires)>Date.now();
   /* ONE banner, one alert: the alert shown in the NOW IN EFFECT banner
@@ -1817,9 +1920,11 @@ async function loadGov(){
             :`<div class="bridge-official">🔴 Bridge CLOSED. No official MMS/NDMA closure notice published yet — it will appear here when it is. Check the <a href="https://cap.meteorology.gov.mv/rss/alerts/" target="_blank" rel="noopener">MMS CAP feed</a> directly.</div>`;
         }
       }
+      const gustLine=br.gustKmh!=null?` <span class="num nw" dir="ltr" style="font-size:15px">· ${lang==="dv"?"ގަސްޓް":"Gust"} ${f2(br.gustKmh/1.60934)} mph</span>`:"";
+      const liveLine=br.liveAt?` <span class="num nw" dir="ltr" style="font-size:13px;font-weight:600">· live ${fmtTime(br.liveAt)}</span>`:"";
       const main=lang==="dv"
-        ?`<div class="bridge-wind">${t("windNow")}: <b class="num nw" dir="ltr">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b></div><div class="bridge-sub">${br.closed?`🔴 ${t("closedNow")} — ${t("bridgeNote")} (ވައި <span class="num nw" dir="ltr">${f2(limM)} mph</span> އަށް އެރުމުން).`:`${t("bridgeCloses")} <b class="num nw" dir="ltr">${f2(limM)} mph / ${f2(limK)} km/h</b> · <span class="num nw" dir="ltr">${f2(below)} mph</span> ${t("belowLimit")}${(!br.closed&&br.nextReach40mph)?` · 40 mph އަށް އެރުމަށް <span class="num nw" dir="ltr">${fmtDay(br.nextReach40mph)}, ${fmtTime(br.nextReach40mph)}</span>`:""}`}</div>`
-        :`<div class="bridge-wind">Wind now: <b class="num nw" dir="ltr">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b></div><div class="bridge-sub">${br.closed?`🔴 RED ALERT — Sinamalé Bridge and highway CLOSED (wind reached ${f2(limM)} mph).`:`Bridge closes at <b class="num nw" dir="ltr">${f2(limM)} mph / ${f2(limK)} km/h</b> · <span class="num nw" dir="ltr">${f2(below)} mph</span> below the limit${(!br.closed&&br.nextReach40mph)?` · Forecast to reach 40 mph at <span class="num nw" dir="ltr">${fmtDay(br.nextReach40mph)}, ${fmtTime(br.nextReach40mph)}</span>`:""}`}</div>`;
+        ?`<div class="bridge-wind">${t("windNow")}: <b class="num nw" dir="ltr">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b>${gustLine}${liveLine}</div><div class="bridge-sub">${br.closed?`🔴 ${t("closedNow")} — ${t("bridgeNote")} (ވައި <span class="num nw" dir="ltr">${f2(limM)} mph</span> އަށް އެރުމުން).`:`${t("bridgeCloses")} <b class="num nw" dir="ltr">${f2(limM)} mph / ${f2(limK)} km/h</b> · <span class="num nw" dir="ltr">${f2(below)} mph</span> ${t("belowLimit")}${(!br.closed&&br.nextReach40mph)?` · 40 mph އަށް އެރުމަށް <span class="num nw" dir="ltr">${fmtDay(br.nextReach40mph)}, ${fmtTime(br.nextReach40mph)}</span>`:""}`}</div>`
+        :`<div class="bridge-wind">Wind now: <b class="num nw" dir="ltr">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b>${gustLine}${liveLine}</div><div class="bridge-sub">${br.closed?`🔴 RED ALERT — Sinamalé Bridge and highway CLOSED (wind reached ${f2(limM)} mph).`:`Bridge closes at <b class="num nw" dir="ltr">${f2(limM)} mph / ${f2(limK)} km/h</b> · <span class="num nw" dir="ltr">${f2(below)} mph</span> below the limit${(!br.closed&&br.nextReach40mph)?` · Forecast to reach 40 mph at <span class="num nw" dir="ltr">${fmtDay(br.nextReach40mph)}, ${fmtTime(br.nextReach40mph)}</span>`:""}`}</div>`;
       /* Dhivehi mode shows ONLY the Dhivehi bridge box — the English
          block that used to follow it repeated every number (Kodi: "why
          there is english shit"). English mode shows the same box in
@@ -1924,7 +2029,7 @@ function renderNews(){
   $("#newsList").innerHTML=(items.length?items.slice(0,30).map(i=>`<div class="newsitem"><a href="${i.url}" target="_blank" rel="noopener">${escHtml(i.title||"")}</a><div class="src">${escHtml(i.source||"")} · ${fmtCycTime(i.publishedAt)}</div></div>`).join(""):(lang==="dv"?"<p>ލިބޭ ހެޑްލައިނެއް ނެތް.</p>":"<p>No headlines match.</p>"))+
     (unav.length?(lang==="dv"?`<p style="font-size:12px;color:var(--muted);margin-top:8px">ނުކިޔޭ ފީޑްތައް (ސާފުކޮށް ދައްކާނީ، ހަދާފައެއް ނުވާނެ): ${unav.join(", ")}.</p>`:`<p style="font-size:12px;color:var(--muted);margin-top:8px">Feeds that could not be read (shown plainly, never faked): ${unav.join(", ")}.</p>`):"");
 }
-$("#btnRefresh") && ($("#btnRefresh").onclick=()=>{loadGov();loadNews();initCyclone();$("#status").textContent=lang==="dv"?("އަޕްޑޭޓް · "+new Date().toLocaleTimeString("en-GB")):("Refreshed · "+new Date().toLocaleTimeString("en-GB"));});
+$("#btnRefresh") && ($("#btnRefresh").onclick=()=>{loadGov();loadNews();initCyclone();loadBridgeWind();$("#status").textContent=lang==="dv"?("އަޕްޑޭޓް · "+new Date().toLocaleTimeString("en-GB")):("Refreshed · "+new Date().toLocaleTimeString("en-GB"));});
 $("#newsQ") && $("#newsQ").addEventListener("input",renderNews);
 
 /* Live wind bar above the forecast map (mph first) — current place, or Hulhumalé
@@ -1944,13 +2049,13 @@ async function floatWind(force){
     $("#windBar").title=lang==="dv"?("ލައިވް ވައި — އަޕްޑޭޓް "+new Date().toLocaleTimeString("en-GB")):("Live wind — updated "+new Date().toLocaleTimeString("en-GB"));
   }catch(e){ el.textContent=lang==="dv"?"ވައި ނުލިބޭ":"wind unavailable"; }
 }
-applyLang();setUnits();initMap();initSky();initCyclone();loadGov();loadNews();initCams();floatWind(true);setInterval(()=>floatWind(true),5*60*1000);
+applyLang();setUnits();initMap();initSky();initCyclone();loadGov();loadNews();initCams();floatWind(true);loadBridgeWind();setInterval(()=>floatWind(true),5*60*1000);setInterval(()=>loadBridgeWind(),10*60*1000); /* bridge wind: live, every 10 min (Kodi: "10mins") */
 /* Gov alerts / bridge wind / news / cyclone refresh live while the page
    stays open (every 5 min, and when the tab becomes visible again) — the
    banner must never sit on a stale Yellow while Orange is in force. */
 setInterval(()=>{loadGov();loadNews();initCyclone()},5*60*1000);
 setInterval(()=>{if(playIdx===0)paintCycDist(playTimeMs())},60*1000); /* distance at "Now" drifts along the track — repaint every minute */
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadGov();loadNews();initCyclone()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadGov();loadNews();initCyclone();loadBridgeWind()}});
 (function firstOpen(){
   let placed=false;const markPlaced=()=>{placed=true};
   const origPick=pickPlace;pickPlace=async(...a)=>{markPlaced();return origPick(...a)};

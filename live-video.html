@@ -66,6 +66,25 @@ body.dv .intro{font-size:16px;color:var(--ink)}
 .cam .media:fullscreen,.cam .media:-webkit-full-screen{background:#000}
 .cam .media:fullscreen video,.cam .media:fullscreen iframe,.cam .media:-webkit-full-screen video,.cam .media:-webkit-full-screen iframe{object-fit:contain}
 .cam .unavail{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(4,18,26,.88);padding:16px;text-align:center;font-size:14px;line-height:1.6}
+/* v1.3.25: CCTV wall — one button, all 15 cameras at once, fullscreen,
+   like a CCTV control-room monitor wall. The wall is a fixed full-screen
+   overlay, so it also works on iPhone Safari (no element fullscreen there).
+   Real tiles are moved into the wall, never copied, so feeds keep playing. */
+.cctv-btn{background:var(--gold);border-color:var(--gold);color:#1a1206;font-weight:700;font-size:16px;padding:10px 20px}
+.cctv-btn:hover{border-color:#fff}
+.cctv-wall{position:fixed;inset:0;z-index:999;background:#000;display:flex;flex-direction:column}
+.cctv-wall.hidden{display:none!important}
+.cctv-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#04121a;border-bottom:1px solid var(--line);flex:0 0 auto}
+.cctv-bar b{font-size:16px}
+.cctv-bar span{color:var(--muted);font-size:13px}
+.cctv-bar button{margin-inline-start:auto;background:var(--red);border-color:#fff;color:#fff;font-weight:700;font-size:16px;padding:10px 18px;min-height:44px}
+.cctv-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:4px;padding:4px;overflow:hidden}
+.cctv-grid .cam{border-radius:8px;display:flex;flex-direction:column;min-height:0}
+.cctv-grid .cam .media{flex:1;min-height:0;aspect-ratio:auto}
+.cctv-grid .cam .camfoot{display:none}
+.cctv-grid .cam .fs{display:none}
+@media (max-width:860px){.cctv-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.cctv-grid{grid-template-columns:repeat(2,1fr)}.cctv-bar b{font-size:14px}}
 .cam .camfoot{padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:break-word}
 .camlink{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.6;margin-top:8px;overflow-wrap:break-word}
 footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line-height:1.7;overflow-wrap:break-word}
@@ -91,6 +110,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 <section class="card">
   <h2>📷 <span data-i="cams">ލައިވް ކެމެރާ</span></h2>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+    <button id="btnCctv" class="cctv-btn" type="button">📺 CCTV</button>
     <button id="btnLowData" aria-pressed="false">📶 Low data: off</button>
     <span id="camWxNote" style="font-size:12px;color:var(--muted)">Camera weather loading…</span>
   </div>
@@ -105,15 +125,22 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <span data-i="foot2">އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.</span>
 </footer>
 </div>
+<!-- v1.3.25: CCTV monitor wall — all 15 cameras at once, fullscreen. -->
+<div id="cctvWall" class="cctv-wall hidden" role="dialog" aria-label="CCTV wall">
+  <div class="cctv-bar"><b data-i="cctvTitle">ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ</b><span id="cctvCount"></span><button id="btnCctvExit" type="button">✕ Exit</button></div>
+  <div class="cctv-grid" id="cctvGrid"></div>
+</div>
 <script>
 "use strict";
-/* Kodi's Weather App — live video page (static, no server).
+/* Kodi's Weather App — live video page (static, no server). v1.3.25: CCTV
+   wall — one big 📺 CCTV button opens all 15 cameras at once in a
+   fullscreen monitor grid; ✕ Exit / CCTV again / Escape closes it.
    Camera list, stream URLs, weather points and player logic are copied
    faithfully from index.html (CAMS / CAM_WX_POINTS) — no new stream URLs. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I18N={
-en:{app:"Weather App",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",skyline:"Skyline blocks embedding, so these open on their site (Meeru Beach, Veligandu Sunset Beach and more):",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",full:"Full screen",min:"Minimise"},
-dv:{app:"މޫސުން",back:"← މައި ޕޭޖަށް · Main app",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ގަސްޓް",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ސްޓިލް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް Retry ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",full:"ފުލް ސްކްރީން",min:"ޗުނުކުރާ"}};
+en:{app:"Weather App",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",cctv:"📺 CCTV",cctvExit:"✕ Exit CCTV",cctvExitBtn:"✕ Exit",cctvTitle:"CCTV — all live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",skyline:"Skyline blocks embedding, so these open on their site (Meeru Beach, Veligandu Sunset Beach and more):",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",full:"Full screen",min:"Minimise"},
+dv:{app:"މޫސުން",back:"← މައި ޕޭޖަށް · Main app",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",cctv:"📺 ސީސީޓީވީ",cctvExit:"✕ ސީސީޓީވީ ނިންމާ",cctvExitBtn:"✕ ނިންމާ",cctvTitle:"ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ގަސްޓް",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ސްޓިލް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް Retry ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",full:"ފުލް ސްކްރީން",min:"ޗުނުކުރާ"}};
 let lang=localStorage.getItem("kw-lang")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
@@ -121,7 +148,7 @@ const temp=v=>unitT==="F"?f2(v*9/5+32)+" °F":f2(v)+" °C";
 const wind=v=>unitW==="mph"?f2(v*0.621371)+" mph":f2(v)+" km/h";
 const dir=d=>["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d/22.5)%16];
 function codeText(c){if(c===0)return"Clear sky";if(c===1||c===2)return"Partly cloudy";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";if(c===51||c===53||c===55)return"Drizzle";if(c===56||c===57)return"Freezing drizzle";if(c===61)return"Light rain";if(c===63)return"Rain";if(c===65)return"Heavy rain";if(c===66||c===67)return"Freezing rain";if(c===71||c===73||c===75||c===77)return"Snow";if(c===80)return"Light showers";if(c===81)return"Showers";if(c===82)return"Heavy showers";if(c===85||c===86)return"Snow showers";if(c===95)return"Thunderstorm";if(c===96||c===99)return"Thunderstorm with hail";return"Cloudy"}
-function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.documentElement.dir=lang==="dv"?"rtl":"ltr";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");renderCamWx();paintLowData();}
+function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.documentElement.dir=lang==="dv"?"rtl":"ltr";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");renderCamWx();paintLowData();paintCctvBtn();cctvCount();}
 function setUnits(){$("#btnC").classList.toggle("active",unitT==="C");$("#btnF").classList.toggle("active",unitT==="F");$("#btnKmh").classList.toggle("active",unitW==="kmh");$("#btnMph").classList.toggle("active",unitW==="mph");localStorage.setItem("kw-temp",unitT);localStorage.setItem("kw-wind",unitW);renderCamWx();floatWind(true);}
 $("#btnC").onclick=()=>{unitT="C";setUnits()};$("#btnF").onclick=()=>{unitT="F";setUnits()};
 $("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unitW="mph";setUnits()};
@@ -229,16 +256,70 @@ async function startHls(tile,c){
   h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
   h.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal){h.destroy();tile._hls=null;if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)}});
 }
-function startYt(tile,c){
-  const fr=tile.querySelector("iframe");if(!fr||fr.src)return;
-  fr.onload=()=>setCamStatus(tile,"live");
-  fr.src=`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
+/* YouTube badge fix (v1.3.23): the old startYt() set the badge to LIVE on
+   iframe onload — but the load event fires for YouTube's "Video unavailable"
+   error page exactly like for a playing video, so tapping Retry on the dead
+   Manhattan Grand Hotel stream flipped the badge to ● LIVE while the player
+   showed an error. The badge now only goes LIVE when the YouTube IFrame
+   Player API reports the video actually PLAYING; an unavailable / removed /
+   embedding-blocked video fires onError instead and the tile stays OFFLINE
+   with its Retry button. Probing hqdefault_live.jpg cannot prove liveness:
+   an ended stream keeps serving its frozen last frame with HTTP 200 (verified
+   10 Dec 2026 — the dead MGH thumb was byte-identical 4 s apart, and a live
+   cam's thumb was too, so no client-side thumbnail check can tell). If the
+   API script itself cannot load, the badge honestly stays CONNECTING and
+   never claims LIVE. */
+let ytApiPromise=null;
+function loadYtApi(){
+  if(window.YT&&window.YT.Player)return Promise.resolve(true);
+  if(ytApiPromise)return ytApiPromise;
+  ytApiPromise=new Promise(res=>{
+    const prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{if(prev)prev();res(!!(window.YT&&window.YT.Player))};
+    const s=document.createElement("script");
+    s.src="https://www.youtube.com/iframe_api";
+    s.onerror=()=>res(false);
+    document.head.appendChild(s);
+    setTimeout(()=>res(!!(window.YT&&window.YT.Player)),15000);
+  });
+  return ytApiPromise;
+}
+function ytPlayerDestroy(tile){
+  if(tile._ytPlayer){try{tile._ytPlayer.destroy()}catch(e){} tile._ytPlayer=null}
+}
+async function startYt(tile,c){
+  const fr=tile.querySelector("iframe");if(!fr)return;
+  if(tile._ytPlayer||tile._ytStarting)return; /* already playing / starting */
+  tile._ytStarting=true;
+  fr.removeAttribute("src"); /* a real Retry after a failed start, not a no-op */
   tile.querySelector(".ytposter").classList.add("hidden");
   setCamStatus(tile,"connecting");
+  const ok=await loadYtApi();
+  tile._ytStarting=false;
+  if(!ok||!window.YT||!window.YT.Player){
+    /* API unavailable: plain embed, but NEVER claim LIVE from iframe load —
+       an error page loads exactly like a video. Badge stays CONNECTING. */
+    fr.src=`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
+    return;
+  }
+  fr.src=`https://www.youtube.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  tile._ytPlayer=new YT.Player(fr,{
+    events:{
+      onStateChange:ev=>{
+        if(ev.data===YT.PlayerState.PLAYING)setCamStatus(tile,"live");
+        else if(ev.data===YT.PlayerState.BUFFERING)setCamStatus(tile,"connecting");
+        else if(ev.data===YT.PlayerState.ENDED){ytPlayerDestroy(tile);camFail(tile)}
+      },
+      onError:()=>{ytPlayerDestroy(tile);camFail(tile)}
+    }
+  });
 }
-/* YouTube's hqdefault_live.jpg exists ONLY while the stream is actually live
-   (404 when it is not) — probe it so the badge never claims LIVE for a dead
-   stream. A failed probe only stops autoplay; tapping still tries the player. */
+/* Weak liveness gate only: hqdefault_live.jpg does NOT 404 for an ended
+   stream — YouTube keeps serving the frozen last frame with HTTP 200
+   (verified 10 Dec 2026), so a passed probe never proves the stream is
+   live. The ● LIVE badge is earned only by the Player API PLAYING event
+   in startYt(). A failed probe only stops autoplay; tapping still tries
+   the player. */
 function probeYtLive(tile,c){
   const p=new Image();
   p.onload=()=>{tile._ytLive=true};
@@ -264,9 +345,48 @@ function toggleCamFs(tile){
 }
 function paintCamFs(){const fs=!!camFsEl();$$(".cam .fs").forEach(b=>{b.textContent=fs?"✕":"⛶";b.title=fs?t("min"):t("full")})}
 if(!window._camFsBound){window._camFsBound=true;document.addEventListener("fullscreenchange",paintCamFs);document.addEventListener("webkitfullscreenchange",paintCamFs)}
+/* CCTV wall (v1.3.25): one big button opens ALL 15 cameras at once in a
+   fullscreen monitor wall, like a CCTV control room. The real tiles are
+   MOVED into the wall (never copied), so every feed keeps playing exactly
+   as it was — no stream restarts, no old footage. Exit with the big ✕
+   button at the top, the CCTV button again, or Escape. iPhone Safari has
+   no element fullscreen, so the wall itself is a fixed full-screen overlay
+   and still covers the whole screen there. */
+let cctvOpen=false,cctvTiles=[];
+function paintCctvBtn(){const b=$("#btnCctv");if(b)b.textContent=cctvOpen?t("cctvExit"):t("cctv");const x=$("#btnCctvExit");if(x)x.textContent=t("cctvExitBtn")}
+function cctvCount(){const n=$("#cctvCount");if(n)n.textContent=CAMS.length+" "+(lang==="dv"?"ކެމެރާ":"cameras")}
+async function enterCctv(){
+  if(cctvOpen)return;
+  if(camFsEl())exitCamFs();
+  const grid=$("#cctvGrid"),wall=$("#cctvWall");if(!grid||!wall)return;
+  cctvTiles=$$(".cam");
+  cctvTiles.forEach(tile=>grid.appendChild(tile));
+  wall.classList.remove("hidden");
+  cctvOpen=true;paintCctvBtn();cctvCount();
+  try{
+    if(wall.requestFullscreen){const p=wall.requestFullscreen();if(p&&p.catch)await p.catch(()=>{})}
+    else if(wall.webkitRequestFullscreen)wall.webkitRequestFullscreen();
+  }catch(e){/* fixed overlay still covers the screen — fullscreen is a bonus */}
+}
+function exitCctv(){
+  if(!cctvOpen)return;
+  const g=$("#camGrid");if(g)cctvTiles.forEach(tile=>g.appendChild(tile));
+  cctvTiles=[];
+  cctvOpen=false;
+  const wall=$("#cctvWall");if(wall)wall.classList.add("hidden");
+  paintCctvBtn();
+  if(camFsEl())exitCamFs();
+}
+if(!window._cctvBound){window._cctvBound=true;
+  document.addEventListener("fullscreenchange",()=>{if(cctvOpen&&!camFsEl())exitCctv()});
+  document.addEventListener("webkitfullscreenchange",()=>{if(cctvOpen&&!camFsEl())exitCctv()});
+  /* Escape in the fixed-overlay fallback (no fullscreen element to exit). */
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cctvOpen&&!camFsEl())exitCctv()});
+}
 function buildCams(){
+  if(cctvOpen)exitCctv(); /* rebuild destroys tiles — never rebuild inside the wall */
   const g=$("#camGrid");if(!g)return;
-  $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
+  $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();ytPlayerDestroy(tile);camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
   g.innerHTML=CAMS.map(c=>{
     const media=c.kind==="hls"
       ?`<video muted playsinline autoplay></video><img class="snap hidden" alt="">`
@@ -315,6 +435,8 @@ function paintLowData(){const btn=$("#btnLowData");if(btn){btn.textContent=lowDa
 function initCams(){
   const btn=$("#btnLowData");
   paintLowData();
+  const cctv=$("#btnCctv");if(cctv)cctv.onclick=()=>cctvOpen?exitCctv():enterCctv();
+  const cctvX=$("#btnCctvExit");if(cctvX)cctvX.onclick=()=>exitCctv();
   if(btn)btn.onclick=()=>{lowData=!lowData;localStorage.setItem("kw-lowdata",lowData?"1":"0");paintLowData();buildCams()};
   camIO=new IntersectionObserver(es=>{es.forEach(en=>{
     const tile=en.target,c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
