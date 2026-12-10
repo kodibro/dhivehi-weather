@@ -65,12 +65,18 @@ jobs:
 
       - name: Commit if changed
         run: |
+          # `git diff --quiet` is blind to UNTRACKED files (see gov-feed.yml
+          # header: the 09:55Z gov run "succeeded" while committing nothing).
+          # `git add -N` marks the file intent-to-add so the diff sees it.
+          git add -N data/cyclone.json
           if git diff --quiet -- data/cyclone.json; then
             echo "No change in cyclone data — nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Pull first: the gov workflow may have pushed since checkout.
+          git pull --rebase || true
           git add data/cyclone.json
           git commit -m "Update cyclone feed (GDACS + IMD)"
           # Push with retries: the gov workflow may have pushed first.

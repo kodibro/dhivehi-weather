@@ -22,27 +22,47 @@ name: Gov + news feed
 # If a source fails, the script keeps the previous JSON and flags it stale
 # (status "error") — the page says plainly the data is old, with its age.
 #
-# WHY THIS FILE WAS FIXED (10 Dec 2026): the live site showed a Yellow
-# banner + 13.42 mph bridge wind hours after MMS issued Orange, and
-# data/gov.json on GitHub was stuck at checkedAt 10:41Z. The fetch script
-# itself was NOT the problem — run by hand it fetched 10 CAP alerts with
-# Orange on top in ~40s, zero errors. The failure was in this workflow:
-#   1. gov-feed and cyclone.yml pushed to main at the same time, so the
-#      push was rejected ("failed to push some refs") and the run died
-#      without committing — observed twice on 10 Dec.
-#   2. `git pull --rebase` in the default shallow checkout is fragile.
-#   3. GitHub scheduled runs are best-effort: cron */5 is the shortest
-#      interval GitHub allows, and runs can be delayed minutes by GitHub
-#      during high load — that is a GitHub limit, not a bug here.
-# Fixes: both workflows now share one concurrency group (data-feed) so
-# they never push at the same time, checkout uses fetch-depth 0, and the
-# push retries (pull --rebase + push) up to 3 times.
-
+# WHY THIS FILE WAS FIXED AGAIN (10 Dec 2026, ~19:52 MVT): the live site
+# was STILL stale — data/gov.json on GitHub stuck at checkedAt 12:05Z
+# (Orange only) hours after MMS issued Red Warning 3510 (19:27 MVT,
+# Meemu→Laamu, 42 mph gusting 70 mph, storm surge). The fetch script
+# was STILL not the problem — run by hand it fetched Red in ~34s, zero
+# errors. The real diagnosis, from the public GitHub API (10 Dec ~14:53Z):
+#   - The gov-feed and cyclone workflows have had ZERO scheduled runs EVER.
+#     The only runs in repo history are 3 manual workflow_dispatch runs
+#     at 09:51–09:55Z. No `schedule` event has ever fired, despite cron
+#     */5 on the default branch (main), workflows state "active", repo
+#     public, not archived/disabled. The concurrency fix (12:11Z) could
+#     not help, because there were no runs to collide — the scheduler
+#     simply never fires. That is a GitHub-side scheduling failure, not
+#     a push conflict, and no in-file change can force GitHub's scheduler
+#     to fire. Re-committing this file may re-register the schedule.
+#   - The 09:51Z gov run FAILED at the "Commit if changed" step (fetch
+#     succeeded) — the push-rejection bug the 12:11Z fix addressed.
+#   - The 09:55Z gov run "succeeded" but committed NOTHING and no
+#     github-actions[bot] commit exists in repo history at all. Root
+#     cause of THAT: `git diff --quiet` is blind to UNTRACKED files, so
+#     when data/gov.json / data/news.json did not exist yet in the repo,
+#     the step reported "No change" and exited 0. Fixed below with
+#     `git add -N` (intent-to-add) before diffing.
+# Fixes in this version: `git add -N` before the change check; pull
+# --rebase BEFORE committing (not only after a failed push); push
+# retries kept; plus a `push` trigger on this file and the fetch script,
+# so uploading this fix itself triggers a test run and re-registers the
+# workflow with GitHub's scheduler. IF scheduled runs still do not
+# appear within ~30 min of this file landing on main, trigger one manual
+# run from the Actions tab to prove the workflow commits, and consider
+# an external trigger — GitHub's scheduler is outside this repo's control.
+#
 on:
   schedule:
     # Every 5 minutes, all day — the shortest interval GitHub allows.
     - cron: "*/5 * * * *"
   workflow_dispatch:  # allow a manual run from the Actions tab
+  push:  # re-register + self-test when this workflow or its script changes
+    paths:
+      - ".github/workflows/gov-feed.yml"
+      - "scripts/fetch-gov.py"
 
 permissions:
   contents: write
@@ -66,12 +86,20 @@ jobs:
 
       - name: Commit if changed
         run: |
+          # `git diff --quiet` is blind to UNTRACKED files: when
+          # data/gov.json or data/news.json do not exist in the repo yet,
+          # it reports "no change" and the run exits 0 without committing
+          # (this is exactly what the 09:55Z "successful" run did).
+          # `git add -N` marks them intent-to-add so the diff sees them.
+          git add -N data/gov.json data/news.json
           if git diff --quiet -- data/gov.json data/news.json; then
             echo "No change in gov/news data — nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Pull first: the cyclone workflow may have pushed since checkout.
+          git pull --rebase || true
           git add data/gov.json data/news.json
           git commit -m "Update gov + news feed (MMS CAP + Open-Meteo + news RSS)"
           # Push with retries: the cyclone workflow may have pushed first.
