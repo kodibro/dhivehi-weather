@@ -47,9 +47,9 @@ html[dir="rtl"] .notice.red{border-right-color:var(--red)}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none}
 #rain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55}
 #flash{position:fixed;inset:0;z-index:1;pointer-events:none;background:#fff;opacity:0}
-body.sev-yellow{background:linear-gradient(180deg,#123043 0%,#274b5e 45%,#0c2233 100%)}
-body.sev-orange{background:linear-gradient(180deg,#1a1a26 0%,#33272b 45%,#120e16 100%)}
-body.sev-red{background:linear-gradient(180deg,#200d12 0%,#3d1420 45%,#160810 100%)}
+/* No severity darkening of the page background: it stays the rain / cloud /
+   sea sky from before, whatever the alert level is. Severity is shown in
+   the banner and alerts, not by darkening the whole app. */
 .wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:14px 14px 40px}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 4px 4px}
 header img.logo{width:56px;height:56px;border-radius:14px;object-fit:cover;box-shadow:0 4px 18px rgba(0,0,0,.4)}
@@ -111,7 +111,7 @@ body.dv .rnote{font-size:14px;color:var(--ink)}
 .maptoggles{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .maptoggles button{padding:6px 12px;font-size:13px}
 .map-ov{position:absolute;z-index:500;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.85)}
-#mapTime{top:10px;left:12px;font-size:22px;font-weight:800;color:#fff;direction:ltr;text-align:left;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mapTime{top:10px;left:12px;font-size:22px;font-weight:800;color:#fff;background:rgba(4,18,26,.62);border-radius:8px;padding:2px 8px;direction:ltr;text-align:left;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mapCentre{display:none}
 #mapCentre .mc-t{font-size:26px;font-weight:800}
 #mapReadout{left:10px;bottom:34px;max-width:calc(100% - 58px);background:rgba(4,18,26,.78);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:#fff;display:flex;gap:10px;flex-wrap:wrap;text-shadow:none;direction:ltr;text-align:left}
@@ -159,6 +159,19 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 .banner.orange{border-color:#ff7043;background:rgba(255,112,67,.14)}
 .banner.white{border-color:#e2e8f0;background:rgba(226,232,240,.12)}
 .banner b{font-size:17px}
+/* Bridge status — big, high-contrast, impossible to miss. White box on the
+   banner so the wind / 40 mph limit / OPEN-CLOSED reads at a glance, phone
+   and desktop, Dhivehi and English. */
+.bridge-box{margin-top:14px;padding:16px 18px;border-radius:14px;background:#fff;color:#0f172a;border:3px solid #16a34a;font-size:20px;line-height:1.55;font-weight:700;overflow-wrap:anywhere}
+.bridge-box .bridge-title{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:21px}
+.bridge-pill{display:inline-block;background:#16a34a;color:#fff;border-radius:99px;padding:4px 16px;font-size:18px;font-weight:800;white-space:nowrap}
+.bridge-box .bridge-wind{font-size:22px;margin-top:8px}
+.bridge-box .bridge-sub{font-size:17px;font-weight:700;margin-top:6px}
+.bridge-box .bridge-en{font-size:16px;font-weight:600;margin-top:12px;padding-top:10px;border-top:2px solid rgba(15,23,42,.25);direction:ltr;text-align:left}
+.bridge-box.closed{background:#dc2626;border-color:#7f1d1d;color:#fff}
+.bridge-box.closed .bridge-pill{background:#fff;color:#dc2626}
+.bridge-box.closed .bridge-en{border-top-color:rgba(255,255,255,.45)}
+@media (max-width:560px){.bridge-box{font-size:18px;padding:14px}.bridge-box .bridge-title{font-size:19px}.bridge-box .bridge-wind{font-size:20px}.bridge-box .bridge-sub{font-size:16px}}
 .atolls{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .atoll{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
 .atoll.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
@@ -360,7 +373,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.3.4 — full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: dark base, hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles */
+/* Kodi's Weather App — GitHub Pages static version v1.3.5 — background reverted to before, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
@@ -368,12 +381,12 @@ const I18N={
 en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain is a soft colour wash — coloured areas are rain, blank areas are dry. One grid cell is about 200 km. Grid cached 30 minutes to respect the Open-Meteo daily limit.",mapHome:"⌂ Region",mapDrag:"✋ Drag map",mapDragOn:"✓ Dragging map",mapmodeBoth:"Wind+rain",mapmodeRain:"Rain",mapmodeWind:"Wind",satellite:"Satellite",cloudL:"Cloud",aqiL:"Air pollution",tempShort:"TEMP",windShort:"WIND",rainShort:"RAIN",cloudShort:"CLOUD",gridUpdated:"Map grid updated",rechecks:"re-checks every 30 min",staleL:"STALE",gridLimit:"Open-Meteo daily limit reached — grid paused 1h",gridUnavail:"grid unavailable",mapStillWorks:"map still works",playL:"Play",pauseL:"Pause",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Weather fetched live in your browser from Open-Meteo. Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
 windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunrise:"Sunrise",sunset:"Sunset",feels:"Feels",gust:"Gust",visibility:"Visibility",
 govAlerts:"Government alerts",dispatches:"Official dispatches",notices:"Government notices & advisories",atollMap:"Atoll alert map",severity:"Severity timeline",islands:"Island conditions",hotlines:"Emergency hotlines",volunteer:"Volunteer & relief",trackers:"Live trackers & simulations",
-nowInEffect:"NOW IN EFFECT",areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"bridge closes at",belowLimit:"below the limit",closedNow:"CLOSED NOW",sourceL:"Source",officialAlert:"Official alert",officialBulletin:"Official bulletin",noAlerts:"No active MMS alerts right now.",worstHour:"Worst hour",peakGust:"Peak gust",rain48h:"Rain 48h",inEnglish:"In English",detailsEn:"Details in English below",bridgeNote:"Sinamalé Bridge & highway",liveVideo:"Live video",liveWind:"Live wind",videoPage:"Live video page",
+nowInEffect:"NOW IN EFFECT",areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"bridge closes at",belowLimit:"below the limit",closedNow:"CLOSED NOW",bridgeOpen:"OPEN",sourceL:"Source",officialAlert:"Official alert",officialBulletin:"Official bulletin",noAlerts:"No active MMS alerts right now.",worstHour:"Worst hour",peakGust:"Peak gust",rain48h:"Rain 48h",inEnglish:"In English",detailsEn:"Details in English below",bridgeNote:"Sinamalé Bridge & highway",liveVideo:"Live video",liveWind:"Live wind",videoPage:"Live video page",
 rainTotal:"Total rain",rainHeaviest:"Heaviest hour",rainWindow:"Rain window",rainNext48:"in the next 48 hours",rainNoWindow:"No rain window in the next 48h.",rainChances:"Chances, not certainty — a single weak model signal is only “possible showers”.",rainingNow:"Raining now",possibleShowers:"Possible showers — chance, not confirmed rain",noRain:"No rain",nowLbl:"Now",chanceLbl:"chance",waveLbl:"Wave",seaWave:"Wave height",seaDir:"direction",seaPeriod:"period",seaTemp:"Sea surface",island5day:"5-day max gust & rain",fc3h:"3-hourly forecast",outlook:"Multi-day outlook",tapAtoll:"tap an atoll",tapNumber:"tap a number to call",xHead:"Official X",camIntro:"Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",sevNote:"Model-derived severity guide (Open-Meteo, Hulhumalé) — not an official MMS score. Crossing window Dec 11, peak Dec 10 – 11.",newsPh:"Search headlines (English or Dhivehi)…"},
 dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި. ވާރޭ ހުންނަނީ ލުއި ކުލައެއްގެ ގޮތުގައި — ކުލަ ހުރި ތަންތަނުގައި ވާރޭ ވެހޭ، ހުސް ތަންތަނުގައި ވާރޭ ނުވެހޭ.",mapHome:"⌂ ސަރަހައްދު",mapDrag:"✋ މެޕް ދަމާ",mapDragOn:"✓ މެޕް ދަމަނީ",mapmodeBoth:"ވައި + ވާރޭ",mapmodeRain:"ވާރޭ",mapmodeWind:"ވައި",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",aqiL:"ވައި ތަޣައްޔަރުވުން",tempShort:"ފިނި",windShort:"ވައި",rainShort:"ވާރޭ",cloudShort:"ވިލާ",gridUpdated:"މެޕް ގްރިޑް އަޕްޑޭޓްކުރީ",rechecks:"ކޮންމެ 30 މިނެޓަކުން ރީޗެކްކުރޭ",staleL:"ޕުރާނަ",gridLimit:"Open-Meteo ގެ ދުވަހުގެ ލިމިޓް ފުރިއްޖެ — ގްރިޑް 1 ގަޑިއިރު ހުއްޓާލައިފި",gridUnavail:"ގްރިޑް ނުލިބޭ",mapStillWorks:"މެޕް މަސައްކަތްކުރޭ",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
 windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު",
 govAlerts:"ސަރުކާރުގެ އެލާޓްތައް",dispatches:"ރަސްމީ ބަޔާންތައް",notices:"ސަރުކާރުގެ ނޯޓިސްތައް",atollMap:"އަތޮޅުތަކުގެ އެލާޓް މެޕް",severity:"ނުރައްކާތެރިކަމުގެ ޓައިމްލައިން",islands:"ރަށްރަށުގެ ހާލަތު",hotlines:"އެމަޖެންސީ ހޮޓްލައިންތައް",volunteer:"ވޮލަންޓިއަރ އަދި އެހީތެރިކަން",trackers:"ލައިވް ޓްރެކަރްތައް",
-nowInEffect:"މިހާރު އަމަލުކުރަނީ",areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ގަސްޓް",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް",
+nowInEffect:"މިހާރު އަމަލުކުރަނީ",areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",bridgeOpen:"ހުޅުވާފައި",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ގަސްޓް",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް",
 rainTotal:"ޖުމްލަ ވާރޭ",rainHeaviest:"އެންމެ ބޮޑު ވާރޭ ގަޑި",rainWindow:"ވާރޭ ވެއްޓޭ ވަގުތު",rainNext48:"އަންނަ 48 ގަޑިއިރު",rainNoWindow:"އަންނަ 48 ގަޑިއިރު ވާރޭ ވެއްޓޭ ވަގުތެއް ނެތް.",rainChances:"މިއީ އަންދާޒާ، ޔަގީން ކަމެއް ނޫން.",rainingNow:"މިހާރު ވާރޭ ވެހޭ",possibleShowers:"ވާރޭ ވެދާނެ — ޗާންސެކެވެ، ޔަގީން ނޫން",noRain:"ވާރޭ ނެތް",nowLbl:"މިހާރު",chanceLbl:"ޗާންސް",waveLbl:"ރާޅު",seaWave:"ރާޅުގެ އުސްމިން",seaDir:"ދިމާ",seaPeriod:"ވަގުތު",seaTemp:"ކަނޑުގެ ފިނިހޫނުމިން",island5day:"5 ދުވަހުގެ އެންމެ ބާރު ގަސްޓް އަދި ވާރޭ",fc3h:"3 ގަޑިއަކަށް ފޯރްކާސްޓް",outlook:"އަންނަ ދުވަސްތަކުގެ ފޯރްކާސްޓް",tapAtoll:"އަތޮޅެއް ޖަހާ",tapNumber:"ނަންބަރެއް ޖަހައިގެން ގުޅާ",xHead:"އޮފިޝަލް X",camIntro:"ލައިވް ވީޑިއޯ މި ޕޭޖުގައި — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި 5 ސިކުންތަކުން ފޮޓޯއެއް ފެންނާނެ.",sevNote:"މޮޑެލުން އެރި ނުރައްކާތެރިކަމުގެ ގައިޑް (Open-Meteo، ހުޅުމާލެ) — ރަސްމީ MMS ސްކޯރެއް ނޫން. އަރާ ވަގުތު ޑިސެންބަރު 11، އެންމެ ގަދަ ޑިސެންބަރު 10–11.",newsPh:"ހެޑްލައިން ހޯދާ (އިނގިރޭސި ނުވަތަ ދިވެހި)…"}};
 let lang=localStorage.getItem("kw-lang")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 let place=null, wx=null, tab="temp", map=null, marker=null;
@@ -461,9 +474,7 @@ function renderAll(){
    ${lang === "dv" ? rainEn : ""}
    <div class="bar"><i style="width:${Math.min(100, tot / 2)}%"></i></div>`;
   renderHours();renderDays();renderSea();
-  // Background severity + lightning
-  const sev=c.wind_speed_10m>=64||code===95||code===96||code===99?"red":c.wind_speed_10m>=40?"orange":c.wind_speed_10m>=25||code>=80?"yellow":"";
-  document.body.classList.remove("sev-yellow","sev-orange","sev-red");if(sev)document.body.classList.add("sev-"+sev);
+  // Lightning only (background stays rain / cloud / sea — no darkening).
   window.__storm=(code===95||code===96||code===99);
   if(map){if(place.lat>=-4&&place.lat<=11&&place.lon>=68&&place.lon<=83)map.panTo([place.lat,place.lon]);else map.setView([place.lat,place.lon],5);if(marker)marker.setLatLng([place.lat,place.lon]).bindPopup(`<b>${place.name}</b><br><span class="num nw" dir="ltr">${f2(place.lat)}, ${f2(place.lon)}</span>`);else marker=L.marker([place.lat,place.lon]).addTo(map).bindPopup(`<b>${place.name}</b><br><span class="num nw" dir="ltr">${f2(place.lat)}, ${f2(place.lon)}</span>`);}
   loadGrid();floatWind();
@@ -486,7 +497,8 @@ function renderSea(){
   const m=wx.marine;$("#seaBody").innerHTML=m?`<p style="line-height:1.7">${t("seaWave")} <b class="num">${f2(m.wave_height)} m</b> · ${t("seaDir")} <b class="num">${f2(m.wave_direction)}°</b> · ${t("seaPeriod")} <b class="num">${f2(m.wave_period)} s</b><br>${t("seaTemp")} <b class="num">${f2(m.sea_surface_temperature)} °C</b><br><span style="color:var(--muted);font-size:13px">${lang==="dv"?"ދިޔަ: ހިކި ދިޔަ = ދިޔަ ހިކޭ ވަގުތު · ބޮޑު ދިޔަ = ދިޔަ ބޮޑުވާ ވަގުތު — ދިޔައިގެ ވަގުތުތައް ފުލް އެޕްގައި ލިބޭނެ.":"Tide: low tide = ހިކި ދިޔަ · high tide = ބޮޑު ދިޔަ — tide times need the full app."}</span></p>`:"<p>Sea data unavailable right now.</p>";
 }
 /* ---------- Forecast map port (live-app style) ----------
-   Dark CartoDB base (OSM fallback on tile errors), hourly rain/wind grid
+   Light OpenStreetMap base — the clean look from before (no dark base),
+   hourly rain/wind grid
    (ONE Open-Meteo multi-location call: 25 points × 72h, cached 30 min;
    a 429 stops grid refetches for 1h and the last grid is shown labelled
    STALE from localStorage, up to 6h old — never retried, never invented),
@@ -505,8 +517,8 @@ const HOME_BOUNDS=[[-4,68],[11,83]];
 function goHome(){if(map){map.invalidateSize();map.fitBounds(HOME_BOUNDS,{padding:[6,6]})}}
 let gridData=null,gridFetchedAt=0,gridRateLimitedUntil=0,gridStale=false;
 let aqiData=null,aqiFetchedAt=0;
-let playIdx=0,playing=false,playTimer=null,mapMode="both",satOn=false,cloudOn=false,aqiOn=false,baseIsOsm=false;
-let darkLayer=null,osmLayer=null,satLayer=null,rainLayer=null,windLayer=null,cloudLayer=null,aqiLayer=null,labelLayer=null;
+let playIdx=0,playing=false,playTimer=null,mapMode="both",satOn=false,cloudOn=false,aqiOn=false;
+let osmLayer=null,satLayer=null,rainLayer=null,windLayer=null,cloudLayer=null,aqiLayer=null,labelLayer=null;
 function gridPts(){const a=[],b=[];for(const la of GRID_LATS)for(const lo of GRID_LONS){a.push(la);b.push(lo)}return[ a,b]}
 function rainColor(mm){if(mm>=20)return"#e11d48";if(mm>=10)return"#c026d3";if(mm>=5)return"#7c3aed";if(mm>=2)return"#2563eb";if(mm>=0.5)return"#38bdf8";return null}
 function aqiColor(a){if(a==null)return null;if(a<=50)return"#4ade80";if(a<=100)return"#facc15";if(a<=150)return"#fb923c";if(a<=200)return"#f87171";if(a<=300)return"#c026d3";return"#7e22ce"}
@@ -557,9 +569,9 @@ function renderGridLayers(){
     if(showWind&&ws!=null&&wd!=null&&laIdx%2===0&&loIdx%2===0){
       const toRad=(wd+180)%360*Math.PI/180, len=0.35+Math.min(ws,40)*0.008;
       const dLa=Math.cos(toRad)*len/2, dLo=Math.sin(toRad)*len/2;
-      L.polyline([[p.lat-dLa,p.lon-dLo],[p.lat+dLa,p.lon+dLo]],{color:"#ffffff",weight:1.5,opacity:.45,interactive:false}).addTo(windLayer)}
+      L.polyline([[p.lat-dLa,p.lon-dLo],[p.lat+dLa,p.lon+dLo]],{color:"#0f3a52",weight:1.5,opacity:.5,interactive:false}).addTo(windLayer)}
     if(cloudOn){const cl=p.h.cloud_cover?.[hi]??0;
-      if(cl>=5)L.rectangle(cell,{color:"#e2e8f0",weight:0,fillColor:"#e2e8f0",fillOpacity:0.08+0.22*cl/100}).addTo(cloudLayer)}
+      if(cl>=5)L.rectangle(cell,{color:"#64748b",weight:0,fillColor:"#64748b",fillOpacity:0.08+0.22*cl/100}).addTo(cloudLayer)}
     if(aqiOn){const ap=nearestAqi(p.lat,p.lon,hi);const col=aqiColor(ap);
       if(col)L.rectangle(cell,{color:col,weight:0,fillColor:col,fillOpacity:.30}).bindPopup(`AQI (US) <b class="num">${Math.round(ap)}</b>`).addTo(aqiLayer)}
   });
@@ -723,18 +735,11 @@ function initMap(){
   map=L.map("map",{worldCopyJump:true,zoomControl:false,scrollWheelZoom:false,dragging:!isTouch,touchZoom:true,doubleClickZoom:true});
   map.fitBounds(HOME_BOUNDS,{padding:[6,6]});
   if(map.attributionControl)map.attributionControl.setPosition("topright");
-  /* Dark base: CARTO's dark tiles now need an API key (every tile renders
-     "API KEY REQUIRED" without one), so the dark base is Esri's free
-     World Dark Gray Base + Reference (labels), no key needed. OSM stays
-     as the fallback if Esri tiles error. */
-  const darkBase=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Esri, HERE, Garmin, FAO, NOAA, USGS"});
-  const darkRef=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16});
-  darkLayer=L.layerGroup([darkBase,darkRef]);
+  /* Light base, like before: plain OpenStreetMap tiles — pale land and sea,
+     the clean look Kodi asked for. No dark base any more. */
   osmLayer=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"});
   satLayer=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar, Earthstar Geographics"});
-  darkLayer.addTo(map);
-  let tileErrs=0;
-  darkBase.on("tileerror",()=>{tileErrs++;if(tileErrs>4&&!baseIsOsm&&!satOn){baseIsOsm=true;map.removeLayer(darkLayer);osmLayer.addTo(map)}});
+  osmLayer.addTo(map);
   window.__map=map;
   L.control.zoom({position:"bottomright"}).addTo(map);
   /* South bound extended to -19 (was -2) so Bertrand's track, which runs
@@ -756,18 +761,53 @@ function initMap(){
   const sl=$("#playSlider");if(sl)sl.addEventListener("input",()=>setPlayIdx(+sl.value));
   const bp=$("#btnPlay");if(bp)bp.onclick=()=>setPlaying(!playing);
   $$("#mapModes [data-mode]").forEach(b=>b.onclick=()=>{mapMode=b.dataset.mode;$$("#mapModes [data-mode]").forEach(x=>x.classList.toggle("active",x===b));renderGridLayers()});
-  const ts=$("#tglSat");if(ts)ts.onclick=()=>{satOn=!satOn;ts.classList.toggle("active",satOn);ts.setAttribute("aria-pressed",satOn?"true":"false");if(satOn){if(darkLayer)map.removeLayer(darkLayer);if(osmLayer)map.removeLayer(osmLayer);satLayer.addTo(map)}else{if(satLayer)map.removeLayer(satLayer);(baseIsOsm?osmLayer:darkLayer).addTo(map)}};
+  const ts=$("#tglSat");if(ts)ts.onclick=()=>{satOn=!satOn;ts.classList.toggle("active",satOn);ts.setAttribute("aria-pressed",satOn?"true":"false");if(satOn){if(osmLayer)map.removeLayer(osmLayer);satLayer.addTo(map)}else{if(satLayer)map.removeLayer(satLayer);if(osmLayer)osmLayer.addTo(map)}};
   const tc=$("#tglCloud");if(tc)tc.onclick=()=>{cloudOn=!cloudOn;tc.classList.toggle("active",cloudOn);tc.setAttribute("aria-pressed",cloudOn?"true":"false");if(cloudOn&&!gridData)loadGrid();renderGridLayers()};
   const ta=$("#tglAqi");if(ta)ta.onclick=()=>{aqiOn=!aqiOn;ta.classList.toggle("active",aqiOn);ta.setAttribute("aria-pressed",aqiOn?"true":"false");if(aqiOn)loadAqi();renderGridLayers()};
   updateMapChrome();
   loadGrid();
 }
+/* Animated sky-and-sea background, like before: rain, clouds and sea.
+   The sky canvas paints a living sky (soft drifting clouds, sun glow by day,
+   moon glow by night) over a sea band at the bottom; the rain canvas adds
+   falling rain streaks; lightning only flashes on a real thunderstorm.
+   The page background is never darkened for severity — severity lives in
+   the banner and alerts, not in the background. */
 function initSky(){
   const c=$("#sky"),x=c.getContext("2d"),r=$("#rain"),rx=r.getContext("2d");
-  let W,H,drops=[];
-  function size(){W=c.width=r.width=innerWidth;H=c.height=r.height=innerHeight;drops=Array.from({length:Math.min(120,W/12)},()=>({x:Math.random()*W,y:Math.random()*H,l:12+Math.random()*14,s:9+Math.random()*8}))}
+  let W,H,drops=[],clouds=[],skyGrad=null;
+  function isDay(){const h=new Date().getHours();return h>=6&&h<18}
+  function size(){W=c.width=r.width=innerWidth;H=c.height=r.height=innerHeight;
+    drops=Array.from({length:Math.min(120,W/12)},()=>({x:Math.random()*W,y:Math.random()*H,l:12+Math.random()*14,s:9+Math.random()*8}));
+    clouds=Array.from({length:6},(_,i)=>({x:Math.random()*W,y:H*(0.06+Math.random()*0.5),s:36+Math.random()*54,v:0.12+Math.random()*0.2,a:0.08+Math.random()*0.08}));
+    skyGrad=x.createLinearGradient(0,0,0,H);
+    if(isDay()){skyGrad.addColorStop(0,"#1d6a94");skyGrad.addColorStop(.55,"#3d8fb8");skyGrad.addColorStop(.84,"#8fc3d9");skyGrad.addColorStop(.84,"#0a4a63");skyGrad.addColorStop(1,"#083344")}
+    else{skyGrad.addColorStop(0,"#0b3d5c");skyGrad.addColorStop(.55,"#155e75");skyGrad.addColorStop(.84,"#2a7a8c");skyGrad.addColorStop(.84,"#0a4a63");skyGrad.addColorStop(1,"#06222e")}}
   size();addEventListener("resize",size);
-  function loop(){x.clearRect(0,0,W,H);rx.clearRect(0,0,W,H);
+  function paintSky(t){
+    x.fillStyle=skyGrad;x.fillRect(0,0,W,H);
+    /* Sun glow by day, moon glow by night, top right. */
+    const gx=W*0.78,gy=H*0.12,gr=Math.min(W,H)*0.38;
+    const glow=x.createRadialGradient(gx,gy,0,gx,gy,gr);
+    if(isDay()){glow.addColorStop(0,"rgba(255,214,120,.55)");glow.addColorStop(1,"rgba(255,214,120,0)");x.fillStyle=glow;x.fillRect(gx-gr,gy-gr,gr*2,gr*2);
+      x.fillStyle="rgba(255,236,180,.9)";x.beginPath();x.arc(gx,gy,Math.min(W,H)*0.045,0,7);x.fill()}
+    else{glow.addColorStop(0,"rgba(220,235,245,.4)");glow.addColorStop(1,"rgba(220,235,245,0)");x.fillStyle=glow;x.fillRect(gx-gr,gy-gr,gr*2,gr*2);
+      x.fillStyle="rgba(235,242,248,.92)";x.beginPath();x.arc(gx,gy,Math.min(W,H)*0.032,0,7);x.fill()}
+    /* Soft drifting clouds. */
+    for(const cl of clouds){cl.x+=cl.v;if(cl.x-W*0.2>W)cl.x=-W*0.2;
+      x.fillStyle=`rgba(255,255,255,${cl.a})`;
+      for(const [dx,dy,rr] of [[0,0,1],[-0.9,0.25,0.7],[0.9,0.3,0.75],[-0.4,-0.35,0.65],[0.5,-0.3,0.6]]){
+        x.beginPath();x.arc(cl.x+dx*cl.s,cl.y+dy*cl.s,rr*cl.s,0,7);x.fill()}}
+    /* Sea: gentle waves in the bottom band + horizon sheen. */
+    const seaTop=H*0.84;
+    x.strokeStyle="rgba(255,255,255,.28)";x.lineWidth=1.2;x.beginPath();x.moveTo(0,seaTop);x.lineTo(W,seaTop);x.stroke();
+    for(let k=0;k<3;k++){const y=seaTop+H*(0.045+k*0.045);
+      x.strokeStyle=`rgba(255,255,255,${0.16-k*0.04})`;x.lineWidth=1.4;x.beginPath();
+      for(let px=0;px<=W;px+=14){const py=y+Math.sin(px*0.02+t*0.0012+k*2)*4;px===0?x.moveTo(px,py):x.lineTo(px,py)}
+      x.stroke()}}
+  function loop(){const t=Date.now();
+    paintSky(t);
+    rx.clearRect(0,0,W,H);
     const storm=window.__storm;
     rx.strokeStyle="rgba(174,194,224,.5)";rx.lineWidth=1;rx.beginPath();
     for(const d of drops){rx.moveTo(d.x,d.y);rx.lineTo(d.x-2,d.y+d.l);d.y+=d.s;if(d.y>H){d.y=-20;d.x=Math.random()*W}}
@@ -1079,15 +1119,25 @@ async function loadGov(){
   if(top&&top.level&&topLive){
     const cls=top.level==="Red"?"red":top.level==="Orange"?"orange":top.level==="Yellow"?"":"white";
     b.className="banner "+cls;
-    const windTxt=br.windMph!=null?`Wind now <b class="num nw">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b> — bridge closes at <b class="num nw">40 mph / 64.37 km/h</b>, <span class="num nw">${f2(40-br.windMph)} mph</span> below the limit.`:"Wind reading unavailable right now.";
-    const closed=br.closed?`<br><b style="color:#f87171">🔴 RED ALERT — Sinamalé Bridge and highway CLOSED (wind reached 40 mph).</b>`:"";
+    // Bridge status — a big white box, not a small line at the bottom of the
+    // banner: wind now vs the 40 mph limit, OPEN/CLOSED in a clear pill.
+    // Dhivehi first in dv mode, English block below it; English only in en.
+    const limM=br.limitMph||40, limK=br.limitKmh||64.37;
+    const below=br.windMph!=null?limM-br.windMph:null;
+    function bridgeBox(){
+      if(br.windMph==null)return `<div class="bridge-box"><div class="bridge-title"><span>🌉 ${t("bridgeNote")}</span></div><div class="bridge-sub">${lang==="dv"?"ވައިގެ މިންވަރު ނުލިބޭ":"Wind reading unavailable right now."}</div></div>`;
+      const pill=br.closed?`<span class="bridge-pill">● ${t("closedNow")}</span>`:`<span class="bridge-pill">● ${t("bridgeOpen")}</span>`;
+      const main=lang==="dv"
+        ?`<div class="bridge-wind">${t("windNow")}: <b class="num nw" dir="ltr">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b></div><div class="bridge-sub">${br.closed?`🔴 ${t("closedNow")} — ${t("bridgeNote")} (ވައި <span class="num nw" dir="ltr">${f2(limM)} mph</span> އަށް އެރުމުން).`:`${t("bridgeCloses")} <b class="num nw" dir="ltr">${f2(limM)} mph / ${f2(limK)} km/h</b> · <span class="num nw" dir="ltr">${f2(below)} mph</span> ${t("belowLimit")}`}</div>`
+        :`<div class="bridge-wind">Wind now: <b class="num nw" dir="ltr">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b></div><div class="bridge-sub">${br.closed?`🔴 RED ALERT — Sinamalé Bridge and highway CLOSED (wind reached ${f2(limM)} mph).`:`Bridge closes at <b class="num nw" dir="ltr">${f2(limM)} mph / ${f2(limK)} km/h</b> · <span class="num nw" dir="ltr">${f2(below)} mph</span> below the limit`}</div>`;
+      const enBlock=lang==="dv"?`<div class="bridge-en">🌉 Sinamalé Bridge &amp; highway — <b>${br.closed?"CLOSED NOW":"OPEN"}</b> · Wind now <b class="num nw">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b> · closes at <b class="num nw">${f2(limM)} mph / ${f2(limK)} km/h</b> · <span class="num nw">${f2(below)} mph</span> below the limit.</div>`:"";
+      return `<div class="bridge-box${br.closed?" closed":""}"><div class="bridge-title"><span>🌉 ${t("bridgeNote")}</span>${pill}</div>${main}${enBlock}</div>`;
+    }
     if(lang==="dv"){
-      const windDv=br.windMph!=null?`${t("windNow")}: <b class="num nw">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b> — ${t("bridgeCloses")} <b class="num nw">40 mph / 64.37 km/h</b>, <span class="num nw" dir="ltr">${f2(40-br.windMph)} mph</span> ${t("belowLimit")}.`:"";
-      const closedDv=br.closed?`<br><b style="color:#f87171">🔴 ${levelDv("Red")} — ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ ${t("closedNow")} (ވައި 40 mph އަށް އެރުމުން).</b>`:"";
       const sum=dvSummary(top);
-      b.innerHTML=`<b>⚠️ ${t("nowInEffect")} — ${escHtml(levelDv(top.level))}</b> · ${escHtml(headlineDv(top))}<br><div class="dv-first">${sum||t("detailsEn")+":"}</div>${dvMeta(top)}<br><span style="font-size:13px">${windDv}</span>${closedDv}<div class="en-only"><b>${t("inEnglish")}:</b><br><b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: <span class="num nw" dir="ltr">${fmtCycTime(top.onset)}</span> → <span class="num nw" dir="ltr">${fmtCycTime(top.expires)}</span> · Issued <span class="num nw" dir="ltr">${fmtCycTime(top.issuedAt)}</span></span><br><span style="font-size:13px">${windTxt}</span>${closed}</div>`;
+      b.innerHTML=`<b>⚠️ ${t("nowInEffect")} — ${escHtml(levelDv(top.level))}</b> · ${escHtml(headlineDv(top))}<br><div class="dv-first">${sum||t("detailsEn")+":"}</div>${dvMeta(top)}${bridgeBox()}<div class="en-only"><b>${t("inEnglish")}:</b><br><b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: <span class="num nw" dir="ltr">${fmtCycTime(top.onset)}</span> → <span class="num nw" dir="ltr">${fmtCycTime(top.expires)}</span> · Issued <span class="num nw" dir="ltr">${fmtCycTime(top.issuedAt)}</span></span></div>`;
     } else {
-      b.innerHTML=`<b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: <span class="num nw" dir="ltr">${fmtCycTime(top.onset)}</span> → <span class="num nw" dir="ltr">${fmtCycTime(top.expires)}</span> · Issued <span class="num nw" dir="ltr">${fmtCycTime(top.issuedAt)}</span></span><br><span style="font-size:13px">${windTxt}</span>${closed}`;
+      b.innerHTML=`<b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: <span class="num nw" dir="ltr">${fmtCycTime(top.onset)}</span> → <span class="num nw" dir="ltr">${fmtCycTime(top.expires)}</span> · Issued <span class="num nw" dir="ltr">${fmtCycTime(top.issuedAt)}</span></span>${bridgeBox()}`;
     }
   } else { b.classList.add("hidden"); }
   // Alerts card — CURRENT alerts only (see currentAlerts above). Same list feeds
