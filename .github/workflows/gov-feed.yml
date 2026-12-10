@@ -21,10 +21,26 @@ name: Gov + news feed
 #
 # If a source fails, the script keeps the previous JSON and flags it stale
 # (status "error") — the page says plainly the data is old, with its age.
+#
+# WHY THIS FILE WAS FIXED (10 Dec 2026): the live site showed a Yellow
+# banner + 13.42 mph bridge wind hours after MMS issued Orange, and
+# data/gov.json on GitHub was stuck at checkedAt 10:41Z. The fetch script
+# itself was NOT the problem — run by hand it fetched 10 CAP alerts with
+# Orange on top in ~40s, zero errors. The failure was in this workflow:
+#   1. gov-feed and cyclone.yml pushed to main at the same time, so the
+#      push was rejected ("failed to push some refs") and the run died
+#      without committing — observed twice on 10 Dec.
+#   2. `git pull --rebase` in the default shallow checkout is fragile.
+#   3. GitHub scheduled runs are best-effort: cron */5 is the shortest
+#      interval GitHub allows, and runs can be delayed minutes by GitHub
+#      during high load — that is a GitHub limit, not a bug here.
+# Fixes: both workflows now share one concurrency group (data-feed) so
+# they never push at the same time, checkout uses fetch-depth 0, and the
+# push retries (pull --rebase + push) up to 3 times.
 
 on:
   schedule:
-    # Every 5 minutes, all day.
+    # Every 5 minutes, all day — the shortest interval GitHub allows.
     - cron: "*/5 * * * *"
   workflow_dispatch:  # allow a manual run from the Actions tab
 
@@ -32,23 +48,24 @@ permissions:
   contents: write
 
 concurrency:
-  group: gov-feed
+  group: data-feed
   cancel-in-progress: false
 
 jobs:
   update-gov:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Fetch live gov + news data
         run: python3 scripts/fetch-gov.py --out-dir data
 
       - name: Commit if changed
         run: |
-          git pull --rebase || true
           if git diff --quiet -- data/gov.json data/news.json; then
             echo "No change in gov/news data — nothing to commit."
             exit 0
@@ -57,4 +74,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/gov.json data/news.json
           git commit -m "Update gov + news feed (MMS CAP + Open-Meteo + news RSS)"
-          git push
+          # Push with retries: the cyclone workflow may have pushed first.
+          for i in 1 2 3; do
+            if git push; then echo "Pushed."; exit 0; fi
+            echo "Push failed (attempt $i) — rebasing and retrying…"
+            sleep 10
+            git pull --rebase || true
+          done
+          echo "Push failed after 3 attempts."; exit 1

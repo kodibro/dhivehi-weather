@@ -18,6 +18,12 @@ name: Cyclone feed
 # says plainly the data is old, with its age. It never invents a storm.
 # If there is no active cyclone, the file is written with an empty list
 # and the page says plainly "No active cyclone".
+#
+# FIXED 10 Dec 2026 (same stall as gov-feed.yml): this workflow pushed to
+# main at the same time as gov-feed, so pushes were rejected and runs died
+# without committing. Both workflows now share one concurrency group
+# (data-feed) so they never push at the same time, checkout uses
+# fetch-depth 0, and the push retries up to 3 times.
 
 on:
   schedule:
@@ -29,7 +35,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cyclone-feed
+  group: data-feed
   cancel-in-progress: false
 
 jobs:
@@ -39,6 +45,8 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Fetch live cyclone data
         run: python3 scripts/fetch-cyclone.py --out data/cyclone.json
@@ -53,4 +61,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/cyclone.json
           git commit -m "Update cyclone feed (GDACS + IMD)"
-          git push
+          # Push with retries: the gov workflow may have pushed first.
+          for i in 1 2 3; do
+            if git push; then echo "Pushed."; exit 0; fi
+            echo "Push failed (attempt $i) — rebasing and retrying…"
+            sleep 10
+            git pull --rebase || true
+          done
+          echo "Push failed after 3 attempts."; exit 1
