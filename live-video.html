@@ -153,7 +153,8 @@ const CAMS=[
  {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"dJ3lcom_xk8",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=dJ3lcom_xk8",wx:5},
  {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"HMmVUTWDN3s",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=HMmVUTWDN3s",wx:5},
  {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"GW5qgbT80oA",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=GW5qgbT80oA",wx:5},
- {id:"mgh",name:"Hulhumalé — Manhattan Grand Hotel",dv:"ހުޅުމާލެ — މެންހެޓަން ގްރޭންޑް ހޮޓެލް",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"yt",yt:"mDEs0snJ-Wg",src:"Manhattan Grand Hotel",link:"https://www.youtube.com/watch?v=mDEs0snJ-Wg",wx:0},
+ /* MGH stream ENDED 10 Dec 2026 18:02 MVT (YouTube endTimestamp 13:02:31Z) — audit 23:06 MVT: isLive false, live thumb frozen. dead:true makes the tile show OFFLINE + Retry, never the ended stream's last frame. Remove dead:true when the hotel restarts a live stream. */
+ {id:"mgh",name:"Hulhumalé — Manhattan Grand Hotel",dv:"ހުޅުމާލެ — މެންހެޓަން ގްރޭންޑް ހޮޓެލް",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"yt",yt:"mDEs0snJ-Wg",src:"Manhattan Grand Hotel",link:"https://www.youtube.com/watch?v=mDEs0snJ-Wg",wx:0,dead:true},
  {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",hls:"https://jettycam.sarlink.net/hls/stream.m3u8",snap:null,src:"SAR Link",link:"https://kaani.aslu.fyi/#services",wx:6},
  {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_03/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
  {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_04/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
@@ -291,8 +292,8 @@ function buildCams(){
     tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
     const poster=tile.querySelector(".ytposter");
     if(poster)poster.onclick=()=>startYt(tile,c);
-    if(c.kind==="yt")probeYtLive(tile,c);
-    if(lowData)applyLowDataTile(tile,c);
+    if(c.dead){tile._ytLive=false;camFail(tile)}
+    else{if(c.kind==="yt")probeYtLive(tile,c);if(lowData)applyLowDataTile(tile,c)}
     camIO.observe(tile);
   });
   renderCamWx();

@@ -138,12 +138,19 @@ body.dv .rnote{font-size:14px;color:var(--ink)}
 .maplegend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
 .maplegend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
 .maplegend .track{display:inline-block;width:22px;height:0;border-top:3px solid #fff;outline:1px solid rgba(0,0,0,.4);vertical-align:middle}
-.maplegend .track-past{display:inline-block;width:22px;height:0;border-top:3px solid #0f3a52;vertical-align:middle}
-.maplegend .track-future{display:inline-block;width:22px;height:0;border-top:3px dashed #fff;outline:1px solid rgba(0,0,0,.4);vertical-align:middle}
+.maplegend .track-past{display:inline-block;width:22px;height:0;border-top:3px solid #f97316;vertical-align:middle}
+.maplegend .track-future{display:inline-block;width:22px;height:0;border-top:3px dashed #f97316;outline:1px solid rgba(0,0,0,.4);vertical-align:middle}
 /* Permanent cyclone label on the map: solid dark pill, white bold text,
    readable on the light base at the regional zoom. No arrow on the tip. */
 .cyclab-tip{background:#0f172a!important;color:#fff!important;border:2px solid #fff!important;border-radius:99px!important;font-weight:800!important;font-size:13px!important;padding:3px 10px!important;box-shadow:0 2px 8px rgba(0,0,0,.4)!important;white-space:nowrap}
 .cyclab-tip:before{display:none!important}
+/* JTWC-style track extras (v1.3.20): station wind pills and +12/+24/+48h
+   forecast-point pills. Dark pills, white bold text - readable on the
+   light base and on the dark satellite base. */
+.cyc-station-wrap{background:none;border:none}
+.cyc-station{display:inline-block;transform:translate(12px,-30px);background:#0f172a;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:2px 8px;font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.45);direction:ltr}
+.cyc-fc-tip{background:#0f172a!important;color:#fff!important;border:1.5px solid #fff!important;border-radius:99px!important;font-weight:800!important;font-size:11.5px!important;padding:2px 8px!important;box-shadow:0 1px 5px rgba(0,0,0,.45)!important;white-space:nowrap}
+.cyc-fc-tip:before{display:none!important}
 /* Cyclone eye + spiral — the actual storm on the map, not just wind and
    rain. A rotating spiral of rain bands around a clear calm eye, centred
    on the cyclone's live position. The spin is a CSS animation on the
@@ -324,7 +331,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
   </div>
   <div class="mapstrip" id="mapStrip"><div class="ms-t num" id="mapTime">—</div><div class="ms-w" id="mapStripWx">—</div></div>
   <div class="cycdist" id="cycDist" aria-live="polite"><div class="cd-main">🌀 ސައިކް޲ޯނުގެ ދުރުމިން ބަލަނީ…</div></div>
-  <div class="maplegend" id="mapLegend"><b data-i="legWave">Wave (m)</b><span><i style="background:#38bdf8"></i>0.5</span><span><i style="background:#2563eb"></i>1</span><span><i style="background:#7c3aed"></i>2</span><span><i style="background:#c026d3"></i>3</span><span><i style="background:#e11d48"></i>4</span><span><i style="background:#991b1b"></i>5+</span><span><b data-i="legFlood">Flooding chance</b></span><span><i class="dot" style="background:#16a34a"></i><span data-i="legLow">Low</span></span><span><i class="dot" style="background:#eab308"></i><span data-i="legMod">Moderate</span></span><span><i class="dot" style="background:#f97316"></i><span data-i="legHigh">High</span></span><span><i class="dot" style="background:#dc2626"></i><span data-i="legVHigh">Very high</span></span><span><i class="dot" style="background:#dc2626"></i><span data-i="legCycNow">cyclone now</span></span><span>🌀 <span data-i="legCycEye">cyclone eye</span></span><span><span class="track-past"></span> <span data-i="legPast">past track</span></span><span><span class="track-future"></span> <span data-i="legFuture">forecast path</span></span></div>
+  <div class="maplegend" id="mapLegend"><b data-i="legWave">Wave (m)</b><span><i style="background:#38bdf8"></i>0.5</span><span><i style="background:#2563eb"></i>1</span><span><i style="background:#7c3aed"></i>2</span><span><i style="background:#c026d3"></i>3</span><span><i style="background:#e11d48"></i>4</span><span><i style="background:#991b1b"></i>5+</span><span><b data-i="legFlood">Flooding chance</b></span><span><i class="dot" style="background:#16a34a"></i><span data-i="legLow">Low</span></span><span><i class="dot" style="background:#eab308"></i><span data-i="legMod">Moderate</span></span><span><i class="dot" style="background:#f97316"></i><span data-i="legHigh">High</span></span><span><i class="dot" style="background:#dc2626"></i><span data-i="legVHigh">Very high</span></span><span><i class="dot" style="background:#dc2626"></i><span data-i="legCycNow">cyclone now</span></span><span>🌀 <span data-i="legCycEye">cyclone eye</span></span><span><span class="track-past"></span> <span data-i="legPast">past track</span></span><span><span class="track-future"></span> <span data-i="legFuture">forecast path</span></span><span><b data-i="legInt">Intensity</b></span><span><i style="background:#9ca3af"></i>TD</span><span><i style="background:#22d3ee"></i>TS</span><span><i style="background:#facc15"></i>Cat 1</span><span><i style="background:#fb923c"></i>Cat 2</span><span><i style="background:#ea580c"></i>Cat 3</span><span><i style="background:#ef4444"></i>Cat 4</span><span><i style="background:#ec4899"></i>Cat 5</span><span><b data-i="legWindField">Wind field (est.)</b></span><span><i style="background:rgba(34,211,238,.55)"></i>34kt</span><span><i style="background:rgba(251,146,60,.6)"></i>50kt</span><span><i style="background:rgba(239,68,68,.65)"></i>64kt</span><span><b data-i="legFcPt">Forecast points</b></span><span>+12h &middot; +24h &middot; +48h</span></div>
   <div class="playbar">
     <button id="btnPlay" type="button" title="Play">▶</button>
     <input type="range" id="playSlider" min="0" max="47" value="0" step="1" disabled aria-label="Forecast hour">
@@ -438,7 +445,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.3.19 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. */
+/* Kodi's Weather App — GitHub Pages static version v1.3.20 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
@@ -448,13 +455,13 @@ windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunr
 govAlerts:"Government alerts",dispatches:"Official dispatches",notices:"Government notices & advisories",atollMap:"Atoll alert map",severity:"Severity timeline",islands:"Island conditions",hotlines:"Emergency hotlines",volunteer:"Volunteer & relief",trackers:"Live trackers & simulations",
 nowInEffect:"NOW IN EFFECT",areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"bridge closes at",belowLimit:"below the limit",closedNow:"CLOSED NOW",bridgeOpen:"OPEN",sourceL:"Source",officialAlert:"Official alert",officialBulletin:"Official bulletin",noAlerts:"No active MMS alerts right now.",worstHour:"Worst hour",peakGust:"Peak gust",rain48h:"Rain 48h",inEnglish:"In English",detailsEn:"Details in English below",bridgeNote:"Sinamalé Bridge & highway",liveVideo:"Live video",liveWind:"Live wind",videoPage:"Live video page",
 rainTotal:"Total rain",rainHeaviest:"Heaviest hour",rainWindow:"Rain window",rainNext48:"in the next 48 hours",rainNoWindow:"No rain window in the next 48h.",rainChances:"Chances, not certainty — a single weak model signal is only “possible showers”.",rainingNow:"Raining now",possibleShowers:"Possible showers — chance, not confirmed rain",noRain:"No rain",nowLbl:"Now",chanceLbl:"chance",waveLbl:"Wave",seaWave:"Wave height",seaDir:"direction",seaPeriod:"period",seaTemp:"Sea surface",island5day:"5-day max gust & rain",fc3h:"3-hourly forecast",outlook:"Multi-day outlook",tapAtoll:"tap an atoll",tapNumber:"tap a number to call",xHead:"Official X",camIntro:"Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",sevNote:"Model-derived severity guide (Open-Meteo, Hulhumalé) — not an official MMS score. Crossing window Dec 11, peak Dec 10 – 11.",newsPh:"Search headlines (English or Dhivehi)…",
-refresh:"↻ Refresh",legWave:"Wave (m)",legFlood:"Flooding chance",legLow:"Low",legMod:"Moderate",legHigh:"High",legVHigh:"Very high",legCycNow:"cyclone now",legCycEye:"cyclone eye",legPast:"past track",legFuture:"forecast path",wavesTgl:"🌊 Waves",windTgl:"💨 Wind",riskTgl:"⚠️ Atoll risk",islandsPick:"Islands & atolls…",lowDataOff:"📶 Low data: off",lowDataOn:"📶 Low data: ON",newsHead:"News — Maldives",allTab:"All",officialLbl:"Official",atollTapNote:"Tap an atoll above for its alert level, worst hour, peak gust, rain and sea.",atollDisclaimer:"Alert levels are official MMS (CAP feed). Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures.",fc3hNote:"MMS publishes no structured 3-hourly feed — these are Open-Meteo model forecasts.",skylineNote:"🏖 <b>SkylineWebcams — Maldives resort cams</b> (Meeru Beach, Veligandu Sunset Beach and more). Skyline blocks embedding, so these open on their site: <a href=\"https://www.skylinewebcams.com/en/webcam/maldives.html\" target=\"_blank\" rel=\"noopener\">skylinewebcams.com — Live Cams in Maldives ↗</a>",sourcesNote:"Sources: <a href=\"https://kaani.io/\" target=\"_blank\" rel=\"noopener\">kaani.io by Dhiraagu</a> · <a href=\"https://www.youtube.com/\" target=\"_blank\" rel=\"noopener\">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href=\"https://www.hoandedhdhoo.gov.mv/\" target=\"_blank\" rel=\"noopener\">SAR Link / Hoandedhdhoo Council</a> · <a href=\"https://kaani.milandhoo.net/\" target=\"_blank\" rel=\"noopener\">Milandhoo School</a>. If a feed goes dark it says so plainly — old footage is never looped."},
+refresh:"↻ Refresh",legWave:"Wave (m)",legFlood:"Flooding chance",legLow:"Low",legMod:"Moderate",legHigh:"High",legVHigh:"Very high",legCycNow:"cyclone now",legCycEye:"cyclone eye",legPast:"past track",legFuture:"forecast path",legInt:"Intensity",legWindField:"Wind field (est.)",legFcPt:"Forecast points",wavesTgl:"🌊 Waves",windTgl:"💨 Wind",riskTgl:"⚠️ Atoll risk",islandsPick:"Islands & atolls…",lowDataOff:"📶 Low data: off",lowDataOn:"📶 Low data: ON",newsHead:"News — Maldives",allTab:"All",officialLbl:"Official",atollTapNote:"Tap an atoll above for its alert level, worst hour, peak gust, rain and sea.",atollDisclaimer:"Alert levels are official MMS (CAP feed). Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures.",fc3hNote:"MMS publishes no structured 3-hourly feed — these are Open-Meteo model forecasts.",skylineNote:"🏖 <b>SkylineWebcams — Maldives resort cams</b> (Meeru Beach, Veligandu Sunset Beach and more). Skyline blocks embedding, so these open on their site: <a href=\"https://www.skylinewebcams.com/en/webcam/maldives.html\" target=\"_blank\" rel=\"noopener\">skylinewebcams.com — Live Cams in Maldives ↗</a>",sourcesNote:"Sources: <a href=\"https://kaani.io/\" target=\"_blank\" rel=\"noopener\">kaani.io by Dhiraagu</a> · <a href=\"https://www.youtube.com/\" target=\"_blank\" rel=\"noopener\">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href=\"https://www.hoandedhdhoo.gov.mv/\" target=\"_blank\" rel=\"noopener\">SAR Link / Hoandedhdhoo Council</a> · <a href=\"https://kaani.milandhoo.net/\" target=\"_blank\" rel=\"noopener\">Milandhoo School</a>. If a feed goes dark it says so plainly — old footage is never looped."},
 dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"މެޕްގައި ރާޅުގެ ކުލަތަކާއި ވައިގެ ތީރުތަކާއި އަތޮޅުތަކުގެ ނުރައްކާ ފެންނާނެ — ތިރީގައިވާ ގަޑީގެ ހާލަތު. ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",mapHome:"⌂ ސަރަހައްދު",mapDrag:"✋ މެޕް ދަމާ",mapDragOn:"✓ މެޕް ދަމަނީ",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
 windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު",
 govAlerts:"ސަރުކާރުގެ އެލާޓްތައް",dispatches:"ރަސްމީ ބަޔާންތައް",notices:"ސަރުކާރުގެ ނޯޓިސްތައް",atollMap:"އަތޮޅުތަކުގެ އެލާޓް މެޕް",severity:"ނުރައްކާތެރިކަމުގެ ޓައިމްލައިން",islands:"ރަށްރަށުގެ ހާލަތު",hotlines:"އެމަޖެންސީ ހޮޓްލައިންތައް",volunteer:"ވޮލަންޓިއަރ އަދި އެހީތެރިކަން",trackers:"ލައިވް ޓްރެކަރްތައް",
 nowInEffect:"މިހާރު އަމަލުކުރަނީ",areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",bridgeOpen:"ހުޅުވާފައި",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ގަސްޓް",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް",
 rainTotal:"ޖުމްލަ ވާރޭ",rainHeaviest:"އެންމެ ބޮޑު ވާރޭ ގަޑި",rainWindow:"ވާރޭ ވެއްޓޭ ވަގުތު",rainNext48:"އަންނަ 48 ގަޑިއިރު",rainNoWindow:"އަންނަ 48 ގަޑިއިރު ވާރޭ ވެއްޓޭ ވަގުތެއް ނެތް.",rainChances:"މިއީ އަންދާޒާ، ޔަގީން ކަމެއް ނޫން.",rainingNow:"މިހާރު ވާރޭ ވެހޭ",possibleShowers:"ވާރޭ ވެދާނެ — ޗާންސެކެވެ، ޔަގީން ނޫން",noRain:"ވާރޭ ނެތް",nowLbl:"މިހާރު",chanceLbl:"ޗާންސް",waveLbl:"ރާޅު",seaWave:"ރާޅުގެ އުސްމިން",seaDir:"ދިމާ",seaPeriod:"ވަގުތު",seaTemp:"ކަނޑުގެ ފިނިހޫނުމިން",island5day:"5 ދުވަހުގެ އެންމެ ބާރު ގަސްޓް އަދި ވާރޭ",fc3h:"3 ގަޑިއަކަށް ފޯރްކާސްޓް",outlook:"އަންނަ ދުވަސްތަކުގެ ފޯރްކާސްޓް",tapAtoll:"އަތޮޅެއް ޖަހާ",tapNumber:"ނަންބަރެއް ޖަހައިގެން ގުޅާ",xHead:"އޮފިޝަލް X",camIntro:"ލައިވް ވީޑިއޯ މި ޕޭޖުގައި — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި 5 ސިކުންތަކުން ފޮޓޯއެއް ފެންނާނެ.",sevNote:"މޮޑެލުން އެރި ނުރައްކާތެރިކަމުގެ ގައިޑް (Open-Meteo، ހުޅުމާލެ) — ރަސްމީ MMS ސްކޯރެއް ނޫން. އަރާ ވަގުތު ޑިސެންބަރު 11، އެންމެ ގަދަ ޑިސެންބަރު 10–11.",newsPh:"ހެޑްލައިން ހޯދާ (އިނގިރޭސި ނުވަތަ ދިވެހި)…",
-refresh:"↻ އަލުން ލޯޑްކުރާ",legWave:"ރާޅު (m)",legFlood:"ފެން ބޮޑުވުމުގެ ޗާންސް",legLow:"ދަށް",legMod:"މެދުމިން",legHigh:"ބޮޑު",legVHigh:"ވަރަށް ބޮޑު",legCycNow:"ސައިކް޲ޯން މިހާރު",legCycEye:"ސައިކްލޯންގެ ލޯ",legPast:"ވޭތުވި ޓްރެކް",legFuture:"ފޯރްކާސްޓް ޓްރެކް",wavesTgl:"🌊 ރާޅު",windTgl:"💨 ވައި",riskTgl:"⚠️ އަތޮޅުގެ ނުރައްކާ",islandsPick:"ރަށްތަކާއި އަތޮޅުތައް…",lowDataOff:"📶 ލޯ ޑޭޓާ: ނިއްވާފައި",lowDataOn:"📶 ލޯ ޑޭޓާ: ހުޅުވާފައި",newsHead:"ނިއުސް — ދިވެހިރާއްޖެ",allTab:"ހުރިހާ",officialLbl:"ރަސްމީ",atollTapNote:"އަތޮޅެއްގެ އެލާޓް ލެވެލް، އެންމެ ގަދަ ގަޑި، އެންމެ ބާރު ގަސްޓް، ވާރޭ އަދި ކަނޑު ބެލުމަށް މަތީގައި އަތޮޅެއް ޖަހާ.",atollDisclaimer:"އެލާޓް ލެވެލްތައް ރަސްމީ MMS (CAP feed). އެންމެ ގަދަ ގަޑި / އެންމެ ބާރު ގަސްޓް / ވާރޭ އަކީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް — ރަސްމީ MMS ފިގަރެއް ނޫން.",fc3hNote:"MMS އިން 3 ގަޑިއަކަށް ފީޑެއް ނުލިބޭ — މިއީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް.",skylineNote:"🏖 <b>SkylineWebcams — ރާއްޖޭގެ ރިސޯޓް ކެމެރާތައް</b> (މީރު ބީޗް، ވެލިގަނޑު ސަންސެޓް ބީޗް އަދި އެހެނިހެން). މި ކެމެރާތައް ފެންނާނީ Skyline ގެ ސައިޓުގައި: <a href=\"https://www.skylinewebcams.com/en/webcam/maldives.html\" target=\"_blank\" rel=\"noopener\">skylinewebcams.com — ރާއްޖޭގެ ލައިވް ކެމެރާތައް ↗</a>",sourcesNote:"މަސްދަރުތައް: <a href=\"https://kaani.io/\" target=\"_blank\" rel=\"noopener\">kaani.io by Dhiraagu</a> · <a href=\"https://www.youtube.com/\" target=\"_blank\" rel=\"noopener\">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href=\"https://www.hoandedhdhoo.gov.mv/\" target=\"_blank\" rel=\"noopener\">SAR Link / Hoandedhdhoo Council</a> · <a href=\"https://kaani.milandhoo.net/\" target=\"_blank\" rel=\"noopener\">Milandhoo School</a>. ފީޑެއް ބަންދުވެއްޖެނަމަ އެކަން ފެންނާނެ — ދާދި ވީޑިއޯ ނުދައްކާ."}};
+refresh:"↻ އަލުން ލޯޑްކުރާ",legWave:"ރާޅު (m)",legFlood:"ފެން ބޮޑުވުމުގެ ޗާންސް",legLow:"ދަށް",legMod:"މެދުމިން",legHigh:"ބޮޑު",legVHigh:"ވަރަށް ބޮޑު",legCycNow:"ސައިކް޲ޯން މިހާރު",legCycEye:"ސައިކްލޯންގެ ލޯ",legPast:"ވޭތުވި ޓްރެކް",legFuture:"ފޯރްކާސްޓް ޓްރެކް",legInt:"ބާރުމިން",legWindField:"ވައިގެ ސަރަޙައްދު (އަންދާޒީ)",legFcPt:"ފޯރްކާސްޓް ޕޮއިންޓްތައް",wavesTgl:"🌊 ރާޅު",windTgl:"💨 ވައި",riskTgl:"⚠️ އަތޮޅުގެ ނުރައްކާ",islandsPick:"ރަށްތަކާއި އަތޮޅުތައް…",lowDataOff:"📶 ލޯ ޑޭޓާ: ނިއްވާފައި",lowDataOn:"📶 ލޯ ޑޭޓާ: ހުޅުވާފައި",newsHead:"ނިއުސް — ދިވެހިރާއްޖެ",allTab:"ހުރިހާ",officialLbl:"ރަސްމީ",atollTapNote:"އަތޮޅެއްގެ އެލާޓް ލެވެލް، އެންމެ ގަދަ ގަޑި، އެންމެ ބާރު ގަސްޓް، ވާރޭ އަދި ކަނޑު ބެލުމަށް މަތީގައި އަތޮޅެއް ޖަހާ.",atollDisclaimer:"އެލާޓް ލެވެލްތައް ރަސްމީ MMS (CAP feed). އެންމެ ގަދަ ގަޑި / އެންމެ ބާރު ގަސްޓް / ވާރޭ އަކީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް — ރަސްމީ MMS ފިގަރެއް ނޫން.",fc3hNote:"MMS އިން 3 ގަޑިއަކަށް ފީޑެއް ނުލިބޭ — މިއީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް.",skylineNote:"🏖 <b>SkylineWebcams — ރާއްޖޭގެ ރިސޯޓް ކެމެރާތައް</b> (މީރު ބީޗް، ވެލިގަނޑު ސަންސެޓް ބީޗް އަދި އެހެނިހެން). މި ކެމެރާތައް ފެންނާނީ Skyline ގެ ސައިޓުގައި: <a href=\"https://www.skylinewebcams.com/en/webcam/maldives.html\" target=\"_blank\" rel=\"noopener\">skylinewebcams.com — ރާއްޖޭގެ ލައިވް ކެމެރާތައް ↗</a>",sourcesNote:"މަސްދަރުތައް: <a href=\"https://kaani.io/\" target=\"_blank\" rel=\"noopener\">kaani.io by Dhiraagu</a> · <a href=\"https://www.youtube.com/\" target=\"_blank\" rel=\"noopener\">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href=\"https://www.hoandedhdhoo.gov.mv/\" target=\"_blank\" rel=\"noopener\">SAR Link / Hoandedhdhoo Council</a> · <a href=\"https://kaani.milandhoo.net/\" target=\"_blank\" rel=\"noopener\">Milandhoo School</a>. ފީޑެއް ބަންދުވެއްޖެނަމަ އެކަން ފެންނާނެ — ދާދި ވީޑިއޯ ނުދައްކާ."}};
 let lang=localStorage.getItem("kw-lang")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 let place=null, wx=null, tab="temp", map=null, marker=null;
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
@@ -612,8 +619,9 @@ function renderSea(){
    The map GIVES info at a glance, like Raalhu's storm map — but clean,
    never toy: a SMOOTH wave-height colour wash (interpolated, never
    blocky rectangles), a few thin wind arrows, atoll dots coloured by
-   flooding/overwash chance, and one thin WHITE cyclone track line with
-   a dark casing. No cone, no blob, no legend/readout bars painted on
+   flooding/overwash chance, and a JTWC-style cyclone track: segments coloured by intensity,
+   estimated 34/50/64kt wind-field shading, +12/+24/+48h markers and
+   station wind labels (model wind, kt). No cone, no blob, no legend/readout bars painted on
    the map; the legend sits BELOW the map. Rain/wind/cyclone details
    still live in the panels below. The playback slider moves the hour
    shown in the strip below the map, in the wash/arrows/risk and in the
@@ -787,7 +795,7 @@ function renderRisk(){
     m.addTo(riskLayer);
   }
 }
-function renderSeaGrid(){renderWaveWash();renderWindArrows();renderRisk();}
+function renderSeaGrid(){renderWaveWash();renderWindArrows();renderRisk();if(cycList&&cycList.length&&map)drawCycloneOnMap(cycList,playTimeMs()); /* station wind labels need the sea grid - redraw the cyclone layer once it loads */}
 /* Test hook (harmless in production): lets a render check feed the map a
    fixture sea grid / gov file and draw the wash, arrows and risk dots. */
 window.__setSeaGrid=function(d){seaGrid=d;renderSeaGrid();};
@@ -1025,15 +1033,44 @@ function clearCycEyes(){
   if(cycEyeLayer){map&&map.removeLayer(cycEyeLayer);cycEyeLayer=null}
   cycEyeMarkers={};window.__cycEye=null;
 }
+/* JTWC-style cyclone track (v1.3.20) - intensity colours, wind-field
+   radii and station labels, matching the live tracker Kodi sent.
+   Colours are the JTWC scale from the reference: TD grey, TS cyan,
+   Cat 1 yellow, Cat 2 orange, Cat 3 deep orange, Cat 4 red, Cat 5 pink.
+   Wind-field radii are ESTIMATES from forecast wind (no official JTWC
+   radii in our feed): the 34kt gale field grows with the storm, 50kt
+   about half of it, 64kt about a third - only drawn where the wind
+   reaches that threshold. */
+function cycIntensityColor(kt){
+  if(kt==null)return "#9ca3af";
+  if(kt<34)return "#9ca3af";
+  if(kt<64)return "#22d3ee";
+  if(kt<83)return "#facc15";
+  if(kt<96)return "#fb923c";
+  if(kt<113)return "#ea580c";
+  if(kt<137)return "#ef4444";
+  return "#ec4899";
+}
+function cycWindRadiiKm(kt){
+  if(kt==null||kt<34)return null;
+  const r34=Math.round(Math.min(300,Math.max(120,90+kt*1.5)));
+  return{r34, r50:kt>=50?Math.round(r34*0.55):0, r64:kt>=64?Math.round(r34*0.32):0};
+}
+/* Stations whose live model wind is labelled on the map, like the
+   tracker's "Male 17kt" / "Kadhdhoo 16kt" / "Gan 10kt". Each has its
+   own pill offset (dx, dy in px) so the pills never stack on each
+   other or on the "Kaani eye" label at the regional zoom: Male
+   up-right, Kadhdhoo left, Gan below. */
+const CYC_STATIONS=[["Malé",4.18,73.51,12,-30],["Kadhdhoo",1.86,73.55,-105,-30],["Gan",0.69,73.15,12,30]];
 /* Draw cyclones on the map at a given time (atMs; omitted = now).
-   Past track (solid dark) and forecast path (dashed white) are split
-   at the marker's position, so the line already travelled grows and
-   the line still to go shrinks as playback moves forward. The marker
-   is the track interpolated to that time — during playback it moves
-   along the track, hour by hour. */
+   Track segments are coloured by intensity at that hour (JTWC scale);
+   past = solid, forecast = dashed. The marker is the track
+   interpolated to that time - during playback it moves along the
+   track, hour by hour. */
 function drawCycloneOnMap(list, atMs){
   if(!map||typeof L==="undefined")return;
-  if(!list||!list.length){clearCycEyes();}
+  const jtwcProbe={fc:[],stations:[]};
+  if(!list||!list.length){clearCycEyes();window.__cycJtwc=jtwcProbe;}
   if(cycLayer){map.removeLayer(cycLayer);cycLayer=null}
   cycLayer=L.layerGroup();
   for(const c of list){
@@ -1048,9 +1085,34 @@ function drawCycloneOnMap(list, atMs){
       const past=tr.filter(p=>Date.parse(p.time)<=now).map(p=>[p.lat,p.lon]);
       if(past.length)past.push([np.lat,np.lon]);
       const fut=[[np.lat,np.lon]].concat(tr.filter(p=>Date.parse(p.time)>now).map(p=>[p.lat,p.lon]));
-      const casing=pts=>L.polyline(pts,{color:"#0f172a",weight:5,opacity:.45,interactive:false}).addTo(cycLayer);
-      if(past.length>1){casing(past);L.polyline(past,{color:"#0f3a52",weight:3,opacity:.95,interactive:false}).addTo(cycLayer);}
-      if(fut.length>1){casing(fut);L.polyline(fut,{color:"#ffffff",weight:2.5,dashArray:"7 6",opacity:.95,interactive:false}).addTo(cycLayer);}
+      /* Wind fields first, so track + eye sit on top of them: shaded
+         34kt gale / 50kt storm / 64kt cyclone areas around the forecast
+         points (estimates - see cycWindRadiiKm). */
+      const fieldPts=[{lat:np.lat,lon:np.lon,windMaxKmh:np.windMax!=null?np.windMax:np.windMin}].concat(tr.filter(p=>Date.parse(p.time)>now));
+      for(const fp of fieldPts){
+        const kt=fp.windMaxKmh!=null?fp.windMaxKmh/1.852:null;
+        if(kt==null)continue;
+        const r=cycWindRadiiKm(kt);
+        if(!r)continue;
+        if(r.r34)L.circle([fp.lat,fp.lon],{radius:r.r34*1000,color:"#0891b2",weight:1,opacity:.5,fillColor:"#22d3ee",fillOpacity:.10,interactive:false}).addTo(cycLayer);
+        if(r.r50)L.circle([fp.lat,fp.lon],{radius:r.r50*1000,color:"#ea580c",weight:1,opacity:.5,fillColor:"#fb923c",fillOpacity:.12,interactive:false}).addTo(cycLayer);
+        if(r.r64)L.circle([fp.lat,fp.lon],{radius:r.r64*1000,color:"#dc2626",weight:1,opacity:.6,fillColor:"#ef4444",fillOpacity:.14,interactive:false}).addTo(cycLayer);
+      }
+      /* Track segments coloured by INTENSITY at that hour (JTWC scale).
+         Past = solid, forecast = dashed, both with a dark casing so
+         they read on the light base and on the dark satellite base. */
+      const segPts=[];
+      tr.forEach(p=>segPts.push({lat:p.lat,lon:p.lon,time:Date.parse(p.time),kt:p.windMaxKmh!=null?p.windMaxKmh/1.852:(p.windMinKmh!=null?p.windMinKmh/1.852:null)}));
+      segPts.push({lat:np.lat,lon:np.lon,time:now,kt:np.windMax!=null?np.windMax/1.852:(np.windMin!=null?np.windMin/1.852:null)});
+      segPts.sort((a,b)=>a.time-b.time);
+      for(let i=1;i<segPts.length;i++){
+        const a=segPts[i-1], b=segPts[i];
+        const col=cycIntensityColor(b.kt!=null?b.kt:a.kt);
+        const isFut=b.time>now;
+        const line=[[a.lat,a.lon],[b.lat,b.lon]];
+        L.polyline(line,{color:"#0f172a",weight:7,opacity:.45,interactive:false}).addTo(cycLayer);
+        L.polyline(line,{color:col,weight:4.5,opacity:.95,dashArray:isFut?"7 6":null,interactive:false}).addTo(cycLayer);
+      }
       /* Direction chevrons on the past and future lines, pointing the
          way the storm is travelling. */
       const arrowAt=(pts,frac)=>{
@@ -1067,6 +1129,21 @@ function drawCycloneOnMap(list, atMs){
       };
       if(past.length>2)arrowAt(past,0.5);
       if(fut.length>2){arrowAt(fut,0.35);arrowAt(fut,0.75);}
+      /* +12h / +24h / +48h forecast points: the track point nearest
+         each offset from the played hour, with a pill label. */
+      const baseT=Date.parse(np.time)||now;
+      for(const hrs of [12,24,48]){
+        const target=baseT+hrs*3600e3;
+        let best=null,bd=1e15;
+        for(const p of tr){const t=Date.parse(p.time);if(t<=baseT)continue;const d=Math.abs(t-target);if(d<bd){bd=d;best=p}}
+        if(!best||bd>4*3600e3)continue;
+        const kt=best.windMaxKmh!=null?best.windMaxKmh/1.852:null;
+        const fm=L.circleMarker([best.lat,best.lon],{radius:6,color:"#fff",weight:2.5,fillColor:cycIntensityColor(kt),fillOpacity:1});
+        fm.bindTooltip("+"+hrs+"h",{permanent:true,direction:"top",offset:[0,-10],className:"cyc-fc-tip",interactive:false});
+        fm.bindPopup(`<b>🌀 ${escHtml(c.name)}</b> — ${lang==="dv"?"ފޯރްކާސްޓް":"Forecast"} +${hrs}h: <b class="num">${fmtCycTime(best.time)}</b><br>${f2(best.lat)}°N, ${f2(best.lon)}°E · ${best.windMinKmh!=null?`<b class="num">${f2(best.windMinKmh)}–${f2(best.windMaxKmh)} km/h</b> (${Math.round(kt)} kt)`:"—"}`);
+        fm.addTo(cycLayer);
+        jtwcProbe.fc.push({name:c.name,hrs,lat:+best.lat.toFixed(2),lon:+best.lon.toFixed(2),kt:kt!=null?Math.round(kt):null});
+      }
     }
     /* Marker at the played hour: big red dot with a permanent "Kaani"
        label, so the storm is impossible to miss at the regional zoom.
@@ -1085,8 +1162,26 @@ function drawCycloneOnMap(list, atMs){
       paintCycEye(c, np);
     }
   }
+  /* Station wind labels — JTWC tracker shows "Malé 17kt" etc. These
+     are LIVE MODEL winds from the sea grid at the played hour (nearest
+     grid point, km/h → kt), not station observations — the grid is the
+     only live wind source the page has. They follow playback because
+     drawCycloneOnMap is redrawn per played hour, and renderSeaGrid
+     redraws the cyclone layer when the grid first loads. */
+  if(seaGrid){
+    const hi=seaHourIdx();
+    for(const [nm,la,lo,dx,dy] of CYC_STATIONS){
+      const p=nearestSea(la,lo);if(!p||!p.h.wind)continue;
+      const ws=p.h.wind[hi];if(ws==null)continue;
+      const kt=Math.round(ws/1.852);
+      const sm=L.marker([la,lo],{icon:L.divIcon({className:"cyc-station-wrap",html:"<span class='cyc-station' style='transform:translate("+dx+"px,"+dy+"px)'>"+escHtml(nm)+" "+kt+"kt</span>",iconSize:null}),interactive:false,keyboard:false});
+      sm.addTo(cycLayer);
+      jtwcProbe.stations.push({name:nm,kt});
+    }
+  }
   cycLayer.addTo(map);
   window.__cycLayer=cycLayer; /* probe hook: harness reads the marker position from here */
+  window.__cycJtwc=jtwcProbe; /* probe hook: forecast points + station labels */
   window.__cycAtMs=atMs!=null?atMs:Date.now();
   window.__mapState=Object.assign(window.__mapState||{},{cycCount:list.length});
 }
@@ -1364,7 +1459,8 @@ const CAMS=[
  {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"dJ3lcom_xk8",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=dJ3lcom_xk8",wx:5},
  {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"HMmVUTWDN3s",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=HMmVUTWDN3s",wx:5},
  {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"GW5qgbT80oA",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=GW5qgbT80oA",wx:5},
- {id:"mgh",name:"Hulhumalé — Manhattan Grand Hotel",dv:"ހުޅުމާލެ — މެންހެޓަން ގްރޭންޑް ހޮޓެލް",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"yt",yt:"mDEs0snJ-Wg",src:"Manhattan Grand Hotel",link:"https://www.youtube.com/watch?v=mDEs0snJ-Wg",wx:0},
+ /* MGH stream ENDED 10 Dec 2026 18:02 MVT (YouTube endTimestamp 13:02:31Z) — audit 23:06 MVT: isLive false, live thumb frozen. dead:true makes the tile show OFFLINE + Retry, never the ended stream's last frame. Remove dead:true when the hotel restarts a live stream. */
+ {id:"mgh",name:"Hulhumalé — Manhattan Grand Hotel",dv:"ހުޅުމާލެ — މެންހެޓަން ގްރޭންޑް ހޮޓެލް",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"yt",yt:"mDEs0snJ-Wg",src:"Manhattan Grand Hotel",link:"https://www.youtube.com/watch?v=mDEs0snJ-Wg",wx:0,dead:true},
  {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",hls:"https://jettycam.sarlink.net/hls/stream.m3u8",snap:null,src:"SAR Link",link:"https://kaani.aslu.fyi/#services",wx:6},
  {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_03/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
  {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_04/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
@@ -1503,8 +1599,8 @@ function buildCams(){
     tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
     const poster=tile.querySelector(".ytposter");
     if(poster)poster.onclick=()=>startYt(tile,c);
-    if(c.kind==="yt")probeYtLive(tile,c);
-    if(lowData)applyLowDataTile(tile,c);
+    if(c.dead){tile._ytLive=false;camFail(tile)}
+    else{if(c.kind==="yt")probeYtLive(tile,c);if(lowData)applyLowDataTile(tile,c)}
     camIO.observe(tile);
   });
   renderCamWx();
