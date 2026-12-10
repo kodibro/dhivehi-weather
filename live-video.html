@@ -56,7 +56,15 @@ body.dv .intro{font-size:16px;color:var(--ink)}
 .cam .badge.photo{background:#713f12}
 .cam .badge.off{background:#7f1d1d}
 .badge{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
-.cam .fs{position:absolute;right:8px;top:44px;padding:5px 10px;font-size:13px;background:rgba(0,0,0,.55)}
+.cam .fs{position:absolute;right:8px;top:44px;padding:5px 10px;font-size:13px;background:rgba(0,0,0,.55);z-index:5}
+/* v1.3.19: minimise must be as easy as maximise. The ✕ button only shows
+   while fullscreen (big, touch-sized, top-right); the ⛶ button itself also
+   toggles back. In fullscreen the video is letterboxed (contain) so the
+   black bars around it are tappable to exit. */
+.cam .fs-exit{display:none;position:absolute;right:10px;top:10px;z-index:6;padding:10px 16px;font-size:16px;font-weight:700;background:rgba(0,0,0,.78);border:1px solid #fff;border-radius:10px;color:#fff}
+.cam .media:fullscreen .fs-exit,.cam .media:-webkit-full-screen .fs-exit{display:block}
+.cam .media:fullscreen,.cam .media:-webkit-full-screen{background:#000}
+.cam .media:fullscreen video,.cam .media:fullscreen iframe,.cam .media:-webkit-full-screen video,.cam .media:-webkit-full-screen iframe{object-fit:contain}
 .cam .unavail{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(4,18,26,.88);padding:16px;text-align:center;font-size:14px;line-height:1.6}
 .cam .camfoot{padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:break-word}
 .camlink{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.6;margin-top:8px;overflow-wrap:break-word}
@@ -104,8 +112,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
    faithfully from index.html (CAMS / CAM_WX_POINTS) — no new stream URLs. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I18N={
-en:{app:"Weather App",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",skyline:"Skyline blocks embedding, so these open on their site (Meeru Beach, Veligandu Sunset Beach and more):",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",full:"Full screen"},
-dv:{app:"މޫސުން",back:"← މައި ޕޭޖަށް · Main app",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ގަސްޓް",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ސްޓިލް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް Retry ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",full:"ފުލް ސްކްރީން"}};
+en:{app:"Weather App",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",skyline:"Skyline blocks embedding, so these open on their site (Meeru Beach, Veligandu Sunset Beach and more):",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",full:"Full screen",min:"Minimise"},
+dv:{app:"މޫސުން",back:"← މައި ޕޭޖަށް · Main app",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ގަސްޓް",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ސްޓިލް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް Retry ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",full:"ފުލް ސްކްރީން",min:"ޗުނުކުރާ"}};
 let lang=localStorage.getItem("kw-lang")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
@@ -238,6 +246,23 @@ function probeYtLive(tile,c){
   p.src=`https://i.ytimg.com/vi/${c.yt}/hqdefault_live.jpg?t=`+Date.now();
 }
 function ytThumb(c,sec){return `https://i.ytimg.com/vi/${c.yt}/${sec||"hq720"}.jpg`}
+/* Camera fullscreen toggle (v1.3.19): the old ⛶ button only ever called
+   requestFullscreen() — a no-op while already fullscreen — so only Escape
+   could minimise, and phones have no Escape key. Now the button toggles,
+   a big ✕ Minimise button shows while fullscreen, and tapping the black
+   bars around the video exits. iPhone Safari has no div fullscreen, so
+   HLS <video> falls back to its native webkitEnterFullscreen (Done exits). */
+function camFsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function exitCamFs(){if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen()}
+function toggleCamFs(tile){
+  if(camFsEl()){exitCamFs();return}
+  const m=tile.querySelector(".media"),v=tile.querySelector("video");
+  if(m.requestFullscreen){const p=m.requestFullscreen();if(p&&p.catch)p.catch(()=>{if(v&&v.webkitEnterFullscreen)v.webkitEnterFullscreen()})}
+  else if(m.webkitRequestFullscreen)m.webkitRequestFullscreen();
+  else if(v&&v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+}
+function paintCamFs(){const fs=!!camFsEl();$$(".cam .fs").forEach(b=>{b.textContent=fs?"✕":"⛶";b.title=fs?t("min"):t("full")})}
+if(!window._camFsBound){window._camFsBound=true;document.addEventListener("fullscreenchange",paintCamFs);document.addEventListener("webkitfullscreenchange",paintCamFs)}
 function buildCams(){
   const g=$("#camGrid");if(!g)return;
   $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
@@ -250,6 +275,7 @@ function buildCams(){
         <div class="ov-top"><div><b>${camName(c)}</b><small>${c.atoll} · ${f2(c.lat)}, ${f2(c.lon)}</small></div><span class="badge photo">… CONNECTING</span></div>
         <div class="ov-wx num">${t("wxLoading")}</div>
         <button class="fs" type="button" title="${t("full")}">⛶</button>
+        <button class="fs-exit" type="button" title="${t("min")}">✕ ${t("min")}</button>
         <div class="unavail hidden"><div><b>${t("feedOff")}</b><br>${t("feedOffSub")}</div><button type="button" class="retry">${t("retry")}</button></div>
       </div>
       <div class="camfoot">Source: ${c.src} · <a href="${c.link}" target="_blank" rel="noopener">Open source ↗</a></div>
@@ -259,7 +285,9 @@ function buildCams(){
     const v=tile.querySelector("video");
     if(v){v.addEventListener("playing",()=>setCamStatus(tile,"live"));
       v.addEventListener("error",()=>{if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)});}
-    tile.querySelector(".fs").onclick=()=>{const m=tile.querySelector(".media");if(m.requestFullscreen)m.requestFullscreen()};
+    tile.querySelector(".fs").onclick=()=>toggleCamFs(tile);
+    tile.querySelector(".fs-exit").onclick=()=>exitCamFs();
+    tile.querySelector(".media").addEventListener("click",e=>{if(camFsEl()&&e.target===tile.querySelector(".media"))exitCamFs()});
     tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
     const poster=tile.querySelector(".ytposter");
     if(poster)poster.onclick=()=>startYt(tile,c);
