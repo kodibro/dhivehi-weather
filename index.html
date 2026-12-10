@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kodi's Weather App — GitHub v1.0.0</title>
+<meta name="description" content="Kodi's Weather App — free static GitHub Pages version. Live weather from Open-Meteo, multi-model consensus, rain, wind, map and cyclone watch.">
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<style>
+@font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf') format('opentype');font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(8,32,38,.72);--card2:rgba(8,32,38,.55);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
+html,body{min-height:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#0b3d5c 0%,#0e5a6d 45%,#0a2e3f 100%);overflow-x:hidden}
+body.dv{font-family:'MV Faseyha',system-ui,sans-serif}
+body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+#rain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55}
+#flash{position:fixed;inset:0;z-index:1;pointer-events:none;background:#fff;opacity:0}
+body.sev-yellow{background:linear-gradient(180deg,#123043 0%,#274b5e 45%,#0c2233 100%)}
+body.sev-orange{background:linear-gradient(180deg,#1a1a26 0%,#33272b 45%,#120e16 100%)}
+body.sev-red{background:linear-gradient(180deg,#200d12 0%,#3d1420 45%,#160810 100%)}
+.wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 4px 4px}
+header img.logo{width:56px;height:56px;border-radius:14px;object-fit:cover;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.1}
+h1 .gold{color:var(--gold)}
+.ver{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.toggles{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.active{background:var(--teal);border-color:var(--teal)}
+.searchrow{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:200px;font:inherit;color:#062a30;background:#fff;border:none;border-radius:99px;padding:11px 16px}
+#results{position:relative}
+#results ul{list-style:none;position:absolute;left:0;right:0;top:6px;z-index:20;background:#0b2b33;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#results li{padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+#results li:hover{background:#134e5a}
+#results li small{display:block;color:var(--muted)}
+#status{font-size:13px;color:var(--muted);padding:6px 2px 12px;min-height:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(6px)}
+.card h2{font-size:18px;margin-bottom:10px}
+.card h2 small{color:var(--muted);font-weight:400}
+.bigtemp{font-size:56px;font-weight:700;line-height:1}
+.bigtemp small{font-size:24px}
+.cond{font-size:18px;margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat .lab{font-size:13px;color:var(--muted)}
+.stat .val{font-size:20px;font-weight:600;margin-top:2px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:rgba(255,255,255,.06)}
+.chip.live{border-color:var(--green);color:#bbf7d0}
+.chip.off{opacity:.45}
+.badge{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.badge.ok{background:#14532d}.badge.warn{background:#713f12}.badge.bad{background:#7f1d1d}
+.hours{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.hcard{min-width:86px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;flex-shrink:0}
+.hcard .t{font-weight:700}
+.hcard .v{font-size:19px;font-weight:700;margin:4px 0}
+.hcard .s{font-size:12px;color:var(--muted);line-height:1.5}
+.hcard.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb)}
+.days{display:grid;gap:8px}
+.day{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.day:last-child{border-bottom:0}
+#map{height:420px;border-radius:14px;z-index:1}
+.mapnote{font-size:13px;color:var(--muted);margin-top:8px}
+.leaflet-container{font:inherit}
+.notice{border-left:4px solid var(--amber);background:rgba(255,179,0,.1);padding:12px;border-radius:10px;margin:10px 0}
+.notice.red{border-color:var(--red);background:rgba(255,82,82,.12)}
+a{color:#7dd3fc}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line-height:1.7}
+.hidden{display:none!important}
+@media (max-width:520px){#map{height:340px}.bigtemp{font-size:46px}.wrap{padding:10px 10px 30px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="rain"></canvas><div id="flash"></div>
+<div class="wrap">
+<header>
+  <img class="logo" src="logo.webp" alt="Kodi's Weather App logo" onerror="this.style.display='none'">
+  <div><h1><span class="gold">Kodi's</span> <span data-i="app">Weather App</span></h1>
+  <div class="ver">GitHub v1.0.0 · <span data-i="free">free static version</span></div></div>
+  <div class="toggles">
+    <button id="btnC" class="active">°C</button><button id="btnF">°F</button>
+    <button id="btnKmh" class="active">km/h</button><button id="btnMph">mph</button>
+    <button id="btnEN" class="active">English</button><button id="btnDV">ދިވެހި</button>
+  </div>
+</header>
+
+<div class="searchrow">
+  <input id="q" type="search" placeholder="Search a place — e.g. Hulhumalé, Kochi, London…" autocomplete="off">
+  <button id="btnSearch" data-i="search">Search</button>
+  <button id="btnLoc" data-i="myloc">📍 Use my location</button>
+</div>
+<div id="results"></div>
+<div id="status">Loading…</div>
+
+<section class="card" id="curCard">
+  <h2><span data-i="now">Current conditions</span> <small id="placeName">—</small></h2>
+  <div id="curBody"><p data-i="pick">Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.</p></div>
+  <div class="chips" id="modelChips"></div>
+  <div id="modelNote" style="font-size:13px;color:var(--muted);margin-top:8px"></div>
+</section>
+
+<section class="card">
+  <h2><span data-i="rain48">Rain · next 48 hours</span></h2>
+  <div id="rainBody"><p>—</p></div>
+</section>
+
+<section class="card">
+  <h2><span data-i="hourly">Hourly</span> <small id="hourlySub"></small></h2>
+  <div class="toggles" style="margin:0 0 10px">
+    <button data-tab="temp" class="active htab">🌡 <span data-i="temp">Temperature</span></button>
+    <button data-tab="rain" class="htab">🌧 <span data-i="rain">Rain</span></button>
+    <button data-tab="wind" class="htab">💨 <span data-i="wind">Wind</span></button>
+  </div>
+  <div class="hours" id="hours"></div>
+</section>
+
+<section class="card">
+  <h2><span data-i="map">Forecast map</span> <small data-i="mapsub">Maldives · southern India · Sri Lanka</small></h2>
+  <div id="map"></div>
+  <div class="mapnote"><span data-i="mapnote">Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.</span> <span id="gridAge"></span></div>
+</section>
+
+<section class="card">
+  <h2>🌀 <span data-i="cyc">Cyclone watch</span></h2>
+  <div id="cycBody"><p>Checking live cyclone data…</p></div>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px">Official: <a href="https://www.meteorology.gov.mv/" target="_blank" rel="noopener">Maldives Meteorological Service</a> · <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">IMD</a> · <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a></p>
+</section>
+
+<section class="card">
+  <h2>🌊 <span data-i="sea">Sea &amp; tide</span></h2>
+  <div id="seaBody"><p>—</p></div>
+</section>
+
+<section class="card">
+  <h2><span data-i="days">10-day outlook</span></h2>
+  <div class="days" id="days"></div>
+</section>
+
+<section class="card">
+  <h2>📷 <span data-i="cams">Live cameras</span></h2>
+  <p style="font-size:14px;line-height:1.6">Live island cameras are run by Dhiraagu for Cyclone Kaani at <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io</a> — Hulhumalé, Malé, Eydhafushi, Gan, Dhangethi. This static page links out to them (their player cannot be embedded here).</p>
+  <p style="margin-top:8px"><a href="https://kaani.io/" target="_blank" rel="noopener"><button>▶ <span data-i="watch">Watch live cameras on kaani.io</span></button></a></p>
+</section>
+
+<footer>
+  Kodi's Weather App · GitHub v1.0.0 · <span data-i="foot">Free static version — data fetched live in your browser from Open-Meteo (free, 10,000 calls/day). No server, no X posts, no background refresh while closed, no account. That is the trade-off of the free GitHub version.</span><br>
+  <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+</footer>
+</div>
+<script src="leaflet/leaflet.js"></script>
+<script>
+"use strict";
+/* Kodi's Weather App — GitHub Pages static version v1.0.0 */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
+const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
+const I18N={
+en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Free static version — data fetched live in your browser from Open-Meteo (free, 10,000 calls/day). No server, no X posts, no background refresh while closed, no account. That is the trade-off of the free GitHub version.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
+windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunrise:"Sunrise",sunset:"Sunset",feels:"Feels",gust:"Gust",visibility:"Visibility"},
+dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ހިލޭ ސްޓެޓިކް ވަރޝަން — ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
+windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު"}};
+let lang=localStorage.getItem("kw-lang")||"en", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
+let place=null, wx=null, tab="temp", map=null, marker=null, gridLayer=null, gridCache={t:0};
+const t=k=>I18N[lang][k]||I18N.en[k]||k;
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const temp=v=>unitT==="F"?f2(v*9/5+32)+" °F":f2(v)+" °C";
+const wind=v=>unitW==="mph"?f2(v*0.621371)+" mph":f2(v)+" km/h";
+const dir=d=>["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d/22.5)%16];
+function fmtTime(iso){const d=new Date(iso);let h=d.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;return h+" "+ap}
+function fmtDay(iso){const d=new Date(iso);return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
+function codeText(c){if(c===0)return"Clear sky";if(c===1||c===2)return"Partly cloudy";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";if(c===51||c===53||c===55)return"Drizzle";if(c===56||c===57)return"Freezing drizzle";if(c===61)return"Light rain";if(c===63)return"Rain";if(c===65)return"Heavy rain";if(c===66||c===67)return"Freezing rain";if(c===71||c===73||c===75||c===77)return"Snow";if(c===80)return"Light showers";if(c===81)return"Showers";if(c===82)return"Heavy showers";if(c===85||c===86)return"Snow showers";if(c===95)return"Thunderstorm";if(c===96||c===99)return"Thunderstorm with hail";return"Cloudy"}
+function applyLang(){document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#q").placeholder=lang==="dv"?"ތަނެއް ހޯދާ — މިސާލު: ހުޅުމާލެ، ކޮޗި، ލަންޑަން…":"Search a place — e.g. Hulhumalé, Kochi, London…";$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");if(place)renderAll();}
+function setUnits(){$("#btnC").classList.toggle("active",unitT==="C");$("#btnF").classList.toggle("active",unitT==="F");$("#btnKmh").classList.toggle("active",unitW==="kmh");$("#btnMph").classList.toggle("active",unitW==="mph");localStorage.setItem("kw-temp",unitT);localStorage.setItem("kw-wind",unitW);if(place)renderAll();}
+$("#btnC").onclick=()=>{unitT="C";setUnits()};$("#btnF").onclick=()=>{unitT="F";setUnits()};
+$("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unitW="mph";setUnits()};
+$("#btnEN").onclick=()=>{lang="en";localStorage.setItem("kw-lang",lang);applyLang()};
+$("#btnDV").onclick=()=>{lang="dv";localStorage.setItem("kw-lang",lang);applyLang()};
+$$(".htab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$(".htab").forEach(x=>x.classList.toggle("active",x===b));renderHours();});
+function locFailMsg(){return lang==="dv"?"ތިބާގެ ލޮކޭޝަން ނުފެނުނު. މަތީގައި ތަނެއް ހޯދާ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.":"We couldn't find your location. Search for your place above — never Hulhumalé by default."}
+async function jget(url,ms=15000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(to)}}
+async function reverseName(lat,lon){try{const d=await jget(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`,8000);const city=d.city||d.locality||"";const area=d.principalSubdivision||"";const country=d.countryName||"";const name=[city,area,country].filter(Boolean).join(", ");if(name)return name}catch(e){}try{const d=await jget(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`,8000);return d.display_name||""}catch(e){}return""}
+async function loadWeather(lat,lon){
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&hourly=temperature_2m,apparent_temperature,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset&models=${MODEL_PARAM}&forecast_days=10&timezone=auto`;
+  const d=await jget(u,20000);
+  const live=[];for(const [key,label] of MODELS){const arr=d.hourly["temperature_2m_"+key];if(arr&&arr.some(v=>v!=null))live.push({key,label});}
+  // With models= set, Open-Meteo suffixes EVERY hourly/daily variable per model.
+  // Normalise to one clean consensus series so the renderers never touch suffixed keys.
+  const H=d.hourly,D=d.daily;
+  const meanS=(base,src)=>H.time.map((_,i)=>{const v=live.map(m=>src[base+"_"+m.key]?.[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+  const meanD=(base,src)=>D.time.map((_,i)=>{const v=live.map(m=>src[base+"_"+m.key]?.[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+  const bm=(base,src)=>src[base+"_best_match"]||src[base+"_"+(live[0]?.key||"best_match")]||[];
+  const hn={time:H.time,temp:meanS("temperature_2m",H),feels:meanS("apparent_temperature",H),rain:meanS("precipitation",H),prob:meanS("precipitation_probability",H),wind:meanS("wind_speed_10m",H),gust:meanS("wind_gusts_10m",H),wdir:bm("wind_direction_10m",H),code:bm("weather_code",H)};
+  const dn={time:D.time,tmax:meanD("temperature_2m_max",D),tmin:meanD("temperature_2m_min",D),psum:meanD("precipitation_sum",D),pmax:meanD("precipitation_probability_max",D),wmax:meanD("wind_speed_10m_max",D)};
+  let sun={rise:null,set:null};
+  try{const s=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunrise,sunset&forecast_days=1&timezone=auto`,12000);sun={rise:s.daily.sunrise?.[0]||null,set:s.daily.sunset?.[0]||null}}catch(e){}
+  wx={d,live,lat,lon,fetchedAt:new Date(),h:hn,daily:dn,sun};
+  try{const m=await jget(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=wave_height,wave_direction,wave_period,sea_surface_temperature&timezone=auto`,12000);wx.marine=m.current||null}catch(e){wx.marine=null}
+  return wx;
+}
+function consensusHour(i){const h=wx.d.hourly;const rains=wx.live.map(m=>h["precipitation_"+m.key]?.[i]).filter(v=>v!=null);const agree=rains.length?rains.filter(v=>v>=0.1).length:0;return{temp:wx.h.temp[i],rain:wx.h.rain[i],agree,models:rains.length}}
+function rainCall(i){const h=wx.d.hourly;const rains=wx.live.map(m=>h["precipitation_"+m.key]?.[i]).filter(v=>v!=null);const n=rains.filter(v=>v>=0.1).length;const mx=Math.max(...rains,0);if(n>=2||mx>=1.0)return{txt:"Raining now",cls:"bad"};if(n===1&&mx>0)return{txt:"Possible showers — chance, not confirmed rain",cls:"warn"};return{txt:"No rain",cls:"ok"}}
+function renderAll(){
+  const d=wx.d,c=d.current,h=wx.h,raw=wx.d.hourly;
+  $("#placeName").textContent=place.name+" · "+f2(place.lat)+", "+f2(place.lon);
+  const nowIdx=h.time.findIndex(x=>new Date(x)>=new Date(Date.now()-3600e3));
+  const ci=nowIdx<0?0:nowIdx;
+  const con=consensusHour(ci);
+  const rc=rainCall(ci);
+  const code=c.weather_code;
+  $("#curBody").innerHTML=`
+   <div class="bigtemp num">${temp(con.temp??c.temperature_2m)}</div>
+   <div class="cond">${codeText(code)} · <span class="badge ${rc.cls}">${rc.txt}</span></div>
+   <div style="font-size:13px;color:var(--muted)">Updated ${wx.fetchedAt.toLocaleTimeString("en-GB")} · ${wx.live.length}-model live consensus</div>
+   <div class="grid2">
+    <div class="stat"><div class="lab">${t("feels")}</div><div class="val num">${h.feels[ci]!=null?temp(h.feels[ci]):"—"}</div></div>
+    <div class="stat"><div class="lab">${t("windSpeed")}</div><div class="val num">${wind(c.wind_speed_10m)} ${dir(c.wind_direction_10m)}</div><div style="font-size:12px;color:var(--muted)">${t("gust")}: <span class="num">${wind(c.wind_gusts_10m)}</span></div></div>
+    <div class="stat"><div class="lab">${t("rainL")}</div><div class="val num">${f2(c.precipitation)} mm</div></div>
+    <div class="stat"><div class="lab">${t("humidity")}</div><div class="val num">${f2(c.relative_humidity_2m)} %</div></div>
+    <div class="stat"><div class="lab">${t("pressure")}</div><div class="val num">${f2(c.pressure_msl)} hPa</div></div>
+    <div class="stat"><div class="lab">${t("sunrise")}</div><div class="val num">${wx.sun.rise?fmtTime(wx.sun.rise):"—"}</div></div>
+    <div class="stat"><div class="lab">${t("sunset")}</div><div class="val num">${wx.sun.set?fmtTime(wx.sun.set):"—"}</div></div>
+    <div class="stat"><div class="lab">🌊 Wave</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div style="font-size:12px;color:var(--muted)">${wx.marine?("Sea "+f2(wx.marine.sea_surface_temperature)+" °C"):""}</div></div>
+   </div>`;
+  $("#modelChips").innerHTML=wx.live.map(m=>`<span class="chip live">● ${m.label}</span>`).join("")+
+    MODELS.filter(m=>!wx.live.some(l=>l.key===m[0])).map(m=>`<span class="chip off">○ ${m[1]} — no data</span>`).join("");
+  const temps=wx.live.map(m=>raw["temperature_2m_"+m.key]?.[ci]).filter(v=>v!=null);
+  const spread=temps.length?Math.max(...temps)-Math.min(...temps):0;
+  $("#modelNote").textContent=`${wx.live.length} of ${MODELS.length} models live right now · models agree within ${f2(spread)} °C this hour · consensus mean shown, never a single model alone.`;
+  // Rain 48h
+  let tot=0,heavy={mm:0,at:""},win=null,cur=null;
+  for(let i=ci;i<Math.min(ci+48,h.time.length);i++){const r=consensusHour(i).rain||0;tot+=r;if(r>heavy.mm)heavy={mm:r,at:h.time[i]};
+    if(r>=0.1&&!cur)cur={s:h.time[i]};if(r<0.1&&cur){win=win||{s:cur.s,e:h.time[i]};cur=null}}
+  if(cur)win=win||{s:cur.s,e:h.time[Math.min(ci+47,h.time.length-1)]};
+  $("#rainBody").innerHTML=`<p style="font-size:15px;line-height:1.7">
+   <b class="num">${f2(tot)} mm</b> in the next 48h · heaviest hour <b class="num">${f2(heavy.mm)} mm</b> ${heavy.at?("at "+fmtDay(heavy.at)+", "+fmtTime(heavy.at)):""}<br>
+   ${win?("Rain window: "+fmtDay(win.s)+", "+fmtTime(win.s)+" → "+fmtDay(win.e)+", "+fmtTime(win.e)):"No rain window in the next 48h."}<br>
+   <span style="color:var(--muted);font-size:13px">Chances, not certainty — a single weak model signal is only “possible showers”.</span></p>
+   <div class="bar"><i style="width:${Math.min(100,tot/2)}%"></i></div>`;
+  renderHours();renderDays();renderSea();
+  // Background severity + lightning
+  const sev=c.wind_speed_10m>=64||code===95||code===96||code===99?"red":c.wind_speed_10m>=40?"orange":c.wind_speed_10m>=25||code>=80?"yellow":"";
+  document.body.classList.remove("sev-yellow","sev-orange","sev-red");if(sev)document.body.classList.add("sev-"+sev);
+  window.__storm=(code===95||code===96||code===99);
+  if(map){map.setView([place.lat,place.lon],7);if(marker)marker.setLatLng([place.lat,place.lon]).bindPopup(`<b>${place.name}</b><br>${f2(place.lat)}, ${f2(place.lon)}`);else marker=L.marker([place.lat,place.lon]).addTo(map).bindPopup(`<b>${place.name}</b><br>${f2(place.lat)}, ${f2(place.lon)}`).openPopup();}
+  loadGrid();
+}
+function renderHours(){
+  if(!wx)return;const h=wx.h;const ci=h.time.findIndex(x=>new Date(x)>=new Date(Date.now()-3600e3));const start=ci<0?0:ci;
+  let html="";for(let i=start;i<Math.min(start+48,h.time.length);i++){const con=consensusHour(i);
+    let main,sub;
+    if(tab==="temp"){main=temp(con.temp??h.temp[i]);sub=`${t("feels")} ${h.feels[i]!=null?temp(h.feels[i]):"—"}`}
+    else if(tab==="rain"){main=f2(con.rain||0)+" mm";sub=`${f2(h.prob?.[i]??0)} % chance`}
+    else{main=wind(h.wind[i]);sub=`${t("gust")} ${wind(h.gust[i])} · ${dir(h.wdir[i])}`}
+    html+=`<div class="hcard ${i===start?"sel":""}"><div class="t">${i===start?"Now":fmtTime(h.time[i])}</div><div style="font-size:11px;color:var(--muted)">${fmtDay(h.time[i])}</div><div class="v num">${main}</div><div class="s">${sub}</div></div>`}
+  $("#hours").innerHTML=html;$("#hourlySub").textContent="· "+fmtDay(h.time[start])+" → "+fmtDay(h.time[Math.min(start+47,h.time.length-1)]);
+}
+function renderDays(){
+  if(!wx)return;const d=wx.daily;
+  $("#days").innerHTML=d.time.map((dt,i)=>`<div class="day"><span><b>${fmtDay(dt)}</b></span><span class="num">${temp(d.tmax[i])} / ${temp(d.tmin[i])}</span><span class="num">${f2(d.psum[i])} mm · ${f2(d.pmax[i]??0)} %</span><span class="num">${wind(d.wmax[i])}</span></div>`).join("");
+}
+function renderSea(){
+  const m=wx.marine;$("#seaBody").innerHTML=m?`<p style="line-height:1.7">Wave height <b class="num">${f2(m.wave_height)} m</b> · direction <b class="num">${f2(m.wave_direction)}°</b> · period <b class="num">${f2(m.wave_period)} s</b><br>Sea surface <b class="num">${f2(m.sea_surface_temperature)} °C</b><br><span style="color:var(--muted);font-size:13px">Tide: ${lang==="dv"?"ހިކި ދިޔަ = low tide · ބޮޑު ދިޔަ = high tide":"low tide = ހިކި ދިޔަ · high tide = ބޮޑު ދިޔަ"} — tide times need the full app.</span></p>`:"<p>Sea data unavailable right now.</p>";
+}
+async function loadGrid(){
+  if(!wx||!map)return;const now=Date.now();if(now-gridCache.t<30*60e3&&gridLayer)return;
+  try{const lats=[],lons=[];for(let la=-0.5;la<=6.6;la+=1.8)for(let lo=70;lo<=78.1;lo+=2)lats.push(f2(la)),lons.push(f2(lo));
+    const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${lats.join(",")}&longitude=${lons.join(",")}&current=precipitation,wind_speed_10m&timezone=auto`,15000);
+    if(gridLayer)map.removeLayer(gridLayer);gridLayer=L.layerGroup();
+    const arr=Array.isArray(d)?d:[d];
+    arr.forEach((p,i)=>{const rain=p?.current?.precipitation??0;const col=rain>=1?"#2563eb":rain>=0.1?"#38bdf8":"rgba(255,255,255,.35)";L.circleMarker([+lats[i],+lons[i]],{radius:rain>=1?9:6,color:col,fillColor:col,fillOpacity:.55,weight:1}).bindPopup(`Rain now: ${f2(rain)} mm`).addTo(gridLayer)});
+    gridLayer.addTo(map);gridCache.t=now;$("#gridAge").textContent="· grid updated "+new Date().toLocaleTimeString("en-GB");
+  }catch(e){$("#gridAge").textContent="· grid unavailable (Open-Meteo limit?) — map still works."}
+}
+async function pickPlace(lat,lon,name){
+  place={lat:+lat.toFixed(4),lon:+lon.toFixed(4),name:name||await reverseName(lat,lon)||`${f2(lat)}, ${f2(lon)}`};
+  localStorage.setItem("kw-place",JSON.stringify(place));
+  $("#status").textContent="Loading live weather for "+place.name+"…";
+  try{await loadWeather(place.lat,place.lon);renderAll();$("#status").textContent="Live · updated "+new Date().toLocaleTimeString("en-GB")+" · "+place.name;}
+  catch(e){$("#status").textContent="Could not load weather right now ("+e.message+"). Try again — Open-Meteo may be at its daily limit.";}
+}
+async function search(q){
+  if(!q)return;$("#status").textContent="Searching…";
+  try{const d=await jget(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`,12000);
+    const r=d.results||[];if(!r.length){$("#results").innerHTML="";$("#status").textContent="No place found for “"+q+"”. Try another spelling.";return}
+    $("#results").innerHTML="<ul>"+r.map((p,i)=>`<li data-i="${i}"><b>${p.name}</b><small>${[p.admin1,p.country].filter(Boolean).join(", ")} · ${f2(p.latitude)}, ${f2(p.longitude)}</small></li>`).join("")+"</ul>";
+    $$("#results li").forEach(li=>li.onclick=()=>{$("#results").innerHTML="";const p=r[+li.dataset.i];pickPlace(p.latitude,p.longitude,[p.name,p.admin1,p.country].filter(Boolean).join(", "));});
+  }catch(e){$("#status").textContent="Search failed ("+e.message+"). Check your connection and try again."}
+}
+$("#btnSearch").onclick=()=>search($("#q").value.trim());
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")search($("#q").value.trim())});
+$("#q").addEventListener("input",()=>{clearTimeout(window.__sq);window.__sq=setTimeout(()=>search($("#q").value.trim()),600)});
+$("#btnLoc").onclick=()=>{
+  if(!navigator.geolocation){$("#status").textContent="GPS is not available in this browser. Search for your place above.";return}
+  $("#status").textContent="Getting your GPS location…";
+  navigator.geolocation.getCurrentPosition(async p=>{const nm=await reverseName(p.coords.latitude,p.coords.longitude);pickPlace(p.coords.latitude,p.coords.longitude,nm);},
+   async ()=>{ // GPS denied/unavailable → IP location, then ask
+     try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude){pickPlace(ip.latitude,ip.longitude,[ip.city,ip.country].filter(Boolean).join(", "));$("#status").textContent="GPS unavailable — using approximate IP location: "+[ip.city,ip.country].filter(Boolean).join(", ")+". Search above for a precise place.";return}}catch(e){}
+     $("#status").textContent="We couldn't find your location. Search for your place above.";
+   },{timeout:10000});
+};
+async function initCyclone(){
+  const el=$("#cycBody");
+  try{const r=await fetch("https://www.gdacs.org/gdacsapi/api/events/geteventlist/TC",{signal:AbortSignal.timeout(8000)});
+    if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();
+    const ev=(d.features||[]).slice(0,5);
+    if(!ev.length){el.innerHTML="<p>No active tropical cyclones in the GDACS feed right now.</p>";return}
+    el.innerHTML=ev.map(f=>{const p=f.properties||{};return `<div class="notice red"><b>${p.name||"Tropical cyclone"}</b> — ${p.description||""}<br><span style="font-size:13px">${p.alertlevel||""} · ${p.fromdate||""}</span></div>`}).join("");
+  }catch(e){el.innerHTML=`<div class="notice">Cyclone data cannot be read directly from this static page (GDACS blocks browser requests). <b>No storm is shown — nothing invented.</b><br>Live cyclone tracking is in the full app, or check <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> and <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">IMD</a> directly.</div>`}
+}
+function initMap(){
+  if(typeof L==="undefined"){$("#map").innerHTML="<p style='padding:20px'>Map library could not load. Check your connection and reload.</p>";return}
+  map=L.map("map",{worldCopyJump:true}).setView([4.2,73.5],6);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
+  map.setMaxBounds(L.latLngBounds(L.latLng(-2,66),L.latLng(16,84)));map.setMinZoom(5);
+  map.on("click",async e=>{const nm=await reverseName(e.latlng.lat,e.latlng.lng);pickPlace(e.latlng.lat,e.latlng.lng,nm);});
+}
+function initSky(){
+  const c=$("#sky"),x=c.getContext("2d"),r=$("#rain"),rx=r.getContext("2d");
+  let W,H,drops=[];
+  function size(){W=c.width=r.width=innerWidth;H=c.height=r.height=innerHeight;drops=Array.from({length:Math.min(120,W/12)},()=>({x:Math.random()*W,y:Math.random()*H,l:12+Math.random()*14,s:9+Math.random()*8}))}
+  size();addEventListener("resize",size);
+  function loop(){x.clearRect(0,0,W,H);rx.clearRect(0,0,W,H);
+    const storm=window.__storm;
+    rx.strokeStyle="rgba(174,194,224,.5)";rx.lineWidth=1;rx.beginPath();
+    for(const d of drops){rx.moveTo(d.x,d.y);rx.lineTo(d.x-2,d.y+d.l);d.y+=d.s;if(d.y>H){d.y=-20;d.x=Math.random()*W}}
+    rx.stroke();
+    if(storm&&Math.random()<0.006){const f=$("#flash");f.style.transition="none";f.style.opacity=.55;requestAnimationFrame(()=>{f.style.transition="opacity .6s";f.style.opacity=0});
+      x.strokeStyle="rgba(255,255,180,.95)";x.lineWidth=2.5;x.beginPath();let px=W*0.2+Math.random()*W*0.6,py=0;x.moveTo(px,py);while(py<H*0.55){px+=(Math.random()-0.5)*36;py+=18+Math.random()*22;x.lineTo(px,py)}x.stroke();}
+    requestAnimationFrame(loop)}
+  loop();
+}
+applyLang();setUnits();initMap();initSky();initCyclone();
+(function firstOpen(){
+  let placed=false;const markPlaced=()=>{placed=true};
+  const origPick=pickPlace;pickPlace=async(...a)=>{markPlaced();return origPick(...a)};
+  setTimeout(async()=>{ // GPS can hang silently in some browsers — fall back to IP, then ask
+    if(placed)return;
+    try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude&&!placed){pickPlace(ip.latitude,ip.longitude,[ip.city,ip.country].filter(Boolean).join(", "));return}}catch(e){}
+    if(!placed)$("#status").textContent=locFailMsg();
+  },7000);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async p=>{const nm=await reverseName(p.coords.latitude,p.coords.longitude);pickPlace(p.coords.latitude,p.coords.longitude,nm);},
+    async ()=>{try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude){pickPlace(ip.latitude,ip.longitude,[ip.city,ip.country].filter(Boolean).join(", "));return}}catch(e){}
+      $("#status").textContent=locFailMsg();},
+    {timeout:8000});
+  }else{$("#status").textContent="GPS is not available. Search for your place above."}
+})();
+</script>
+</body>
+</html>
