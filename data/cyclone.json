@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-10T10:41:40.447712Z",
-  "generatedAt": "2026-12-10T10:41:40.447712Z",
+  "checkedAt": "2026-12-10T12:06:20.250685Z",
+  "generatedAt": "2026-12-10T12:06:20.250685Z",
   "error": null,
   "source": "GDACS RSS + GDACS geometry API + IMD RSMC New Delhi",
   "cyclones": [
@@ -17,7 +17,7 @@
       "lat": 1.4,
       "lon": 78.9,
       "advisoryTime": "2026-12-09T06:00:00Z",
-      "updatedAt": "2026-12-10T10:27:28Z",
+      "updatedAt": "2026-12-10T11:55:12Z",
       "episodeId": "5",
       "reportUrl": "http://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001355",
       "track": [
@@ -391,7 +391,7 @@
       "lat": -7.32,
       "lon": 79.83,
       "advisoryTime": "2026-12-09T06:00:00Z",
-      "updatedAt": "2026-12-10T10:25:52Z",
+      "updatedAt": "2026-12-10T11:54:49Z",
       "episodeId": "28",
       "reportUrl": "http://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001353",
       "track": [
