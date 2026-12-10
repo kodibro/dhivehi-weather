@@ -66,6 +66,7 @@ body.dv .intro{font-size:16px;color:var(--ink)}
 .cam .media:fullscreen,.cam .media:-webkit-full-screen{background:#000}
 .cam .media:fullscreen video,.cam .media:fullscreen iframe,.cam .media:-webkit-full-screen video,.cam .media:-webkit-full-screen iframe{object-fit:contain}
 .cam .unavail{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(4,18,26,.88);padding:16px;text-align:center;font-size:14px;line-height:1.6}
+.cam .tapplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#d4a017;color:#122;border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 /* v1.3.25: CCTV wall — one button, all 15 cameras at once, fullscreen,
    like a CCTV control-room monitor wall. The wall is a fixed full-screen
    overlay, so it also works on iPhone Safari (no element fullscreen there).
@@ -125,7 +126,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <span data-i="foot2">އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.</span>
 </footer>
 </div>
-<!-- v1.3.25: CCTV monitor wall — all 15 cameras at once, fullscreen. -->
+<!-- v1.3.26: mobile playback fix (retries, tap-to-play, auto-retry) — v1.3.25: CCTV monitor wall — all 15 cameras at once, fullscreen. -->
 <div id="cctvWall" class="cctv-wall hidden" role="dialog" aria-label="CCTV wall">
   <div class="cctv-bar"><b data-i="cctvTitle">ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ</b><span id="cctvCount"></span><button id="btnCctvExit" type="button">✕ Exit</button></div>
   <div class="cctv-grid" id="cctvGrid"></div>
@@ -139,8 +140,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
    faithfully from index.html (CAMS / CAM_WX_POINTS) — no new stream URLs. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I18N={
-en:{app:"Weather App",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",cctv:"📺 CCTV",cctvExit:"✕ Exit CCTV",cctvExitBtn:"✕ Exit",cctvTitle:"CCTV — all live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",skyline:"Skyline blocks embedding, so these open on their site (Meeru Beach, Veligandu Sunset Beach and more):",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",full:"Full screen",min:"Minimise"},
-dv:{app:"މޫސުން",back:"← މައި ޕޭޖަށް · Main app",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",cctv:"📺 ސީސީޓީވީ",cctvExit:"✕ ސީސީޓީވީ ނިންމާ",cctvExitBtn:"✕ ނިންމާ",cctvTitle:"ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ގަސްޓް",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ސްޓިލް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް Retry ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",full:"ފުލް ސްކްރީން",min:"ޗުނުކުރާ"}};
+en:{app:"Weather App",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",cctv:"📺 CCTV",cctvExit:"✕ Exit CCTV",cctvExitBtn:"✕ Exit",cctvTitle:"CCTV — all live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",skyline:"Skyline blocks embedding, so these open on their site (Meeru Beach, Veligandu Sunset Beach and more):",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",tapPlay:"▶ Tap to play",full:"Full screen",min:"Minimise"},
+dv:{app:"މޫސުން",back:"← މައި ޕޭޖަށް · Main app",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",cctv:"📺 ސީސީޓީވީ",cctvExit:"✕ ސީސީޓީވީ ނިންމާ",cctvExitBtn:"✕ ނިންމާ",cctvTitle:"ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ގަސްޓް",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ސްޓިލް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް Retry ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",tapPlay:"▶ ޖަހާލައިގެން ކުޅޭ",full:"ފުލް ސްކްރީން",min:"ޗުނުކުރާ"}};
 let lang=localStorage.getItem("kw-lang")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
@@ -224,14 +225,19 @@ function setCamStatus(tile,st){
 function loadHlsJs(){
   if(window.Hls)return Promise.resolve(true);
   if(hlsJsPromise)return hlsJsPromise;
-  hlsJsPromise=new Promise(res=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js";s.onload=()=>res(!!window.Hls);s.onerror=()=>res(false);document.head.appendChild(s);setTimeout(()=>res(!!window.Hls),12000);});
+  const loadOne=src=>new Promise(res=>{const s=document.createElement("script");s.src=src;s.onload=()=>res(!!window.Hls);s.onerror=()=>res(false);document.head.appendChild(s)});
+  const timed=p=>Promise.race([p,new Promise(r=>setTimeout(()=>r(false),30000))]);
+  hlsJsPromise=(async()=>{
+    if(await timed(loadOne("https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js")))return true;
+    return await timed(loadOne("https://unpkg.com/hls.js@1.5.13/dist/hls.min.js"));
+  })();
   return hlsJsPromise;
 }
 function camSnapStart(tile,c,ms){
   const img=tile.querySelector("img.snap");if(!img||!c.snap)return;
   tile._snapFails=0;
   img.onerror=()=>{img.style.visibility="hidden";tile._snapFails=(tile._snapFails||0)+1;
-    if(tile._snapFails>=3){camSnapStop(tile);camFail(tile)}};
+    if(tile._snapFails>=6){camSnapStop(tile);camFail(tile)}};
   img.onload=()=>{tile._snapFails=0;img.style.visibility="visible"};
   const tick=()=>{img.src=c.snap+"?t="+Date.now()};
   img.classList.remove("hidden");tick();
@@ -243,18 +249,77 @@ function camFail(tile){
   setCamStatus(tile,"off");
   const u=tile.querySelector(".unavail");if(u)u.classList.remove("hidden");
 }
+/* Mobile playback fix (v1.3.26): PC played fine, but phones and tablets
+   showed 6 tiles OFFLINE — exactly the 5 HLS cameras with no still photo
+   (Milandhoo, Dharanboodhoo, Hoandedhdhoo 03/04/05) + dead Manhattan.
+   The feeds were live (HLS sequences advancing); the player gave up on
+   the first transient failure. Mobile data in the cyclone is slow, so
+   one dropped segment/manifest killed a tile forever: the native iOS
+   path had no retry at all, the hls.js path failed on the first fatal
+   error, the snapshot fallback gave up after 3 bad loads, and scrolling
+   back to a tile only called play() on a dead video element. Now every
+   failure retries with backoff before the tile is honestly marked
+   OFFLINE, and OFFLINE tiles auto-retry while on screen. */
+const HLS_RETRY_DELAYS=[2000,6000,12000];
+function hlsTryAgain(tile,c){
+  if(tile._hlsTimer)return; /* a retry is already queued */
+  const n=(tile._hlsTries||0)+1;tile._hlsTries=n;
+  if(n>HLS_RETRY_DELAYS.length){hlsGiveUp(tile,c);return}
+  setCamStatus(tile,"connecting");
+  tile._hlsTimer=setTimeout(()=>{tile._hlsTimer=null;if(!document.contains(tile))return;tile._lastStart=0;startHls(tile,c)},HLS_RETRY_DELAYS[n-1]);
+}
+function hlsGiveUp(tile,c){
+  if(tile._hlsWatch){clearTimeout(tile._hlsWatch);tile._hlsWatch=null}
+  if(tile._hls){try{tile._hls.destroy()}catch(e){}tile._hls=null}
+  if(c.snap){const v=tile.querySelector("video");if(v)v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}
+  else camFail(tile);
+}
+function showTapPlay(tile){const b=tile.querySelector(".tapplay");if(b){b.classList.remove("hidden");b.onclick=()=>{hideTapPlay(tile);const c=CAMS.find(x=>x.id===tile.dataset.cam);if(c){tile._hlsTries=0;startHls(tile,c)}}}}
+function hideTapPlay(tile){const b=tile.querySelector(".tapplay");if(b)b.classList.add("hidden")}
+/* Auto-retry (v1.3.26): an OFFLINE HLS tile that is on screen gets a fresh
+   attempt once a minute — a phone on slow cyclone data should not need
+   the user to tap Retry on six tiles by hand. */
+function retryOfflineCams(){
+  if(lowData)return;
+  $$(".cam").forEach(tile=>{
+    const c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c||c.kind!=="hls"||c.dead)return;
+    const u=tile.querySelector(".unavail");if(!u||u.classList.contains("hidden"))return;
+    const r=tile.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    if(tile._lastAutoRetry&&Date.now()-tile._lastAutoRetry<60e3)return;
+    tile._lastAutoRetry=Date.now();tile._hlsTries=0;tile._started=true;startHls(tile,c);
+  });
+}
+
 async function startHls(tile,c){
   const v=tile.querySelector("video");if(!v)return;
+  const now=Date.now();if(tile._lastStart&&now-tile._lastStart<1500)return;tile._lastStart=now;
   tile.querySelector(".unavail").classList.add("hidden");
+  hideTapPlay(tile);
   setCamStatus(tile,"connecting");
-  if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=c.hls;v.play().catch(()=>{});return}
+  v.muted=true;v.playsInline=true;v.preload="auto";
+  if(tile._hlsWatch)clearTimeout(tile._hlsWatch);
+  tile._hlsWatch=setTimeout(()=>{const vv=tile.querySelector("video");if(tile._inView!==false&&vv&&vv.paused&&vv.readyState<3&&!vv.error)hlsTryAgain(tile,c)},25000);
+  if(v.canPlayType("application/vnd.apple.mpegurl")){
+    /* Native HLS (iPhone/iPad Safari, iPad Chrome): clear any earlier
+       error state, then play. A rejected play() used to die silently —
+       a NotAllowed error (e.g. iOS Low Power Mode blocks autoplay) now
+       shows Tap to play instead, and any other failure retries. */
+    try{v.removeAttribute("src");v.load()}catch(e){}
+    v.src=c.hls;
+    const pr=v.play();
+    if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==="NotAllowedError")showTapPlay(tile);else hlsTryAgain(tile,c)});
+    return;
+  }
   const ok=await loadHlsJs();
-  if(!ok||!window.Hls){ if(c.snap){tile.querySelector("video").classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")} else camFail(tile); return }
+  if(!ok||!window.Hls){hlsJsPromise=null;hlsTryAgain(tile,c);return}
   if(tile._hls)tile._hls.destroy();
-  const h=new Hls({lowLatencyMode:false,liveSyncDurationCount:3,manifestLoadingMaxRetry:3,levelLoadingMaxRetry:3,fragLoadingMaxRetry:3});
+  tile._mediaErr=0;
+  const h=new Hls({lowLatencyMode:false,liveSyncDurationCount:3,manifestLoadingMaxRetry:5,manifestLoadingRetryDelay:2000,manifestLoadingTimeout:20000,levelLoadingMaxRetry:5,fragLoadingMaxRetry:5,fragLoadingRetryDelay:2000,fragLoadingTimeout:30000});
   tile._hls=h;h.loadSource(c.hls);h.attachMedia(v);
-  h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
-  h.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal){h.destroy();tile._hls=null;if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)}});
+  h.on(Hls.Events.MANIFEST_PARSED,()=>{const pr=v.play();if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==="NotAllowedError")showTapPlay(tile);else hlsTryAgain(tile,c)})});
+  h.on(Hls.Events.ERROR,(ev,d)=>{if(!d.fatal)return;
+    if(d.type===Hls.ErrorTypes.MEDIA_ERROR){tile._mediaErr=(tile._mediaErr||0)+1;if(tile._mediaErr>2){h.destroy();tile._hls=null;hlsTryAgain(tile,c)}else{try{h.recoverMediaError()}catch(e){}}return}
+    h.destroy();tile._hls=null;hlsTryAgain(tile,c)});
 }
 /* YouTube badge fix (v1.3.23): the old startYt() set the badge to LIVE on
    iframe onload — but the load event fires for YouTube's "Video unavailable"
@@ -389,7 +454,7 @@ function buildCams(){
   $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();ytPlayerDestroy(tile);camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
   g.innerHTML=CAMS.map(c=>{
     const media=c.kind==="hls"
-      ?`<video muted playsinline autoplay></video><img class="snap hidden" alt="">`
+      ?`<video muted playsinline autoplay preload="auto"></video><img class="snap hidden" alt=""><button type="button" class="tapplay hidden">${t("tapPlay")}</button>`
       :`<div class="ytposter"><img src="${ytThumb(c)}" alt="" onerror="this.onerror=null;this.src='${ytThumb(c,"hqdefault")}'"><button type="button">${t("playLive")}</button></div><iframe title="${c.name} live" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     return `<div class="cam" data-cam="${c.id}">
       <div class="media">${media}
@@ -404,12 +469,12 @@ function buildCams(){
   $$(".cam").forEach(tile=>{
     const c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
     const v=tile.querySelector("video");
-    if(v){v.addEventListener("playing",()=>setCamStatus(tile,"live"));
-      v.addEventListener("error",()=>{if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)});}
+    if(v){v.addEventListener("playing",()=>{tile._hlsTries=0;tile._mediaErr=0;if(tile._hlsWatch){clearTimeout(tile._hlsWatch);tile._hlsWatch=null}hideTapPlay(tile);setCamStatus(tile,"live")});
+      v.addEventListener("error",()=>{if(v.classList.contains("hidden"))return;hlsTryAgain(tile,c)});}
     tile.querySelector(".fs").onclick=()=>toggleCamFs(tile);
     tile.querySelector(".fs-exit").onclick=()=>exitCamFs();
     tile.querySelector(".media").addEventListener("click",e=>{if(camFsEl()&&e.target===tile.querySelector(".media"))exitCamFs()});
-    tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
+    tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile._hlsTries=0;if(tile._hlsTimer){clearTimeout(tile._hlsTimer);tile._hlsTimer=null}hideTapPlay(tile);tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
     const poster=tile.querySelector(".ytposter");
     if(poster)poster.onclick=()=>startYt(tile,c);
     if(c.dead){tile._ytLive=false;camFail(tile)}
@@ -440,15 +505,17 @@ function initCams(){
   if(btn)btn.onclick=()=>{lowData=!lowData;localStorage.setItem("kw-lowdata",lowData?"1":"0");paintLowData();buildCams()};
   camIO=new IntersectionObserver(es=>{es.forEach(en=>{
     const tile=en.target,c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
+    tile._inView=en.isIntersecting;
     const v=tile.querySelector("video");
     if(en.isIntersecting){
       if(lowData)return;
-      if(c.kind==="hls"){if(!tile._started){tile._started=true;startHls(tile,c)}else if(v&&v.paused&&!v.classList.contains("hidden"))v.play().catch(()=>{})}
+      if(c.kind==="hls"){if(!tile._started){tile._started=true;startHls(tile,c)}else if(v&&v.paused&&!v.classList.contains("hidden")){if(v.error||v.readyState===0)startHls(tile,c);else{const pr=v.play();if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==="NotAllowedError")showTapPlay(tile)})}}}
       else if(!tile._ytStarted&&tile._ytLive!==false){tile._ytStarted=true;startYt(tile,c)}
     }else if(v&&!v.paused)v.pause();
   })},{rootMargin:"200px"});
   buildCams();camWxFetch();
   setInterval(camWxFetch,15*60e3);
+  setInterval(retryOfflineCams,60e3); /* v1.3.26: auto-retry OFFLINE HLS tiles while on screen */
 }
 
 /* Live wind bar (mph first) — Hulhumalé. Cheap single-point call, max once a minute. */

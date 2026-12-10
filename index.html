@@ -219,6 +219,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 .cam .media:fullscreen,.cam .media:-webkit-full-screen{background:#000}
 .cam .media:fullscreen video,.cam .media:fullscreen iframe,.cam .media:-webkit-full-screen video,.cam .media:-webkit-full-screen iframe{object-fit:contain}
 .cam .unavail{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#04121a;padding:16px;text-align:center;font-size:14px;line-height:1.6}
+.cam .tapplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#d4a017;color:#122;border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 .cam .camfoot{padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6}
 .camlink{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.6;margin-top:8px}
 
@@ -462,7 +463,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.3.25 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. v1.3.22: blank-map fix — the map card was short while the cameras column is ~8 rows tall, so align-items:start left a huge empty teal void under the map card that read as a blank map; the map card now stretches to the full row height and the map grows to fill it (desktop only, phone unchanged), with a ResizeObserver calling invalidateSize on size changes, a pale #map fallback background, and a plain "tiles not loading" note after 8 failed tiles. v1.3.23: YouTube badge fix — ● LIVE only on Player API PLAYING event, onError keeps the tile OFFLINE; Retry on a dead stream no longer flips the badge to LIVE. v1.3.24: Kodi — "streach the map and keep videos aranged below" — forecast map is now full width on its own row (560px tall desktop) and Live cameras sit BELOW it in a grid (4 per row wide desktop, 3 desktop, 2 tablet/larger phone, 1 small phone); the side-by-side map/cameras row and the v1.3.22 stretch fix are gone, so the void under the map cannot come back. v1.3.25: bridge wind is LIVE — the page fetches Open-Meteo current wind for Hulhumalé/Malé every 10 minutes (Kodi: "hourly is too long", "10mins") and overrides the gov.json bridge wind, which can sit hours stale; same 40 mph closure rule and motorcycle warnings; gust + live time shown in the wind line. */
+/* Kodi's Weather App — GitHub Pages static version v1.3.25 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. v1.3.22: blank-map fix — the map card was short while the cameras column is ~8 rows tall, so align-items:start left a huge empty teal void under the map card that read as a blank map; the map card now stretches to the full row height and the map grows to fill it (desktop only, phone unchanged), with a ResizeObserver calling invalidateSize on size changes, a pale #map fallback background, and a plain "tiles not loading" note after 8 failed tiles. v1.3.23: YouTube badge fix — ● LIVE only on Player API PLAYING event, onError keeps the tile OFFLINE; Retry on a dead stream no longer flips the badge to LIVE. v1.3.24: Kodi — "streach the map and keep videos aranged below" — forecast map is now full width on its own row (560px tall desktop) and Live cameras sit BELOW it in a grid (4 per row wide desktop, 3 desktop, 2 tablet/larger phone, 1 small phone); the side-by-side map/cameras row and the v1.3.22 stretch fix are gone, so the void under the map cannot come back. v1.3.25: bridge wind is LIVE — the page fetches Open-Meteo current wind for Hulhumalé/Malé every 10 minutes (Kodi: "hourly is too long", "10mins") and overrides the gov.json bridge wind, which can sit hours stale; same 40 mph closure rule and motorcycle warnings; gust + live time shown in the wind line. v1.3.26: mobile camera playback fix — HLS now retries with backoff instead of marking OFFLINE on the first dropped segment (phones/tablets showed 6 tiles OFFLINE while PC worked), tap-to-play when autoplay is blocked, and OFFLINE HLS tiles auto-retry while on screen. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
@@ -1529,14 +1530,19 @@ function setCamStatus(tile,st){
 function loadHlsJs(){
   if(window.Hls)return Promise.resolve(true);
   if(hlsJsPromise)return hlsJsPromise;
-  hlsJsPromise=new Promise(res=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js";s.onload=()=>res(!!window.Hls);s.onerror=()=>res(false);document.head.appendChild(s);setTimeout(()=>res(!!window.Hls),12000);});
+  const loadOne=src=>new Promise(res=>{const s=document.createElement("script");s.src=src;s.onload=()=>res(!!window.Hls);s.onerror=()=>res(false);document.head.appendChild(s)});
+  const timed=p=>Promise.race([p,new Promise(r=>setTimeout(()=>r(false),30000))]);
+  hlsJsPromise=(async()=>{
+    if(await timed(loadOne("https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js")))return true;
+    return await timed(loadOne("https://unpkg.com/hls.js@1.5.13/dist/hls.min.js"));
+  })();
   return hlsJsPromise;
 }
 function camSnapStart(tile,c,ms){
   const img=tile.querySelector("img.snap");if(!img||!c.snap)return;
   tile._snapFails=0;
   img.onerror=()=>{img.style.visibility="hidden";tile._snapFails=(tile._snapFails||0)+1;
-    if(tile._snapFails>=3){camSnapStop(tile);camFail(tile)}};
+    if(tile._snapFails>=6){camSnapStop(tile);camFail(tile)}};
   img.onload=()=>{tile._snapFails=0;img.style.visibility="visible"};
   const tick=()=>{img.src=c.snap+"?t="+Date.now()};
   img.classList.remove("hidden");tick();
@@ -1548,18 +1554,77 @@ function camFail(tile){
   setCamStatus(tile,"off");
   const u=tile.querySelector(".unavail");if(u)u.classList.remove("hidden");
 }
+/* Mobile playback fix (v1.3.26): PC played fine, but phones and tablets
+   showed 6 tiles OFFLINE — exactly the 5 HLS cameras with no still photo
+   (Milandhoo, Dharanboodhoo, Hoandedhdhoo 03/04/05) + dead Manhattan.
+   The feeds were live (HLS sequences advancing); the player gave up on
+   the first transient failure. Mobile data in the cyclone is slow, so
+   one dropped segment/manifest killed a tile forever: the native iOS
+   path had no retry at all, the hls.js path failed on the first fatal
+   error, the snapshot fallback gave up after 3 bad loads, and scrolling
+   back to a tile only called play() on a dead video element. Now every
+   failure retries with backoff before the tile is honestly marked
+   OFFLINE, and OFFLINE tiles auto-retry while on screen. */
+const HLS_RETRY_DELAYS=[2000,6000,12000];
+function hlsTryAgain(tile,c){
+  if(tile._hlsTimer)return; /* a retry is already queued */
+  const n=(tile._hlsTries||0)+1;tile._hlsTries=n;
+  if(n>HLS_RETRY_DELAYS.length){hlsGiveUp(tile,c);return}
+  setCamStatus(tile,"connecting");
+  tile._hlsTimer=setTimeout(()=>{tile._hlsTimer=null;if(!document.contains(tile))return;tile._lastStart=0;startHls(tile,c)},HLS_RETRY_DELAYS[n-1]);
+}
+function hlsGiveUp(tile,c){
+  if(tile._hlsWatch){clearTimeout(tile._hlsWatch);tile._hlsWatch=null}
+  if(tile._hls){try{tile._hls.destroy()}catch(e){}tile._hls=null}
+  if(c.snap){const v=tile.querySelector("video");if(v)v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}
+  else camFail(tile);
+}
+function showTapPlay(tile){const b=tile.querySelector(".tapplay");if(b){b.classList.remove("hidden");b.onclick=()=>{hideTapPlay(tile);const c=CAMS.find(x=>x.id===tile.dataset.cam);if(c){tile._hlsTries=0;startHls(tile,c)}}}}
+function hideTapPlay(tile){const b=tile.querySelector(".tapplay");if(b)b.classList.add("hidden")}
+/* Auto-retry (v1.3.26): an OFFLINE HLS tile that is on screen gets a fresh
+   attempt once a minute — a phone on slow cyclone data should not need
+   the user to tap Retry on six tiles by hand. */
+function retryOfflineCams(){
+  if(lowData)return;
+  $$(".cam").forEach(tile=>{
+    const c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c||c.kind!=="hls"||c.dead)return;
+    const u=tile.querySelector(".unavail");if(!u||u.classList.contains("hidden"))return;
+    const r=tile.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    if(tile._lastAutoRetry&&Date.now()-tile._lastAutoRetry<60e3)return;
+    tile._lastAutoRetry=Date.now();tile._hlsTries=0;tile._started=true;startHls(tile,c);
+  });
+}
+
 async function startHls(tile,c){
   const v=tile.querySelector("video");if(!v)return;
+  const now=Date.now();if(tile._lastStart&&now-tile._lastStart<1500)return;tile._lastStart=now;
   tile.querySelector(".unavail").classList.add("hidden");
+  hideTapPlay(tile);
   setCamStatus(tile,"connecting");
-  if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=c.hls;v.play().catch(()=>{});return}
+  v.muted=true;v.playsInline=true;v.preload="auto";
+  if(tile._hlsWatch)clearTimeout(tile._hlsWatch);
+  tile._hlsWatch=setTimeout(()=>{const vv=tile.querySelector("video");if(tile._inView!==false&&vv&&vv.paused&&vv.readyState<3&&!vv.error)hlsTryAgain(tile,c)},25000);
+  if(v.canPlayType("application/vnd.apple.mpegurl")){
+    /* Native HLS (iPhone/iPad Safari, iPad Chrome): clear any earlier
+       error state, then play. A rejected play() used to die silently —
+       a NotAllowed error (e.g. iOS Low Power Mode blocks autoplay) now
+       shows Tap to play instead, and any other failure retries. */
+    try{v.removeAttribute("src");v.load()}catch(e){}
+    v.src=c.hls;
+    const pr=v.play();
+    if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==="NotAllowedError")showTapPlay(tile);else hlsTryAgain(tile,c)});
+    return;
+  }
   const ok=await loadHlsJs();
-  if(!ok||!window.Hls){ if(c.snap){tile.querySelector("video").classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")} else camFail(tile); return }
+  if(!ok||!window.Hls){hlsJsPromise=null;hlsTryAgain(tile,c);return}
   if(tile._hls)tile._hls.destroy();
-  const h=new Hls({lowLatencyMode:false,liveSyncDurationCount:3,manifestLoadingMaxRetry:3,levelLoadingMaxRetry:3,fragLoadingMaxRetry:3});
+  tile._mediaErr=0;
+  const h=new Hls({lowLatencyMode:false,liveSyncDurationCount:3,manifestLoadingMaxRetry:5,manifestLoadingRetryDelay:2000,manifestLoadingTimeout:20000,levelLoadingMaxRetry:5,fragLoadingMaxRetry:5,fragLoadingRetryDelay:2000,fragLoadingTimeout:30000});
   tile._hls=h;h.loadSource(c.hls);h.attachMedia(v);
-  h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
-  h.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal){h.destroy();tile._hls=null;if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)}});
+  h.on(Hls.Events.MANIFEST_PARSED,()=>{const pr=v.play();if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==="NotAllowedError")showTapPlay(tile);else hlsTryAgain(tile,c)})});
+  h.on(Hls.Events.ERROR,(ev,d)=>{if(!d.fatal)return;
+    if(d.type===Hls.ErrorTypes.MEDIA_ERROR){tile._mediaErr=(tile._mediaErr||0)+1;if(tile._mediaErr>2){h.destroy();tile._hls=null;hlsTryAgain(tile,c)}else{try{h.recoverMediaError()}catch(e){}}return}
+    h.destroy();tile._hls=null;hlsTryAgain(tile,c)});
 }
 /* YouTube badge fix (v1.3.23): the old startYt() set the badge to LIVE on
    iframe onload — but the load event fires for YouTube's "Video unavailable"
@@ -1655,7 +1720,7 @@ function buildCams(){
   $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();ytPlayerDestroy(tile);camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
   g.innerHTML=CAMS.map(c=>{
     const media=c.kind==="hls"
-      ?`<video muted playsinline autoplay></video><img class="snap hidden" alt="">`
+      ?`<video muted playsinline autoplay preload="auto"></video><img class="snap hidden" alt=""><button type="button" class="tapplay hidden">${lang==="dv"?"▶ ޖަހާލައިގެން ކުޅޭ":"▶ Tap to play"}</button>`
       :`<div class="ytposter"><img src="${ytThumb(c)}" alt="" onerror="this.onerror=null;this.src='${ytThumb(c,"hqdefault")}'"><button type="button">${lang==="dv"?"▶ ލައިވް ކުޅޭ":"▶ Play live"}</button></div><iframe title="${c.name} live" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     return `<div class="cam" data-cam="${c.id}">
       <div class="media">${media}
@@ -1670,12 +1735,12 @@ function buildCams(){
   $$(".cam").forEach(tile=>{
     const c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
     const v=tile.querySelector("video");
-    if(v){v.addEventListener("playing",()=>setCamStatus(tile,"live"));
-      v.addEventListener("error",()=>{if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)});}
+    if(v){v.addEventListener("playing",()=>{tile._hlsTries=0;tile._mediaErr=0;if(tile._hlsWatch){clearTimeout(tile._hlsWatch);tile._hlsWatch=null}hideTapPlay(tile);setCamStatus(tile,"live")});
+      v.addEventListener("error",()=>{if(v.classList.contains("hidden"))return;hlsTryAgain(tile,c)});}
     tile.querySelector(".fs").onclick=()=>toggleCamFs(tile);
     tile.querySelector(".fs-exit").onclick=()=>exitCamFs();
     tile.querySelector(".media").addEventListener("click",e=>{if(camFsEl()&&e.target===tile.querySelector(".media"))exitCamFs()});
-    tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
+    tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile._hlsTries=0;if(tile._hlsTimer){clearTimeout(tile._hlsTimer);tile._hlsTimer=null}hideTapPlay(tile);tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
     const poster=tile.querySelector(".ytposter");
     if(poster)poster.onclick=()=>startYt(tile,c);
     if(c.dead){tile._ytLive=false;camFail(tile)}
@@ -1704,15 +1769,17 @@ function initCams(){
   paint();
   camIO=new IntersectionObserver(es=>{es.forEach(en=>{
     const tile=en.target,c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
+    tile._inView=en.isIntersecting;
     const v=tile.querySelector("video");
     if(en.isIntersecting){
       if(lowData)return;
-      if(c.kind==="hls"){if(!tile._started){tile._started=true;startHls(tile,c)}else if(v&&v.paused&&!v.classList.contains("hidden"))v.play().catch(()=>{})}
+      if(c.kind==="hls"){if(!tile._started){tile._started=true;startHls(tile,c)}else if(v&&v.paused&&!v.classList.contains("hidden")){if(v.error||v.readyState===0)startHls(tile,c);else{const pr=v.play();if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==="NotAllowedError")showTapPlay(tile)})}}}
       else if(!tile._ytStarted&&tile._ytLive!==false){tile._ytStarted=true;startYt(tile,c)}
     }else if(v&&!v.paused)v.pause();
   })},{rootMargin:"200px"});
   buildCams();camWxFetch();
   setInterval(camWxFetch,15*60e3);
+  setInterval(retryOfflineCams,60e3); /* v1.3.26: auto-retry OFFLINE HLS tiles while on screen */
 }
 
 let govData=null, newsData=null, newsTab="All";
