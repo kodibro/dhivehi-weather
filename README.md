@@ -1,6 +1,6 @@
 # Kodi's Weather App — Free GitHub Pages Version
 
-**GitHub v1.2.1** · static site, no server, free to host.
+**GitHub v1.2.2** · static site, no server, free to host.
 
 ## What this is
 
@@ -47,7 +47,7 @@ Live weather is fetched directly in the browser from Open-Meteo (CORS `*`).
 
 6. **Updating:** edit `index.html` (or re-upload a new copy) and commit —
    GitHub Pages redeploys automatically in about a minute. Bump the version
-   string `GitHub v1.2.1` in the header/footer of `index.html` when you do.
+   string `GitHub v1.2.2` in the header/footer of `index.html` when you do.
    To keep the cyclone/government/news feeds refreshing, the
    `.github/workflows/` folder must also be in the repo (upload it with git,
    or recreate the workflow files in the repo — the GitHub web uploader
@@ -158,15 +158,54 @@ click the workflow → **Run workflow** to run it now.
   SAMEORIGIN) and are shown as clearly-labelled external links only.
 - Background follows the current weather: rain always, darker as the storm
   gets worse, lightning flashes only when there is a real thunderstorm.
-- Version label visible in header and footer: **GitHub v1.2.1**.
+- No version/GitHub label is shown in the header, title or footer any more —
+  just the logo + "Kodi's Weather App" (Kodi, 10 Dec 2026: nothing
+  GitHub/version where father can see it).
+
+## Current alerts only (v1.2.3)
+The MMS CAP feed returns a history of updates, so `data/gov.json` carries
+expired and superseded advisories too. The page now shows **only the
+alert(s) actually in force right now** — an alert counts only while now is
+inside its [onset, expires) window, deduplicated by level+headline+area
+(keeping the newest). The same filtered list feeds the alerts card, the
+dispatches carousel and the notices list, so no older/expired alert appears
+anywhere — not even collapsed. The NOW IN EFFECT banner is also hidden once
+its own alert expires. If the feed is stale and every last-known alert has
+expired, the panel says so plainly instead of showing old alerts as current.
+
+## Layout (v1.2.4)
+- **Island Conditions moved to the bottom** of the page, after News/X, just
+  above the footer — all 6 islands and their 5-day gust & rain tables kept.
+- **Live wind bar sits directly above the forecast map**, and the **live
+  video (cameras) section sits next to the forecast map** — side by side on
+  desktop, stacked on phone. The old floating bottom bar is gone; the wind
+  readout is the same live mph-first value, the cameras are unchanged, and
+  the separate live-video page link stays in the cameras heading.
+
+## Dhivehi clipping fixes (v1.2.4)
+- **No text cut off at any edge in Dhivehi mode:** the NOW IN EFFECT banner
+  and all alert/notice/dispatch cards wrap (`overflow-wrap`), and the
+  English-original block (`.en-only`) is laid out LTR, left-aligned, so
+  English sentences wrap cleanly instead of clipping.
+- **Dates and times never split:** every date-time ("Thu 10 Dec, 1:00 PM")
+  and every number+unit ("20.70 km/h", "4.22, 73.55") sits in a
+  `white-space:nowrap` LTR span (`.nw`) — "PM" can never end up alone on a
+  line, coordinates never split across lines.
+- **Place names never repeat:** `dedupeName()` drops duplicate parts
+  ignoring case and accents, so "Malé, Malé, Maldives" becomes
+  "Malé, Maldives" (search results, GPS/IP reverse-geocode, map taps).
+- **Search pill:** the search input is LTR with a darker placeholder, so the
+  English placeholder is never faint or clipped in Dhivehi mode.
+- **Big temperature:** `.bigtemp` line-height raised 1 → 1.35 (the 60px Dhivehi
+  size needs an 81px line box; at 1.15 the glyphs still overflowed the box by
+  6px) so "27.26 °C" can never clip at the bottom.
 
 ## What does NOT work here (honest limits)
 
-- **No X posts, no government notices feed, no background refresh while
-  closed** — those need a server. The page says so in the footer; nothing
-  is faked.
-- **No MMS alert level in-app** — link to the official Met Office instead;
-  alert levels are never invented.
+- **Government alerts, notices, dispatches, atoll map, severity timeline,
+  island conditions, hotlines, news** — refreshed every 5 minutes by
+  GitHub Actions into `data/gov.json` / `data/news.json`; the page shows
+  only alerts actually in force (see "Current alerts only" below).
 - Open-Meteo free limit is 10,000 calls/day per IP. The map grid is cached
   30 minutes and the app never retries a 429.
 - This page is not the full app — it is the free, shareable version anyone
@@ -174,3 +213,6 @@ click the workflow → **Run workflow** to run it now.
 
 ## Dhivehi RTL (v1.2.1)
 Dhivehi is right-to-left: the page sets `dir="rtl"` on `<html>` in Dhivehi mode (and `dir="ltr"` in English), switched by `applyLang()`. Labels, headings and sentences flow RTL; every number, unit and time is pinned LTR with `direction:ltr; unicode-bidi:isolate` (`.num` class and `dir="ltr"` spans), so "20.70 km/h", "27.29 °C", "5 PM" and "130.47 mm" always read left-to-right with the unit after the number. The Leaflet map stays LTR. Stat cards are wider (150px min) with a smaller Dhivehi value size (19px) so values don't clip.
+
+## Dhivehi labels (v1.2.2)
+In Dhivehi mode every stat-card label is now big and bright (16px, full ink colour, bold) so no number ever stands alone — Feels, Wind Speed, Rain, Humidity, Pressure, Sunrise, Sunset, Wave each have a clear readable Dhivehi label above the value. Stat values wrap instead of being cut off with "...". The "9 of 9 models live" note is pinned LTR, left-aligned, and split over two short lines so it can never clip at either end.

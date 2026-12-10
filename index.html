@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kodi's Weather App — GitHub v1.2.1</title>
-<meta name="description" content="Kodi's Weather App — free static GitHub Pages version. Live weather from Open-Meteo, multi-model consensus, rain, wind, map and cyclone watch.">
+<title>Kodi's Weather App</title>
+<meta name="description" content="Kodi's Weather App — live weather from Open-Meteo, multi-model consensus, rain, wind, map and cyclone watch.">
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <style>
 @font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf') format('opentype');font-display:swap}
@@ -20,12 +20,27 @@ body.dv .bigtemp{font-size:60px}
 body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 /* RTL: Dhivehi flows right-to-left, but every number, unit and time stays LTR, unit after the number, never flipped. */
 .num{direction:ltr;unicode-bidi:isolate}
+.nw{white-space:nowrap}
 .ver,#hourlySub,.card h2 small{direction:ltr;unicode-bidi:isolate}
 .hcard .t,.hcard .d{direction:ltr;unicode-bidi:isolate}
 .day b,.sevrow b{direction:ltr;unicode-bidi:isolate}
 .cam .ov-wx{direction:ltr;unicode-bidi:isolate;text-align:left}
 .cam .ov-top small{direction:ltr;unicode-bidi:isolate}
 .leaflet-container{direction:ltr;text-align:left}
+/* Dhivehi-first: Dhivehi text first, original English below, clearly labelled. */
+.dv-first{font-size:15px;line-height:1.8}
+.en-only{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:8px;padding-top:8px;line-height:1.6;direction:ltr;text-align:left;overflow-wrap:break-word}
+.notice,.dcard,.newsitem,.dv-first{overflow-wrap:break-word}
+.en-only b{color:var(--muted)}
+/* Live wind bar above the forecast map + forecast map / live video side by side.
+   Desktop: map left, cameras right. Phone: stacked, wind bar first, then map, then video. */
+.windbar{background:rgba(8,32,38,.94);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0 10px;font-size:16px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.windbar .fw-label{color:var(--muted)}
+.maprow{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start;margin:12px 0}
+.maprow>.card{margin:0}
+.videopagelink{font-size:13px;margin-inline-start:8px}
+@media (max-width:860px){.maprow{grid-template-columns:1fr}}
+@media (max-width:560px){.windbar{font-size:14px;padding:10px 12px}.windbar .kmh,.windbar .gust{display:none}}
 html[dir="rtl"] .notice{border-left:0;border-right:4px solid var(--amber)}
 html[dir="rtl"] .notice.red{border-right-color:var(--red)}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -45,7 +60,8 @@ button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var
 button:hover{border-color:var(--gold)}
 button.active{background:var(--teal);border-color:var(--teal)}
 .searchrow{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
-.searchrow input{flex:1;min-width:200px;font:inherit;color:#062a30;background:#fff;border:none;border-radius:99px;padding:11px 16px}
+.searchrow input{flex:1;min-width:0;font:inherit;color:#062a30;background:#fff;border:none;border-radius:99px;padding:11px 16px;direction:ltr;text-align:left}
+.searchrow input::placeholder{color:#6b8a96;opacity:1}
 #results{position:relative}
 #results ul{list-style:none;position:absolute;left:0;right:0;top:6px;z-index:20;background:#0b2b33;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 #results li{padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
@@ -55,13 +71,18 @@ button.active{background:var(--teal);border-color:var(--teal)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(6px)}
 .card h2{font-size:18px;margin-bottom:10px}
 .card h2 small{color:var(--muted);font-weight:400}
-.bigtemp{font-size:56px;font-weight:700;line-height:1}
+.bigtemp{font-size:56px;font-weight:700;line-height:1.35;overflow-wrap:break-word}
 .bigtemp small{font-size:24px}
 .cond{font-size:18px;margin:6px 0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
 .stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
 .stat .lab{font-size:13px;color:var(--muted)}
-.stat .val{font-size:20px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.dv .stat .lab{font-size:16px;color:var(--ink);font-weight:700;line-height:1.5}
+.stat .sub{font-size:12px;color:var(--muted)}
+body.dv .stat .sub{font-size:14px;color:var(--ink);line-height:1.5}
+.stat .val{font-size:20px;font-weight:600;margin-top:2px;white-space:normal;overflow-wrap:break-word;line-height:1.25}
+#modelNote{font-size:13px;direction:ltr;unicode-bidi:isolate;text-align:left;line-height:1.6;overflow-wrap:break-word}
+body.dv #modelNote{font-size:14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:rgba(255,255,255,.06)}
 .chip.live{border-color:var(--green);color:#bbf7d0}
@@ -107,7 +128,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 .cam .camfoot{padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6}
 .camlink{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.6;margin-top:8px}
 
-.banner{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.6;border:2px solid var(--amber);background:rgba(255,179,0,.14)}
+.banner{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.6;border:2px solid var(--amber);background:rgba(255,179,0,.14);overflow-wrap:anywhere;word-break:break-word}
 .banner.red{border-color:var(--red);background:rgba(255,82,82,.16)}
 .banner.orange{border-color:#ff7043;background:rgba(255,112,67,.14)}
 .banner.white{border-color:#e2e8f0;background:rgba(226,232,240,.12)}
@@ -138,8 +159,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 <div class="wrap">
 <header>
   <img class="logo" src="logo.webp" alt="Kodi's Weather App logo" onerror="this.style.display='none'">
-  <div><h1><span class="gold">Kodi's</span> <span data-i="app">Weather App</span></h1>
-  <div class="ver">GitHub v1.2.1 · <span data-i="free">free static version</span></div></div>
+  <div><h1><span class="gold">Kodi's</span> <span data-i="app">Weather App</span></h1></div>
   <div class="toggles">
     <button id="btnC" class="active">°C</button><button id="btnF">°F</button>
     <button id="btnKmh" class="active">km/h</button><button id="btnMph">mph</button>
@@ -163,7 +183,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <h2><span data-i="now">Current conditions</span> <small id="placeName">—</small></h2>
   <div id="curBody"><p data-i="pick">Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.</p></div>
   <div class="chips" id="modelChips"></div>
-  <div id="modelNote" style="font-size:13px;color:var(--muted);margin-top:8px"></div>
+  <div id="modelNote" style="color:var(--muted);margin-top:8px"></div>
 </section>
 
 <section class="card">
@@ -181,11 +201,25 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <div class="hours" id="hours"></div>
 </section>
 
+<div id="windBar" class="windbar">💨 <span class="fw-label"><span data-i="liveWind">Live wind</span>:</span> <b class="num" dir="ltr" id="windBarVal">—</b> <span id="windBarPlace" style="color:var(--muted);font-size:14px"></span></div>
+<div class="maprow">
 <section class="card">
   <h2><span data-i="map">Forecast map</span> <small data-i="mapsub">Maldives · southern India · Sri Lanka</small></h2>
   <div id="map"></div>
   <div class="mapnote"><span data-i="mapnote">Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.</span> <span id="gridAge"></span></div>
 </section>
+<section class="card" id="cams">
+  <h2>📷 <span data-i="cams">Live cameras</span> <a href="live-video.html" class="videopagelink" data-i="videoPage">Live video page ↗</a></h2>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+    <button id="btnLowData" aria-pressed="false">📶 Low data: off</button>
+    <span id="camWxNote" style="font-size:12px;color:var(--muted)">Camera weather loading…</span>
+  </div>
+  <p style="font-size:13px;color:var(--muted);line-height:1.6">Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).</p>
+  <div class="camgrid" id="camGrid"></div>
+  <div class="camlink">🏖 <b>SkylineWebcams — Maldives resort cams</b> (Meeru Beach, Veligandu Sunset Beach and more). Skyline blocks embedding, so these open on their site: <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — Live Cams in Maldives ↗</a></div>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px">Sources: <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a>. If a feed goes dark it says so plainly — old footage is never looped.</p>
+</section>
+</div>
 
 <section class="card">
   <h2>🌀 <span data-i="cyc">Cyclone watch</span></h2>
@@ -195,31 +229,26 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 
 
 <section class="card">
-  <h2>⚠️ <span>Government alerts — MMS</span> <small id="govAge"></small></h2>
+  <h2>⚠️ <span data-i="govAlerts">Government alerts — MMS</span> <small id="govAge"></small></h2>
   <div id="govBody"><p>Loading official MMS alerts…</p></div>
 </section>
 
 <section class="card">
-  <h2>🗺️ <span>Atoll alert map</span> <small>tap an atoll</small></h2>
+  <h2>🗺️ <span data-i="atollMap">Atoll alert map</span> <small>tap an atoll</small></h2>
   <div class="atolls" id="atolls"></div>
   <div id="atollDetail" style="margin-top:10px"><p style="color:var(--muted);font-size:13px">Tap an atoll above for its alert level, worst hour, peak gust, rain and sea.</p></div>
   <p style="font-size:12px;color:var(--muted);margin-top:8px">Alert levels are official MMS (CAP feed). Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures.</p>
 </section>
 
 <section class="card">
-  <h2>📣 <span>Official dispatches — MMS / NDMA</span></h2>
+  <h2>📣 <span data-i="dispatches">Official dispatches — MMS / NDMA</span></h2>
   <div class="dispatch" id="dispatches"><p>Loading…</p></div>
 </section>
 
 <section class="card">
-  <h2>📈 <span>Severity timeline</span> <small>Dec 7 – 14</small></h2>
+  <h2>📈 <span data-i="severity">Severity timeline</span> <small>Dec 7 – 14</small></h2>
   <div id="severity"><p>Loading…</p></div>
   <p style="font-size:12px;color:var(--muted);margin-top:8px">Model-derived severity guide (Open-Meteo, Hulhumalé) — not an official MMS score. Crossing window Dec 11, peak Dec 10 – 11.</p>
-</section>
-
-<section class="card">
-  <h2>🏝️ <span>Island conditions</span></h2>
-  <div id="islands"><p>Loading…</p></div>
 </section>
 
 <section class="card">
@@ -232,16 +261,16 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </section>
 
 <section class="card">
-  <h2>📋 <span>Government notices &amp; advisories</span></h2>
+  <h2>📋 <span data-i="notices">Government notices &amp; advisories</span></h2>
   <div id="notices"><p>Loading…</p></div>
 </section>
 
 <section class="card">
-  <h2>📞 <span>Emergency hotlines</span> <small>tap a number to call</small></h2>
+  <h2>📞 <span data-i="hotlines">Emergency hotlines</span> <small>tap a number to call</small></h2>
   <div class="hotlines" id="hotlines"></div>
-  <h2 style="margin-top:16px">🤝 <span>Volunteer &amp; relief</span></h2>
+  <h2 style="margin-top:16px">🤝 <span data-i="volunteer">Volunteer &amp; relief</span></h2>
   <div id="volunteer"></div>
-  <h2 style="margin-top:16px">🛰️ <span>Live trackers &amp; simulations</span></h2>
+  <h2 style="margin-top:16px">🛰️ <span data-i="trackers">Live trackers &amp; simulations</span></h2>
   <div id="trackers"></div>
 </section>
 
@@ -255,17 +284,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <div class="days" id="days"></div>
 </section>
 
-<section class="card">
-  <h2>📷 <span data-i="cams">Live cameras</span></h2>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
-    <button id="btnLowData" aria-pressed="false">📶 Low data: off</button>
-    <span id="camWxNote" style="font-size:12px;color:var(--muted)">Camera weather loading…</span>
-  </div>
-  <p style="font-size:13px;color:var(--muted);line-height:1.6">Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).</p>
-  <div class="camgrid" id="camGrid"></div>
-  <div class="camlink">🏖 <b>SkylineWebcams — Maldives resort cams</b> (Meeru Beach, Veligandu Sunset Beach and more). Skyline blocks embedding, so these open on their site: <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — Live Cams in Maldives ↗</a></div>
-  <p style="font-size:13px;color:var(--muted);margin-top:8px">Sources: <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a>. If a feed goes dark it says so plainly — old footage is never looped.</p>
-</section>
+
 
 
 <section class="card">
@@ -280,23 +299,32 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <div id="xBody"><p>Loading X posts…</p></div>
 </section>
 
+<section class="card">
+  <h2>🏝️ <span data-i="islands">Island conditions</span></h2>
+  <div id="islands"><p>Loading…</p></div>
+</section>
+
 <footer>
-  Kodi's Weather App · GitHub v1.2.1 · <span data-i="foot">Free static version — weather fetched live in your browser from Open-Meteo (free, 10,000 calls/day). Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes by GitHub Actions into data/*.json. No server, no background refresh while closed, no account. X posts cannot be read by the feed (X rate-limits it) — shown plainly, never invented.</span><br>
+  Kodi's Weather App · <span data-i="foot">Weather fetched live in your browser from Open-Meteo (free, 10,000 calls/day). Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed (X rate-limits it) — shown plainly, never invented.</span><br>
   <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.2.1 */
+/* Kodi's Weather App — GitHub Pages static version v1.2.2 */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
 const I18N={
-en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Free static version — weather fetched live in your browser from Open-Meteo. Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes by GitHub Actions into data/*.json. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
-windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunrise:"Sunrise",sunset:"Sunset",feels:"Feels",gust:"Gust",visibility:"Visibility"},
-dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ހިލޭ ސްޓެޓިކް ވަރޝަން — ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
-windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު"}};
+en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Weather fetched live in your browser from Open-Meteo. Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
+windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunrise:"Sunrise",sunset:"Sunset",feels:"Feels",gust:"Gust",visibility:"Visibility",
+govAlerts:"Government alerts",dispatches:"Official dispatches",notices:"Government notices & advisories",atollMap:"Atoll alert map",severity:"Severity timeline",islands:"Island conditions",hotlines:"Emergency hotlines",volunteer:"Volunteer & relief",trackers:"Live trackers & simulations",
+nowInEffect:"NOW IN EFFECT",areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"bridge closes at",belowLimit:"below the limit",closedNow:"CLOSED NOW",sourceL:"Source",officialAlert:"Official alert",officialBulletin:"Official bulletin",noAlerts:"No active MMS alerts right now.",worstHour:"Worst hour",peakGust:"Peak gust",rain48h:"Rain 48h",inEnglish:"In English",detailsEn:"Details in English below",bridgeNote:"Sinamalé Bridge & highway",liveVideo:"Live video",liveWind:"Live wind",videoPage:"Live video page"},
+dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
+windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު",
+govAlerts:"ސަރުކާރުގެ އެލާޓްތައް",dispatches:"ރަސްމީ ބަޔާންތައް",notices:"ސަރުކާރުގެ ނޯޓިސްތައް",atollMap:"އަތޮޅުތަކުގެ އެލާޓް މެޕް",severity:"ނުރައްކާތެރިކަމުގެ ޓައިމްލައިން",islands:"ރަށްރަށުގެ ހާލަތު",hotlines:"އެމަޖެންސީ ހޮޓްލައިންތައް",volunteer:"ވޮލަންޓިއަރ އަދި އެހީތެރިކަން",trackers:"ލައިވް ޓްރެކަރްތައް",
+nowInEffect:"މިހާރު އަމަލުކުރަނީ",areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ގަސްޓް",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް"}};
 let lang=localStorage.getItem("kw-lang")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 let place=null, wx=null, tab="temp", map=null, marker=null, gridLayer=null, gridCache={t:0};
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
@@ -316,7 +344,7 @@ $("#btnDV").onclick=()=>{lang="dv";localStorage.setItem("kw-lang",lang);applyLan
 $$(".htab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$(".htab").forEach(x=>x.classList.toggle("active",x===b));renderHours();});
 function locFailMsg(){return lang==="dv"?"ތިބާގެ ލޮކޭޝަން ނުފެނުނު. މަތީގައި ތަނެއް ހޯދާ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.":"We couldn't find your location. Search for your place above — never Hulhumalé by default."}
 async function jget(url,ms=15000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(to)}}
-async function reverseName(lat,lon){try{const d=await jget(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`,8000);const city=d.city||d.locality||"";const area=d.principalSubdivision||"";const country=d.countryName||"";const name=[city,area,country].filter(Boolean).join(", ");if(name)return name}catch(e){}try{const d=await jget(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`,8000);return d.display_name||""}catch(e){}return""}
+async function reverseName(lat,lon){try{const d=await jget(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`,8000);const city=d.city||d.locality||"";const area=d.principalSubdivision||"";const country=d.countryName||"";const name=dedupeName([city,area,country]);if(name)return name}catch(e){}try{const d=await jget(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`,8000);return d.display_name||""}catch(e){}return""}
 async function loadWeather(lat,lon){
   const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&hourly=temperature_2m,apparent_temperature,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset&models=${MODEL_PARAM}&forecast_days=10&timezone=auto`;
   const d=await jget(u,20000);
@@ -339,7 +367,7 @@ function consensusHour(i){const h=wx.d.hourly;const rains=wx.live.map(m=>h["prec
 function rainCall(i){const h=wx.d.hourly;const rains=wx.live.map(m=>h["precipitation_"+m.key]?.[i]).filter(v=>v!=null);const n=rains.filter(v=>v>=0.1).length;const mx=Math.max(...rains,0);if(n>=2||mx>=1.0)return{txt:"Raining now",cls:"bad"};if(n===1&&mx>0)return{txt:"Possible showers — chance, not confirmed rain",cls:"warn"};return{txt:"No rain",cls:"ok"}}
 function renderAll(){
   const d=wx.d,c=d.current,h=wx.h,raw=wx.d.hourly;
-  $("#placeName").innerHTML=place.name+' · <span class="num" dir="ltr">'+f2(place.lat)+", "+f2(place.lon)+"</span>";
+  $("#placeName").innerHTML=place.name+' · <span class="num nw" dir="ltr">'+f2(place.lat)+", "+f2(place.lon)+"</span>";
   const nowIdx=h.time.findIndex(x=>new Date(x)>=new Date(Date.now()-3600e3));
   const ci=nowIdx<0?0:nowIdx;
   const con=consensusHour(ci);
@@ -348,30 +376,30 @@ function renderAll(){
   $("#curBody").innerHTML=`
    <div class="bigtemp num">${temp(con.temp??c.temperature_2m)}</div>
    <div class="cond">${codeText(code)} · <span class="badge ${rc.cls}">${rc.txt}</span></div>
-   <div style="font-size:13px;color:var(--muted)">Updated ${wx.fetchedAt.toLocaleTimeString("en-GB")} · ${wx.live.length}-model live consensus</div>
+   <div dir="ltr" style="font-size:13px;color:var(--muted);text-align:left">Updated ${wx.fetchedAt.toLocaleTimeString("en-GB")} · ${wx.live.length}-model live consensus</div>
    <div class="grid2">
     <div class="stat"><div class="lab">${t("feels")}</div><div class="val num">${h.feels[ci]!=null?temp(h.feels[ci]):"—"}</div></div>
-    <div class="stat"><div class="lab">${t("windSpeed")}</div><div class="val num">${wind(c.wind_speed_10m)} ${dir(c.wind_direction_10m)}</div><div style="font-size:12px;color:var(--muted)">${t("gust")}: <span class="num">${wind(c.wind_gusts_10m)}</span></div></div>
+    <div class="stat"><div class="lab">${t("windSpeed")}</div><div class="val num">${wind(c.wind_speed_10m)}</div><div class="sub">${t("gust")}: <span class="num">${wind(c.wind_gusts_10m)}</span> · ${dir(c.wind_direction_10m)}</div></div>
     <div class="stat"><div class="lab">${t("rainL")}</div><div class="val num">${f2(c.precipitation)} mm</div></div>
     <div class="stat"><div class="lab">${t("humidity")}</div><div class="val num">${f2(c.relative_humidity_2m)} %</div></div>
     <div class="stat"><div class="lab">${t("pressure")}</div><div class="val num">${f2(c.pressure_msl)} hPa</div></div>
     <div class="stat"><div class="lab">${t("sunrise")}</div><div class="val num">${wx.sun.rise?fmtTime(wx.sun.rise):"—"}</div></div>
     <div class="stat"><div class="lab">${t("sunset")}</div><div class="val num">${wx.sun.set?fmtTime(wx.sun.set):"—"}</div></div>
-    <div class="stat"><div class="lab">🌊 Wave</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div style="font-size:12px;color:var(--muted)">${wx.marine?("Sea "+f2(wx.marine.sea_surface_temperature)+" °C"):""}</div></div>
+    <div class="stat"><div class="lab">🌊 Wave</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div class="sub">${wx.marine?("Sea "+f2(wx.marine.sea_surface_temperature)+" °C"):""}</div></div>
    </div>`;
   $("#modelChips").innerHTML=wx.live.map(m=>`<span class="chip live">● ${m.label}</span>`).join("")+
     MODELS.filter(m=>!wx.live.some(l=>l.key===m[0])).map(m=>`<span class="chip off">○ ${m[1]} — no data</span>`).join("");
   const temps=wx.live.map(m=>raw["temperature_2m_"+m.key]?.[ci]).filter(v=>v!=null);
   const spread=temps.length?Math.max(...temps)-Math.min(...temps):0;
-  $("#modelNote").textContent=`${wx.live.length} of ${MODELS.length} models live right now · models agree within ${f2(spread)} °C this hour · consensus mean shown, never a single model alone.`;
+  $("#modelNote").innerHTML=`${wx.live.length} of ${MODELS.length} models live right now<br>models agree within ${f2(spread)} °C this hour · consensus mean shown, never a single model alone.`;
   // Rain 48h
   let tot=0,heavy={mm:0,at:""},win=null,cur=null;
   for(let i=ci;i<Math.min(ci+48,h.time.length);i++){const r=consensusHour(i).rain||0;tot+=r;if(r>heavy.mm)heavy={mm:r,at:h.time[i]};
     if(r>=0.1&&!cur)cur={s:h.time[i]};if(r<0.1&&cur){win=win||{s:cur.s,e:h.time[i]};cur=null}}
   if(cur)win=win||{s:cur.s,e:h.time[Math.min(ci+47,h.time.length-1)]};
   $("#rainBody").innerHTML=`<p style="font-size:15px;line-height:1.7">
-   <b class="num">${f2(tot)} mm</b> in the next 48h · heaviest hour <b class="num">${f2(heavy.mm)} mm</b> ${heavy.at?('at <span dir="ltr">'+fmtDay(heavy.at)+", "+fmtTime(heavy.at)+"</span>"):""}<br>
-   ${win?('Rain window: <span dir="ltr">'+fmtDay(win.s)+", "+fmtTime(win.s)+" → "+fmtDay(win.e)+", "+fmtTime(win.e)+"</span>"):"No rain window in the next 48h."}<br>
+   <b class="num">${f2(tot)} mm</b> in the next 48h · heaviest hour <b class="num">${f2(heavy.mm)} mm</b> ${heavy.at?('at <span class="num nw" dir="ltr">'+fmtDay(heavy.at)+", "+fmtTime(heavy.at)+"</span>"):""}<br>
+   ${win?('Rain window: <span class="num nw" dir="ltr">'+fmtDay(win.s)+", "+fmtTime(win.s)+'</span> → <span class="num nw" dir="ltr">'+fmtDay(win.e)+", "+fmtTime(win.e)+"</span>"):"No rain window in the next 48h."}<br>
    <span style="color:var(--muted);font-size:13px">Chances, not certainty — a single weak model signal is only “possible showers”.</span></p>
    <div class="bar"><i style="width:${Math.min(100,tot/2)}%"></i></div>`;
   renderHours();renderDays();renderSea();
@@ -379,8 +407,8 @@ function renderAll(){
   const sev=c.wind_speed_10m>=64||code===95||code===96||code===99?"red":c.wind_speed_10m>=40?"orange":c.wind_speed_10m>=25||code>=80?"yellow":"";
   document.body.classList.remove("sev-yellow","sev-orange","sev-red");if(sev)document.body.classList.add("sev-"+sev);
   window.__storm=(code===95||code===96||code===99);
-  if(map){map.setView([place.lat,place.lon],7);if(marker)marker.setLatLng([place.lat,place.lon]).bindPopup(`<b>${place.name}</b><br>${f2(place.lat)}, ${f2(place.lon)}`);else marker=L.marker([place.lat,place.lon]).addTo(map).bindPopup(`<b>${place.name}</b><br>${f2(place.lat)}, ${f2(place.lon)}`).openPopup();}
-  loadGrid();
+  if(map){map.setView([place.lat,place.lon],7);if(marker)marker.setLatLng([place.lat,place.lon]).bindPopup(`<b>${place.name}</b><br><span class="num nw" dir="ltr">${f2(place.lat)}, ${f2(place.lon)}</span>`);else marker=L.marker([place.lat,place.lon]).addTo(map).bindPopup(`<b>${place.name}</b><br><span class="num nw" dir="ltr">${f2(place.lat)}, ${f2(place.lon)}</span>`).openPopup();}
+  loadGrid();floatWind();
 }
 function renderHours(){
   if(!wx)return;const h=wx.h;const ci=h.time.findIndex(x=>new Date(x)>=new Date(Date.now()-3600e3));const start=ci<0?0:ci;
@@ -420,8 +448,8 @@ async function search(q){
   if(!q)return;$("#status").textContent="Searching…";
   try{const d=await jget(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`,12000);
     const r=d.results||[];if(!r.length){$("#results").innerHTML="";$("#status").textContent="No place found for “"+q+"”. Try another spelling.";return}
-    $("#results").innerHTML="<ul>"+r.map((p,i)=>`<li data-i="${i}"><b>${p.name}</b><small>${[p.admin1,p.country].filter(Boolean).join(", ")} · ${f2(p.latitude)}, ${f2(p.longitude)}</small></li>`).join("")+"</ul>";
-    $$("#results li").forEach(li=>li.onclick=()=>{$("#results").innerHTML="";const p=r[+li.dataset.i];pickPlace(p.latitude,p.longitude,[p.name,p.admin1,p.country].filter(Boolean).join(", "));});
+    $("#results").innerHTML="<ul>"+r.map((p,i)=>`<li data-i="${i}"><b>${p.name}</b><small>${dedupeName([p.admin1,p.country])} · <span class="num nw" dir="ltr">${f2(p.latitude)}, ${f2(p.longitude)}</span></small></li>`).join("")+"</ul>";
+    $$("#results li").forEach(li=>li.onclick=()=>{$("#results").innerHTML="";const p=r[+li.dataset.i];pickPlace(p.latitude,p.longitude,dedupeName([p.name,p.admin1,p.country]));});
   }catch(e){$("#status").textContent="Search failed ("+e.message+"). Check your connection and try again."}
 }
 $("#btnSearch").onclick=()=>search($("#q").value.trim());
@@ -432,7 +460,7 @@ $("#btnLoc").onclick=()=>{
   $("#status").textContent="Getting your GPS location…";
   navigator.geolocation.getCurrentPosition(async p=>{const nm=await reverseName(p.coords.latitude,p.coords.longitude);pickPlace(p.coords.latitude,p.coords.longitude,nm);},
    async ()=>{ // GPS denied/unavailable → IP location, then ask
-     try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude){pickPlace(ip.latitude,ip.longitude,[ip.city,ip.country].filter(Boolean).join(", "));$("#status").textContent="GPS unavailable — using approximate IP location: "+[ip.city,ip.country].filter(Boolean).join(", ")+". Search above for a precise place.";return}}catch(e){}
+     try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude){pickPlace(ip.latitude,ip.longitude,dedupeName([ip.city,ip.country]));$("#status").textContent="GPS unavailable — using approximate IP location: "+dedupeName([ip.city,ip.country])+". Search above for a precise place.";return}}catch(e){}
      $("#status").textContent="We couldn't find your location. Search for your place above.";
    },{timeout:10000});
 };
@@ -499,6 +527,7 @@ function initMap(){
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
   map.setMaxBounds(L.latLngBounds(L.latLng(-2,66),L.latLng(16,84)));map.setMinZoom(5);
   map.on("click",async e=>{const nm=await reverseName(e.latlng.lat,e.latlng.lng);pickPlace(e.latlng.lat,e.latlng.lng,nm);});
+  addEventListener("resize",()=>{if(map)map.invalidateSize()});
 }
 function initSky(){
   const c=$("#sky"),x=c.getContext("2d"),r=$("#rain"),rx=r.getContext("2d");
@@ -695,8 +724,101 @@ function initCams(){
 }
 
 let govData=null, newsData=null, newsTab="All";
+function dedupeName(parts){
+  /* "Malé, Malé, Maldives" — geocoding often repeats name/admin1. Drop exact
+     duplicates ignoring case and accents (Malé == Male), keep order. */
+  const seen=new Set(),out=[];
+  for(const p of parts){
+    const t=String(p||"").trim();if(!t)continue;
+    const k=t.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/gi,"");
+    if(seen.has(k))continue;seen.add(k);out.push(t);
+  }
+  return out.join(", ");
+}
 function escHtml(x){return String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function lvlClass(l){return "lv-"+(l||"White")}
+/* ---- Dhivehi-first government alerts (plain everyday Dhivehi, no gibberish) ----
+   Alert levels: White = ހުދު އެލާޓް (information), Yellow = ރީނދޫ އެލާޓް (advisory),
+   Orange = އޮރެންޖް އެލާޓް (warning), Red = ރަތް އެލާޓް (severe warning).
+   The MMS wording is translated faithfully from the official English text, with the
+   live numbers (distance, wind, gust) pulled out of that text — never invented.
+   If a description matches no known pattern, only the Dhivehi level + area +
+   times are shown in Dhivehi and the full English text follows, clearly labelled. */
+const LV_DV={White:"ހުދު އެލާޓް",Yellow:"ރީނދޫ އެލާޓް",Orange:"އޮރެންޖް އެލާޓް",Red:"ރަތް އެލާޓް"};
+const LV_MEAN={White:"މަޢުލޫމާތު",Yellow:"އެޑްވައިޒަރީ",Orange:"އިންޒާރު",Red:"ބޮޑު އިންޒާރު"};
+const DIR_DV={southeast:"ދެކުނު-އިރުމަތި",east:"އިރުމަތި",south:"ދެކުނު",northeast:"އުތުރު-އިރުމަތި",north:"އުތުރު",west:"ހުޅަނގު",southwest:"ދެކުނު-ހުޅަނގު",northwest:"އުތުރު-ހުޅަނގު"};
+function levelDv(l){return LV_DV[l]||l||""}
+function levelMeanDv(l){return LV_MEAN[l]||""}
+function areaDv(a){
+  if(!a)return "—";
+  if(/over the country/i.test(a))return "މުޅި ރާއްޖެ";
+  if(/shaviyani/i.test(a)&&/addu/i.test(a))return "ށ. އަތޮޅުން އައްޑޫ ސިޓީއަށް";
+  return a;
+}
+function headlineDv(a){
+  const h=(a.headline||"").toLowerCase();
+  if(/cyclone yellow/.test(h))return "ސައިކްލޯން — ރީނދޫ އެލާޓް";
+  if(/yellow advisory/.test(h))return "ރީނދޫ އެޑްވައިޒަރީ";
+  if(/cyclone white/.test(h))return "ސައިކްލޯން — ހުދު އެލާޓް";
+  if(/alert white/.test(h))return "ހުދު އެލާޓް";
+  if(/alert yellow/.test(h))return "ރީނދޫ އެލާޓް";
+  if(/alert orange/.test(h))return "އޮރެންޖް އެލާޓް";
+  if(/alert red/.test(h))return "ރަތް އެލާޓް";
+  return levelDv(a.level)+" — "+(a.headline||"");
+}
+const N=n=>'<span class="num nw" dir="ltr">'+n+"</span>";
+function dvSummary(a){
+  const d=(a.description||"").replace(/\s+/g," ");
+  // Pattern A: "(Severe) Cyclonic Storm 'Kaani' lies X km <dir> of Male'. Sustained winds W1-W2 mph, gusting to G mph. ... landfall within 24 hours ... intensify further ..."
+  let m=d.match(/lies\s+([\d.]+)\s*km\s+(southeast|east|south|northeast|north|west|southwest|northwest)\s+of\s+Male/i);
+  if(m){
+    const w=d.match(/(\d+)\s*[–-]\s*(\d+)\s*(?:mph|miles per hour)/i);
+    const g=d.match(/gusting to\s+(\d+)\s*mph/i);
+    const severe=/severe cyclonic storm/i.test(d);
+    const dep=/deep depression/i.test(d);
+    const strength=severe?"ބާރު ގަދަ ސައިކްލޯނީ ތޫފާން":dep?"ފުން ޑިޕްރެޝަން":"ސައިކްލޯނީ ތޫފާން";
+    let s=strength+" 'ކާނީ' މާލޭގެ "+(DIR_DV[m[2].toLowerCase()]||m[2])+" "+N(m[1])+" ކިލޯމީޓަރު ދުރުގައި އޮތީ.";
+    if(w)s+=" ވައިގެ އަވަސްމިން "+N(w[1]+"–"+w[2])+" މޭލު، ގަސްޓް "+(g?N(g[1])+" މޭލަށް.":"—");
+    if(/move west-southwestwards/i.test(d))s+=" ތޫފާން ހުޅަނގު ދިމާލަށް ދާނެ ކަމަށް ބެލެވޭ.";
+    if(/intensify further/i.test(d))s+=" އިތުރަށް ބާރުގަދަވެދާނެ.";
+    if(/make landfall over the Maldives within the next 24 hours/i.test(d))s+=" އަންނަ 24 ގަޑިއިރު ތެރޭގައި ރާއްޖެއަށް އަރާނެ ކަމަށް ބެލެވޭ.";
+    return s;
+  }
+  // Pattern B: "Heavy rain, thunderstorms and strong winds of W1-W2 mph with gusts of G mph and rough seas expected."
+  m=d.match(/heavy rain, thunderstorms and strong winds of\s+(\d+)\s*-\s*(\d+)\s*mph with gusts of\s+(\d+)\s*mph and rough seas expected/i);
+  if(m)return "ބާރު ވާރޭ، ގުގުރުން އަދި "+N(m[1]+"–"+m[2])+" މޭލުގެ ބާރު ވައި، ގަސްޓް "+N(m[3])+" މޭލަށް، އަދި ގަދަ ކަނޑު އެކަށީގެންވޭ.";
+  return null;
+}
+function dvMeta(a){
+  return "<span style=\"font-size:13px\">"+t("areaL")+": "+escHtml(areaDv(a.area))+" · "+t("validL")+": <span class=\"num nw\" dir=\"ltr\">"+(a.onset?fmtCycTime(a.onset):"—")+"</span> → <span class=\"num nw\" dir=\"ltr\">"+(a.expires?fmtCycTime(a.expires):"—")+"</span> · "+t("issuedL")+" <span class=\"num nw\" dir=\"ltr\">"+fmtCycTime(a.issuedAt)+"</span>"+(a.url?(" · <a href=\""+a.url+"\" target=\"_blank\" rel=\"noopener\">"+t("officialAlert")+"</a>"):"")+"</span>";
+}
+function enBlock(a){
+  return "<div class=\"en-only\"><b>"+t("inEnglish")+":</b><br><b>"+escHtml(a.headline||"")+"</b><br>"+escHtml(a.description||"")+"<br><span>"+t("areaL")+": "+escHtml(a.area||"—")+" · "+t("validL")+": <span class=\"num nw\" dir=\"ltr\">"+(a.onset?fmtCycTime(a.onset):"—")+"</span> → <span class=\"num nw\" dir=\"ltr\">"+(a.expires?fmtCycTime(a.expires):"—")+"</span></span></div>";
+}
+function alertDvFirst(a){
+  const sum=dvSummary(a);
+  return "<div class=\"dv-first\"><b class=\""+lvlClass(a.level)+"\">"+escHtml(levelDv(a.level))+"</b>"+(levelMeanDv(a.level)?" ("+escHtml(levelMeanDv(a.level))+")":"")+" — <b>"+escHtml(headlineDv(a))+"</b><br>"+(sum||t("detailsEn")+":")+"</div>"+dvMeta(a);
+}
+/* ONLY the current alert(s) in force right now — Kodi: "Only keep current alert".
+   The MMS CAP feed returns a history of updates, so gov.json carries expired and
+   superseded advisories too. An alert counts as current only while now is inside
+   its [onset, expires) window. Dedup by level+headline+area, keeping the newest
+   issued one. No older/expired list anywhere — not even collapsed. */
+function currentAlerts(g){
+  const now=Date.now();
+  const list=(g.alerts||[]).filter(a=>{
+    const on=a.onset?Date.parse(a.onset):(a.issuedAt?Date.parse(a.issuedAt):0);
+    const ex=a.expires?Date.parse(a.expires):Infinity;
+    return !isNaN(on)&&!isNaN(ex)&&on<=now&&now<ex;
+  });
+  const seen=new Map();
+  for(const a of list){
+    const k=[a.level||"",a.headline||"",a.area||""].join("|");
+    const prev=seen.get(k);
+    if(!prev||Date.parse(a.issuedAt||0)>Date.parse(prev.issuedAt||0))seen.set(k,a);
+  }
+  return [...seen.values()].sort((x,y)=>Date.parse(y.issuedAt||0)-Date.parse(x.issuedAt||0));
+}
 async function loadGov(){
   try{
     const r=await fetch("data/gov.json?"+Math.floor(Date.now()/300000),{cache:"no-store",signal:AbortSignal.timeout(8000)});
@@ -712,30 +834,46 @@ async function loadGov(){
   // NOW IN EFFECT banner + bridge
   const top=g.nowInEffect, br=g.bridge||{};
   const b=$("#banner");
-  if(top&&top.level){
+  const topLive=!top||!top.expires||Date.parse(top.expires)>Date.now();
+  if(top&&top.level&&topLive){
     const cls=top.level==="Red"?"red":top.level==="Orange"?"orange":top.level==="Yellow"?"":"white";
     b.className="banner "+cls;
-    const windTxt=br.windMph!=null?`Wind now <b class="num">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b> — bridge closes at <b class="num">40 mph / 64.37 km/h</b>, ${f2(40-br.windMph)} mph below the limit.`:"Wind reading unavailable right now.";
+    const windTxt=br.windMph!=null?`Wind now <b class="num nw">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b> — bridge closes at <b class="num nw">40 mph / 64.37 km/h</b>, <span class="num nw">${f2(40-br.windMph)} mph</span> below the limit.`:"Wind reading unavailable right now.";
     const closed=br.closed?`<br><b style="color:#f87171">🔴 RED ALERT — Sinamalé Bridge and highway CLOSED (wind reached 40 mph).</b>`:"";
-    b.innerHTML=`<b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: ${fmtCycTime(top.onset)} → ${fmtCycTime(top.expires)} · Issued ${fmtCycTime(top.issuedAt)}</span><br><span style="font-size:13px">${windTxt}</span>${closed}`;
+    if(lang==="dv"){
+      const windDv=br.windMph!=null?`${t("windNow")}: <b class="num nw">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b> — ${t("bridgeCloses")} <b class="num nw">40 mph / 64.37 km/h</b>, <span class="num nw" dir="ltr">${f2(40-br.windMph)} mph</span> ${t("belowLimit")}.`:"";
+      const closedDv=br.closed?`<br><b style="color:#f87171">🔴 ${levelDv("Red")} — ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ ${t("closedNow")} (ވައި 40 mph އަށް އެރުމުން).</b>`:"";
+      const sum=dvSummary(top);
+      b.innerHTML=`<b>⚠️ ${t("nowInEffect")} — ${escHtml(levelDv(top.level))}</b> · ${escHtml(headlineDv(top))}<br><div class="dv-first">${sum||t("detailsEn")+":"}</div>${dvMeta(top)}<br><span style="font-size:13px">${windDv}</span>${closedDv}<div class="en-only"><b>${t("inEnglish")}:</b><br><b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: <span class="num nw" dir="ltr">${fmtCycTime(top.onset)}</span> → <span class="num nw" dir="ltr">${fmtCycTime(top.expires)}</span> · Issued <span class="num nw" dir="ltr">${fmtCycTime(top.issuedAt)}</span></span><br><span style="font-size:13px">${windTxt}</span>${closed}</div>`;
+    } else {
+      b.innerHTML=`<b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: <span class="num nw" dir="ltr">${fmtCycTime(top.onset)}</span> → <span class="num nw" dir="ltr">${fmtCycTime(top.expires)}</span> · Issued <span class="num nw" dir="ltr">${fmtCycTime(top.issuedAt)}</span></span><br><span style="font-size:13px">${windTxt}</span>${closed}`;
+    }
   } else { b.classList.add("hidden"); }
-  // Alerts card
-  const al=g.alerts||[];
+  // Alerts card — CURRENT alerts only (see currentAlerts above). Same list feeds
+  // dispatches and notices below, so no older/expired alert appears anywhere.
+  const al=currentAlerts(g);
+  const levelsLine=lang==="dv"?"އެލާޓް ލެވެލްތައް: ހުދު = މަޢުލޫމާތު · ރީނދޫ = އެޑްވައިޒަރީ · އޮރެންޖް = އިންޒާރު · ރަތް = ބޮޑު އިންޒާރު.":"Alert levels: White = information · Yellow = advisory · Orange = warning · Red = severe warning.";
   $("#govBody").innerHTML=(stale?`<div class="notice">Gov feed update failed — showing last known data from ${fmtCycTime(gen)} (${ageText(gen)}). It is stale, not fresh.</div>`:"")+
-    (al.length?al.map(a=>`<div class="notice ${a.level==="Red"||a.level==="Orange"?"red":""}"><b class="${lvlClass(a.level)}">${escHtml(a.level||"Alert")} — ${escHtml(a.headline||"")}</b><br>${escHtml(a.description||"")}<br><span style="font-size:13px">Area: ${escHtml(a.area||"—")} · Valid: ${a.onset?fmtCycTime(a.onset):"—"} → ${a.expires?fmtCycTime(a.expires):"—"} · Issued ${fmtCycTime(a.issuedAt)}${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">Official alert</a>`:""}</span></div>`).join(""):"<p>No active MMS alerts right now.</p>")+
-    `<p style="font-size:13px;color:var(--muted)">Source: <a href="https://cap.meteorology.gov.mv/rss/alerts/" target="_blank" rel="noopener">MMS CAP feed (official)</a> · Alert levels: White = information · Yellow = advisory · Orange = warning · Red = severe warning.</p>`;
+    (al.length?al.map(a=>{
+      if(lang==="dv")return `<div class="notice ${a.level==="Red"||a.level==="Orange"?"red":""}">${alertDvFirst(a)}${enBlock(a)}</div>`;
+      return `<div class="notice ${a.level==="Red"||a.level==="Orange"?"red":""}"><b class="${lvlClass(a.level)}">${escHtml(a.level||"Alert")} — ${escHtml(a.headline||"")}</b><br>${escHtml(a.description||"")}<br><span style="font-size:13px">Area: ${escHtml(a.area||"—")} · Valid: <span class="num nw" dir="ltr">${a.onset?fmtCycTime(a.onset):"—"}</span> → <span class="num nw" dir="ltr">${a.expires?fmtCycTime(a.expires):"—"}</span> · Issued <span class="num nw" dir="ltr">${fmtCycTime(a.issuedAt)}</span>${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">Official alert</a>`:""}</span></div>`;
+    }).join(""):`<p>${stale?"Gov feed update failed — the last known alerts have all expired, so none is shown. Check the official MMS CAP feed.":(lang==="dv"?t("noAlerts"):"No active MMS alerts right now.")}</p>`)+
+    `<p style="font-size:13px;color:var(--muted)">${t("sourceL")}: <a href="https://cap.meteorology.gov.mv/rss/alerts/" target="_blank" rel="noopener">MMS CAP feed (official)</a> · ${levelsLine}</p>`;
   // Atolls
   const at=g.atolls||[];
   $("#atolls").innerHTML=at.map((a,i)=>`<button class="atoll" data-i="${i}"><b>${escHtml(a.name)}</b><br><span class="lv ${lvlClass(a.alertLevel)}">${escHtml(a.alertLevel||"—")}</span><br><span style="font-size:12px;color:var(--muted)">gust <span class="num">${a.peakGustKmh!=null?f2(a.peakGustKmh)+" km/h":"—"}</span></span></button>`).join("");
   $$("#atolls .atoll").forEach(btn=>btn.onclick=()=>{
     $$("#atolls .atoll").forEach(x=>x.classList.remove("sel"));btn.classList.add("sel");
     const a=at[+btn.dataset.i];
-    $("#atollDetail").innerHTML=`<div class="notice ${a.alertLevel==="Red"||a.alertLevel==="Orange"?"red":""}"><b>${escHtml(a.name)}</b> — <span class="${lvlClass(a.alertLevel)}">${escHtml(a.alertLevel||"No official alert level")}</span>${a.alertSource?(" · "+escHtml(a.alertSource)):""}<br>
-    Worst hour: <b dir="ltr">${a.worstHour?fmtDay(a.worstHour)+", "+fmtTime(a.worstHour):"—"}</b> · Peak gust: <b class="num">${a.peakGustKmh!=null?f2(a.peakGustKmh)+" km/h":"—"}</b> · Rain 48h: <b class="num">${a.rain48mm!=null?f2(a.rain48mm)+" mm":"—"}</b><br>
+    $("#atollDetail").innerHTML=`<div class="notice ${a.alertLevel==="Red"||a.alertLevel==="Orange"?"red":""}"><b>${escHtml(a.name)}</b> — <span class="${lvlClass(a.alertLevel)}">${lang==="dv"?escHtml(levelDv(a.alertLevel)):escHtml(a.alertLevel||"No official alert level")}</span>${a.alertSource?(" · "+escHtml(a.alertSource)):""}<br>
+    ${t("worstHour")}: <b dir="ltr">${a.worstHour?fmtDay(a.worstHour)+", "+fmtTime(a.worstHour):"—"}</b> · ${t("peakGust")}: <b class="num">${a.peakGustKmh!=null?f2(a.peakGustKmh)+" km/h":"—"}</b> · ${t("rain48h")}: <b class="num">${a.rain48mm!=null?f2(a.rain48mm)+" mm":"—"}</b><br>
     <span style="font-size:13px">Cyclone track passes <b class="num">${a.cycloneTrackKm!=null?f2(a.cycloneTrackKm)+" km":"—"}</b> from this atoll · ${escHtml(a.derivedNote||"")}</span></div>`;
   });
-  // Dispatches
-  $("#dispatches").innerHTML=al.length?al.map(a=>`<div class="dcard"><div style="font-size:12px;color:var(--muted)">Maldives Meteorological Service · ${fmtCycTime(a.issuedAt)}</div><b>${escHtml(a.headline||"")}</b><p style="font-size:13px;margin-top:6px;line-height:1.5">${escHtml(a.description||"")}</p>${a.url?`<a href="${a.url}" target="_blank" rel="noopener">Official bulletin →</a>`:""}</div>`).join(""):"<p>No dispatches right now.</p>";
+  // Dispatches — Dhivehi first, original English below
+  $("#dispatches").innerHTML=al.length?al.map(a=>{
+    if(lang==="dv")return `<div class="dcard"><div style="font-size:12px;color:var(--muted)">Maldives Meteorological Service · <span class="num nw" dir="ltr">${fmtCycTime(a.issuedAt)}</span></div>${alertDvFirst(a)}${enBlock(a)}${a.url?`<a href="${a.url}" target="_blank" rel="noopener">${t("officialBulletin")} →</a>`:""}</div>`;
+    return `<div class="dcard"><div style="font-size:12px;color:var(--muted)">Maldives Meteorological Service · ${fmtCycTime(a.issuedAt)}</div><b>${escHtml(a.headline||"")}</b><p style="font-size:13px;margin-top:6px;line-height:1.5">${escHtml(a.description||"")}</p>${a.url?`<a href="${a.url}" target="_blank" rel="noopener">Official bulletin →</a>`:""}</div>`;
+  }).join(""):"<p>No dispatches right now.</p>";
   // Severity
   const sv=g.severityTimeline||[];
   $("#severity").innerHTML=sv.length?sv.map(d=>`<div class="sevrow"><span style="min-width:90px"><b>${fmtDay(d.date)}</b></span><div class="bar"><i style="width:${d.score}%"></i></div><span class="num" style="min-width:30px">${d.score}</span><span style="font-size:12px;color:var(--muted)">gust <span class="num">${f2(d.peakGustKmh)} km/h</span> · <span class="num">${f2(d.rainMm)} mm</span></span></div>`).join(""):"<p>Severity timeline unavailable.</p>";
@@ -749,9 +887,13 @@ async function loadGov(){
   const out=g.outlook||[];
   $("#outlook").innerHTML=out.map(d=>`<div class="day"><span><b>${fmtDay(d.date)}</b></span><span class="num">${d.tmaxC!=null?temp(d.tmaxC):"—"} / ${d.tminC!=null?temp(d.tminC):"—"}</span><span class="num">${d.windMaxKmh!=null?wind(d.windMaxKmh):"—"}</span><span class="num">${d.rainMm!=null?f2(d.rainMm)+" mm":"—"}</span></div>`).join("");
   $("#rain24").textContent=g.rain24mm!=null?("Rain in the last 24 hours (Hulhumalé): "+f2(g.rain24mm)+" mm (Open-Meteo)."):"";
-  // Notices = alerts as notices + bridge note
-  $("#notices").innerHTML=(al.length?al.map(a=>`<div class="newsitem"><b>${escHtml(a.headline||"")}</b> — ${escHtml(a.description||"")}<div class="src">MMS · ${fmtCycTime(a.issuedAt)} · Valid ${a.onset?fmtCycTime(a.onset):"—"} → ${a.expires?fmtCycTime(a.expires):"—"}${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">Source</a>`:""}</div></div>`).join(""):"<p>No government notices right now.</p>")+
-    `<div class="newsitem"><b>Sinamalé Bridge &amp; highway</b> — close to general traffic when Malé/Hulhumalé wind reaches 40 mph (official MNDF threshold). Wind now: <b class="num">${br.windMph!=null?f2(br.windMph)+" mph / "+f2(br.windKmh)+" km/h":"—"}</b>${br.closed?" — <b style='color:#f87171'>CLOSED NOW</b>":" — open."}${br.nextReach40mph?(' Forecast to reach 40 mph at <span dir="ltr">'+fmtDay(br.nextReach40mph)+", "+fmtTime(br.nextReach40mph)+"</span>"):""}<div class="src">NDMA emergency 115 · Coast Guard 191 · Fire 118 · Police 119 · Ambulance 102</div></div>`;
+  // Notices = alerts as notices + bridge note — Dhivehi first, English below
+  const bridgeDv=lang==="dv"?`<div class="newsitem"><b>${t("bridgeNote")}</b> — މާލެ/ހުޅުމާލޭގައި ވައި 40 mph އަށް އެރުމުން ބަންދުވާނީ (MNDF ގެ ރަސްމީ ލިމިޓް). ${t("windNow")}: <b class="num">${br.windMph!=null?f2(br.windMph)+" mph / "+f2(br.windKmh)+" km/h":"—"}</b>${br.closed?" — <b style='color:#f87171'>"+t("closedNow")+"</b>":" — "+(lang==="dv"?"ހުޅުވާފައި":"open")+"."}${br.nextReach40mph?(' 40 mph އަށް އެރުމަށް <span class="num nw" dir="ltr">'+fmtDay(br.nextReach40mph)+", "+fmtTime(br.nextReach40mph)+"</span>"):""}<div class="src">NDMA emergency 115 · Coast Guard 191 · Fire 118 · Police 119 · Ambulance 102</div></div>`:"";
+  $("#notices").innerHTML=(al.length?al.map(a=>{
+    if(lang==="dv")return `<div class="newsitem">${alertDvFirst(a)}${enBlock(a)}<div class="src">MMS · <span class="num nw" dir="ltr">${fmtCycTime(a.issuedAt)}</span>${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">${t("sourceL")}</a>`:""}</div></div>`;
+    return `<div class="newsitem"><b>${escHtml(a.headline||"")}</b> — ${escHtml(a.description||"")}<div class="src">MMS · <span class="num nw" dir="ltr">${fmtCycTime(a.issuedAt)}</span> · Valid <span class="num nw" dir="ltr">${a.onset?fmtCycTime(a.onset):"—"}</span> → <span class="num nw" dir="ltr">${a.expires?fmtCycTime(a.expires):"—"}</span>${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">Source</a>`:""}</div></div>`;
+  }).join(""):"<p>No government notices right now.</p>")+
+    (lang==="dv"?bridgeDv:`<div class="newsitem"><b>Sinamalé Bridge &amp; highway</b> — close to general traffic when Malé/Hulhumalé wind reaches 40 mph (official MNDF threshold). Wind now: <b class="num">${br.windMph!=null?f2(br.windMph)+" mph / "+f2(br.windKmh)+" km/h":"—"}</b>${br.closed?" — <b style='color:#f87171'>CLOSED NOW</b>":" — open."}${br.nextReach40mph?(' Forecast to reach 40 mph at <span class="num nw" dir="ltr">'+fmtDay(br.nextReach40mph)+", "+fmtTime(br.nextReach40mph)+"</span>"):""}<div class="src">NDMA emergency 115 · Coast Guard 191 · Fire 118 · Police 119 · Ambulance 102</div></div>`);
   // Hotlines / volunteer / trackers
   const hl=g.hotlines||[];
   $("#hotlines").innerHTML=hl.map(h=>`<div class="hotline"><a href="tel:${h.number}">${escHtml(h.name)} — ${escHtml(h.number)}</a><div class="n"><button onclick="navigator.clipboard&&navigator.clipboard.writeText('${h.number}')" style="padding:4px 10px;font-size:12px">Copy</button></div></div>`).join("");
@@ -787,17 +929,34 @@ function renderNews(){
 $("#btnRefresh") && ($("#btnRefresh").onclick=()=>{loadGov();loadNews();initCyclone();$("#status").textContent="Refreshed · "+new Date().toLocaleTimeString("en-GB");});
 $("#newsQ") && $("#newsQ").addEventListener("input",renderNews);
 
-applyLang();setUnits();initMap();initSky();initCyclone();loadGov();loadNews();initCams();
+/* Live wind bar above the forecast map (mph first) — current place, or Hulhumalé
+   if no place picked yet. Cheap single-point call, max once a minute. */
+let __fwAt=0;
+async function floatWind(force){
+  if(!force&&Date.now()-__fwAt<60000)return;
+  __fwAt=Date.now();
+  const lat=place?place.lat:4.21, lon=place?place.lon:73.53;
+  const el=$("#windBarVal"); if(!el)return;
+  try{
+    const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto`,12000);
+    const c=d.current||{};
+    const mph=f2(c.wind_speed_10m*0.621371), kmh=f2(c.wind_speed_10m), g=f2(c.wind_gusts_10m*0.621371);
+    el.innerHTML=mph+" mph <span class='kmh'>· "+kmh+" km/h</span> "+dir(c.wind_direction_10m)+"<span class='gust'> · gust "+g+" mph</span>";
+    const wp=$("#windBarPlace"); if(wp)wp.textContent="· "+(place?place.name:"Hulhumalé");
+    $("#windBar").title="Live wind — updated "+new Date().toLocaleTimeString("en-GB");
+  }catch(e){ el.textContent="wind unavailable"; }
+}
+applyLang();setUnits();initMap();initSky();initCyclone();loadGov();loadNews();initCams();floatWind(true);setInterval(()=>floatWind(true),5*60*1000);
 (function firstOpen(){
   let placed=false;const markPlaced=()=>{placed=true};
   const origPick=pickPlace;pickPlace=async(...a)=>{markPlaced();return origPick(...a)};
   setTimeout(async()=>{ // GPS can hang silently in some browsers — fall back to IP, then ask
     if(placed)return;
-    try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude&&!placed){pickPlace(ip.latitude,ip.longitude,[ip.city,ip.country].filter(Boolean).join(", "));return}}catch(e){}
+    try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude&&!placed){pickPlace(ip.latitude,ip.longitude,dedupeName([ip.city,ip.country]));return}}catch(e){}
     if(!placed)$("#status").textContent=locFailMsg();
   },7000);
   if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async p=>{const nm=await reverseName(p.coords.latitude,p.coords.longitude);pickPlace(p.coords.latitude,p.coords.longitude,nm);},
-    async ()=>{try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude){pickPlace(ip.latitude,ip.longitude,[ip.city,ip.country].filter(Boolean).join(", "));return}}catch(e){}
+    async ()=>{try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude){pickPlace(ip.latitude,ip.longitude,dedupeName([ip.city,ip.country]));return}}catch(e){}
       $("#status").textContent=locFailMsg();},
     {timeout:8000});
   }else{$("#status").textContent="GPS is not available. Search for your place above."}
