@@ -1,0 +1,60 @@
+name: Gov + news feed
+
+# Keeps data/gov.json and data/news.json fresh on the live GitHub Pages site.
+#
+# Companion to .github/workflows/cyclone.yml (GDACS + IMD -> data/cyclone.json).
+# This workflow does NOT touch data/cyclone.json, so the two workflows never
+# fight over the same file. Both are free: GitHub Actions is free for public
+# repositories.
+#
+# What it fetches, server-side (where CORS / bot blocks do not apply):
+#   - Official MMS CAP alerts: https://cap.meteorology.gov.mv/rss/alerts/
+#     (alert level, area, valid from-to, description) — never invented.
+#   - Open-Meteo forecast for Hulhumale, 20 atolls and 6 islands: bridge
+#     wind vs the official 40 mph closure threshold, atoll worst hour /
+#     peak gust / rain (labelled model-derived, not official), severity
+#     timeline, island conditions, 3-hourly + multi-day outlook, 24h rain.
+#   - Maldivian news RSS feeds (Sun, Mihaaru, Edition, Raajje, Adhadhu,
+#     Dhiyares, Dhauru, VOICE, Dhuvas). Feeds that 404/403 are recorded as
+#     unavailable, never faked. X syndication is attempted and usually
+#     rate-limited — recorded as unavailable, never invented.
+#
+# If a source fails, the script keeps the previous JSON and flags it stale
+# (status "error") — the page says plainly the data is old, with its age.
+
+on:
+  schedule:
+    # Every 5 minutes, all day.
+    - cron: "*/5 * * * *"
+  workflow_dispatch:  # allow a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gov-feed
+  cancel-in-progress: false
+
+jobs:
+  update-gov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Fetch live gov + news data
+        run: python3 scripts/fetch-gov.py --out-dir data
+
+      - name: Commit if changed
+        run: |
+          git pull --rebase || true
+          if git diff --quiet -- data/gov.json data/news.json; then
+            echo "No change in gov/news data — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gov.json data/news.json
+          git commit -m "Update gov + news feed (MMS CAP + Open-Meteo + news RSS)"
+          git push

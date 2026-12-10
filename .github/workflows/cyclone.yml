@@ -1,0 +1,56 @@
+name: Cyclone feed
+
+# Keeps data/cyclone.json fresh on the live GitHub Pages site.
+#
+# Why: a static GitHub Pages page runs in the visitor's browser, and GDACS
+# blocks browser (CORS) requests, so the page cannot read cyclone data
+# directly. This workflow runs server-side (where CORS does not apply),
+# fetches live cyclone data from GDACS + IMD/RSMC New Delhi, and commits
+# it as data/cyclone.json in the repo. The page then fetches that
+# same-origin JSON file — no CORS problem, no invented storm.
+#
+# Cost: free. GitHub Actions is free for public repositories (unlimited
+# minutes). This workflow runs 4 times an hour, each run takes well under
+# a minute, and only commits when the data actually changed.
+#
+# If GDACS cannot be reached, the script keeps the previous cyclone.json
+# and flags it stale (status "error", updateFailed true) — the page then
+# says plainly the data is old, with its age. It never invents a storm.
+# If there is no active cyclone, the file is written with an empty list
+# and the page says plainly "No active cyclone".
+
+on:
+  schedule:
+    # Every 15 minutes, all day.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:  # allow a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyclone-feed
+  cancel-in-progress: false
+
+jobs:
+  update-cyclone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Fetch live cyclone data
+        run: python3 scripts/fetch-cyclone.py --out data/cyclone.json
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/cyclone.json; then
+            echo "No change in cyclone data — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cyclone.json
+          git commit -m "Update cyclone feed (GDACS + IMD)"
+          git push
