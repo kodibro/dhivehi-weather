@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="dv" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kodi's Weather App — Live video</title>
+<meta name="description" content="Kodi's Weather App — live cameras across the Maldives with live weather on each feed.">
+<style>
+@font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf') format('opentype');font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(8,32,38,.72);--card2:rgba(8,32,38,.55);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
+html,body{min-height:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#0b3d5c 0%,#0e5a6d 45%,#0a2e3f 100%);overflow-x:hidden}
+body.dv{font-family:'MV Faseyha',system-ui,sans-serif;font-size:17px}
+body.dv h1{font-size:clamp(24px,4.5vw,34px)}
+body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+/* RTL: Dhivehi flows right-to-left, but every number, unit and time stays LTR, unit after the number, never flipped. */
+.num{direction:ltr;unicode-bidi:isolate}
+.nw{white-space:nowrap}
+.cam .ov-wx{direction:ltr;unicode-bidi:isolate;text-align:left}
+.cam .ov-top small{direction:ltr;unicode-bidi:isolate}
+.wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 4px 4px}
+header img.logo{width:56px;height:56px;border-radius:14px;object-fit:cover;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.1}
+h1 .gold{color:var(--gold)}
+.toggles{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.active{background:var(--teal);border-color:var(--teal)}
+a{color:#7dd3fc}
+/* Floating live wind bar on top — sticky, mph first. */
+.windbar{position:sticky;top:0;z-index:30;background:rgba(8,32,38,.94);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0 10px;font-size:16px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.windbar .fw-label{color:var(--muted)}
+.backlink{display:inline-block;margin:6px 0 2px;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;color:var(--ink)}
+.backlink:hover{border-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(6px)}
+.card h2{font-size:18px;margin-bottom:10px}
+.card h2 small{color:var(--muted);font-weight:400}
+.intro{font-size:14px;color:var(--muted);line-height:1.7;overflow-wrap:break-word}
+body.dv .intro{font-size:16px;color:var(--ink)}
+.hidden{display:none!important}
+.camgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:10px}
+.cam{background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cam .media{position:relative;aspect-ratio:16/9;background:#04121a}
+.cam video,.cam iframe,.cam img.snap{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.cam .ytposter{position:absolute;inset:0;cursor:pointer}
+.cam .ytposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .ytposter button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);border-color:#fff;font-size:15px}
+.cam .ov-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 10px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.cam .ov-top b{display:block;font-size:14px}
+.cam .ov-top small{display:block;font-size:11px;color:#dbeafe}
+.cam .ov-wx{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent);font-size:12.5px;line-height:1.5;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none;overflow-wrap:break-word}
+.cam .badge{pointer-events:none;white-space:nowrap}
+.cam .badge.live{background:#14532d}
+.cam .badge.photo{background:#713f12}
+.cam .badge.off{background:#7f1d1d}
+.badge{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.cam .fs{position:absolute;right:8px;top:44px;padding:5px 10px;font-size:13px;background:rgba(0,0,0,.55)}
+.cam .unavail{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(4,18,26,.88);padding:16px;text-align:center;font-size:14px;line-height:1.6}
+.cam .camfoot{padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:break-word}
+.camlink{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.6;margin-top:8px;overflow-wrap:break-word}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line-height:1.7;overflow-wrap:break-word}
+@media (max-width:520px){.wrap{padding:10px 10px 30px}.windbar{font-size:14px;padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img class="logo" src="logo.webp" alt="Kodi's Weather App logo" onerror="this.style.display='none'">
+  <div><h1><span class="gold">Kodi's</span> <span data-i="app">Weather App</span></h1></div>
+  <div class="toggles">
+    <button id="btnC" class="active">°C</button><button id="btnF">°F</button>
+    <button id="btnKmh" class="active">km/h</button><button id="btnMph">mph</button>
+    <button id="btnEN">English</button><button id="btnDV" class="active">ދިވެހި</button>
+  </div>
+</header>
+
+<a class="backlink" href="index.html" data-i="back">← މައި ޕޭޖަށް · Main app</a>
+
+<div id="windBar" class="windbar">💨 <span class="fw-label"><span data-i="liveWind">ލައިވް ވައި</span>:</span> <b class="num" dir="ltr" id="windBarVal">—</b> <span id="windBarPlace" style="color:var(--muted);font-size:14px"></span></div>
+
+<section class="card">
+  <h2>📷 <span data-i="cams">ލައިވް ކެމެރާ</span></h2>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+    <button id="btnLowData" aria-pressed="false">📶 Low data: off</button>
+    <span id="camWxNote" style="font-size:12px;color:var(--muted)">Camera weather loading…</span>
+  </div>
+  <p class="intro" data-i="intro">ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).</p>
+  <div class="camgrid" id="camGrid"></div>
+  <div class="camlink">🏖 <b>SkylineWebcams — Maldives resort cams</b> <span data-i="skyline">އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):</span> <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — Live Cams in Maldives ↗</a></div>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="sources">މަސްދަރުތައް:</span> <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a>. <span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
+</section>
+
+<footer>
+  Kodi's Weather App · <span data-i="foot">ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.</span><br>
+  <span data-i="foot2">އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.</span>
+</footer>
+</div>
+<script>
+"use strict";
+/* Kodi's Weather App — live video page (static, no server).
+   Camera list, stream URLs, weather points and player logic are copied
+   faithfully from index.html (CAMS / CAM_WX_POINTS) — no new stream URLs. */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const I18N={
+en:{app:"Weather App",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",skyline:"Skyline blocks embedding, so these open on their site (Meeru Beach, Veligandu Sunset Beach and more):",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this jetty cam — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",full:"Full screen"},
+dv:{app:"މޫސުން",back:"← މައި ޕޭޖަށް · Main app",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ގަސްޓް",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ޖެޓީ ކެމެރާގެ ސްޓިލް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް Retry ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",full:"ފުލް ސްކްރީން"}};
+let lang=localStorage.getItem("kw-lang")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
+const t=k=>I18N[lang][k]||I18N.en[k]||k;
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const temp=v=>unitT==="F"?f2(v*9/5+32)+" °F":f2(v)+" °C";
+const wind=v=>unitW==="mph"?f2(v*0.621371)+" mph":f2(v)+" km/h";
+const dir=d=>["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d/22.5)%16];
+function codeText(c){if(c===0)return"Clear sky";if(c===1||c===2)return"Partly cloudy";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";if(c===51||c===53||c===55)return"Drizzle";if(c===56||c===57)return"Freezing drizzle";if(c===61)return"Light rain";if(c===63)return"Rain";if(c===65)return"Heavy rain";if(c===66||c===67)return"Freezing rain";if(c===71||c===73||c===75||c===77)return"Snow";if(c===80)return"Light showers";if(c===81)return"Showers";if(c===82)return"Heavy showers";if(c===85||c===86)return"Snow showers";if(c===95)return"Thunderstorm";if(c===96||c===99)return"Thunderstorm with hail";return"Cloudy"}
+function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.documentElement.dir=lang==="dv"?"rtl":"ltr";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");renderCamWx();paintLowData();}
+function setUnits(){$("#btnC").classList.toggle("active",unitT==="C");$("#btnF").classList.toggle("active",unitT==="F");$("#btnKmh").classList.toggle("active",unitW==="kmh");$("#btnMph").classList.toggle("active",unitW==="mph");localStorage.setItem("kw-temp",unitT);localStorage.setItem("kw-wind",unitW);renderCamWx();floatWind(true);}
+$("#btnC").onclick=()=>{unitT="C";setUnits()};$("#btnF").onclick=()=>{unitT="F";setUnits()};
+$("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unitW="mph";setUnits()};
+$("#btnEN").onclick=()=>{lang="en";localStorage.setItem("kw-lang",lang);applyLang()};
+$("#btnDV").onclick=()=>{lang="dv";localStorage.setItem("kw-lang",lang);applyLang()};
+async function jget(url,ms=15000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(to)}}
+/* ---------- Live cameras — 13 embedded in-page + Skyline link-only ----------
+   Copied faithfully from index.html (CAMS / CAM_WX_POINTS) — same order,
+   Hulhumalé first, same HLS/snapshot/YouTube ids. No new stream URLs.
+   - kaani.io HLS: /live/{id}_sd/index.m3u8, snapshot /snap/{id}.jpg.
+     kaani.io itself sends X-Frame-Options DENY, so its SITE cannot be iframed —
+     but the raw HLS streams are public and CORS-open, so they play here.
+   - YouTube (youtube-nocookie embeds): Fuvahmulah City Council x3, Manhattan
+     Grand Hotel x1.
+   - SAR Link HLS: manifests CORS-open.
+   - SkylineWebcams: X-Frame-Options SAMEORIGIN + 403 to curl — cannot be
+     embedded; shown as a clearly-labelled external link only.
+   Weather overlay: ONE multi-location Open-Meteo current call for the 8
+   distinct camera points, refreshed every 15 min. Every camera's weather is
+   live for its own exact island coordinates — nothing is invented, and if the
+   fetch fails the overlay says so instead of showing stale numbers. */
+const CAMS=[
+ {id:"hulhumale",name:"Hulhumalé",dv:"ހުޅުމާލެ",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"hls",hls:"https://kaani.io/live/c7c283cbe058b_sd/index.m3u8",snap:"https://kaani.io/snap/c7c283cbe058b.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:0},
+ {id:"male",name:"Male' City",dv:"މާލެ",atoll:"Kaafu Atoll",lat:4.17,lon:73.51,kind:"hls",hls:"https://kaani.io/live/cef0613c3796f_sd/index.m3u8",snap:"https://kaani.io/snap/cef0613c3796f.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:1},
+ {id:"eydhafushi",name:"B. Eydhafushi",dv:"އޭދަފުށި",atoll:"Baa Atoll",lat:5.10,lon:73.07,kind:"hls",hls:"https://kaani.io/live/c1749cde3d7cd_sd/index.m3u8",snap:"https://kaani.io/snap/c1749cde3d7cd.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:2},
+ {id:"gan",name:"L. Gan",dv:"ގަން",atoll:"Laamu Atoll",lat:1.85,lon:73.54,kind:"hls",hls:"https://kaani.io/live/c3332a0422285_sd/index.m3u8",snap:"https://kaani.io/snap/c3332a0422285.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:3},
+ {id:"dhangethi",name:"Adh. Dhangethi",dv:"ދަނގެތި",atoll:"Alifu Dhaalu Atoll",lat:3.61,lon:72.96,kind:"hls",hls:"https://kaani.io/live/c09580a7e124c_sd/index.m3u8",snap:"https://kaani.io/snap/c09580a7e124c.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:4},
+ {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"dJ3lcom_xk8",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=dJ3lcom_xk8",wx:5},
+ {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"HMmVUTWDN3s",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=HMmVUTWDN3s",wx:5},
+ {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"GW5qgbT80oA",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=GW5qgbT80oA",wx:5},
+ {id:"mgh",name:"Hulhumalé — Manhattan Grand Hotel",dv:"ހުޅުމާލެ — މެންހެޓަން ގްރޭންޑް ހޮޓެލް",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"yt",yt:"mDEs0snJ-Wg",src:"Manhattan Grand Hotel",link:"https://www.youtube.com/watch?v=mDEs0snJ-Wg",wx:0},
+ {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",hls:"https://jettycam.sarlink.net/hls/stream.m3u8",snap:null,src:"SAR Link",link:"https://kaani.aslu.fyi/#services",wx:6},
+ {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_03/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
+ {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_04/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
+ {id:"hoa05",name:"GDh. Hoandedhdhoo — Jetty Cam 05",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 05",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_05/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7}
+];
+const CAM_WX_POINTS=[[4.21,73.55],[4.17,73.51],[5.10,73.07],[1.85,73.54],[3.61,72.96],[-0.30,73.43],[3.06,72.93],[0.45,73.00]];
+let camWx=null,camWxAt=0,lowData=localStorage.getItem("kw-lowdata")==="1",hlsJsPromise=null;
+function camName(c){return lang==="dv"?(c.dv||c.name):c.name}
+async function camWxFetch(){
+  if(camWx&&Date.now()-camWxAt<15*60e3){renderCamWx();return}
+  try{
+    const lat=CAM_WX_POINTS.map(p=>p[0]).join(","),lon=CAM_WX_POINTS.map(p=>p[1]).join(",");
+    const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,weather_code&timezone=auto`,15000);
+    const arr=Array.isArray(d)?d:[d];camWx=arr.map(p=>p.current||null);camWxAt=Date.now();
+  }catch(e){camWx=null}
+  renderCamWx();
+}
+function camWxLine(c){
+  const w=camWx&&camWx[c.wx];
+  if(!w)return t("wxUnavail");
+  const when=new Date(camWxAt);
+  return `🌡 ${temp(w.temperature_2m)} · 💨 ${wind(w.wind_speed_10m)} ${dir(w.wind_direction_10m)} · ${t("gust")} ${wind(w.wind_gusts_10m)} · 🌧 ${f2(w.precipitation)} mm · ${codeText(w.weather_code)} · ${when.toLocaleTimeString("en-GB")}`;
+}
+function renderCamWx(){
+  $$(".cam").forEach(el=>{const c=CAMS.find(x=>x.id===el.dataset.cam);if(!c)return;
+    const o=el.querySelector(".ov-wx");if(o)o.textContent=camWxLine(c);
+    const nm=el.querySelector(".ov-top b");if(nm)nm.textContent=camName(c);});
+  const n=$("#camWxNote");
+  if(n)n.textContent=camWx?(t("wxNoteLive")+new Date(camWxAt).toLocaleTimeString("en-GB")):t("wxNoteFail");
+}
+function setCamStatus(tile,st){
+  const b=tile.querySelector(".badge");if(!b)return;
+  if(st==="live"){b.textContent="● LIVE";b.className="badge live"}
+  else if(st==="photo"){b.textContent="◉ PHOTO";b.className="badge photo"}
+  else if(st==="off"){b.textContent="○ OFFLINE";b.className="badge off"}
+  else{b.textContent="… CONNECTING";b.className="badge photo"}
+}
+function loadHlsJs(){
+  if(window.Hls)return Promise.resolve(true);
+  if(hlsJsPromise)return hlsJsPromise;
+  hlsJsPromise=new Promise(res=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js";s.onload=()=>res(!!window.Hls);s.onerror=()=>res(false);document.head.appendChild(s);setTimeout(()=>res(!!window.Hls),12000);});
+  return hlsJsPromise;
+}
+function camSnapStart(tile,c,ms){
+  const img=tile.querySelector("img.snap");if(!img||!c.snap)return;
+  tile._snapFails=0;
+  img.onerror=()=>{img.style.visibility="hidden";tile._snapFails=(tile._snapFails||0)+1;
+    if(tile._snapFails>=3){camSnapStop(tile);camFail(tile)}};
+  img.onload=()=>{tile._snapFails=0;img.style.visibility="visible"};
+  const tick=()=>{img.src=c.snap+"?t="+Date.now()};
+  img.classList.remove("hidden");tick();
+  if(tile._snapTimer)clearInterval(tile._snapTimer);
+  tile._snapTimer=setInterval(tick,ms||10000);
+}
+function camSnapStop(tile){if(tile._snapTimer){clearInterval(tile._snapTimer);tile._snapTimer=null}}
+function camFail(tile){
+  setCamStatus(tile,"off");
+  const u=tile.querySelector(".unavail");if(u)u.classList.remove("hidden");
+}
+async function startHls(tile,c){
+  const v=tile.querySelector("video");if(!v)return;
+  tile.querySelector(".unavail").classList.add("hidden");
+  setCamStatus(tile,"connecting");
+  if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=c.hls;v.play().catch(()=>{});return}
+  const ok=await loadHlsJs();
+  if(!ok||!window.Hls){ if(c.snap){tile.querySelector("video").classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")} else camFail(tile); return }
+  if(tile._hls)tile._hls.destroy();
+  const h=new Hls({lowLatencyMode:false,liveSyncDurationCount:3,manifestLoadingMaxRetry:3,levelLoadingMaxRetry:3,fragLoadingMaxRetry:3});
+  tile._hls=h;h.loadSource(c.hls);h.attachMedia(v);
+  h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
+  h.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal){h.destroy();tile._hls=null;if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)}});
+}
+function startYt(tile,c){
+  const fr=tile.querySelector("iframe");if(!fr||fr.src)return;
+  fr.onload=()=>setCamStatus(tile,"live");
+  fr.src=`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
+  tile.querySelector(".ytposter").classList.add("hidden");
+  setCamStatus(tile,"connecting");
+}
+/* YouTube's hqdefault_live.jpg exists ONLY while the stream is actually live
+   (404 when it is not) — probe it so the badge never claims LIVE for a dead
+   stream. A failed probe only stops autoplay; tapping still tries the player. */
+function probeYtLive(tile,c){
+  const p=new Image();
+  p.onload=()=>{tile._ytLive=true};
+  p.onerror=()=>{tile._ytLive=false;setCamStatus(tile,"off");
+    const b=tile.querySelector(".ytposter button");if(b)b.textContent=t("tapTry")};
+  p.src=`https://i.ytimg.com/vi/${c.yt}/hqdefault_live.jpg?t=`+Date.now();
+}
+function ytThumb(c,sec){return `https://i.ytimg.com/vi/${c.yt}/${sec||"hq720"}.jpg`}
+function buildCams(){
+  const g=$("#camGrid");if(!g)return;
+  $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
+  g.innerHTML=CAMS.map(c=>{
+    const media=c.kind==="hls"
+      ?`<video muted playsinline autoplay></video><img class="snap hidden" alt="">`
+      :`<div class="ytposter"><img src="${ytThumb(c)}" alt="" onerror="this.onerror=null;this.src='${ytThumb(c,"hqdefault")}'"><button type="button">${t("playLive")}</button></div><iframe title="${c.name} live" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    return `<div class="cam" data-cam="${c.id}">
+      <div class="media">${media}
+        <div class="ov-top"><div><b>${camName(c)}</b><small>${c.atoll} · ${f2(c.lat)}, ${f2(c.lon)}</small></div><span class="badge photo">… CONNECTING</span></div>
+        <div class="ov-wx num">${t("wxLoading")}</div>
+        <button class="fs" type="button" title="${t("full")}">⛶</button>
+        <div class="unavail hidden"><div><b>${t("feedOff")}</b><br>${t("feedOffSub")}</div><button type="button" class="retry">${t("retry")}</button></div>
+      </div>
+      <div class="camfoot">Source: ${c.src} · <a href="${c.link}" target="_blank" rel="noopener">Open source ↗</a></div>
+    </div>`}).join("");
+  $$(".cam").forEach(tile=>{
+    const c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
+    const v=tile.querySelector("video");
+    if(v){v.addEventListener("playing",()=>setCamStatus(tile,"live"));
+      v.addEventListener("error",()=>{if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)});}
+    tile.querySelector(".fs").onclick=()=>{const m=tile.querySelector(".media");if(m.requestFullscreen)m.requestFullscreen()};
+    tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
+    const poster=tile.querySelector(".ytposter");
+    if(poster)poster.onclick=()=>startYt(tile,c);
+    if(c.kind==="yt")probeYtLive(tile,c);
+    if(lowData)applyLowDataTile(tile,c);
+    camIO.observe(tile);
+  });
+  renderCamWx();
+}
+function applyLowDataTile(tile,c){
+  if(c.kind==="hls"){
+    if(c.snap){tile.querySelector("video").classList.add("hidden");camSnapStart(tile,c,5000);setCamStatus(tile,"photo")}
+    else{setCamStatus(tile,"photo");const u=tile.querySelector(".unavail");u.classList.remove("hidden");u.querySelector("div").innerHTML="<b>"+t("lowDataMode")+"</b><br>"+t("noPhoto")}
+  }else{
+    const img=tile.querySelector(".ytposter img");
+    const tick=()=>{img.src=`https://i.ytimg.com/vi/${c.yt}/hqdefault_live.jpg?t=`+Date.now();img.onerror=()=>{img.onerror=null;img.src=ytThumb(c)}};
+    tick();if(tile._snapTimer)clearInterval(tile._snapTimer);tile._snapTimer=setInterval(tick,5000);
+    tile.querySelector(".ytposter button").textContent=t("tapLive");
+    setCamStatus(tile,"photo");
+  }
+}
+let camIO=null;
+function paintLowData(){const btn=$("#btnLowData");if(btn){btn.textContent=lowData?t("lowOn"):t("lowOff");btn.setAttribute("aria-pressed",lowData?"true":"false");btn.classList.toggle("active",lowData)}}
+function initCams(){
+  const btn=$("#btnLowData");
+  paintLowData();
+  if(btn)btn.onclick=()=>{lowData=!lowData;localStorage.setItem("kw-lowdata",lowData?"1":"0");paintLowData();buildCams()};
+  camIO=new IntersectionObserver(es=>{es.forEach(en=>{
+    const tile=en.target,c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
+    const v=tile.querySelector("video");
+    if(en.isIntersecting){
+      if(lowData)return;
+      if(c.kind==="hls"){if(!tile._started){tile._started=true;startHls(tile,c)}else if(v&&v.paused&&!v.classList.contains("hidden"))v.play().catch(()=>{})}
+      else if(!tile._ytStarted&&tile._ytLive!==false){tile._ytStarted=true;startYt(tile,c)}
+    }else if(v&&!v.paused)v.pause();
+  })},{rootMargin:"200px"});
+  buildCams();camWxFetch();
+  setInterval(camWxFetch,15*60e3);
+}
+
+/* Live wind bar (mph first) — Hulhumalé. Cheap single-point call, max once a minute. */
+let __fwAt=0;
+async function floatWind(force){
+  if(!force&&Date.now()-__fwAt<60000)return;
+  __fwAt=Date.now();
+  const el=$("#windBarVal"); if(!el)return;
+  try{
+    const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=4.21&longitude=73.53&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto`,12000);
+    const c=d.current||{};
+    const mph=f2(c.wind_speed_10m*0.621371), kmh=f2(c.wind_speed_10m), g=f2(c.wind_gusts_10m*0.621371);
+    el.innerHTML=mph+" mph <span class='kmh'>· "+kmh+" km/h</span> "+dir(c.wind_direction_10m)+"<span class='gust'> · gust "+g+" mph</span>";
+    const wp=$("#windBarPlace"); if(wp)wp.textContent="· Hulhumalé";
+    $("#windBar").title="Live wind — updated "+new Date().toLocaleTimeString("en-GB");
+  }catch(e){ el.textContent="wind unavailable"; }
+}
+applyLang();setUnits();initCams();floatWind(true);setInterval(()=>floatWind(true),5*60*1000);
+</script>
+</body>
+</html>

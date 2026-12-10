@@ -96,11 +96,36 @@ body.dv #modelNote{font-size:14px}
 .hcard .s{font-size:12px;color:var(--muted);line-height:1.5}
 .hcard.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0}
+.rline{font-size:15px;line-height:1.8}
+.rline .rlab{font-weight:600}
+body.dv .rline .rlab{font-size:16px;color:var(--ink);font-weight:700}
+.rnote{color:var(--muted);font-size:13px;line-height:1.6;margin-top:6px}
+body.dv .rnote{font-size:14px;color:var(--ink)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb)}
 .days{display:grid;gap:8px}
 .day{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .day:last-child{border-bottom:0}
 #map{height:420px;border-radius:14px;z-index:1}
+.mapwrap{position:relative}
+.maptoggles{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.maptoggles button{padding:6px 12px;font-size:13px}
+.map-ov{position:absolute;z-index:500;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+#mapTime{top:10px;left:12px;font-size:22px;font-weight:800;color:#fff;direction:ltr;text-align:left;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mapCentre{top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;font-size:14px;line-height:1.5;direction:ltr}
+#mapCentre .mc-t{font-size:26px;font-weight:800}
+#mapReadout{left:10px;bottom:34px;max-width:calc(100% - 58px);background:rgba(4,18,26,.78);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:#fff;display:flex;gap:10px;flex-wrap:wrap;text-shadow:none;direction:ltr;text-align:left}
+#mapLegend{top:10px;right:12px;background:rgba(4,18,26,.78);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:11px;color:#fff;display:flex;gap:7px;align-items:center;flex-wrap:wrap;max-width:46%;text-shadow:none;direction:ltr}
+#mapLegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:2px;vertical-align:-1px}
+.placelab-wrap,.cyclab-wrap,.wa-wrap{background:none;border:none}
+.placelab{display:inline-block;transform:translate(-50%,-50%);background:rgba(4,18,26,.85);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.cyclab{display:inline-block;transform:translate(-50%,-230%);background:rgba(4,18,26,.85);color:#fff;border:1px solid #ff5252;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.wa{display:flex;align-items:center;color:rgba(255,255,255,.92);text-shadow:0 0 3px rgba(0,0,0,.9);line-height:1}
+.wa i{display:block;width:16px;height:2px;background:rgba(255,255,255,.75);margin-inline-end:1px}
+.leaflet-control-attribution{font-size:9px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playbar{display:flex;gap:8px;align-items:center;margin-top:10px}
+.playbar input[type=range]{flex:1;min-width:0;accent-color:var(--gold)}
+#playTime{font-size:13px;color:var(--muted);white-space:nowrap;direction:ltr}
+@media (max-width:520px){#mapTime{font-size:15px;max-width:46%}#mapCentre .mc-t{font-size:21px}#mapCentre{font-size:12px}#mapLegend{max-width:42%;font-size:10px;padding:4px 6px;gap:5px}}
 .mapnote{font-size:13px;color:var(--muted);margin-top:8px}
 .leaflet-container{font:inherit}
 .notice{border-left:4px solid var(--amber);background:rgba(255,179,0,.1);padding:12px;border-radius:10px;margin:10px 0}
@@ -205,7 +230,27 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 <div class="maprow">
 <section class="card">
   <h2><span data-i="map">Forecast map</span> <small data-i="mapsub">Maldives · southern India · Sri Lanka</small></h2>
-  <div id="map"></div>
+  <div class="maptoggles" id="mapModes">
+    <button data-mode="both" class="active" data-i="mapmodeBoth">Wind+rain</button>
+    <button data-mode="rain" data-i="mapmodeRain">Rain</button>
+    <button data-mode="wind" data-i="mapmodeWind">Wind</button>
+    <span style="flex:1"></span>
+    <button id="tglSat" aria-pressed="false" data-i="satellite">Satellite</button>
+    <button id="tglCloud" aria-pressed="false" data-i="cloudL">Cloud</button>
+    <button id="tglAqi" aria-pressed="false" data-i="aqiL">Air pollution</button>
+  </div>
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="map-ov" id="mapTime">—</div>
+    <div class="map-ov" id="mapCentre">—</div>
+    <div class="map-ov" id="mapReadout">—</div>
+    <div class="map-ov" id="mapLegend"><b>Rain (mm/h)</b><span><i style="background:#38bdf8"></i>0.5</span><span><i style="background:#2563eb"></i>2</span><span><i style="background:#7c3aed"></i>5</span><span><i style="background:#c026d3"></i>10</span><span><i style="background:#e11d48"></i>20+</span></div>
+  </div>
+  <div class="playbar">
+    <button id="btnPlay" type="button" title="Play">▶</button>
+    <input type="range" id="playSlider" min="0" max="47" value="0" step="1" disabled aria-label="Forecast hour">
+    <span id="playTime" class="num">—</span>
+  </div>
   <div class="mapnote"><span data-i="mapnote">Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.</span> <span id="gridAge"></span></div>
 </section>
 <section class="card" id="cams">
@@ -214,7 +259,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
     <button id="btnLowData" aria-pressed="false">📶 Low data: off</button>
     <span id="camWxNote" style="font-size:12px;color:var(--muted)">Camera weather loading…</span>
   </div>
-  <p style="font-size:13px;color:var(--muted);line-height:1.6">Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).</p>
+  <p style="font-size:13px;color:var(--muted);line-height:1.6"><span data-i="camIntro">Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).</span></p>
   <div class="camgrid" id="camGrid"></div>
   <div class="camlink">🏖 <b>SkylineWebcams — Maldives resort cams</b> (Meeru Beach, Veligandu Sunset Beach and more). Skyline blocks embedding, so these open on their site: <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — Live Cams in Maldives ↗</a></div>
   <p style="font-size:13px;color:var(--muted);margin-top:8px">Sources: <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a>. If a feed goes dark it says so plainly — old footage is never looped.</p>
@@ -234,7 +279,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </section>
 
 <section class="card">
-  <h2>🗺️ <span data-i="atollMap">Atoll alert map</span> <small>tap an atoll</small></h2>
+  <h2>🗺️ <span data-i="atollMap">Atoll alert map</span> <small data-i="tapAtoll">tap an atoll</small></h2>
   <div class="atolls" id="atolls"></div>
   <div id="atollDetail" style="margin-top:10px"><p style="color:var(--muted);font-size:13px">Tap an atoll above for its alert level, worst hour, peak gust, rain and sea.</p></div>
   <p style="font-size:12px;color:var(--muted);margin-top:8px">Alert levels are official MMS (CAP feed). Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures.</p>
@@ -248,13 +293,13 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 <section class="card">
   <h2>📈 <span data-i="severity">Severity timeline</span> <small>Dec 7 – 14</small></h2>
   <div id="severity"><p>Loading…</p></div>
-  <p style="font-size:12px;color:var(--muted);margin-top:8px">Model-derived severity guide (Open-Meteo, Hulhumalé) — not an official MMS score. Crossing window Dec 11, peak Dec 10 – 11.</p>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px"><span data-i="sevNote">Model-derived severity guide (Open-Meteo, Hulhumalé) — not an official MMS score. Crossing window Dec 11, peak Dec 10 – 11.</span></p>
 </section>
 
 <section class="card">
-  <h2>🕐 <span>3-hourly forecast</span> <small>Hulhumalé · Open-Meteo</small></h2>
+  <h2>🕐 <span data-i="fc3h">3-hourly forecast</span> <small>Hulhumalé · Open-Meteo</small></h2>
   <div id="fc3h"><p>Loading…</p></div>
-  <h2 style="margin-top:16px">📅 <span>Multi-day outlook</span></h2>
+  <h2 style="margin-top:16px">📅 <span data-i="outlook">Multi-day outlook</span></h2>
   <div id="outlook"><p>Loading…</p></div>
   <p style="font-size:13px;margin-top:8px" id="rain24"></p>
   <p style="font-size:12px;color:var(--muted)">MMS publishes no structured 3-hourly feed — these are Open-Meteo model forecasts.</p>
@@ -266,7 +311,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </section>
 
 <section class="card">
-  <h2>📞 <span data-i="hotlines">Emergency hotlines</span> <small>tap a number to call</small></h2>
+  <h2>📞 <span data-i="hotlines">Emergency hotlines</span> <small data-i="tapNumber">tap a number to call</small></h2>
   <div class="hotlines" id="hotlines"></div>
   <h2 style="margin-top:16px">🤝 <span data-i="volunteer">Volunteer &amp; relief</span></h2>
   <div id="volunteer"></div>
@@ -295,7 +340,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </section>
 
 <section class="card">
-  <h2>𝕏 <span>Official X — @MetMaldives · @NDMAmv</span></h2>
+  <h2>𝕏 <span data-i="xHead">Official X</span> — @MetMaldives · @NDMAmv</h2>
   <div id="xBody"><p>Loading X posts…</p></div>
 </section>
 
@@ -312,30 +357,33 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.2.2 */
+/* Kodi's Weather App — GitHub Pages static version v1.3.2 — full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: dark base, hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
 const I18N={
-en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Weather fetched live in your browser from Open-Meteo. Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
+en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.",mapmodeBoth:"Wind+rain",mapmodeRain:"Rain",mapmodeWind:"Wind",satellite:"Satellite",cloudL:"Cloud",aqiL:"Air pollution",tempShort:"TEMP",windShort:"WIND",rainShort:"RAIN",cloudShort:"CLOUD",gridUpdated:"Map grid updated",rechecks:"re-checks every 30 min",staleL:"STALE",gridLimit:"Open-Meteo daily limit reached — grid paused 1h",gridUnavail:"grid unavailable",mapStillWorks:"map still works",playL:"Play",pauseL:"Pause",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Weather fetched live in your browser from Open-Meteo. Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
 windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunrise:"Sunrise",sunset:"Sunset",feels:"Feels",gust:"Gust",visibility:"Visibility",
 govAlerts:"Government alerts",dispatches:"Official dispatches",notices:"Government notices & advisories",atollMap:"Atoll alert map",severity:"Severity timeline",islands:"Island conditions",hotlines:"Emergency hotlines",volunteer:"Volunteer & relief",trackers:"Live trackers & simulations",
-nowInEffect:"NOW IN EFFECT",areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"bridge closes at",belowLimit:"below the limit",closedNow:"CLOSED NOW",sourceL:"Source",officialAlert:"Official alert",officialBulletin:"Official bulletin",noAlerts:"No active MMS alerts right now.",worstHour:"Worst hour",peakGust:"Peak gust",rain48h:"Rain 48h",inEnglish:"In English",detailsEn:"Details in English below",bridgeNote:"Sinamalé Bridge & highway",liveVideo:"Live video",liveWind:"Live wind",videoPage:"Live video page"},
-dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
+nowInEffect:"NOW IN EFFECT",areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"bridge closes at",belowLimit:"below the limit",closedNow:"CLOSED NOW",sourceL:"Source",officialAlert:"Official alert",officialBulletin:"Official bulletin",noAlerts:"No active MMS alerts right now.",worstHour:"Worst hour",peakGust:"Peak gust",rain48h:"Rain 48h",inEnglish:"In English",detailsEn:"Details in English below",bridgeNote:"Sinamalé Bridge & highway",liveVideo:"Live video",liveWind:"Live wind",videoPage:"Live video page",
+rainTotal:"Total rain",rainHeaviest:"Heaviest hour",rainWindow:"Rain window",rainNext48:"in the next 48 hours",rainNoWindow:"No rain window in the next 48h.",rainChances:"Chances, not certainty — a single weak model signal is only “possible showers”.",rainingNow:"Raining now",possibleShowers:"Possible showers — chance, not confirmed rain",noRain:"No rain",nowLbl:"Now",chanceLbl:"chance",waveLbl:"Wave",seaWave:"Wave height",seaDir:"direction",seaPeriod:"period",seaTemp:"Sea surface",island5day:"5-day max gust & rain",fc3h:"3-hourly forecast",outlook:"Multi-day outlook",tapAtoll:"tap an atoll",tapNumber:"tap a number to call",xHead:"Official X",camIntro:"Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",sevNote:"Model-derived severity guide (Open-Meteo, Hulhumalé) — not an official MMS score. Crossing window Dec 11, peak Dec 10 – 11.",newsPh:"Search headlines (English or Dhivehi)…"},
+dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",mapmodeBoth:"ވައި + ވާރޭ",mapmodeRain:"ވާރޭ",mapmodeWind:"ވައި",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",aqiL:"ވައި ތަޣައްޔަރުވުން",tempShort:"ފިނި",windShort:"ވައި",rainShort:"ވާރޭ",cloudShort:"ވިލާ",gridUpdated:"މެޕް ގްރިޑް އަޕްޑޭޓްކުރީ",rechecks:"ކޮންމެ 30 މިނެޓަކުން ރީޗެކްކުރޭ",staleL:"ޕުރާނަ",gridLimit:"Open-Meteo ގެ ދުވަހުގެ ލިމިޓް ފުރިއްޖެ — ގްރިޑް 1 ގަޑިއިރު ހުއްޓާލައިފި",gridUnavail:"ގްރިޑް ނުލިބޭ",mapStillWorks:"މެޕް މަސައްކަތްކުރޭ",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
 windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު",
 govAlerts:"ސަރުކާރުގެ އެލާޓްތައް",dispatches:"ރަސްމީ ބަޔާންތައް",notices:"ސަރުކާރުގެ ނޯޓިސްތައް",atollMap:"އަތޮޅުތަކުގެ އެލާޓް މެޕް",severity:"ނުރައްކާތެރިކަމުގެ ޓައިމްލައިން",islands:"ރަށްރަށުގެ ހާލަތު",hotlines:"އެމަޖެންސީ ހޮޓްލައިންތައް",volunteer:"ވޮލަންޓިއަރ އަދި އެހީތެރިކަން",trackers:"ލައިވް ޓްރެކަރްތައް",
-nowInEffect:"މިހާރު އަމަލުކުރަނީ",areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ގަސްޓް",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް"}};
+nowInEffect:"މިހާރު އަމަލުކުރަނީ",areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ގަސްޓް",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް",
+rainTotal:"ޖުމްލަ ވާރޭ",rainHeaviest:"އެންމެ ބޮޑު ވާރޭ ގަޑި",rainWindow:"ވާރޭ ވެއްޓޭ ވަގުތު",rainNext48:"އަންނަ 48 ގަޑިއިރު",rainNoWindow:"އަންނަ 48 ގަޑިއިރު ވާރޭ ވެއްޓޭ ވަގުތެއް ނެތް.",rainChances:"މިއީ އަންދާޒާ، ޔަގީން ކަމެއް ނޫން.",rainingNow:"މިހާރު ވާރޭ ވެހޭ",possibleShowers:"ވާރޭ ވެދާނެ — ޗާންސެކެވެ، ޔަގީން ނޫން",noRain:"ވާރޭ ނެތް",nowLbl:"މިހާރު",chanceLbl:"ޗާންސް",waveLbl:"ރާޅު",seaWave:"ރާޅުގެ އުސްމިން",seaDir:"ދިމާ",seaPeriod:"ވަގުތު",seaTemp:"ކަނޑުގެ ފިނިހޫނުމިން",island5day:"5 ދުވަހުގެ އެންމެ ބާރު ގަސްޓް އަދި ވާރޭ",fc3h:"3 ގަޑިއަކަށް ފޯރްކާސްޓް",outlook:"އަންނަ ދުވަސްތަކުގެ ފޯރްކާސްޓް",tapAtoll:"އަތޮޅެއް ޖަހާ",tapNumber:"ނަންބަރެއް ޖަހައިގެން ގުޅާ",xHead:"އޮފިޝަލް X",camIntro:"ލައިވް ވީޑިއޯ މި ޕޭޖުގައި — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި 5 ސިކުންތަކުން ފޮޓޯއެއް ފެންނާނެ.",sevNote:"މޮޑެލުން އެރި ނުރައްކާތެރިކަމުގެ ގައިޑް (Open-Meteo، ހުޅުމާލެ) — ރަސްމީ MMS ސްކޯރެއް ނޫން. އަރާ ވަގުތު ޑިސެންބަރު 11، އެންމެ ގަދަ ޑިސެންބަރު 10–11.",newsPh:"ހެޑްލައިން ހޯދާ (އިނގިރޭސި ނުވަތަ ދިވެހި)…"}};
 let lang=localStorage.getItem("kw-lang")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
-let place=null, wx=null, tab="temp", map=null, marker=null, gridLayer=null, gridCache={t:0};
+let place=null, wx=null, tab="temp", map=null, marker=null;
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
 const temp=v=>unitT==="F"?f2(v*9/5+32)+" °F":f2(v)+" °C";
 const wind=v=>unitW==="mph"?f2(v*0.621371)+" mph":f2(v)+" km/h";
 const dir=d=>["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d/22.5)%16];
-function fmtTime(iso){const d=new Date(iso);let h=d.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;return h+" "+ap}
+function fmtTime(iso){const d=new Date(iso);let h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap}
 function fmtDay(iso){const d=new Date(iso);return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
-function codeText(c){if(c===0)return"Clear sky";if(c===1||c===2)return"Partly cloudy";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";if(c===51||c===53||c===55)return"Drizzle";if(c===56||c===57)return"Freezing drizzle";if(c===61)return"Light rain";if(c===63)return"Rain";if(c===65)return"Heavy rain";if(c===66||c===67)return"Freezing rain";if(c===71||c===73||c===75||c===77)return"Snow";if(c===80)return"Light showers";if(c===81)return"Showers";if(c===82)return"Heavy showers";if(c===85||c===86)return"Snow showers";if(c===95)return"Thunderstorm";if(c===96||c===99)return"Thunderstorm with hail";return"Cloudy"}
-function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.documentElement.dir=lang==="dv"?"rtl":"ltr";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#q").placeholder=lang==="dv"?"ތަނެއް ހޯދާ — މިސާލު: ހުޅުމާލެ، ކޮޗި، ލަންޑަން…":"Search a place — e.g. Hulhumalé, Kochi, London…";$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");if(place)renderAll();renderCamWx();}
+const CODE_DV={0:"ސާފު",1:"ކޮޅެއް ވިލާގަނޑު",2:"ކޮޅެއް ވިލާގަނޑު",3:"ވިލާގަނޑު",45:"މޫދު",48:"މޫދު",51:"ހިމަ ވާރޭ",53:"ހިމަ ވާރޭ",55:"ހިމަ ވާރޭ",56:"ހިމަ ވާރޭ",57:"ހިމަ ވާރޭ",61:"ލުއި ވާރޭ",63:"ވާރޭ",65:"ބާރު ވާރޭ",66:"ވާރޭ",67:"ވާރޭ",71:"ހިމަ",73:"ހިމަ",75:"ހިމަ",77:"ހިމަ",80:"ލުއި ވާރޭ",81:"ވާރޭ",82:"ބާރު ވާރޭ",85:"ހިމަ",86:"ހިމަ",95:"ގުގުރުން",96:"ގުގުރުން",99:"ގުގުރުން"};
+function codeText(c){if(lang==="dv"&&CODE_DV[c]!=null)return CODE_DV[c];if(c===0)return"Clear sky";if(c===1||c===2)return"Partly cloudy";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";if(c===51||c===53||c===55)return"Drizzle";if(c===56||c===57)return"Freezing drizzle";if(c===61)return"Light rain";if(c===63)return"Rain";if(c===65)return"Heavy rain";if(c===66||c===67)return"Freezing rain";if(c===71||c===73||c===75||c===77)return"Snow";if(c===80)return"Light showers";if(c===81)return"Showers";if(c===82)return"Heavy showers";if(c===85||c===86)return"Snow showers";if(c===95)return"Thunderstorm";if(c===96||c===99)return"Thunderstorm with hail";return"Cloudy"}
+function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.documentElement.dir=lang==="dv"?"rtl":"ltr";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#q").placeholder=lang==="dv"?"ތަނެއް ހޯދާ — މިސާލު: ހުޅުމާލެ، ކޮޗި، ލަންޑަން…":"Search a place — e.g. Hulhumalé, Kochi, London…";const nq=$("#newsQ");if(nq)nq.placeholder=t("newsPh");$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");if(place)renderAll();renderCamWx();updateMapChrome();paintGridAge();}
 function setUnits(){$("#btnC").classList.toggle("active",unitT==="C");$("#btnF").classList.toggle("active",unitT==="F");$("#btnKmh").classList.toggle("active",unitW==="kmh");$("#btnMph").classList.toggle("active",unitW==="mph");localStorage.setItem("kw-temp",unitT);localStorage.setItem("kw-wind",unitW);if(place)renderAll();renderCamWx();}
 $("#btnC").onclick=()=>{unitT="C";setUnits()};$("#btnF").onclick=()=>{unitT="F";setUnits()};
 $("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unitW="mph";setUnits()};
@@ -364,7 +412,7 @@ async function loadWeather(lat,lon){
   return wx;
 }
 function consensusHour(i){const h=wx.d.hourly;const rains=wx.live.map(m=>h["precipitation_"+m.key]?.[i]).filter(v=>v!=null);const agree=rains.length?rains.filter(v=>v>=0.1).length:0;return{temp:wx.h.temp[i],rain:wx.h.rain[i],agree,models:rains.length}}
-function rainCall(i){const h=wx.d.hourly;const rains=wx.live.map(m=>h["precipitation_"+m.key]?.[i]).filter(v=>v!=null);const n=rains.filter(v=>v>=0.1).length;const mx=Math.max(...rains,0);if(n>=2||mx>=1.0)return{txt:"Raining now",cls:"bad"};if(n===1&&mx>0)return{txt:"Possible showers — chance, not confirmed rain",cls:"warn"};return{txt:"No rain",cls:"ok"}}
+function rainCall(i){const h=wx.d.hourly;const rains=wx.live.map(m=>h["precipitation_"+m.key]?.[i]).filter(v=>v!=null);const n=rains.filter(v=>v>=0.1).length;const mx=Math.max(...rains,0);if(n>=2||mx>=1.0)return{txt:t("rainingNow"),cls:"bad"};if(n===1&&mx>0)return{txt:t("possibleShowers"),cls:"warn"};return{txt:t("noRain"),cls:"ok"}}
 function renderAll(){
   const d=wx.d,c=d.current,h=wx.h,raw=wx.d.hourly;
   $("#placeName").innerHTML=place.name+' · <span class="num nw" dir="ltr">'+f2(place.lat)+", "+f2(place.lon)+"</span>";
@@ -385,7 +433,7 @@ function renderAll(){
     <div class="stat"><div class="lab">${t("pressure")}</div><div class="val num">${f2(c.pressure_msl)} hPa</div></div>
     <div class="stat"><div class="lab">${t("sunrise")}</div><div class="val num">${wx.sun.rise?fmtTime(wx.sun.rise):"—"}</div></div>
     <div class="stat"><div class="lab">${t("sunset")}</div><div class="val num">${wx.sun.set?fmtTime(wx.sun.set):"—"}</div></div>
-    <div class="stat"><div class="lab">🌊 Wave</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div class="sub">${wx.marine?("Sea "+f2(wx.marine.sea_surface_temperature)+" °C"):""}</div></div>
+    <div class="stat"><div class="lab">🌊 ${t("waveLbl")}</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div class="sub">${wx.marine?((lang==="dv"?"ކަނޑު ":"Sea ")+f2(wx.marine.sea_surface_temperature)+" °C"):""}</div></div>
    </div>`;
   $("#modelChips").innerHTML=wx.live.map(m=>`<span class="chip live">● ${m.label}</span>`).join("")+
     MODELS.filter(m=>!wx.live.some(l=>l.key===m[0])).map(m=>`<span class="chip off">○ ${m[1]} — no data</span>`).join("");
@@ -397,11 +445,18 @@ function renderAll(){
   for(let i=ci;i<Math.min(ci+48,h.time.length);i++){const r=consensusHour(i).rain||0;tot+=r;if(r>heavy.mm)heavy={mm:r,at:h.time[i]};
     if(r>=0.1&&!cur)cur={s:h.time[i]};if(r<0.1&&cur){win=win||{s:cur.s,e:h.time[i]};cur=null}}
   if(cur)win=win||{s:cur.s,e:h.time[Math.min(ci+47,h.time.length-1)]};
-  $("#rainBody").innerHTML=`<p style="font-size:15px;line-height:1.7">
-   <b class="num">${f2(tot)} mm</b> in the next 48h · heaviest hour <b class="num">${f2(heavy.mm)} mm</b> ${heavy.at?('at <span class="num nw" dir="ltr">'+fmtDay(heavy.at)+", "+fmtTime(heavy.at)+"</span>"):""}<br>
-   ${win?('Rain window: <span class="num nw" dir="ltr">'+fmtDay(win.s)+", "+fmtTime(win.s)+'</span> → <span class="num nw" dir="ltr">'+fmtDay(win.e)+", "+fmtTime(win.e)+"</span>"):"No rain window in the next 48h."}<br>
-   <span style="color:var(--muted);font-size:13px">Chances, not certainty — a single weak model signal is only “possible showers”.</span></p>
-   <div class="bar"><i style="width:${Math.min(100,tot/2)}%"></i></div>`;
+  // Rain 48h — one block line per fact, so RTL (Dhivehi) can never reorder
+  // the numbers: each value is its own LTR isolate, and the whole window
+  // range lives inside ONE LTR span so start/end can never flip visually.
+  const winRange = win ? `<span class="num nw" dir="ltr">${fmtDay(win.s)}, ${fmtTime(win.s)} → ${fmtDay(win.e)}, ${fmtTime(win.e)}</span>` : null;
+  const heavyAt = heavy.at ? `<span class="num nw" dir="ltr">${fmtDay(heavy.at)}, ${fmtTime(heavy.at)}</span>` : null;
+  const rainEn = `<div class="en-only"><b>${I18N.en.inEnglish}</b><br>Total rain: <b class="num nw" dir="ltr">${f2(tot)} mm</b> in the next 48 hours · Heaviest hour: <b class="num nw" dir="ltr">${f2(heavy.mm)} mm</b>${heavyAt ? ` at ${heavyAt}` : ""}<br>Rain window: ${winRange || I18N.en.rainNoWindow}<br>${I18N.en.rainChances}</div>`;
+  $("#rainBody").innerHTML = `<div class="rline"><span class="rlab">${t("rainTotal")}</span> <b class="num nw" dir="ltr">${f2(tot)} mm</b> <span class="rlab">${t("rainNext48")}</span></div>
+   <div class="rline"><span class="rlab">${t("rainHeaviest")}</span> <b class="num nw" dir="ltr">${f2(heavy.mm)} mm</b>${heavyAt ? ` · ${heavyAt}` : ""}</div>
+   <div class="rline"><span class="rlab">${t("rainWindow")}</span> ${winRange || t("rainNoWindow")}</div>
+   <div class="rnote">${t("rainChances")}</div>
+   ${lang === "dv" ? rainEn : ""}
+   <div class="bar"><i style="width:${Math.min(100, tot / 2)}%"></i></div>`;
   renderHours();renderDays();renderSea();
   // Background severity + lightning
   const sev=c.wind_speed_10m>=64||code===95||code===96||code===99?"red":c.wind_speed_10m>=40?"orange":c.wind_speed_10m>=25||code>=80?"yellow":"";
@@ -415,9 +470,9 @@ function renderHours(){
   let html="";for(let i=start;i<Math.min(start+48,h.time.length);i++){const con=consensusHour(i);
     let main,sub;
     if(tab==="temp"){main=temp(con.temp??h.temp[i]);sub=`${t("feels")} <span class="num" dir="ltr">${h.feels[i]!=null?temp(h.feels[i]):"—"}</span>`}
-    else if(tab==="rain"){main=f2(con.rain||0)+" mm";sub=`<span class="num" dir="ltr">${f2(h.prob?.[i]??0)} %</span> chance`}
+    else if(tab==="rain"){main=f2(con.rain||0)+" mm";sub=`<span class="num" dir="ltr">${f2(h.prob?.[i]??0)} %</span> ${t("chanceLbl")}`}
     else{main=wind(h.wind[i]);sub=`${t("gust")} <span class="num" dir="ltr">${wind(h.gust[i])}</span> · ${dir(h.wdir[i])}`}
-    html+=`<div class="hcard ${i===start?"sel":""}"><div class="t">${i===start?"Now":fmtTime(h.time[i])}</div><div class="d" style="font-size:11px;color:var(--muted)">${fmtDay(h.time[i])}</div><div class="v num">${main}</div><div class="s">${sub}</div></div>`}
+    html+=`<div class="hcard ${i===start?"sel":""}"><div class="t">${i===start?t("nowLbl"):fmtTime(h.time[i])}</div><div class="d" style="font-size:11px;color:var(--muted)">${fmtDay(h.time[i])}</div><div class="v num">${main}</div><div class="s">${sub}</div></div>`}
   $("#hours").innerHTML=html;$("#hourlySub").textContent="· "+fmtDay(h.time[start])+" → "+fmtDay(h.time[Math.min(start+47,h.time.length-1)]);
 }
 function renderDays(){
@@ -425,17 +480,136 @@ function renderDays(){
   $("#days").innerHTML=d.time.map((dt,i)=>`<div class="day"><span><b>${fmtDay(dt)}</b></span><span class="num">${temp(d.tmax[i])} / ${temp(d.tmin[i])}</span><span class="num">${f2(d.psum[i])} mm · ${f2(d.pmax[i]??0)} %</span><span class="num">${wind(d.wmax[i])}</span></div>`).join("");
 }
 function renderSea(){
-  const m=wx.marine;$("#seaBody").innerHTML=m?`<p style="line-height:1.7">Wave height <b class="num">${f2(m.wave_height)} m</b> · direction <b class="num">${f2(m.wave_direction)}°</b> · period <b class="num">${f2(m.wave_period)} s</b><br>Sea surface <b class="num">${f2(m.sea_surface_temperature)} °C</b><br><span style="color:var(--muted);font-size:13px">Tide: ${lang==="dv"?"ހިކި ދިޔަ = low tide · ބޮޑު ދިޔަ = high tide":"low tide = ހިކި ދިޔަ · high tide = ބޮޑު ދިޔަ"} — tide times need the full app.</span></p>`:"<p>Sea data unavailable right now.</p>";
+  const m=wx.marine;$("#seaBody").innerHTML=m?`<p style="line-height:1.7">${t("seaWave")} <b class="num">${f2(m.wave_height)} m</b> · ${t("seaDir")} <b class="num">${f2(m.wave_direction)}°</b> · ${t("seaPeriod")} <b class="num">${f2(m.wave_period)} s</b><br>${t("seaTemp")} <b class="num">${f2(m.sea_surface_temperature)} °C</b><br><span style="color:var(--muted);font-size:13px">${lang==="dv"?"ދިޔަ: ހިކި ދިޔަ = ދިޔަ ހިކޭ ވަގުތު · ބޮޑު ދިޔަ = ދިޔަ ބޮޑުވާ ވަގުތު — ދިޔައިގެ ވަގުތުތައް ފުލް އެޕްގައި ލިބޭނެ.":"Tide: low tide = ހިކި ދިޔަ · high tide = ބޮޑު ދިޔަ — tide times need the full app."}</span></p>`:"<p>Sea data unavailable right now.</p>";
+}
+/* ---------- Forecast map port (live-app style) ----------
+   Dark CartoDB base (OSM fallback on tile errors), hourly rain/wind grid
+   (ONE Open-Meteo multi-location call: 25 points × 72h, cached 30 min;
+   a 429 stops grid refetches for 1h and the last grid is shown labelled
+   STALE from localStorage, up to 6h old — never retried, never invented),
+   playback slider, centre + bottom readouts, Kaani/Bertrand tracks from
+   data/cyclone.json, satellite/cloud/AQI overlays.
+   All grid times share timezone=Indian/Maldives so the 25 points share one time
+   axis (Kochi/Colombo are +05:30 locally — 30 min off their local time). */
+const GRID_LATS=[-0.5,1.3,3.1,4.9,6.7],GRID_LONS=[70,72,74,76,78];
+const PLACES=[["Hulhumalé",4.21,73.55],["Kochi",9.93,76.27],["Colombo",6.93,79.86],["Addu City",-0.63,73.15]];
+let gridData=null,gridFetchedAt=0,gridRateLimitedUntil=0,gridStale=false;
+let aqiData=null,aqiFetchedAt=0;
+let playIdx=0,playing=false,playTimer=null,mapMode="both",satOn=false,cloudOn=false,aqiOn=false,baseIsOsm=false;
+let darkLayer=null,osmLayer=null,satLayer=null,rainLayer=null,windLayer=null,cloudLayer=null,aqiLayer=null,labelLayer=null;
+function gridPts(){const a=[],b=[];for(const la of GRID_LATS)for(const lo of GRID_LONS){a.push(la);b.push(lo)}return[ a,b]}
+function rainColor(mm){if(mm>=20)return"#e11d48";if(mm>=10)return"#c026d3";if(mm>=5)return"#7c3aed";if(mm>=2)return"#2563eb";if(mm>=0.5)return"#38bdf8";return null}
+function aqiColor(a){if(a==null)return null;if(a<=50)return"#4ade80";if(a<=100)return"#facc15";if(a<=150)return"#fb923c";if(a<=200)return"#f87171";if(a<=300)return"#c026d3";return"#7e22ce"}
+function fmtHourShort(iso){const d=new Date(iso);let h=d.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;return h+" "+ap}
+function gridNowIdx(){if(!gridData||!gridData[0]||!gridData[0].h.time)return 0;const ts=gridData[0].h.time;const now=Date.now()-3600e3;const i=ts.findIndex(x=>new Date(x).getTime()>=now);return i<0?0:i}
+function gridHourIso(){if(!gridData||!gridData[0]||!gridData[0].h.time)return new Date(Date.now()+playIdx*3600e3).toISOString();const ts=gridData[0].h.time;return ts[Math.min(gridNowIdx()+playIdx,ts.length-1)]}
+function fmtMapTime(iso){return playIdx===0?("Now "+fmtDay(iso)+" "+fmtHourShort(iso)):(fmtDay(iso)+", "+fmtHourShort(iso))}
+function fmtMapTimeFull(iso){return playIdx===0?("Now "+fmtDay(iso)+" "+fmtTime(iso)):(fmtDay(iso)+", "+fmtTime(iso))}
+function nearestGrid(lat,lon){if(!gridData)return null;let best=null,bd=1e9;for(const p of gridData){const d=(p.lat-lat)*(p.lat-lat)+(p.lon-lon)*(p.lon-lon);if(d<bd){bd=d;best=p}}return best}
+function nearestAqi(lat,lon,hi){if(!aqiData)return null;let best=null,bd=1e9;for(const p of aqiData){const d=(p.lat-lat)*(p.lat-lat)+(p.lon-lon)*(p.lon-lon);if(d<bd){bd=d;best=p}}if(!best||!best.h.us_aqi)return null;return best.h.us_aqi[Math.min(hi,best.h.us_aqi.length-1)]??null}
+function paintGridAge(){
+  const el=$("#gridAge");if(!el)return;
+  if(!gridData)return;
+  const when=new Date(gridFetchedAt);
+  el.textContent="· "+t("gridUpdated")+" "+fmtDay(when.toISOString())+", "+fmtTime(when.toISOString())+" · "+ageText(when.toISOString())+" · Open-Meteo · "+t("rechecks")+(gridStale?" · "+t("staleL"):"");
+}
+function updateMapChrome(){
+  const iso=gridHourIso();
+  const tl=$("#mapTime");if(tl)tl.textContent=fmtMapTime(iso);
+  const pt=$("#playTime");if(pt)pt.textContent=fmtMapTimeFull(iso);
+  window.__mapState={gridReady:!!gridData,gridStale,playIdx,mode:mapMode,timeLabel:fmtMapTime(iso)};
+  const c=$("#mapCentre"),r=$("#mapReadout");
+  if(!map||!c||!r)return;
+  const ctr=map.getCenter();
+  const p=nearestGrid(ctr.lat,ctr.lng);
+  if(!p){c.innerHTML="—";r.textContent="—";return}
+  const hi=Math.min(gridNowIdx()+playIdx,p.h.time.length-1);
+  const tempV=p.h.temperature_2m?.[hi],windV=p.h.wind_speed_10m?.[hi],wdirV=p.h.wind_direction_10m?.[hi],rainV=p.h.precipitation?.[hi],cloudV=p.h.cloud_cover?.[hi];
+  let rain24=0;for(let i=Math.max(0,hi-23);i<=hi;i++)rain24+=p.h.precipitation?.[i]||0;
+  const aqi=nearestAqi(ctr.lat,ctr.lng,hi);
+  c.innerHTML=`<div class="mc-t num">${tempV!=null?temp(tempV):"—"}</div><div class="num">${t("windSpeed")}: ${windV!=null?wind(windV):"—"}${wdirV!=null?" "+dir(wdirV):""}</div><div class="num">${t("rainL")} ${f2(rain24)} mm (24h)</div>`;
+  r.innerHTML=`<span><b>${t("tempShort")}</b> <span class="num">${tempV!=null?temp(tempV):"—"}</span></span><span><b>${t("windShort")}</b> <span class="num">${windV!=null?wind(windV):"—"}</span>${wdirV!=null?" "+dir(wdirV):""}</span><span><b>${t("rainShort")}</b> <span class="num">${rainV!=null?f2(rainV)+" mm/h":"—"}</span></span><span><b>${t("cloudShort")}</b> <span class="num">${cloudV!=null?f2(cloudV)+" %":"—"}</span></span><span><b>AQI</b> <span class="num">${aqi!=null?Math.round(aqi):"—"}</span></span>`;
+  window.__mapState.centreLat=+ctr.lat.toFixed(2);window.__mapState.centreLon=+ctr.lng.toFixed(2);
+}
+function renderGridLayers(){
+  if(!map||!gridData)return;
+  [rainLayer,windLayer,cloudLayer,aqiLayer].forEach(l=>l&&l.clearLayers());
+  const hi=Math.min(gridNowIdx()+playIdx,gridData[0].h.time.length-1);
+  const showRain=mapMode!=="wind",showWind=mapMode!=="rain";
+  for(const p of gridData){
+    const rain=p.h.precipitation?.[hi]??0, ws=p.h.wind_speed_10m?.[hi], wd=p.h.wind_direction_10m?.[hi];
+    if(showRain){const col=rainColor(rain);
+      if(col)L.circle([p.lat,p.lon],{radius:110000,color:col,weight:0,fillColor:col,fillOpacity:.5}).bindPopup(`Rain <b class="num">${f2(rain)} mm/h</b><br>Wind <span class="num">${ws!=null?wind(ws):"—"}</span> ${wd!=null?dir(wd):""}`).addTo(rainLayer)}
+    if(showWind&&ws!=null&&wd!=null){const deg=(wd+180)%360;const sz=Math.round(13+Math.min(ws,45)*0.35);
+      L.marker([p.lat,p.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:"wa-wrap",html:`<div class="wa" style="transform:rotate(${deg}deg);font-size:${sz}px"><i></i>➤</div>`,iconSize:null})}).addTo(windLayer)}
+    if(cloudOn){const cl=p.h.cloud_cover?.[hi]??0;
+      if(cl>=5)L.circle([p.lat,p.lon],{radius:110000,color:"#cbd5e1",weight:0,fillColor:"#e2e8f0",fillOpacity:0.12+0.45*cl/100}).addTo(cloudLayer)}
+    if(aqiOn){const ap=nearestAqi(p.lat,p.lon,hi);const col=aqiColor(ap);
+      if(col)L.circle([p.lat,p.lon],{radius:80000,color:col,weight:1,fillColor:col,fillOpacity:.55}).bindPopup(`AQI (US) <b class="num">${Math.round(ap)}</b>`).addTo(aqiLayer)}
+  }
+  const lg=$("#mapLegend");if(lg)lg.style.display=showRain?"":"none";
+}
+function paintGrid(stale){
+  gridStale=!!stale;
+  const sl=$("#playSlider");
+  if(sl&&gridData){const max=Math.max(0,Math.min(47,gridData[0].h.time.length-1-gridNowIdx()));sl.max=max;sl.disabled=false;if(playIdx>max)playIdx=max;sl.value=playIdx}
+  renderGridLayers();updateMapChrome();paintGridAge();
 }
 async function loadGrid(){
-  if(!wx||!map)return;const now=Date.now();if(now-gridCache.t<30*60e3&&gridLayer)return;
-  try{const lats=[],lons=[];for(let la=-0.5;la<=6.6;la+=1.8)for(let lo=70;lo<=78.1;lo+=2)lats.push(f2(la)),lons.push(f2(lo));
-    const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${lats.join(",")}&longitude=${lons.join(",")}&current=precipitation,wind_speed_10m&timezone=auto`,15000);
-    if(gridLayer)map.removeLayer(gridLayer);gridLayer=L.layerGroup();
-    const arr=Array.isArray(d)?d:[d];
-    arr.forEach((p,i)=>{const rain=p?.current?.precipitation??0;const col=rain>=1?"#2563eb":rain>=0.1?"#38bdf8":"rgba(255,255,255,.35)";L.circleMarker([+lats[i],+lons[i]],{radius:rain>=1?9:6,color:col,fillColor:col,fillOpacity:.55,weight:1}).bindPopup(`Rain now: ${f2(rain)} mm`).addTo(gridLayer)});
-    gridLayer.addTo(map);gridCache.t=now;$("#gridAge").textContent="· grid updated "+new Date().toLocaleTimeString("en-GB");
-  }catch(e){$("#gridAge").textContent="· grid unavailable (Open-Meteo limit?) — map still works."}
+  if(!map)return;
+  const now=Date.now();
+  if(gridData&&now-gridFetchedAt<30*60e3){paintGrid(gridStale);return}
+  if(now<gridRateLimitedUntil){paintGrid(true);return}
+  try{const c=JSON.parse(localStorage.getItem("kw-grid")||"null");
+    if(c&&c.d&&now-c.t<30*60e3){gridData=c.d;gridFetchedAt=c.t;paintGrid(false);loadAqi();return}}catch(e){}
+  try{
+    const [glat,glon]=gridPts();
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${glat.join(",")}&longitude=${glon.join(",")}&hourly=temperature_2m,precipitation,wind_speed_10m,wind_direction_10m,cloud_cover&forecast_days=3&timezone=Indian%2FMaldives`,{signal:AbortSignal.timeout(20000)});
+    if(r.status===429){gridRateLimitedUntil=now+60*60e3;throw new Error("HTTP 429")}
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const arr=await r.json();
+    const list=Array.isArray(arr)?arr:[arr];
+    gridData=list.map((p,i)=>({lat:glat[i],lon:glon[i],h:p.hourly||{time:[]}}));
+    gridFetchedAt=now;
+    try{localStorage.setItem("kw-grid",JSON.stringify({t:now,d:gridData}))}catch(e){}
+    paintGrid(false);
+  }catch(e){
+    let usedStale=false;
+    try{const c=JSON.parse(localStorage.getItem("kw-grid")||"null");
+      if(c&&c.d&&now-c.t<6*3600e3){gridData=c.d;gridFetchedAt=c.t;paintGrid(true);usedStale=true}}catch(e2){}
+    if(!usedStale){const el=$("#gridAge");if(el)el.textContent="· "+(String(e.message||"").includes("429")?t("gridLimit"):t("gridUnavail"))+" — "+t("mapStillWorks");const sl=$("#playSlider");if(sl){sl.disabled=false;sl.max=47}updateMapChrome()}
+  }
+  loadAqi();
+}
+async function loadAqi(){
+  const now=Date.now();
+  if(aqiData&&now-aqiFetchedAt<30*60e3)return;
+  if(now<gridRateLimitedUntil)return;
+  try{const c=JSON.parse(localStorage.getItem("kw-aqi")||"null");
+    if(c&&c.d&&now-c.t<30*60e3){aqiData=c.d;aqiFetchedAt=c.t;if(aqiOn)renderGridLayers();updateMapChrome();return}}catch(e){}
+  try{
+    const [glat,glon]=gridPts();
+    const r=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${glat.join(",")}&longitude=${glon.join(",")}&hourly=us_aqi&forecast_days=3&timezone=Indian%2FMaldives`,{signal:AbortSignal.timeout(15000)});
+    if(r.status===429){gridRateLimitedUntil=now+60*60e3;return}
+    if(!r.ok)return;
+    const arr=await r.json();const list=Array.isArray(arr)?arr:[arr];
+    aqiData=list.map((p,i)=>({lat:glat[i],lon:glon[i],h:p.hourly||{time:[]}}));
+    aqiFetchedAt=now;
+    try{localStorage.setItem("kw-aqi",JSON.stringify({t:now,d:aqiData}))}catch(e){}
+    if(aqiOn)renderGridLayers();updateMapChrome();
+  }catch(e){/* AQI is optional — readout shows — */}
+}
+function setPlayIdx(i){
+  const max=gridData?Math.max(0,Math.min(47,gridData[0].h.time.length-1-gridNowIdx())):47;
+  playIdx=Math.max(0,Math.min(max,i));
+  const sl=$("#playSlider");if(sl){sl.max=max;sl.value=playIdx}
+  renderGridLayers();updateMapChrome();
+}
+function setPlaying(on){
+  playing=on;const b=$("#btnPlay");
+  if(b){b.textContent=on?"⏸":"▶";b.title=on?t("pauseL"):t("playL")}
+  if(playTimer){clearInterval(playTimer);playTimer=null}
+  if(on)playTimer=setInterval(()=>{const max=gridData?Math.max(0,Math.min(47,gridData[0].h.time.length-1-gridNowIdx())):47;if(playIdx>=max){setPlaying(false);return}setPlayIdx(playIdx+1)},1200);
 }
 async function pickPlace(lat,lon,name){
   place={lat:+lat.toFixed(4),lon:+lon.toFixed(4),name:name||await reverseName(lat,lon)||`${f2(lat)}, ${f2(lon)}`};
@@ -461,7 +635,7 @@ $("#btnLoc").onclick=()=>{
   navigator.geolocation.getCurrentPosition(async p=>{const nm=await reverseName(p.coords.latitude,p.coords.longitude);pickPlace(p.coords.latitude,p.coords.longitude,nm);},
    async ()=>{ // GPS denied/unavailable → IP location, then ask
      try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude){pickPlace(ip.latitude,ip.longitude,dedupeName([ip.city,ip.country]));$("#status").textContent="GPS unavailable — using approximate IP location: "+dedupeName([ip.city,ip.country])+". Search above for a precise place.";return}}catch(e){}
-     $("#status").textContent="We couldn't find your location. Search for your place above.";
+     if(!place)$("#status").textContent="We couldn't find your location. Search for your place above.";
    },{timeout:10000});
 };
 let cycLayer=null;
@@ -515,19 +689,55 @@ function drawCycloneOnMap(list){
   if(cycLayer){map.removeLayer(cycLayer);cycLayer=null}
   cycLayer=L.layerGroup();
   for(const c of list){
-    if(c.cone&&c.cone.length>2)L.polygon(c.cone.map(p=>[p.lat,p.lon]),{color:"#ff5252",weight:1,fillColor:"#ff5252",fillOpacity:0.12}).addTo(cycLayer);
-    if(c.track&&c.track.length>1)L.polyline(c.track.map(p=>[p.lat,p.lon]),{color:"#ff5252",weight:3}).addTo(cycLayer);
-    L.circleMarker([c.lat,c.lon],{radius:8,color:"#ff5252",fillColor:"#ff5252",fillOpacity:0.9,weight:2}).bindPopup(`<b>${c.name}</b><br>${c.category||""}<br>Peak ${c.peakWindKmh!=null?c.peakWindKmh+" km/h":"—"}`).addTo(cycLayer);
+    const isKaani=/kaani/i.test(c.name||"");
+    const col=isKaani?"#ff5252":"#fb923c";
+    if(c.cone&&c.cone.length>2&&isKaani)L.polygon(c.cone.map(p=>[p.lat,p.lon]),{color:col,weight:1,fillColor:col,fillOpacity:0.18}).addTo(cycLayer);
+    if(c.track&&c.track.length>1){
+      L.polyline(c.track.map(p=>[p.lat,p.lon]),{color:col,weight:3}).addTo(cycLayer);
+      c.track.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:3,color:col,fillColor:col,fillOpacity:0.9,weight:1}).addTo(cycLayer));
+    }
+    L.circleMarker([c.lat,c.lon],{radius:8,color:col,fillColor:col,fillOpacity:0.9,weight:2}).bindPopup(`<b>${c.name}</b><br>${c.category||""}<br>Peak ${c.peakWindKmh!=null?c.peakWindKmh+" km/h":"—"}`).addTo(cycLayer);
+    L.marker([c.lat,c.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:"cyclab-wrap",html:"<span class='cyclab' style='border-color:"+col+"'>🌀 "+c.name+"</span>",iconSize:null})}).addTo(cycLayer);
   }
   cycLayer.addTo(map);
+  window.__mapState=Object.assign(window.__mapState||{},{cycCount:list.length});
 }
 function initMap(){
   if(typeof L==="undefined"){$("#map").innerHTML="<p style='padding:20px'>Map library could not load. Check your connection and reload.</p>";return}
-  map=L.map("map",{worldCopyJump:true}).setView([4.2,73.5],6);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
-  map.setMaxBounds(L.latLngBounds(L.latLng(-2,66),L.latLng(16,84)));map.setMinZoom(5);
+  map=L.map("map",{worldCopyJump:true,zoomControl:false}).setView([4.2,73.5],6);
+  /* Dark base: CARTO's dark tiles now need an API key (every tile renders
+     "API KEY REQUIRED" without one), so the dark base is Esri's free
+     World Dark Gray Base + Reference (labels), no key needed. OSM stays
+     as the fallback if Esri tiles error. */
+  const darkBase=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Esri, HERE, Garmin, FAO, NOAA, USGS"});
+  const darkRef=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16});
+  darkLayer=L.layerGroup([darkBase,darkRef]);
+  osmLayer=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"});
+  satLayer=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar, Earthstar Geographics"});
+  darkLayer.addTo(map);
+  let tileErrs=0;
+  darkBase.on("tileerror",()=>{tileErrs++;if(tileErrs>4&&!baseIsOsm&&!satOn){baseIsOsm=true;map.removeLayer(darkLayer);osmLayer.addTo(map)}});
+  window.__map=map;
+  L.control.zoom({position:"bottomright"}).addTo(map);
+  /* South bound extended to -19 (was -2) so Bertrand's track, which runs
+     south of the Maldives, is reachable by panning down; default view and
+     zoom-out cap (minZoom 5, regional view) are unchanged. */
+  map.setMaxBounds(L.latLngBounds(L.latLng(-19,66),L.latLng(16,84)));map.setMinZoom(5);
+  rainLayer=L.layerGroup().addTo(map);windLayer=L.layerGroup().addTo(map);
+  cloudLayer=L.layerGroup().addTo(map);aqiLayer=L.layerGroup().addTo(map);
+  labelLayer=L.layerGroup().addTo(map);
+  PLACES.forEach(([n,la,lo])=>{L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:"placelab-wrap",html:"<span class='placelab'>"+n+"</span>",iconSize:null})}).addTo(labelLayer)});
   map.on("click",async e=>{const nm=await reverseName(e.latlng.lat,e.latlng.lng);pickPlace(e.latlng.lat,e.latlng.lng,nm);});
+  map.on("moveend",()=>updateMapChrome());
   addEventListener("resize",()=>{if(map)map.invalidateSize()});
+  const sl=$("#playSlider");if(sl)sl.addEventListener("input",()=>setPlayIdx(+sl.value));
+  const bp=$("#btnPlay");if(bp)bp.onclick=()=>setPlaying(!playing);
+  $$("#mapModes [data-mode]").forEach(b=>b.onclick=()=>{mapMode=b.dataset.mode;$$("#mapModes [data-mode]").forEach(x=>x.classList.toggle("active",x===b));renderGridLayers()});
+  const ts=$("#tglSat");if(ts)ts.onclick=()=>{satOn=!satOn;ts.classList.toggle("active",satOn);ts.setAttribute("aria-pressed",satOn?"true":"false");if(satOn){if(darkLayer)map.removeLayer(darkLayer);if(osmLayer)map.removeLayer(osmLayer);satLayer.addTo(map)}else{if(satLayer)map.removeLayer(satLayer);(baseIsOsm?osmLayer:darkLayer).addTo(map)}};
+  const tc=$("#tglCloud");if(tc)tc.onclick=()=>{cloudOn=!cloudOn;tc.classList.toggle("active",cloudOn);tc.setAttribute("aria-pressed",cloudOn?"true":"false");if(cloudOn&&!gridData)loadGrid();renderGridLayers()};
+  const ta=$("#tglAqi");if(ta)ta.onclick=()=>{aqiOn=!aqiOn;ta.classList.toggle("active",aqiOn);ta.setAttribute("aria-pressed",aqiOn?"true":"false");if(aqiOn)loadAqi();renderGridLayers()};
+  updateMapChrome();
+  loadGrid();
 }
 function initSky(){
   const c=$("#sky"),x=c.getContext("2d"),r=$("#rain"),rx=r.getContext("2d");
@@ -753,6 +963,9 @@ function areaDv(a){
   if(!a)return "—";
   if(/over the country/i.test(a))return "މުޅި ރާއްޖެ";
   if(/shaviyani/i.test(a)&&/addu/i.test(a))return "ށ. އަތޮޅުން އައްޑޫ ސިޓީއަށް";
+  if(/kaafu/i.test(a)&&/laamu/i.test(a))return "ކ. އަތޮޅުން ލ. އަތޮޅަށް";
+  if(/kaafu/i.test(a)&&/vaavu/i.test(a))return "ކ. އަތޮޅުން ވ. އަތޮޅަށް";
+  if(/vaavu/i.test(a)&&/laamu/i.test(a))return "ވ. އަތޮޅުން ލ. އަތޮޅަށް";
   return a;
 }
 function headlineDv(a){
@@ -784,6 +997,11 @@ function dvSummary(a){
     if(/make landfall over the Maldives within the next 24 hours/i.test(d))s+=" އަންނަ 24 ގަޑިއިރު ތެރޭގައި ރާއްޖެއަށް އަރާނެ ކަމަށް ބެލެވޭ.";
     return s;
   }
+  // Pattern C: "Torrential rain with possible flooding, thunderstorms and strong winds of W1-W2 mph, gusting to G mph with very rough seas and possible wave surge expected."
+  m=d.match(/torrential rain with possible flooding, thunderstorms and strong winds of\s+(\d+)\s*[-–]\s*(\d+)\s*mph,?\s*gusting to\s+(\d+)\s*mph/i);
+  if(m)return "ބާރު ވާރޭ އަދި ފެން ބޮޑުވުން، ގުގުރުން އަދި "+N(m[1]+"–"+m[2])+" މޭލުގެ ބާރު ވައި، ގަސްޓް "+N(m[3])+" މޭލަށް، ގަދަ ކަނޑު އަދި ރާޅު އަރާނެ ކަމަށް ބެލެވޭ.";
+  m=d.match(/torrential rain with possible flooding/i);
+  if(m)return "ބާރު ވާރޭ އަދި ފެން ބޮޑުވުން އެކަށީގެންވޭ.";
   // Pattern B: "Heavy rain, thunderstorms and strong winds of W1-W2 mph with gusts of G mph and rough seas expected."
   m=d.match(/heavy rain, thunderstorms and strong winds of\s+(\d+)\s*-\s*(\d+)\s*mph with gusts of\s+(\d+)\s*mph and rough seas expected/i);
   if(m)return "ބާރު ވާރޭ، ގުގުރުން އަދި "+N(m[1]+"–"+m[2])+" މޭލުގެ ބާރު ވައި، ގަސްޓް "+N(m[3])+" މޭލަށް، އަދި ގަދަ ކަނޑު އެކަށީގެންވޭ.";
@@ -880,7 +1098,7 @@ async function loadGov(){
   // Islands
   const isl=g.islands||[];
   $("#islands").innerHTML=isl.map(i=>`<div class="day"><span><b>${escHtml(i.name)}</b> <span style="color:var(--muted);font-size:13px">${escHtml(i.atoll||"")}</span></span><span class="num">${i.windKmh!=null?wind(i.windKmh)+" "+dir(i.directionDeg||0):"—"}</span><span class="num">gust ${i.gustKmh!=null?wind(i.gustKmh):"—"}</span><span class="num">${i.tempC!=null?temp(i.tempC):"—"}</span></div>`+
-    (i.table5day&&i.table5day.length?`<div style="font-size:13px;color:var(--muted);padding:0 4px 8px">5-day max gust &amp; rain: ${i.table5day.map(d=>fmtDay(d.date)+" "+(d.maxGustKmh!=null?f2(d.maxGustKmh)+" km/h":"—")+" · "+(d.rainMm!=null?f2(d.rainMm)+" mm":"—")).join(" | ")}</div>`:"")).join("");
+    (i.table5day&&i.table5day.length?`<div style="font-size:13px;color:var(--muted);padding:0 4px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline"><span>${t("island5day")}:</span>${i.table5day.slice(0,5).map(d=>`<span class="num nw" dir="ltr" style="background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:2px 8px">${fmtDay(d.date)} · ${d.maxGustKmh!=null?f2(d.maxGustKmh)+" km/h":"—"} · ${d.rainMm!=null?f2(d.rainMm)+" mm":"—"}</span>`).join("")}</div>`:"")).join("");
   // 3-hourly + outlook + rain24
   const slots=(g.forecast3h&&g.forecast3h.slots)||[];
   $("#fc3h").innerHTML=slots.length?`<div class="hours">${slots.map(s2=>`<div class="hcard"><div class="t">${fmtTime(s2.time)}</div><div class="d" style="font-size:11px;color:var(--muted)">${fmtDay(s2.time)}</div><div class="v num">${s2.tempC!=null?temp(s2.tempC):"—"}</div><div class="s">${s2.windKmh!=null?'<span class="num" dir="ltr">'+wind(s2.windKmh)+"</span> "+dir(s2.directionDeg||0):"—"}<br><span class="num">${s2.rainMm!=null?f2(s2.rainMm)+" mm":"—"}</span></div></div>`).join("")}</div>`:"<p>3-hourly forecast unavailable.</p>";
@@ -897,7 +1115,7 @@ async function loadGov(){
   // Hotlines / volunteer / trackers
   const hl=g.hotlines||[];
   $("#hotlines").innerHTML=hl.map(h=>`<div class="hotline"><a href="tel:${h.number}">${escHtml(h.name)} — ${escHtml(h.number)}</a><div class="n"><button onclick="navigator.clipboard&&navigator.clipboard.writeText('${h.number}')" style="padding:4px 10px;font-size:12px">Copy</button></div></div>`).join("");
-  $("#volunteer").innerHTML=(g.volunteer||[]).map(v=>`<div class="newsitem"><b>${escHtml(v.name)}</b> — ${escHtml(v.note||"")}</div>`).join("");
+  $("#volunteer").innerHTML=(g.volunteer||[]).map(v=>`<div class="newsitem">${v.url?`<a href="${v.url}" target="_blank" rel="noopener"><b>${escHtml(v.name)}</b> →</a>`:`<b>${escHtml(v.name)}</b>`} — ${escHtml(v.note||"")}</div>`).join("");
   $("#trackers").innerHTML=(g.trackers||[]).map(v=>`<div class="newsitem"><a href="${v.url}" target="_blank" rel="noopener">${escHtml(v.name)} →</a></div>`).join("");
 }
 async function loadNews(){
@@ -957,7 +1175,7 @@ applyLang();setUnits();initMap();initSky();initCyclone();loadGov();loadNews();in
   },7000);
   if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async p=>{const nm=await reverseName(p.coords.latitude,p.coords.longitude);pickPlace(p.coords.latitude,p.coords.longitude,nm);},
     async ()=>{try{const ip=await jget("https://ipwho.is/",8000);if(ip&&ip.latitude){pickPlace(ip.latitude,ip.longitude,dedupeName([ip.city,ip.country]));return}}catch(e){}
-      $("#status").textContent=locFailMsg();},
+      if(!placed)$("#status").textContent=locFailMsg();},
     {timeout:8000});
   }else{$("#status").textContent="GPS is not available. Search for your place above."}
 })();
