@@ -89,7 +89,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <p class="intro" data-i="intro">ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).</p>
   <div class="camgrid" id="camGrid"></div>
   <div class="camlink">🏖 <b>SkylineWebcams — Maldives resort cams</b> <span data-i="skyline">އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):</span> <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — Live Cams in Maldives ↗</a></div>
-  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="sources">މަސްދަރުތައް:</span> <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel, Luxury Island) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a>. <span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="sources">މަސްދަރުތައް:</span> <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a>. <span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
 </section>
 
 <footer>
@@ -120,7 +120,7 @@ $("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unit
 $("#btnEN").onclick=()=>{lang="en";localStorage.setItem("kw-lang",lang);applyLang()};
 $("#btnDV").onclick=()=>{lang="dv";localStorage.setItem("kw-lang",lang);applyLang()};
 async function jget(url,ms=15000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(to)}}
-/* ---------- Live cameras — 15 embedded in-page + Skyline link-only ----------
+/* ---------- Live cameras — 14 embedded in-page + Skyline link-only ----------
    Copied faithfully from index.html (CAMS / CAM_WX_POINTS) — same order,
    Hulhumalé first, same HLS/snapshot/YouTube ids. No new stream URLs.
    - kaani.io HLS: /live/{id}_sd/index.m3u8, snapshot /snap/{id}.jpg.
@@ -131,7 +131,7 @@ async function jget(url,ms=15000){const c=new AbortController();const to=setTime
    - SAR Link HLS: manifests CORS-open.
    - SkylineWebcams: X-Frame-Options SAMEORIGIN + 403 to curl — cannot be
      embedded; shown as a clearly-labelled external link only.
-   Weather overlay: ONE multi-location Open-Meteo current call for the 8
+   Weather overlay: ONE multi-location Open-Meteo current call for the 9
    distinct camera points, refreshed every 15 min. Every camera's weather is
    live for its own exact island coordinates — nothing is invented, and if the
    fetch fails the overlay says so instead of showing stale numbers. */
@@ -150,9 +150,8 @@ const CAMS=[
  {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_04/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
  {id:"hoa05",name:"GDh. Hoandedhdhoo — Jetty Cam 05",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 05",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_05/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
  {id:"kulhudhufushi",name:"HDh. Kulhudhufushi City",dv:"ކުޅުދުއްފުށި",atoll:"Haa Dhaalu Atoll",lat:6.62,lon:73.07,kind:"hls",hls:"https://kaani.io/live/c959e581100ec_sd/index.m3u8",snap:"https://kaani.io/snap/c959e581100ec.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:8},
- {id:"maamunagau",name:"R. Maamunagau — InterContinental Beach",dv:"މާމުނަގައު — ބީޗް",atoll:"Raa Atoll",lat:3.20,lon:73.22,kind:"yt",yt:"_BMi3usEwi8",src:"Luxury Island / InterContinental Maldives",link:"https://www.youtube.com/watch?v=_BMi3usEwi8",wx:9}
 ];
-const CAM_WX_POINTS=[[4.21,73.55],[4.17,73.51],[5.10,73.07],[1.85,73.54],[3.61,72.96],[-0.30,73.43],[3.06,72.93],[0.45,73.00],[6.62,73.07],[3.20,73.22]];
+const CAM_WX_POINTS=[[4.21,73.55],[4.17,73.51],[5.10,73.07],[1.85,73.54],[3.61,72.96],[-0.30,73.43],[3.06,72.93],[0.45,73.00],[6.62,73.07]];
 let camWx=null,camWxAt=0,lowData=localStorage.getItem("kw-lowdata")==="1",hlsJsPromise=null;
 function camName(c){return lang==="dv"?(c.dv||c.name):c.name}
 async function camWxFetch(){
