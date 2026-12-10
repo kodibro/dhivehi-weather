@@ -270,9 +270,15 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 
 /* ---------- Desktop full width (v1.3.10): use the whole screen, like the
    live app. Phone layout (<=860px) is untouched. ---------- */
+/* Right column of the top pair: Rain card, then the alert banner, then the
+   bridge box (v1.3.28) — fills the gap under the Rain card. */
+.paircol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.paircol>.card{margin:0;min-width:0}
+.paircol .banner{margin:0}
 @media (min-width:861px){
   .pairrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin:12px 0}
   .pairrow>.card{margin:0;min-width:0}
+  .pairrow>.paircol{margin:0;min-width:0}
   .grid2{grid-template-columns:repeat(4,1fr)}
   .wrap{padding:16px 20px 48px}
 }
@@ -293,8 +299,6 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
   </div>
 </header>
 
-<div id="banner" class="banner hidden"></div>
-
 <div class="searchrow">
   <input id="q" type="search" placeholder="Search a place — e.g. Hulhumalé, Kochi, London…" autocomplete="off">
   <button id="btnSearch" data-i="search">Search</button>
@@ -311,10 +315,14 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
   <div id="modelNote" style="color:var(--muted);margin-top:8px"></div>
 </section>
 
+<div class="paircol">
 <section class="card">
   <h2><span data-i="rain48">Rain · next 48 hours</span></h2>
   <div id="rainBody"><p>—</p></div>
 </section>
+<div id="banner" class="banner hidden"></div>
+<div id="bridgeTop"></div>
+</div>
 
 </div>
 
@@ -463,7 +471,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.3.25 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. v1.3.22: blank-map fix — the map card was short while the cameras column is ~8 rows tall, so align-items:start left a huge empty teal void under the map card that read as a blank map; the map card now stretches to the full row height and the map grows to fill it (desktop only, phone unchanged), with a ResizeObserver calling invalidateSize on size changes, a pale #map fallback background, and a plain "tiles not loading" note after 8 failed tiles. v1.3.23: YouTube badge fix — ● LIVE only on Player API PLAYING event, onError keeps the tile OFFLINE; Retry on a dead stream no longer flips the badge to LIVE. v1.3.24: Kodi — "streach the map and keep videos aranged below" — forecast map is now full width on its own row (560px tall desktop) and Live cameras sit BELOW it in a grid (4 per row wide desktop, 3 desktop, 2 tablet/larger phone, 1 small phone); the side-by-side map/cameras row and the v1.3.22 stretch fix are gone, so the void under the map cannot come back. v1.3.25: bridge wind is LIVE — the page fetches Open-Meteo current wind for Hulhumalé/Malé every 10 minutes (Kodi: "hourly is too long", "10mins") and overrides the gov.json bridge wind, which can sit hours stale; same 40 mph closure rule and motorcycle warnings; gust + live time shown in the wind line. v1.3.26: mobile camera playback fix — HLS now retries with backoff instead of marking OFFLINE on the first dropped segment (phones/tablets showed 6 tiles OFFLINE while PC worked), tap-to-play when autoplay is blocked, and OFFLINE HLS tiles auto-retry while on screen. v1.3.27: place search — the Open-Meteo geocoder does not know atolls, so "laamu" returned "No place found"; a built-in list of all 20 atolls + 27 major islands (approx. centre coords) now resolves locally first, case-insensitive and partial, merged with geocoder results, and still works if the geocoder is down. */
+/* Kodi's Weather App — GitHub Pages static version v1.3.28 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. v1.3.22: blank-map fix — the map card was short while the cameras column is ~8 rows tall, so align-items:start left a huge empty teal void under the map card that read as a blank map; the map card now stretches to the full row height and the map grows to fill it (desktop only, phone unchanged), with a ResizeObserver calling invalidateSize on size changes, a pale #map fallback background, and a plain "tiles not loading" note after 8 failed tiles. v1.3.23: YouTube badge fix — ● LIVE only on Player API PLAYING event, onError keeps the tile OFFLINE; Retry on a dead stream no longer flips the badge to LIVE. v1.3.24: Kodi — "streach the map and keep videos aranged below" — forecast map is now full width on its own row (560px tall desktop) and Live cameras sit BELOW it in a grid (4 per row wide desktop, 3 desktop, 2 tablet/larger phone, 1 small phone); the side-by-side map/cameras row and the v1.3.22 stretch fix are gone, so the void under the map cannot come back. v1.3.25: bridge wind is LIVE — the page fetches Open-Meteo current wind for Hulhumalé/Malé every 10 minutes (Kodi: "hourly is too long", "10mins") and overrides the gov.json bridge wind, which can sit hours stale; same 40 mph closure rule and motorcycle warnings; gust + live time shown in the wind line. v1.3.26: mobile camera playback fix — HLS now retries with backoff instead of marking OFFLINE on the first dropped segment (phones/tablets showed 6 tiles OFFLINE while PC worked), tap-to-play when autoplay is blocked, and OFFLINE HLS tiles auto-retry while on screen. v1.3.27: place search — the Open-Meteo geocoder does not know atolls, so "laamu" returned "No place found"; a built-in list of all 20 atolls + 27 major islands (approx. centre coords) now resolves locally first, case-insensitive and partial, merged with geocoder results, and still works if the geocoder is down. v1.3.28: alert banner + bridge box moved into the gap under the Rain card (right column, top of page) — Kodi: "can u put that in this gap"; the bridge box now renders at the top even with no live alert, and the notices bridge line is removed so it never appears twice. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
@@ -1987,32 +1995,12 @@ async function loadGov(){
     br.gustKmh=bridgeLive.gustKmh; br.closed=bridgeLive.windMph>=40;
     br.liveAt=bridgeLive.at;
   }
-  const b=$("#banner");
-  const topLive=!top||!top.expires||Date.parse(top.expires)>Date.now();
-  /* ONE banner, one alert: the alert shown in the NOW IN EFFECT banner
-     (g.nowInEffect, matched by its CAP url, falling back to
-     level+headline+issuedAt) must not be repeated in the alerts card,
-     dispatches or notices below — Kodi: "Alert also double". The other
-     current alerts stay in those lists. If the banner is not showing
-     (no live top alert), nothing is excluded. */
-  const bannerShowsTop=!!(top&&top.level&&topLive);
-  function isTopAlert(a){
-    if(!bannerShowsTop||!top)return false;
-    if(a.url&&top.url)return a.url===top.url;
-    return (a.headline||"")===(top.headline||"")&&(a.level||"")===(top.level||"")&&(a.issuedAt||"")===(top.issuedAt||"");
-  }
-  if(top&&top.level&&topLive){
-    const cls=top.level==="Red"?"red":top.level==="Orange"?"orange":top.level==="Yellow"?"":"white";
-    b.className="banner "+cls;
-    // Bridge status — a big white box, not a small line at the bottom of the
-    // banner: wind now vs the 40 mph limit, OPEN/CLOSED in a clear pill.
-    // Dhivehi first in dv mode, English block below it; English only in en.
-    const limM=br.limitMph||40, limK=br.limitKmh||64.37;
-    const below=br.windMph!=null?limM-br.windMph:null;
     function bridgeBox(){
       if(br.windMph==null)return `<div class="bridge-box"><div class="bridge-title"><span>🌉 ${t("bridgeNote")}</span></div><div class="bridge-sub">${lang==="dv"?"ވައިގެ މިންވަރު ނުލިބޭ":"Wind reading unavailable right now."}</div></div>`;
       const pill=br.closed?`<span class="bridge-pill">● ${t("closedNow")}</span>`:`<span class="bridge-pill">● ${t("bridgeOpen")}</span>`;
       const w=br.windMph, gustMph=br.gustKmh!=null?br.gustKmh/1.60934:null;
+      const limM=br.limitMph||40, limK=br.limitKmh||64.37;
+      const below=br.windMph!=null?limM-br.windMph:null;
       /* Danger while the bridge is OPEN: sustained wind 25 mph is the
          danger-wind watch threshold; 35 mph is severe. A 35+ mph gust
          alone also triggers level 1 — a sudden gust can push a motorcycle
@@ -2060,13 +2048,36 @@ async function loadGov(){
          English via the main block above. */
       return `<div class="bridge-box${br.closed?" closed":""}"><div class="bridge-title"><span>🌉 ${t("bridgeNote")}</span>${pill}</div>${main}${dangerHtml}${noticeHtml}</div>`;
     }
+  const b=$("#banner");
+  const topLive=!top||!top.expires||Date.parse(top.expires)>Date.now();
+  /* ONE banner, one alert: the alert shown in the NOW IN EFFECT banner
+     (g.nowInEffect, matched by its CAP url, falling back to
+     level+headline+issuedAt) must not be repeated in the alerts card,
+     dispatches or notices below — Kodi: "Alert also double". The other
+     current alerts stay in those lists. If the banner is not showing
+     (no live top alert), nothing is excluded. */
+  const bannerShowsTop=!!(top&&top.level&&topLive);
+  function isTopAlert(a){
+    if(!bannerShowsTop||!top)return false;
+    if(a.url&&top.url)return a.url===top.url;
+    return (a.headline||"")===(top.headline||"")&&(a.level||"")===(top.level||"")&&(a.issuedAt||"")===(top.issuedAt||"");
+  }
+  if(top&&top.level&&topLive){
+    const cls=top.level==="Red"?"red":top.level==="Orange"?"orange":top.level==="Yellow"?"":"white";
+    b.className="banner "+cls;
+    // Bridge status — a big white box, not a small line at the bottom of the
+    // banner: wind now vs the 40 mph limit, OPEN/CLOSED in a clear pill.
+    // Dhivehi first in dv mode, English block below it; English only in en.
     if(lang==="dv"){
       const sum=dvSummary(top);
-      b.innerHTML=`<b>⚠️ ${t("nowInEffect")} — ${escHtml(levelDv(top.level))}</b> · ${escHtml(headlineDv(top))}<br><div class="dv-first">${sum||DV_NOSUM}</div>${dvMeta(top)}${bridgeBox()}`;
+      b.innerHTML=`<b>⚠️ ${t("nowInEffect")} — ${escHtml(levelDv(top.level))}</b> · ${escHtml(headlineDv(top))}<br><div class="dv-first">${sum||DV_NOSUM}</div>${dvMeta(top)}`;
     } else {
-      b.innerHTML=`<b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: <span class="num nw" dir="ltr">${fmtCycTime(top.onset)}</span> → <span class="num nw" dir="ltr">${fmtCycTime(top.expires)}</span> · Issued <span class="num nw" dir="ltr">${fmtCycTime(top.issuedAt)}</span></span>${bridgeBox()}`;
+      b.innerHTML=`<b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: <span class="num nw" dir="ltr">${fmtCycTime(top.onset)}</span> → <span class="num nw" dir="ltr">${fmtCycTime(top.expires)}</span> · Issued <span class="num nw" dir="ltr">${fmtCycTime(top.issuedAt)}</span></span>`;
     }
   } else { b.classList.add("hidden"); }
+  /* Bridge box always at the top, under the Rain card (v1.3.28) — even
+     with no live alert, so the bridge is never buried down the page. */
+  $("#bridgeTop").innerHTML=bridgeBox();
   // Alerts card — CURRENT alerts only (see currentAlerts above). Same list feeds
   // dispatches and notices below, so no older/expired alert appears anywhere.
   const al=currentAlerts(g);
@@ -2118,12 +2129,12 @@ async function loadGov(){
   // twice on the page (Kodi: "On dhivehi 2 times"). When the banner is
   // up, the bridge status lives in the banner box only; its "forecast
   // to reach 40 mph" time moved into that box, so nothing is lost.
-  const bridgeDv=(lang==="dv"&&!bannerShowsTop)?`<div class="newsitem"><b>${t("bridgeNote")}</b> — މާލެ/ހުޅުމާލޭގައި ވައި 40 mph އަށް އެރުމުން ބަންދުވާނީ (MNDF ގެ ރަސްމީ ލިމިޓް). ${t("windNow")}: <b class="num">${br.windMph!=null?f2(br.windMph)+" mph / "+f2(br.windKmh)+" km/h":"—"}</b>${br.closed?" — <b style='color:#f87171'>"+t("closedNow")+"</b>":" — "+(lang==="dv"?"ހުޅުވާފައި":"open")+"."}${br.nextReach40mph?(' 40 mph އަށް އެރުމަށް <span class="num nw" dir="ltr">'+fmtDay(br.nextReach40mph)+", "+fmtTime(br.nextReach40mph)+"</span>"):""}<div class="src">އެންޑީއެމްއޭ އެމަޖެންސީ 115 · ކޯސްޓް ގާޑް 191 · ފަޔަރ 118 · ފުލުހުން 119 · އެމްބިއުލާންސް 102</div></div>`:"";
+  const bridgeDv=""; /* Bridge box is at the top under the Rain card (v1.3.28) — the notices section never repeats it (Kodi: "On dhivehi 2 times"). */
   $("#notices").innerHTML=(rest.length?rest.map(a=>{
     if(lang==="dv")return `<div class="newsitem">${alertDvFirst(a)}<div class="src">MMS · <span class="num nw" dir="ltr">${fmtCycTime(a.issuedAt)}</span>${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">${t("sourceL")}</a>`:""}</div></div>`;
     return `<div class="newsitem"><b>${escHtml(a.headline||"")}</b> — ${escHtml(a.description||"")}<div class="src">MMS · <span class="num nw" dir="ltr">${fmtCycTime(a.issuedAt)}</span> · Valid <span class="num nw" dir="ltr">${a.onset?fmtCycTime(a.onset):"—"}</span> → <span class="num nw" dir="ltr">${a.expires?fmtCycTime(a.expires):"—"}</span>${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">Source</a>`:""}</div></div>`;
   }).join(""):(al.length?topPointer:(lang==="dv"?"<p>މިހާރު ނޯޓިހެއް ނެތް.</p>":"<p>No government notices right now.</p>")))+
-    (lang==="dv"?bridgeDv:(!bannerShowsTop?`<div class="newsitem"><b>Sinamalé Bridge &amp; highway</b> — close to general traffic when Malé/Hulhumalé wind reaches 40 mph (official MNDF threshold). Wind now: <b class="num">${br.windMph!=null?f2(br.windMph)+" mph / "+f2(br.windKmh)+" km/h":"—"}</b>${br.closed?" — <b style='color:#f87171'>CLOSED NOW</b>":" — open."}${br.nextReach40mph?(' Forecast to reach 40 mph at <span class="num nw" dir="ltr">'+fmtDay(br.nextReach40mph)+", "+fmtTime(br.nextReach40mph)+"</span>"):""}<div class="src">NDMA emergency 115 · Coast Guard 191 · Fire 118 · Police 119 · Ambulance 102</div></div>`:""));
+    (lang==="dv"?bridgeDv:"");
   // Hotlines / volunteer / trackers — names via the Dhivehi maps above in
   // dv mode (unknown names stay as proper nouns); English notes are never
   // shown in dv mode — an unmapped note is dropped, never printed in English.
