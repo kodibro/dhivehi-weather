@@ -1,6 +1,6 @@
 # Kodi's Weather App — Free GitHub Pages Version
 
-**GitHub v1.0.0** · static site, no server, free to host.
+**GitHub v1.2.0** · static site, no server, free to host.
 
 ## What this is
 
@@ -12,7 +12,12 @@ Live weather is fetched directly in the browser from Open-Meteo (CORS `*`).
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole app — search, current conditions, rain 48h, hourly, forecast map, cyclone watch, sea, 10-day outlook |
+| `index.html` | The whole app — search, current conditions, rain 48h, hourly, forecast map, cyclone watch, sea, 10-day outlook, live cameras |
+| `data/` | Live data files refreshed every 15 min by GitHub Actions: `cyclone.json`, `gov.json`, `news.json` (committed by the workflow — see `.github/workflows/`) |
+| `.github/workflows/` | GitHub Actions jobs that fetch cyclone / government / news data server-side and commit it into `data/` so the static page can read it |
+| `.github/workflows/cyclone.yml` | GitHub Actions workflow — refreshes the cyclone feed every 15 minutes (see below) |
+| `scripts/fetch-cyclone.py` | The workflow's fetch script (Python stdlib only) — GDACS RSS + geometry API + IMD/RSMC names → `data/cyclone.json` |
+| `data/cyclone.json` | Live cyclone feed, written by the workflow (and shipped with a fresh copy so the page works from the first upload) |
 | `leaflet/` | Leaflet 1.9.4 map library, vendored locally (JS + CSS + marker images) so the map works even if a CDN is blocked |
 | `logo.webp` | Teal & gold Maldivian logo (option 1, Kodi's pick) |
 | `MV_Faseyha.otf` | Dhivehi font, bundled so Dhivehi renders on a PC with no Dhivehi font installed |
@@ -40,7 +45,68 @@ Live weather is fetched directly in the browser from Open-Meteo (CORS `*`).
 
 6. **Updating:** edit `index.html` (or re-upload a new copy) and commit —
    GitHub Pages redeploys automatically in about a minute. Bump the version
-   string `GitHub v1.0.0` in the header/footer of `index.html` when you do.
+   string `GitHub v1.2.0` in the header/footer of `index.html` when you do.
+   To keep the cyclone/government/news feeds refreshing, the
+   `.github/workflows/` folder must also be in the repo (upload it with git,
+   or recreate the workflow files in the repo — the GitHub web uploader
+   hides dot-folders).
+
+## Cyclone feed — how it works (new in v1.1.0)
+
+The page cannot fetch GDACS directly — GDACS blocks browser (CORS)
+requests. So a GitHub Actions workflow does it server-side, where CORS
+does not apply:
+
+1. **`.github/workflows/cyclone.yml`** runs every 15 minutes (cron
+   `*/15 * * * *`, plus a manual "Run workflow" button in the Actions tab).
+2. It runs **`scripts/fetch-cyclone.py`** (Python stdlib only, no installs):
+   GDACS RSS feed → current tropical cyclones in the Indian Ocean region,
+   GDACS geometry API → centre, forecast track and uncertainty cone per
+   storm, IMD/RSMC New Delhi homepage → the official storm name (a newly
+   named storm gets its real name on this very refresh; once named, a
+   storm is never dropped back to a number).
+3. It writes **`data/cyclone.json`** — name, category, position, peak
+   wind, travel speed, distance to Hulhumalé, closest approach + time,
+   track points, cone, advisory/updated/checked times — and commits it
+   only if it changed.
+4. `index.html` fetches that same-origin `data/cyclone.json` and renders
+   the Cyclone watch panel, and draws the track + cone on the map.
+   The panel shows a live red card per storm, closest first.
+
+**Honesty rules:** if GDACS cannot be reached, the previous
+`cyclone.json` is kept and flagged stale (`status: "error"`,
+`updateFailed: true`) — the page says plainly the data is old, with its
+age. If GDACS answers and no cyclone is active, the file is written
+with an empty list and the page says plainly "No active cyclone".
+Nothing is ever invented.
+
+**Cost:** free. GitHub Actions is free for public repositories
+(unlimited minutes). Each run takes well under a minute.
+
+**Adding the workflow to the repo:** the `.github` folder is hidden,
+so GitHub's web "Upload files" button may not take it. Easiest way is
+git on a PC:
+
+```bash
+git clone https://github.com/<your-username>/kodis-weather.git
+cd kodis-weather
+# copy these into the repo, keeping the folders:
+#   .github/workflows/cyclone.yml
+#   scripts/fetch-cyclone.py
+#   data/cyclone.json
+#   index.html   (the v1.2.0 one)
+git add .github scripts data index.html
+git commit -m "Add live cyclone feed (GitHub Actions, every 15 min)"
+git push
+```
+
+No git? Alternative in the browser: repo page → **Add file → Create new
+file**, type `.github/workflows/cyclone.yml` as the filename, paste the
+contents of that file, commit; repeat for `scripts/fetch-cyclone.py`
+(paste its contents). Then upload `data/cyclone.json` and the new
+`index.html` with **Add file → Upload files**. Then check the
+**Actions** tab — the first run should appear within 15 minutes, or
+click the workflow → **Run workflow** to run it now.
 
 ## What works here
 
@@ -57,24 +123,46 @@ Live weather is fetched directly in the browser from Open-Meteo (CORS `*`).
   model at 1.0 mm+. A single weak signal is "Possible showers — chance, not
   confirmed rain".
 - °C/°F and km/h ⇄ mph toggles, remembered on the device.
-- English + Dhivehi mode, MV Faseyha font bundled. Labels in Dhivehi;
-  numbers, units and times in English, units after the number
-  ("0.40 mm", "5 PM").
+- English + Dhivehi mode, MV Faseyha font bundled. **Dhivehi is the default on
+  first open** — the page is for Kodi's father, who cannot read English.
+  Labels in Dhivehi; numbers, units and times in English, units after the
+  number ("0.40 mm", "5 PM"). The English button in the top bar switches
+  to English and the choice is remembered on the device. Dhivehi text is
+  set larger (17px base) so it is easy to read.
 - Forecast map: small region (Maldives / southern India / Sri Lanka /
   nearby Indian Ocean), zoom-out capped to that region, zoom in to streets.
   Rain dots are one small live grid request, cached 30 minutes.
+- Cyclone watch is live: name, category, position, peak wind, travel
+  speed, distance to Hulhumalé, closest approach + time, forecast track
+  and cone on the map — refreshed every 15 minutes by GitHub Actions
+  into `data/cyclone.json` (see "Cyclone feed" above). If no cyclone is
+  active the page says so plainly; if the feed is stale it says so with
+  its age.
+- **Live cameras, actually in the page (new in v1.2.0): 13 embedded feeds** —
+  Hulhumalé first, then Malé, B. Eydhafushi, L. Gan, Adh. Dhangethi (Dhiraagu
+  kaani.io HLS, SD, CORS-open), Fuvahmulah Genmiskih Magu / Genmiskih Fanno
+  / Fish Market and Hulhumalé Manhattan Grand Hotel (YouTube embeds), plus
+  F. Dharanboodhoo Jetty and GDh. Hoandedhdhoo Jetty Cam 03/04/05 (SAR Link
+  HLS). Each feed shows its place + island/atoll + coordinates and a live
+  weather overlay — temperature, wind speed + direction, gust, rain, updated
+  time — fetched live from Open-Meteo for that camera's exact coordinates,
+  following the °C/°F and km/h ⇄ mph toggles. A Low data switch shows a
+  fresh photo every 5 seconds instead of video. Feeds start only when
+  scrolled into view and pause when scrolled away. If a feed goes dark it
+  says "Feed unavailable" (with a Retry button) — old footage is never
+  looped. kaani.io camera ids are from `https://kaani.io/api/cameras` on
+  10 Dec 2026; if a feed dies for good, re-check that endpoint for new ids.
+  SkylineWebcams resort cams cannot be embedded (X-Frame-Options
+  SAMEORIGIN) and are shown as clearly-labelled external links only.
 - Background follows the current weather: rain always, darker as the storm
   gets worse, lightning flashes only when there is a real thunderstorm.
-- Version label visible in header and footer: **GitHub v1.0.0**.
+- Version label visible in header and footer: **GitHub v1.2.0**.
 
 ## What does NOT work here (honest limits)
 
 - **No X posts, no government notices feed, no background refresh while
   closed** — those need a server. The page says so in the footer; nothing
   is faked.
-- **Cyclone data:** GDACS blocks direct browser requests, so this page
-  shows a plain note and links to GDACS / IMD / MMS instead of inventing a
-  storm, position or name. Live cyclone tracking is in the full app.
 - **No MMS alert level in-app** — link to the official Met Office instead;
   alert levels are never invented.
 - Open-Meteo free limit is 10,000 calls/day per IP. The map grid is cached

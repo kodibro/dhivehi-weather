@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="dv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kodi's Weather App — GitHub v1.0.0</title>
+<title>Kodi's Weather App — GitHub v1.2.0</title>
 <meta name="description" content="Kodi's Weather App — free static GitHub Pages version. Live weather from Open-Meteo, multi-model consensus, rain, wind, map and cyclone watch.">
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <style>
@@ -12,7 +12,11 @@
 :root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(8,32,38,.72);--card2:rgba(8,32,38,.55);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
 html,body{min-height:100%}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#0b3d5c 0%,#0e5a6d 45%,#0a2e3f 100%);overflow-x:hidden}
-body.dv{font-family:'MV Faseyha',system-ui,sans-serif}
+body.dv{font-family:'MV Faseyha',system-ui,sans-serif;font-size:17px}
+body.dv h1{font-size:clamp(24px,4.5vw,34px)}
+body.dv .card h2{font-size:20px}
+body.dv .stat .val{font-size:22px}
+body.dv .bigtemp{font-size:60px}
 body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none}
 #rain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55}
@@ -73,6 +77,49 @@ button.active{background:var(--teal);border-color:var(--teal)}
 a{color:#7dd3fc}
 footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line-height:1.7}
 .hidden{display:none!important}
+.camgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:10px}
+.cam{background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cam .media{position:relative;aspect-ratio:16/9;background:#04121a}
+.cam video,.cam iframe,.cam img.snap{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.cam .ytposter{position:absolute;inset:0;cursor:pointer}
+.cam .ytposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .ytposter button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);border-color:#fff;font-size:15px}
+.cam .ov-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 10px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.cam .ov-top b{display:block;font-size:14px}
+.cam .ov-top small{display:block;font-size:11px;color:#dbeafe}
+.cam .ov-wx{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent);font-size:12.5px;line-height:1.5;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none}
+.cam .badge{pointer-events:none;white-space:nowrap}
+.cam .badge.live{background:#14532d}
+.cam .badge.photo{background:#713f12}
+.cam .badge.off{background:#7f1d1d}
+.cam .fs{position:absolute;right:8px;top:44px;padding:5px 10px;font-size:13px;background:rgba(0,0,0,.55)}
+.cam .unavail{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(4,18,26,.88);padding:16px;text-align:center;font-size:14px;line-height:1.6}
+.cam .camfoot{padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6}
+.camlink{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.6;margin-top:8px}
+
+.banner{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.6;border:2px solid var(--amber);background:rgba(255,179,0,.14)}
+.banner.red{border-color:var(--red);background:rgba(255,82,82,.16)}
+.banner.orange{border-color:#ff7043;background:rgba(255,112,67,.14)}
+.banner.white{border-color:#e2e8f0;background:rgba(226,232,240,.12)}
+.banner b{font-size:17px}
+.atolls{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.atoll{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.atoll.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.atoll .lv{font-weight:700}
+.lv-White{color:#e2e8f0}.lv-Yellow{color:#facc15}.lv-Orange{color:#fb923c}.lv-Red{color:#f87171}
+.hotlines{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.hotline{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.hotline a{color:var(--ink);text-decoration:none;font-weight:700}
+.hotline .n{font-size:12px;color:var(--muted)}
+.newsitem{padding:10px 4px;border-bottom:1px solid var(--line)}
+.newsitem:last-child{border-bottom:0}
+.newsitem a{color:var(--ink);text-decoration:none;font-weight:600}
+.newsitem .src{font-size:12px;color:var(--muted)}
+.sevrow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.sevrow .bar{flex:1;margin:0}
+.dispatch{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.dcard{min-width:260px;max-width:320px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;flex-shrink:0}
+.dcard a{color:var(--ink)}
 @media (max-width:520px){#map{height:340px}.bigtemp{font-size:46px}.wrap{padding:10px 10px 30px}}
 </style>
 </head>
@@ -82,13 +129,17 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 <header>
   <img class="logo" src="logo.webp" alt="Kodi's Weather App logo" onerror="this.style.display='none'">
   <div><h1><span class="gold">Kodi's</span> <span data-i="app">Weather App</span></h1>
-  <div class="ver">GitHub v1.0.0 · <span data-i="free">free static version</span></div></div>
+  <div class="ver">GitHub v1.2.0 · <span data-i="free">free static version</span></div></div>
   <div class="toggles">
     <button id="btnC" class="active">°C</button><button id="btnF">°F</button>
     <button id="btnKmh" class="active">km/h</button><button id="btnMph">mph</button>
     <button id="btnEN" class="active">English</button><button id="btnDV">ދިވެހި</button>
+    <a href="tel:115" style="text-decoration:none"><button style="border-color:var(--red);color:#fecaca" title="NDMA emergency">🚨 115</button></a>
+    <button id="btnRefresh" title="Refresh live data">↻ Refresh</button>
   </div>
 </header>
+
+<div id="banner" class="banner hidden"></div>
 
 <div class="searchrow">
   <input id="q" type="search" placeholder="Search a place — e.g. Hulhumalé, Kochi, London…" autocomplete="off">
@@ -96,7 +147,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <button id="btnLoc" data-i="myloc">📍 Use my location</button>
 </div>
 <div id="results"></div>
-<div id="status">Loading…</div>
+<div id="status">ލޯޑްކުރަނީ…</div>
 
 <section class="card" id="curCard">
   <h2><span data-i="now">Current conditions</span> <small id="placeName">—</small></h2>
@@ -132,6 +183,58 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <p style="font-size:13px;color:var(--muted);margin-top:8px">Official: <a href="https://www.meteorology.gov.mv/" target="_blank" rel="noopener">Maldives Meteorological Service</a> · <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">IMD</a> · <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a></p>
 </section>
 
+
+<section class="card">
+  <h2>⚠️ <span>Government alerts — MMS</span> <small id="govAge"></small></h2>
+  <div id="govBody"><p>Loading official MMS alerts…</p></div>
+</section>
+
+<section class="card">
+  <h2>🗺️ <span>Atoll alert map</span> <small>tap an atoll</small></h2>
+  <div class="atolls" id="atolls"></div>
+  <div id="atollDetail" style="margin-top:10px"><p style="color:var(--muted);font-size:13px">Tap an atoll above for its alert level, worst hour, peak gust, rain and sea.</p></div>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px">Alert levels are official MMS (CAP feed). Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures.</p>
+</section>
+
+<section class="card">
+  <h2>📣 <span>Official dispatches — MMS / NDMA</span></h2>
+  <div class="dispatch" id="dispatches"><p>Loading…</p></div>
+</section>
+
+<section class="card">
+  <h2>📈 <span>Severity timeline</span> <small>Dec 7 – 14</small></h2>
+  <div id="severity"><p>Loading…</p></div>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px">Model-derived severity guide (Open-Meteo, Hulhumalé) — not an official MMS score. Crossing window Dec 11, peak Dec 10 – 11.</p>
+</section>
+
+<section class="card">
+  <h2>🏝️ <span>Island conditions</span></h2>
+  <div id="islands"><p>Loading…</p></div>
+</section>
+
+<section class="card">
+  <h2>🕐 <span>3-hourly forecast</span> <small>Hulhumalé · Open-Meteo</small></h2>
+  <div id="fc3h"><p>Loading…</p></div>
+  <h2 style="margin-top:16px">📅 <span>Multi-day outlook</span></h2>
+  <div id="outlook"><p>Loading…</p></div>
+  <p style="font-size:13px;margin-top:8px" id="rain24"></p>
+  <p style="font-size:12px;color:var(--muted)">MMS publishes no structured 3-hourly feed — these are Open-Meteo model forecasts.</p>
+</section>
+
+<section class="card">
+  <h2>📋 <span>Government notices &amp; advisories</span></h2>
+  <div id="notices"><p>Loading…</p></div>
+</section>
+
+<section class="card">
+  <h2>📞 <span>Emergency hotlines</span> <small>tap a number to call</small></h2>
+  <div class="hotlines" id="hotlines"></div>
+  <h2 style="margin-top:16px">🤝 <span>Volunteer &amp; relief</span></h2>
+  <div id="volunteer"></div>
+  <h2 style="margin-top:16px">🛰️ <span>Live trackers &amp; simulations</span></h2>
+  <div id="trackers"></div>
+</section>
+
 <section class="card">
   <h2>🌊 <span data-i="sea">Sea &amp; tide</span></h2>
   <div id="seaBody"><p>—</p></div>
@@ -144,28 +247,47 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 
 <section class="card">
   <h2>📷 <span data-i="cams">Live cameras</span></h2>
-  <p style="font-size:14px;line-height:1.6">Live island cameras are run by Dhiraagu for Cyclone Kaani at <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io</a> — Hulhumalé, Malé, Eydhafushi, Gan, Dhangethi. This static page links out to them (their player cannot be embedded here).</p>
-  <p style="margin-top:8px"><a href="https://kaani.io/" target="_blank" rel="noopener"><button>▶ <span data-i="watch">Watch live cameras on kaani.io</span></button></a></p>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+    <button id="btnLowData" aria-pressed="false">📶 Low data: off</button>
+    <span id="camWxNote" style="font-size:12px;color:var(--muted)">Camera weather loading…</span>
+  </div>
+  <p style="font-size:13px;color:var(--muted);line-height:1.6">Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).</p>
+  <div class="camgrid" id="camGrid"></div>
+  <div class="camlink">🏖 <b>SkylineWebcams — Maldives resort cams</b> (Meeru Beach, Veligandu Sunset Beach and more). Skyline blocks embedding, so these open on their site: <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — Live Cams in Maldives ↗</a></div>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px">Sources: <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a>. If a feed goes dark it says so plainly — old footage is never looped.</p>
+</section>
+
+
+<section class="card">
+  <h2>📰 <span>News — Maldives</span> <small id="newsAge"></small></h2>
+  <input id="newsQ" type="search" placeholder="Search headlines (English or Dhivehi)…" style="width:100%;font:inherit;color:#062a30;background:#fff;border:none;border-radius:99px;padding:10px 16px;margin-bottom:6px">
+  <div id="newsTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"></div>
+  <div id="newsList"><p>Loading news…</p></div>
+</section>
+
+<section class="card">
+  <h2>𝕏 <span>Official X — @MetMaldives · @NDMAmv</span></h2>
+  <div id="xBody"><p>Loading X posts…</p></div>
 </section>
 
 <footer>
-  Kodi's Weather App · GitHub v1.0.0 · <span data-i="foot">Free static version — data fetched live in your browser from Open-Meteo (free, 10,000 calls/day). No server, no X posts, no background refresh while closed, no account. That is the trade-off of the free GitHub version.</span><br>
+  Kodi's Weather App · GitHub v1.2.0 · <span data-i="foot">Free static version — weather fetched live in your browser from Open-Meteo (free, 10,000 calls/day). Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes by GitHub Actions into data/*.json. No server, no background refresh while closed, no account. X posts cannot be read by the feed (X rate-limits it) — shown plainly, never invented.</span><br>
   <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.0.0 */
+/* Kodi's Weather App — GitHub Pages static version v1.2.0 */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
 const I18N={
-en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Free static version — data fetched live in your browser from Open-Meteo (free, 10,000 calls/day). No server, no X posts, no background refresh while closed, no account. That is the trade-off of the free GitHub version.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
+en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Free static version — weather fetched live in your browser from Open-Meteo. Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes by GitHub Actions into data/*.json. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
 windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunrise:"Sunrise",sunset:"Sunset",feels:"Feels",gust:"Gust",visibility:"Visibility"},
 dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ހިލޭ ސްޓެޓިކް ވަރޝަން — ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
 windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު"}};
-let lang=localStorage.getItem("kw-lang")||"en", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
+let lang=localStorage.getItem("kw-lang")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 let place=null, wx=null, tab="temp", map=null, marker=null, gridLayer=null, gridCache={t:0};
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
@@ -175,8 +297,8 @@ const dir=d=>["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W"
 function fmtTime(iso){const d=new Date(iso);let h=d.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;return h+" "+ap}
 function fmtDay(iso){const d=new Date(iso);return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
 function codeText(c){if(c===0)return"Clear sky";if(c===1||c===2)return"Partly cloudy";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";if(c===51||c===53||c===55)return"Drizzle";if(c===56||c===57)return"Freezing drizzle";if(c===61)return"Light rain";if(c===63)return"Rain";if(c===65)return"Heavy rain";if(c===66||c===67)return"Freezing rain";if(c===71||c===73||c===75||c===77)return"Snow";if(c===80)return"Light showers";if(c===81)return"Showers";if(c===82)return"Heavy showers";if(c===85||c===86)return"Snow showers";if(c===95)return"Thunderstorm";if(c===96||c===99)return"Thunderstorm with hail";return"Cloudy"}
-function applyLang(){document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#q").placeholder=lang==="dv"?"ތަނެއް ހޯދާ — މިސާލު: ހުޅުމާލެ، ކޮޗި، ލަންޑަން…":"Search a place — e.g. Hulhumalé, Kochi, London…";$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");if(place)renderAll();}
-function setUnits(){$("#btnC").classList.toggle("active",unitT==="C");$("#btnF").classList.toggle("active",unitT==="F");$("#btnKmh").classList.toggle("active",unitW==="kmh");$("#btnMph").classList.toggle("active",unitW==="mph");localStorage.setItem("kw-temp",unitT);localStorage.setItem("kw-wind",unitW);if(place)renderAll();}
+function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#q").placeholder=lang==="dv"?"ތަނެއް ހޯދާ — މިސާލު: ހުޅުމާލެ، ކޮޗި، ލަންޑަން…":"Search a place — e.g. Hulhumalé, Kochi, London…";$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");if(place)renderAll();renderCamWx();}
+function setUnits(){$("#btnC").classList.toggle("active",unitT==="C");$("#btnF").classList.toggle("active",unitT==="F");$("#btnKmh").classList.toggle("active",unitW==="kmh");$("#btnMph").classList.toggle("active",unitW==="mph");localStorage.setItem("kw-temp",unitT);localStorage.setItem("kw-wind",unitW);if(place)renderAll();renderCamWx();}
 $("#btnC").onclick=()=>{unitT="C";setUnits()};$("#btnF").onclick=()=>{unitT="F";setUnits()};
 $("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unitW="mph";setUnits()};
 $("#btnEN").onclick=()=>{lang="en";localStorage.setItem("kw-lang",lang);applyLang()};
@@ -304,14 +426,62 @@ $("#btnLoc").onclick=()=>{
      $("#status").textContent="We couldn't find your location. Search for your place above.";
    },{timeout:10000});
 };
+let cycLayer=null;
+function fmtCycTime(iso){if(!iso)return"—";const d=new Date(iso);return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+", "+fmtTime(iso)}
+function ageText(iso){if(!iso)return"";const mins=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));if(mins<60)return mins+" min ago";const h=Math.floor(mins/60);return h+"h "+(mins%60)+"m ago"}
+/* Cyclone watch — live, via data/cyclone.json.
+   The page cannot fetch GDACS directly (GDACS blocks browser CORS
+   requests), so a GitHub Actions workflow runs server-side every 15
+   minutes, fetches GDACS + IMD, and commits the result as
+   data/cyclone.json in this same repo. This function reads that
+   same-origin file — no CORS problem. Nothing is invented: an empty
+   list means no active cyclone, a stale file is labelled stale with
+   its age, and a missing file says the feed is not published yet. */
 async function initCyclone(){
   const el=$("#cycBody");
-  try{const r=await fetch("https://www.gdacs.org/gdacsapi/api/events/geteventlist/TC",{signal:AbortSignal.timeout(8000)});
-    if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();
-    const ev=(d.features||[]).slice(0,5);
-    if(!ev.length){el.innerHTML="<p>No active tropical cyclones in the GDACS feed right now.</p>";return}
-    el.innerHTML=ev.map(f=>{const p=f.properties||{};return `<div class="notice red"><b>${p.name||"Tropical cyclone"}</b> — ${p.description||""}<br><span style="font-size:13px">${p.alertlevel||""} · ${p.fromdate||""}</span></div>`}).join("");
-  }catch(e){el.innerHTML=`<div class="notice">Cyclone data cannot be read directly from this static page (GDACS blocks browser requests). <b>No storm is shown — nothing invented.</b><br>Live cyclone tracking is in the full app, or check <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> and <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">IMD</a> directly.</div>`}
+  let d=null;
+  try{
+    const r=await fetch("data/cyclone.json?"+Math.floor(Date.now()/900000),{cache:"no-store",signal:AbortSignal.timeout(8000)});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    d=await r.json();
+  }catch(e){
+    el.innerHTML=`<div class="notice">Cyclone feed not published yet — the GitHub Actions workflow writes <b>data/cyclone.json</b> every 15 minutes. <b>No storm is shown — nothing invented.</b><br>Live cyclone tracking is in the full app, or check <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS</a> and <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">IMD</a> directly.</div>`;
+    return;
+  }
+  const gen=d.generatedAt||d.checkedAt;
+  const ageMin=gen?Math.round((Date.now()-new Date(gen))/60000):null;
+  const stale=ageMin!=null&&ageMin>60;
+  const failed=d.status==="error"||d.updateFailed;
+  let banner="";
+  if(failed)banner=`<div class="notice">Cyclone update failed — showing last known data from ${fmtCycTime(gen)} (${ageText(gen)}). It is stale, not fresh.</div>`;
+  else if(stale)banner=`<div class="notice">Cyclone data is stale — last updated ${fmtCycTime(gen)} (${ageText(gen)}). The 15-minute feed may be delayed.</div>`;
+  const list=d.cyclones||[];
+  if(!list.length){
+    el.innerHTML=banner+`<p>No active tropical cyclone in the Indian Ocean region right now.<br><span style="font-size:13px;color:var(--muted)">Checked ${fmtCycTime(d.checkedAt||gen)} · Source: ${d.source||"GDACS + IMD"}</span></p>`;
+    return;
+  }
+  el.innerHTML=banner+list.map(c=>{
+    const dist=typeof c.distanceKmToHulhumale==="number"?`<b class="num">${f2(c.distanceKmToHulhumale)} km</b> from Hulhumalé`:"";
+    const speed=typeof c.travelSpeedKmh==="number"?` · Travel speed <b class="num">${f2(c.travelSpeedKmh)} km/h</b>`:"";
+    const ca=typeof c.closestApproachKm==="number"?`<br>Closest approach: <b class="num">${f2(c.closestApproachKm)} km</b>${c.closestApproachTime?(" · "+fmtCycTime(c.closestApproachTime)):""}`:"";
+    const track=c.track&&c.track.length?`<br><span style="font-size:13px">Track: ${c.track.slice(0,6).map(p=>fmtDay(p.time)+" "+fmtTime(p.time)+" · "+f2(p.lat)+"°, "+f2(p.lon)+"°").join(" → ")}${c.track.length>6?" → …":""}</span>`:"";
+    return `<div class="notice red"><b>🌀 ${c.name}</b>${c.named?"":" (not named yet)"} — ${c.category||"Tropical cyclone"}${c.alertLevel?(" · Alert: "+c.alertLevel):""}<br>
+    Now <b class="num">${f2(c.lat)}°N, ${f2(c.lon)}°E</b> · ${dist}<br>
+    Peak forecast wind <b class="num">${c.peakWindKmh!=null?f2(c.peakWindKmh)+" km/h":"—"}</b>${speed}${ca}${track}<br>
+    <span style="font-size:13px">Advisory ${fmtCycTime(c.advisoryTime)} · Updated ${fmtCycTime(c.updatedAt||gen)} · Checked ${fmtCycTime(d.checkedAt||gen)}${c.reportUrl?(` · <a href="${c.reportUrl}" target="_blank" rel="noopener">GDACS report</a>`):""}</span></div>`;
+  }).join("");
+  drawCycloneOnMap(list);
+}
+function drawCycloneOnMap(list){
+  if(!map||typeof L==="undefined")return;
+  if(cycLayer){map.removeLayer(cycLayer);cycLayer=null}
+  cycLayer=L.layerGroup();
+  for(const c of list){
+    if(c.cone&&c.cone.length>2)L.polygon(c.cone.map(p=>[p.lat,p.lon]),{color:"#ff5252",weight:1,fillColor:"#ff5252",fillOpacity:0.12}).addTo(cycLayer);
+    if(c.track&&c.track.length>1)L.polyline(c.track.map(p=>[p.lat,p.lon]),{color:"#ff5252",weight:3}).addTo(cycLayer);
+    L.circleMarker([c.lat,c.lon],{radius:8,color:"#ff5252",fillColor:"#ff5252",fillOpacity:0.9,weight:2}).bindPopup(`<b>${c.name}</b><br>${c.category||""}<br>Peak ${c.peakWindKmh!=null?c.peakWindKmh+" km/h":"—"}`).addTo(cycLayer);
+  }
+  cycLayer.addTo(map);
 }
 function initMap(){
   if(typeof L==="undefined"){$("#map").innerHTML="<p style='padding:20px'>Map library could not load. Check your connection and reload.</p>";return}
@@ -335,7 +505,279 @@ function initSky(){
     requestAnimationFrame(loop)}
   loop();
 }
-applyLang();setUnits();initMap();initSky();initCyclone();
+/* ---------- Live cameras — 13 embedded in-page + Skyline link-only ----------
+   Verified live via curl on 10 Dec 2026:
+   - kaani.io HLS: manifest HTTP 200, Access-Control-Allow-Origin *, SD 960x540.
+     Stream /live/{id}_sd/index.m3u8, snapshot /snap/{id}.jpg (cache max-age 5).
+     kaani.io itself sends X-Frame-Options DENY, so its SITE cannot be iframed —
+     but the raw HLS streams are public and CORS-open, so they play here.
+     Camera ids are from https://kaani.io/api/cameras on 10 Dec 2026; if a feed
+     goes dark for good, re-check that endpoint for new ids.
+   - YouTube (youtube-nocookie embeds): Fuvahmulah City Council x3, Manhattan
+     Grand Hotel x1. Thumbnails HTTP 200.
+   - SAR Link HLS: manifests HTTP 200, Access-Control-Allow-Origin *.
+   - SkylineWebcams: X-Frame-Options SAMEORIGIN + 403 to curl — cannot be
+     embedded; shown as a clearly-labelled external link only.
+   Weather overlay: ONE multi-location Open-Meteo current call for the 8
+   distinct camera points, refreshed every 15 min. Every camera's weather is
+   live for its own exact island coordinates — nothing is invented, and if the
+   fetch fails the overlay says so instead of showing stale numbers. */
+const CAMS=[
+ {id:"hulhumale",name:"Hulhumalé",dv:"ހުޅުމާލެ",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"hls",hls:"https://kaani.io/live/c7c283cbe058b_sd/index.m3u8",snap:"https://kaani.io/snap/c7c283cbe058b.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:0},
+ {id:"male",name:"Male' City",dv:"މާލެ",atoll:"Kaafu Atoll",lat:4.17,lon:73.51,kind:"hls",hls:"https://kaani.io/live/cef0613c3796f_sd/index.m3u8",snap:"https://kaani.io/snap/cef0613c3796f.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:1},
+ {id:"eydhafushi",name:"B. Eydhafushi",dv:"އޭދަފުށި",atoll:"Baa Atoll",lat:5.10,lon:73.07,kind:"hls",hls:"https://kaani.io/live/c1749cde3d7cd_sd/index.m3u8",snap:"https://kaani.io/snap/c1749cde3d7cd.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:2},
+ {id:"gan",name:"L. Gan",dv:"ގަން",atoll:"Laamu Atoll",lat:1.85,lon:73.54,kind:"hls",hls:"https://kaani.io/live/c3332a0422285_sd/index.m3u8",snap:"https://kaani.io/snap/c3332a0422285.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:3},
+ {id:"dhangethi",name:"Adh. Dhangethi",dv:"ދަނގެތި",atoll:"Alifu Dhaalu Atoll",lat:3.61,lon:72.96,kind:"hls",hls:"https://kaani.io/live/c09580a7e124c_sd/index.m3u8",snap:"https://kaani.io/snap/c09580a7e124c.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:4},
+ {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"dJ3lcom_xk8",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=dJ3lcom_xk8",wx:5},
+ {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"HMmVUTWDN3s",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=HMmVUTWDN3s",wx:5},
+ {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"GW5qgbT80oA",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=GW5qgbT80oA",wx:5},
+ {id:"mgh",name:"Hulhumalé — Manhattan Grand Hotel",dv:"ހުޅުމާލެ — މެންހެޓަން ގްރޭންޑް ހޮޓެލް",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"yt",yt:"mDEs0snJ-Wg",src:"Manhattan Grand Hotel",link:"https://www.youtube.com/watch?v=mDEs0snJ-Wg",wx:0},
+ {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",hls:"https://jettycam.sarlink.net/hls/stream.m3u8",snap:null,src:"SAR Link",link:"https://kaani.aslu.fyi/#services",wx:6},
+ {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_03/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
+ {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_04/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
+ {id:"hoa05",name:"GDh. Hoandedhdhoo — Jetty Cam 05",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 05",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_05/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7}
+];
+const CAM_WX_POINTS=[[4.21,73.55],[4.17,73.51],[5.10,73.07],[1.85,73.54],[3.61,72.96],[-0.30,73.43],[3.06,72.93],[0.45,73.00]];
+let camWx=null,camWxAt=0,lowData=localStorage.getItem("kw-lowdata")==="1",hlsJsPromise=null;
+function camName(c){return lang==="dv"?(c.dv||c.name):c.name}
+async function camWxFetch(){
+  if(camWx&&Date.now()-camWxAt<15*60e3){renderCamWx();return}
+  try{
+    const lat=CAM_WX_POINTS.map(p=>p[0]).join(","),lon=CAM_WX_POINTS.map(p=>p[1]).join(",");
+    const d=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,weather_code&timezone=auto`,15000);
+    const arr=Array.isArray(d)?d:[d];camWx=arr.map(p=>p.current||null);camWxAt=Date.now();
+  }catch(e){camWx=null}
+  renderCamWx();
+}
+function camWxLine(c){
+  const w=camWx&&camWx[c.wx];
+  if(!w)return "Weather unavailable right now — will retry";
+  const when=new Date(camWxAt);
+  return `🌡 ${temp(w.temperature_2m)} · 💨 ${wind(w.wind_speed_10m)} ${dir(w.wind_direction_10m)} · ${t("gust")} ${wind(w.wind_gusts_10m)} · 🌧 ${f2(w.precipitation)} mm · ${codeText(w.weather_code)} · ${when.toLocaleTimeString("en-GB")}`;
+}
+function renderCamWx(){
+  $$(".cam").forEach(el=>{const c=CAMS.find(x=>x.id===el.dataset.cam);if(!c)return;
+    const o=el.querySelector(".ov-wx");if(o)o.textContent=camWxLine(c);
+    const nm=el.querySelector(".ov-top b");if(nm)nm.textContent=camName(c);});
+  const n=$("#camWxNote");
+  if(n)n.textContent=camWx?("Camera weather live from Open-Meteo · updated "+new Date(camWxAt).toLocaleTimeString("en-GB")):"Camera weather could not be fetched — values will appear when Open-Meteo answers.";
+}
+function setCamStatus(tile,st){
+  const b=tile.querySelector(".badge");if(!b)return;
+  if(st==="live"){b.textContent="● LIVE";b.className="badge live"}
+  else if(st==="photo"){b.textContent="◉ PHOTO";b.className="badge photo"}
+  else if(st==="off"){b.textContent="○ OFFLINE";b.className="badge off"}
+  else{b.textContent="… CONNECTING";b.className="badge photo"}
+}
+function loadHlsJs(){
+  if(window.Hls)return Promise.resolve(true);
+  if(hlsJsPromise)return hlsJsPromise;
+  hlsJsPromise=new Promise(res=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js";s.onload=()=>res(!!window.Hls);s.onerror=()=>res(false);document.head.appendChild(s);setTimeout(()=>res(!!window.Hls),12000);});
+  return hlsJsPromise;
+}
+function camSnapStart(tile,c,ms){
+  const img=tile.querySelector("img.snap");if(!img||!c.snap)return;
+  tile._snapFails=0;
+  img.onerror=()=>{img.style.visibility="hidden";tile._snapFails=(tile._snapFails||0)+1;
+    if(tile._snapFails>=3){camSnapStop(tile);camFail(tile)}};
+  img.onload=()=>{tile._snapFails=0;img.style.visibility="visible"};
+  const tick=()=>{img.src=c.snap+"?t="+Date.now()};
+  img.classList.remove("hidden");tick();
+  if(tile._snapTimer)clearInterval(tile._snapTimer);
+  tile._snapTimer=setInterval(tick,ms||10000);
+}
+function camSnapStop(tile){if(tile._snapTimer){clearInterval(tile._snapTimer);tile._snapTimer=null}}
+function camFail(tile){
+  setCamStatus(tile,"off");
+  const u=tile.querySelector(".unavail");if(u)u.classList.remove("hidden");
+}
+async function startHls(tile,c){
+  const v=tile.querySelector("video");if(!v)return;
+  tile.querySelector(".unavail").classList.add("hidden");
+  setCamStatus(tile,"connecting");
+  if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=c.hls;v.play().catch(()=>{});return}
+  const ok=await loadHlsJs();
+  if(!ok||!window.Hls){ if(c.snap){tile.querySelector("video").classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")} else camFail(tile); return }
+  if(tile._hls)tile._hls.destroy();
+  const h=new Hls({lowLatencyMode:false,liveSyncDurationCount:3,manifestLoadingMaxRetry:3,levelLoadingMaxRetry:3,fragLoadingMaxRetry:3});
+  tile._hls=h;h.loadSource(c.hls);h.attachMedia(v);
+  h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
+  h.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal){h.destroy();tile._hls=null;if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)}});
+}
+function startYt(tile,c){
+  const fr=tile.querySelector("iframe");if(!fr||fr.src)return;
+  fr.onload=()=>setCamStatus(tile,"live");
+  fr.src=`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
+  tile.querySelector(".ytposter").classList.add("hidden");
+  setCamStatus(tile,"connecting");
+}
+/* YouTube's hqdefault_live.jpg exists ONLY while the stream is actually live
+   (404 when it is not) — probe it so the badge never claims LIVE for a dead
+   stream. A failed probe only stops autoplay; tapping still tries the player. */
+function probeYtLive(tile,c){
+  const p=new Image();
+  p.onload=()=>{tile._ytLive=true};
+  p.onerror=()=>{tile._ytLive=false;setCamStatus(tile,"off");
+    const b=tile.querySelector(".ytposter button");if(b)b.textContent="▶ Tap to try anyway"};
+  p.src=`https://i.ytimg.com/vi/${c.yt}/hqdefault_live.jpg?t=`+Date.now();
+}
+function ytThumb(c,sec){return `https://i.ytimg.com/vi/${c.yt}/${sec||"hq720"}.jpg`}
+function buildCams(){
+  const g=$("#camGrid");if(!g)return;
+  $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
+  g.innerHTML=CAMS.map(c=>{
+    const media=c.kind==="hls"
+      ?`<video muted playsinline autoplay></video><img class="snap hidden" alt="">`
+      :`<div class="ytposter"><img src="${ytThumb(c)}" alt="" onerror="this.onerror=null;this.src='${ytThumb(c,"hqdefault")}'"><button type="button">▶ Play live</button></div><iframe title="${c.name} live" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    return `<div class="cam" data-cam="${c.id}">
+      <div class="media">${media}
+        <div class="ov-top"><div><b>${camName(c)}</b><small>${c.atoll} · ${f2(c.lat)}, ${f2(c.lon)}</small></div><span class="badge photo">… CONNECTING</span></div>
+        <div class="ov-wx num">Weather loading…</div>
+        <button class="fs" type="button" title="Full screen">⛶</button>
+        <div class="unavail hidden"><div><b>Feed unavailable</b><br>This camera is offline right now. It will not show old footage.</div><button type="button" class="retry">↻ Retry</button></div>
+      </div>
+      <div class="camfoot">Source: ${c.src} · <a href="${c.link}" target="_blank" rel="noopener">Open source ↗</a></div>
+    </div>`}).join("");
+  $$(".cam").forEach(tile=>{
+    const c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
+    const v=tile.querySelector("video");
+    if(v){v.addEventListener("playing",()=>setCamStatus(tile,"live"));
+      v.addEventListener("error",()=>{if(c.snap){v.classList.add("hidden");camSnapStart(tile,c,10000);setCamStatus(tile,"photo")}else camFail(tile)});}
+    tile.querySelector(".fs").onclick=()=>{const m=tile.querySelector(".media");if(m.requestFullscreen)m.requestFullscreen()};
+    tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
+    const poster=tile.querySelector(".ytposter");
+    if(poster)poster.onclick=()=>startYt(tile,c);
+    if(c.kind==="yt")probeYtLive(tile,c);
+    if(lowData)applyLowDataTile(tile,c);
+    camIO.observe(tile);
+  });
+  renderCamWx();
+}
+function applyLowDataTile(tile,c){
+  if(c.kind==="hls"){
+    if(c.snap){tile.querySelector("video").classList.add("hidden");camSnapStart(tile,c,5000);setCamStatus(tile,"photo")}
+    else{setCamStatus(tile,"photo");const u=tile.querySelector(".unavail");u.classList.remove("hidden");u.querySelector("div").innerHTML="<b>Low data mode</b><br>No still photo exists for this jetty cam — tap Retry to play the live video instead."}
+  }else{
+    const img=tile.querySelector(".ytposter img");
+    const tick=()=>{img.src=`https://i.ytimg.com/vi/${c.yt}/hqdefault_live.jpg?t=`+Date.now();img.onerror=()=>{img.onerror=null;img.src=ytThumb(c)}};
+    tick();if(tile._snapTimer)clearInterval(tile._snapTimer);tile._snapTimer=setInterval(tick,5000);
+    tile.querySelector(".ytposter button").textContent="▶ Tap for live video";
+    setCamStatus(tile,"photo");
+  }
+}
+let camIO=null;
+function initCams(){
+  const btn=$("#btnLowData");
+  const paint=()=>{if(btn){btn.textContent=lowData?"📶 Low data: ON":"📶 Low data: off";btn.setAttribute("aria-pressed",lowData?"true":"false");btn.classList.toggle("active",lowData)}};
+  if(btn)btn.onclick=()=>{lowData=!lowData;localStorage.setItem("kw-lowdata",lowData?"1":"0");paint();buildCams()};
+  paint();
+  camIO=new IntersectionObserver(es=>{es.forEach(en=>{
+    const tile=en.target,c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
+    const v=tile.querySelector("video");
+    if(en.isIntersecting){
+      if(lowData)return;
+      if(c.kind==="hls"){if(!tile._started){tile._started=true;startHls(tile,c)}else if(v&&v.paused&&!v.classList.contains("hidden"))v.play().catch(()=>{})}
+      else if(!tile._ytStarted&&tile._ytLive!==false){tile._ytStarted=true;startYt(tile,c)}
+    }else if(v&&!v.paused)v.pause();
+  })},{rootMargin:"200px"});
+  buildCams();camWxFetch();
+  setInterval(camWxFetch,15*60e3);
+}
+
+let govData=null, newsData=null, newsTab="All";
+function escHtml(x){return String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function lvlClass(l){return "lv-"+(l||"White")}
+async function loadGov(){
+  try{
+    const r=await fetch("data/gov.json?"+Math.floor(Date.now()/300000),{cache:"no-store",signal:AbortSignal.timeout(8000)});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    govData=await r.json();
+  }catch(e){
+    $("#govBody").innerHTML=`<div class="notice">Government alerts could not be read — the GitHub Actions feed writes <b>data/gov.json</b> every 5 minutes. <b>No alert level is shown — nothing invented.</b><br>Check the official <a href="https://cap.meteorology.gov.mv/rss/alerts/" target="_blank" rel="noopener">MMS CAP feed</a> directly.</div>`;
+    return;
+  }
+  const g=govData, gen=g.generatedAt||g.checkedAt;
+  const stale=g.status==="error"||g.updateFailed;
+  $("#govAge").textContent="· updated "+fmtCycTime(gen)+" ("+ageText(gen)+")"+(stale?" · STALE":"");
+  // NOW IN EFFECT banner + bridge
+  const top=g.nowInEffect, br=g.bridge||{};
+  const b=$("#banner");
+  if(top&&top.level){
+    const cls=top.level==="Red"?"red":top.level==="Orange"?"orange":top.level==="Yellow"?"":"white";
+    b.className="banner "+cls;
+    const windTxt=br.windMph!=null?`Wind now <b class="num">${f2(br.windMph)} mph / ${f2(br.windKmh)} km/h</b> — bridge closes at <b class="num">40 mph / 64.37 km/h</b>, ${f2(40-br.windMph)} mph below the limit.`:"Wind reading unavailable right now.";
+    const closed=br.closed?`<br><b style="color:#f87171">🔴 RED ALERT — Sinamalé Bridge and highway CLOSED (wind reached 40 mph).</b>`:"";
+    b.innerHTML=`<b>⚠️ NOW IN EFFECT — ${escHtml(top.level)} Alert</b> · ${escHtml(top.headline||"")}<br>${escHtml(top.description||"")}<br><span style="font-size:13px">Area: ${escHtml(top.area||"—")} · Valid: ${fmtCycTime(top.onset)} → ${fmtCycTime(top.expires)} · Issued ${fmtCycTime(top.issuedAt)}</span><br><span style="font-size:13px">${windTxt}</span>${closed}`;
+  } else { b.classList.add("hidden"); }
+  // Alerts card
+  const al=g.alerts||[];
+  $("#govBody").innerHTML=(stale?`<div class="notice">Gov feed update failed — showing last known data from ${fmtCycTime(gen)} (${ageText(gen)}). It is stale, not fresh.</div>`:"")+
+    (al.length?al.map(a=>`<div class="notice ${a.level==="Red"||a.level==="Orange"?"red":""}"><b class="${lvlClass(a.level)}">${escHtml(a.level||"Alert")} — ${escHtml(a.headline||"")}</b><br>${escHtml(a.description||"")}<br><span style="font-size:13px">Area: ${escHtml(a.area||"—")} · Valid: ${a.onset?fmtCycTime(a.onset):"—"} → ${a.expires?fmtCycTime(a.expires):"—"} · Issued ${fmtCycTime(a.issuedAt)}${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">Official alert</a>`:""}</span></div>`).join(""):"<p>No active MMS alerts right now.</p>")+
+    `<p style="font-size:13px;color:var(--muted)">Source: <a href="https://cap.meteorology.gov.mv/rss/alerts/" target="_blank" rel="noopener">MMS CAP feed (official)</a> · Alert levels: White = information · Yellow = advisory · Orange = warning · Red = severe warning.</p>`;
+  // Atolls
+  const at=g.atolls||[];
+  $("#atolls").innerHTML=at.map((a,i)=>`<button class="atoll" data-i="${i}"><b>${escHtml(a.name)}</b><br><span class="lv ${lvlClass(a.alertLevel)}">${escHtml(a.alertLevel||"—")}</span><br><span style="font-size:12px;color:var(--muted)">gust <span class="num">${a.peakGustKmh!=null?f2(a.peakGustKmh)+" km/h":"—"}</span></span></button>`).join("");
+  $$("#atolls .atoll").forEach(btn=>btn.onclick=()=>{
+    $$("#atolls .atoll").forEach(x=>x.classList.remove("sel"));btn.classList.add("sel");
+    const a=at[+btn.dataset.i];
+    $("#atollDetail").innerHTML=`<div class="notice ${a.alertLevel==="Red"||a.alertLevel==="Orange"?"red":""}"><b>${escHtml(a.name)}</b> — <span class="${lvlClass(a.alertLevel)}">${escHtml(a.alertLevel||"No official alert level")}</span>${a.alertSource?(" · "+escHtml(a.alertSource)):""}<br>
+    Worst hour: <b>${a.worstHour?fmtDay(a.worstHour)+", "+fmtTime(a.worstHour):"—"}</b> · Peak gust: <b class="num">${a.peakGustKmh!=null?f2(a.peakGustKmh)+" km/h":"—"}</b> · Rain 48h: <b class="num">${a.rain48mm!=null?f2(a.rain48mm)+" mm":"—"}</b><br>
+    <span style="font-size:13px">Cyclone track passes <b class="num">${a.cycloneTrackKm!=null?f2(a.cycloneTrackKm)+" km":"—"}</b> from this atoll · ${escHtml(a.derivedNote||"")}</span></div>`;
+  });
+  // Dispatches
+  $("#dispatches").innerHTML=al.length?al.map(a=>`<div class="dcard"><div style="font-size:12px;color:var(--muted)">Maldives Meteorological Service · ${fmtCycTime(a.issuedAt)}</div><b>${escHtml(a.headline||"")}</b><p style="font-size:13px;margin-top:6px;line-height:1.5">${escHtml(a.description||"")}</p>${a.url?`<a href="${a.url}" target="_blank" rel="noopener">Official bulletin →</a>`:""}</div>`).join(""):"<p>No dispatches right now.</p>";
+  // Severity
+  const sv=g.severityTimeline||[];
+  $("#severity").innerHTML=sv.length?sv.map(d=>`<div class="sevrow"><span style="min-width:90px"><b>${fmtDay(d.date)}</b></span><div class="bar"><i style="width:${d.score}%"></i></div><span class="num" style="min-width:30px">${d.score}</span><span style="font-size:12px;color:var(--muted)">gust <span class="num">${f2(d.peakGustKmh)} km/h</span> · <span class="num">${f2(d.rainMm)} mm</span></span></div>`).join(""):"<p>Severity timeline unavailable.</p>";
+  // Islands
+  const isl=g.islands||[];
+  $("#islands").innerHTML=isl.map(i=>`<div class="day"><span><b>${escHtml(i.name)}</b> <span style="color:var(--muted);font-size:13px">${escHtml(i.atoll||"")}</span></span><span class="num">${i.windKmh!=null?wind(i.windKmh)+" "+dir(i.directionDeg||0):"—"}</span><span class="num">gust ${i.gustKmh!=null?wind(i.gustKmh):"—"}</span><span class="num">${i.tempC!=null?temp(i.tempC):"—"}</span></div>`+
+    (i.table5day&&i.table5day.length?`<div style="font-size:13px;color:var(--muted);padding:0 4px 8px">5-day max gust &amp; rain: ${i.table5day.map(d=>fmtDay(d.date)+" "+(d.maxGustKmh!=null?f2(d.maxGustKmh)+" km/h":"—")+" · "+(d.rainMm!=null?f2(d.rainMm)+" mm":"—")).join(" | ")}</div>`:"")).join("");
+  // 3-hourly + outlook + rain24
+  const slots=(g.forecast3h&&g.forecast3h.slots)||[];
+  $("#fc3h").innerHTML=slots.length?`<div class="hours">${slots.map(s2=>`<div class="hcard"><div class="t">${fmtTime(s2.time)}</div><div style="font-size:11px;color:var(--muted)">${fmtDay(s2.time)}</div><div class="v num">${s2.tempC!=null?temp(s2.tempC):"—"}</div><div class="s">${s2.windKmh!=null?wind(s2.windKmh)+" "+dir(s2.directionDeg||0):"—"}<br><span class="num">${s2.rainMm!=null?f2(s2.rainMm)+" mm":"—"}</span></div></div>`).join("")}</div>`:"<p>3-hourly forecast unavailable.</p>";
+  const out=g.outlook||[];
+  $("#outlook").innerHTML=out.map(d=>`<div class="day"><span><b>${fmtDay(d.date)}</b></span><span class="num">${d.tmaxC!=null?temp(d.tmaxC):"—"} / ${d.tminC!=null?temp(d.tminC):"—"}</span><span class="num">${d.windMaxKmh!=null?wind(d.windMaxKmh):"—"}</span><span class="num">${d.rainMm!=null?f2(d.rainMm)+" mm":"—"}</span></div>`).join("");
+  $("#rain24").textContent=g.rain24mm!=null?("Rain in the last 24 hours (Hulhumalé): "+f2(g.rain24mm)+" mm (Open-Meteo)."):"";
+  // Notices = alerts as notices + bridge note
+  $("#notices").innerHTML=(al.length?al.map(a=>`<div class="newsitem"><b>${escHtml(a.headline||"")}</b> — ${escHtml(a.description||"")}<div class="src">MMS · ${fmtCycTime(a.issuedAt)} · Valid ${a.onset?fmtCycTime(a.onset):"—"} → ${a.expires?fmtCycTime(a.expires):"—"}${a.url?` · <a href="${a.url}" target="_blank" rel="noopener">Source</a>`:""}</div></div>`).join(""):"<p>No government notices right now.</p>")+
+    `<div class="newsitem"><b>Sinamalé Bridge &amp; highway</b> — close to general traffic when Malé/Hulhumalé wind reaches 40 mph (official MNDF threshold). Wind now: <b class="num">${br.windMph!=null?f2(br.windMph)+" mph / "+f2(br.windKmh)+" km/h":"—"}</b>${br.closed?" — <b style='color:#f87171'>CLOSED NOW</b>":" — open."}${br.nextReach40mph?(" Forecast to reach 40 mph at "+fmtDay(br.nextReach40mph)+", "+fmtTime(br.nextReach40mph)):""}<div class="src">NDMA emergency 115 · Coast Guard 191 · Fire 118 · Police 119 · Ambulance 102</div></div>`;
+  // Hotlines / volunteer / trackers
+  const hl=g.hotlines||[];
+  $("#hotlines").innerHTML=hl.map(h=>`<div class="hotline"><a href="tel:${h.number}">${escHtml(h.name)} — ${escHtml(h.number)}</a><div class="n"><button onclick="navigator.clipboard&&navigator.clipboard.writeText('${h.number}')" style="padding:4px 10px;font-size:12px">Copy</button></div></div>`).join("");
+  $("#volunteer").innerHTML=(g.volunteer||[]).map(v=>`<div class="newsitem"><b>${escHtml(v.name)}</b> — ${escHtml(v.note||"")}</div>`).join("");
+  $("#trackers").innerHTML=(g.trackers||[]).map(v=>`<div class="newsitem"><a href="${v.url}" target="_blank" rel="noopener">${escHtml(v.name)} →</a></div>`).join("");
+}
+async function loadNews(){
+  let d=null;
+  try{const r=await fetch("data/news.json?"+Math.floor(Date.now()/300000),{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error("HTTP "+r.status);d=await r.json();}catch(e){
+    $("#newsList").innerHTML=`<p>News feed not published yet — the GitHub Actions feed writes <b>data/news.json</b> every 5 minutes. Nothing is faked.</p>`;
+    $("#xBody").innerHTML="<p>X posts unavailable.</p>";return;
+  }
+  newsData=d;
+  $("#newsAge").textContent="· updated "+fmtCycTime(d.checkedAt||d.generatedAt)+" ("+ageText(d.checkedAt||d.generatedAt)+")";
+  const srcs=(d.sources||[]).map(s2=>s2.name);
+  const tabs=["All",...srcs];
+  $("#newsTabs").innerHTML=tabs.map(t2=>`<button data-t="${t2}" class="${t2===newsTab?"active":""}" style="padding:6px 12px;font-size:13px">${t2}</button>`).join("");
+  $$("#newsTabs button").forEach(b=>b.onclick=()=>{newsTab=b.dataset.t;renderNews();});
+  renderNews();
+  const x=d.x||{};
+  $("#xBody").innerHTML=(x.posts&&x.posts.length)?x.posts.map(p=>`<div class="newsitem"><b>@${escHtml(p.account)}</b> — ${escHtml(p.text||"")}<div class="src">${escHtml(p.time||"")}${p.url?` · <a href="${p.url}" target="_blank" rel="noopener">Open on X</a>`:""}</div></div>`).join(""):`<p>X posts could not be read right now (${escHtml(x.status||"unavailable")}). <b>No posts are invented.</b><br>Official accounts: <a href="https://x.com/MetMaldives" target="_blank" rel="noopener">@MetMaldives</a> · <a href="https://x.com/NDMAmv" target="_blank" rel="noopener">@NDMAmv</a></p>`;
+}
+function renderNews(){
+  if(!newsData)return;
+  const q=($("#newsQ").value||"").toLowerCase();
+  let items=newsData.items||[];
+  if(newsTab!=="All")items=items.filter(i=>i.source===newsTab);
+  if(q)items=items.filter(i=>(i.title||"").toLowerCase().includes(q));
+  const unav=(newsData.sources||[]).filter(s2=>s2.status!=="ok").map(s2=>s2.name);
+  $("#newsList").innerHTML=(items.length?items.slice(0,30).map(i=>`<div class="newsitem"><a href="${i.url}" target="_blank" rel="noopener">${escHtml(i.title||"")}</a><div class="src">${escHtml(i.source||"")} · ${fmtCycTime(i.publishedAt)}</div></div>`).join(""):"<p>No headlines match.</p>")+
+    (unav.length?`<p style="font-size:12px;color:var(--muted);margin-top:8px">Feeds that could not be read (shown plainly, never faked): ${unav.join(", ")}.</p>`:"");
+}
+$("#btnRefresh") && ($("#btnRefresh").onclick=()=>{loadGov();loadNews();initCyclone();$("#status").textContent="Refreshed · "+new Date().toLocaleTimeString("en-GB");});
+$("#newsQ") && $("#newsQ").addEventListener("input",renderNews);
+
+applyLang();setUnits();initMap();initSky();initCyclone();loadGov();loadNews();initCams();
 (function firstOpen(){
   let placed=false;const markPlaced=()=>{placed=true};
   const origPick=pickPlace;pickPlace=async(...a)=>{markPlaced();return origPick(...a)};
