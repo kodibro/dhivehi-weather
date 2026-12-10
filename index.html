@@ -463,7 +463,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.3.25 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. v1.3.22: blank-map fix — the map card was short while the cameras column is ~8 rows tall, so align-items:start left a huge empty teal void under the map card that read as a blank map; the map card now stretches to the full row height and the map grows to fill it (desktop only, phone unchanged), with a ResizeObserver calling invalidateSize on size changes, a pale #map fallback background, and a plain "tiles not loading" note after 8 failed tiles. v1.3.23: YouTube badge fix — ● LIVE only on Player API PLAYING event, onError keeps the tile OFFLINE; Retry on a dead stream no longer flips the badge to LIVE. v1.3.24: Kodi — "streach the map and keep videos aranged below" — forecast map is now full width on its own row (560px tall desktop) and Live cameras sit BELOW it in a grid (4 per row wide desktop, 3 desktop, 2 tablet/larger phone, 1 small phone); the side-by-side map/cameras row and the v1.3.22 stretch fix are gone, so the void under the map cannot come back. v1.3.25: bridge wind is LIVE — the page fetches Open-Meteo current wind for Hulhumalé/Malé every 10 minutes (Kodi: "hourly is too long", "10mins") and overrides the gov.json bridge wind, which can sit hours stale; same 40 mph closure rule and motorcycle warnings; gust + live time shown in the wind line. v1.3.26: mobile camera playback fix — HLS now retries with backoff instead of marking OFFLINE on the first dropped segment (phones/tablets showed 6 tiles OFFLINE while PC worked), tap-to-play when autoplay is blocked, and OFFLINE HLS tiles auto-retry while on screen. */
+/* Kodi's Weather App — GitHub Pages static version v1.3.25 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. v1.3.22: blank-map fix — the map card was short while the cameras column is ~8 rows tall, so align-items:start left a huge empty teal void under the map card that read as a blank map; the map card now stretches to the full row height and the map grows to fill it (desktop only, phone unchanged), with a ResizeObserver calling invalidateSize on size changes, a pale #map fallback background, and a plain "tiles not loading" note after 8 failed tiles. v1.3.23: YouTube badge fix — ● LIVE only on Player API PLAYING event, onError keeps the tile OFFLINE; Retry on a dead stream no longer flips the badge to LIVE. v1.3.24: Kodi — "streach the map and keep videos aranged below" — forecast map is now full width on its own row (560px tall desktop) and Live cameras sit BELOW it in a grid (4 per row wide desktop, 3 desktop, 2 tablet/larger phone, 1 small phone); the side-by-side map/cameras row and the v1.3.22 stretch fix are gone, so the void under the map cannot come back. v1.3.25: bridge wind is LIVE — the page fetches Open-Meteo current wind for Hulhumalé/Malé every 10 minutes (Kodi: "hourly is too long", "10mins") and overrides the gov.json bridge wind, which can sit hours stale; same 40 mph closure rule and motorcycle warnings; gust + live time shown in the wind line. v1.3.26: mobile camera playback fix — HLS now retries with backoff instead of marking OFFLINE on the first dropped segment (phones/tablets showed 6 tiles OFFLINE while PC worked), tap-to-play when autoplay is blocked, and OFFLINE HLS tiles auto-retry while on screen. v1.3.27: place search — the Open-Meteo geocoder does not know atolls, so "laamu" returned "No place found"; a built-in list of all 20 atolls + 27 major islands (approx. centre coords) now resolves locally first, case-insensitive and partial, merged with geocoder results, and still works if the geocoder is down. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
@@ -902,13 +902,75 @@ async function pickPlace(lat,lon,name){
   try{await loadWeather(place.lat,place.lon);renderAll();$("#status").textContent=lang==="dv"?("ލައިވް · އަޕްޑޭޓް "+new Date().toLocaleTimeString("en-GB")+" · "+placeDv(place.name)):("Live · updated "+new Date().toLocaleTimeString("en-GB")+" · "+place.name);}
   catch(e){$("#status").textContent=lang==="dv"?("މޫސުން މިހާރު ލޯޑްނުވި ("+e.message+"). އަލުން ޓްރައިކުރާ — Open-Meteo ގެ ދުވަހުގެ ލިމިޓް ފުރިފައި ވެދާނެ."):("Could not load weather right now ("+e.message+"). Try again — Open-Meteo may be at its daily limit.");}
 }
+const MV_PLACES=[
+{n:"Haa Alifu Atoll",lat:6.95,lon:72.95,a:["haa alifu","ha alifu","north thiladhunmathi"]},
+{n:"Haa Dhaalu Atoll",lat:6.58,lon:73.05,a:["haa dhaalu","ha dhaalu","south thiladhunmathi"]},
+{n:"Shaviyani Atoll",lat:6.25,lon:73.2,a:["shaviyani","north miladhunmadulu"]},
+{n:"Noonu Atoll",lat:5.85,lon:73.3,a:["noonu","south miladhunmadulu"]},
+{n:"Raa Atoll",lat:5.6,lon:72.95,a:["raa","north maalhosmadulu"]},
+{n:"Baa Atoll",lat:5.15,lon:73.0,a:["baa","south maalhosmadulu"]},
+{n:"Lhaviyani Atoll",lat:5.35,lon:73.6,a:["lhaviyani","faadhippolhu"]},
+{n:"Kaafu Atoll",lat:4.3,lon:73.5,a:["kaafu","north male atoll","male atoll"]},
+{n:"Alifu Alifu Atoll",lat:4.1,lon:72.8,a:["alifu alifu","alif alif","north ari atoll","ari atoll"]},
+{n:"Alifu Dhaalu Atoll",lat:3.7,lon:72.9,a:["alifu dhaalu","alif dhaalu","south ari atoll"]},
+{n:"Vaavu Atoll",lat:3.5,lon:73.5,a:["vaavu","felidhu atoll"]},
+{n:"Meemu Atoll",lat:3.0,lon:73.6,a:["meemu","mulaku atoll"]},
+{n:"Faafu Atoll",lat:3.2,lon:73.0,a:["faafu","north nilandhe atoll"]},
+{n:"Dhaalu Atoll",lat:2.8,lon:73.0,a:["dhaalu","south nilandhe atoll"]},
+{n:"Thaa Atoll",lat:2.3,lon:73.2,a:["thaa","kolhumadulu"]},
+{n:"Laamu Atoll",lat:1.9,lon:73.35,a:["laamu","haddhunmathi"]},
+{n:"Gaafu Alifu Atoll",lat:0.7,lon:73.4,a:["gaafu alifu","north huvadhu atoll","huvadhu atoll"]},
+{n:"Gaafu Dhaalu Atoll",lat:0.3,lon:73.2,a:["gaafu dhaalu","south huvadhu atoll"]},
+{n:"Gnaviyani Atoll",lat:-0.3,lon:73.2,a:["gnaviyani","fuvahmulah atoll"]},
+{n:"Seenu Atoll",lat:-0.6,lon:73.1,a:["seenu","addu atoll","addu"]},
+{n:"Malé",lat:4.175,lon:73.509,a:["male","male city"]},
+{n:"Hulhumalé",lat:4.21,lon:73.545,a:["hulhumale"]},
+{n:"Villimalé",lat:4.17,lon:73.485,a:["villimale","villingili"]},
+{n:"Hithadhoo",lat:-0.6,lon:73.08,a:["hithadhoo","addu city"]},
+{n:"Fuvahmulah",lat:-0.3,lon:73.18,a:["fuvahmulah"]},
+{n:"Kulhudhufushi",lat:6.62,lon:73.07,a:["kulhudhufushi"]},
+{n:"Thinadhoo",lat:0.53,lon:72.99,a:["thinadhoo"]},
+{n:"Naifaru",lat:5.44,lon:73.35,a:["naifaru"]},
+{n:"Eydhafushi",lat:5.1,lon:73.07,a:["eydhafushi"]},
+{n:"Dhangethi",lat:3.61,lon:72.95,a:["dhangethi"]},
+{n:"Maamigili",lat:3.47,lon:72.84,a:["maamigili"]},
+{n:"Gan",lat:1.92,lon:73.54,a:["gan","laamu gan"]},
+{n:"Kadhdhoo",lat:1.86,lon:73.52,a:["kadhdhoo"]},
+{n:"Funadhoo",lat:6.15,lon:73.28,a:["funadhoo"]},
+{n:"Manadhoo",lat:5.77,lon:73.38,a:["manadhoo"]},
+{n:"Velidhoo",lat:5.66,lon:73.28,a:["velidhoo"]},
+{n:"Ungoofaaru",lat:5.67,lon:73.0,a:["ungoofaaru"]},
+{n:"Dhidhdhoo",lat:6.88,lon:73.11,a:["dhidhdhoo"]},
+{n:"Ihavandhoo",lat:6.95,lon:72.93,a:["ihavandhoo"]},
+{n:"Hoandedhdhoo",lat:0.45,lon:73.0,a:["hoandedhdhoo"]},
+{n:"Dharanboodhoo",lat:3.06,lon:72.93,a:["dharanboodhoo"]},
+{n:"Milandhoo",lat:6.28,lon:73.25,a:["milandhoo"]},
+{n:"Guraidhoo",lat:4.13,lon:73.45,a:["guraidhoo"]},
+{n:"Maafushi",lat:3.94,lon:73.49,a:["maafushi"]},
+{n:"Thulusdhoo",lat:4.38,lon:73.65,a:["thulusdhoo"]},
+{n:"Himmafushi",lat:4.31,lon:73.57,a:["himmafushi"]},
+{n:"Gulhi",lat:3.99,lon:73.51,a:["gulhi"]}
+];
+function mvLocalSearch(q){
+  const s=q.toLowerCase().trim().replace(/\s+atoll\s*$/,"").replace(/[^a-z ]/g,"").trim();
+  if(s.length<2)return[];
+  return MV_PLACES.filter(p=>{
+    const hay=[p.n.toLowerCase(),...p.a].join(" ");
+    return hay.includes(s)||s.includes(p.n.toLowerCase().replace(/\s+atoll$/,""));
+  }).map(p=>({name:p.n,admin1:"Maldives",country:"Maldives",latitude:p.lat,longitude:p.lon}));
+}
 async function search(q){
   if(!q)return;$("#status").textContent=lang==="dv"?"ހޯދަނީ…":"Searching…";
+  const local=mvLocalSearch(q);
+  let remote=[];
   try{const d=await jget(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`,12000);
-    const r=d.results||[];if(!r.length){$("#results").innerHTML="";$("#status").textContent=lang==="dv"?("“"+q+"” އަށް ތަނެއް ނުފެނުނު. އެހެން ގޮތަކަށް ލިޔެގެން ޓްރައިކުރާ."):("No place found for “"+q+"”. Try another spelling.");return}
-    $("#results").innerHTML="<ul>"+r.map((p,i)=>`<li data-i="${i}"><b>${p.name}</b><small>${dedupeName([p.admin1,p.country])} · <span class="num nw" dir="ltr">${f2(p.latitude)}, ${f2(p.longitude)}</span></small></li>`).join("")+"</ul>";
-    $$("#results li").forEach(li=>li.onclick=()=>{$("#results").innerHTML="";const p=r[+li.dataset.i];pickPlace(p.latitude,p.longitude,dedupeName([p.name,p.admin1,p.country]));});
-  }catch(e){$("#status").textContent=lang==="dv"?("ހޯދުން ނާކާމިޔާބު ("+e.message+"). ކަނެކްޝަން ޗެކްކޮށްގެން އަލުން ޓްރައިކުރާ."):("Search failed ("+e.message+"). Check your connection and try again.")}
+    remote=d.results||[];
+  }catch(e){/* geocoder down — local Maldivian places still work */}
+  const seen=new Set();
+  const r=[...local,...remote].filter(p=>{const k=p.name.toLowerCase()+"|"+p.latitude.toFixed(2)+","+p.longitude.toFixed(2);if(seen.has(k))return false;seen.add(k);return true});
+  if(!r.length){$("#results").innerHTML="";$("#status").textContent=lang==="dv"?("“"+q+"” އަށް ތަނެއް ނުފެނުނު. އެހެން ގޮތަކަށް ލިޔެގެން ޓްރައިކުރާ."):("No place found for “"+q+"”. Try another spelling.");return}
+  $("#results").innerHTML="<ul>"+r.map((p,i)=>`<li data-i="${i}"><b>${p.name}</b><small>${dedupeName([p.admin1,p.country])} · <span class="num nw" dir="ltr">${f2(p.latitude)}, ${f2(p.longitude)}</span></small></li>`).join("")+"</ul>";
+  $$("#results li").forEach(li=>li.onclick=()=>{$("#results").innerHTML="";const p=r[+li.dataset.i];pickPlace(p.latitude,p.longitude,dedupeName([p.name,p.admin1,p.country]));});
 }
 $("#btnSearch").onclick=()=>search($("#q").value.trim());
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")search($("#q").value.trim())});
