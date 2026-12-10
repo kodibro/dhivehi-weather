@@ -11,6 +11,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(8,32,38,.72);--card2:rgba(8,32,38,.55);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
 html,body{min-height:100%}
+html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#0b3d5c 0%,#0e5a6d 45%,#0a2e3f 100%);overflow-x:hidden}
 body.dv{font-family:'MV Faseyha',system-ui,sans-serif;font-size:17px}
 body.dv h1{font-size:clamp(24px,4.5vw,34px)}
@@ -105,16 +106,16 @@ body.dv .rnote{font-size:14px;color:var(--ink)}
 .days{display:grid;gap:8px}
 .day{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .day:last-child{border-bottom:0}
-#map{height:420px;border-radius:14px;z-index:1}
+#map{height:420px;border-radius:14px;z-index:1;touch-action:pan-y pinch-zoom}
 .mapwrap{position:relative}
 .maptoggles{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .maptoggles button{padding:6px 12px;font-size:13px}
 .map-ov{position:absolute;z-index:500;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.85)}
 #mapTime{top:10px;left:12px;font-size:22px;font-weight:800;color:#fff;direction:ltr;text-align:left;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mapCentre{top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;font-size:14px;line-height:1.5;direction:ltr}
+#mapCentre{display:none}
 #mapCentre .mc-t{font-size:26px;font-weight:800}
 #mapReadout{left:10px;bottom:34px;max-width:calc(100% - 58px);background:rgba(4,18,26,.78);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:#fff;display:flex;gap:10px;flex-wrap:wrap;text-shadow:none;direction:ltr;text-align:left}
-#mapLegend{top:10px;right:12px;background:rgba(4,18,26,.78);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:11px;color:#fff;display:flex;gap:7px;align-items:center;flex-wrap:wrap;max-width:46%;text-shadow:none;direction:ltr}
+#mapLegend{top:auto;bottom:88px;right:10px;background:rgba(4,18,26,.78);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:11px;color:#fff;display:flex;gap:7px;align-items:center;flex-wrap:wrap;max-width:60%;text-shadow:none;direction:ltr}
 #mapLegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:2px;vertical-align:-1px}
 .placelab-wrap,.cyclab-wrap,.wa-wrap{background:none;border:none}
 .placelab{display:inline-block;transform:translate(-50%,-50%);background:rgba(4,18,26,.85);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:2px 8px;font-size:12px;white-space:nowrap}
@@ -125,7 +126,7 @@ body.dv .rnote{font-size:14px;color:var(--ink)}
 .playbar{display:flex;gap:8px;align-items:center;margin-top:10px}
 .playbar input[type=range]{flex:1;min-width:0;accent-color:var(--gold)}
 #playTime{font-size:13px;color:var(--muted);white-space:nowrap;direction:ltr}
-@media (max-width:520px){#mapTime{font-size:15px;max-width:46%}#mapCentre .mc-t{font-size:21px}#mapCentre{font-size:12px}#mapLegend{max-width:42%;font-size:10px;padding:4px 6px;gap:5px}}
+@media (max-width:520px){#mapTime{font-size:15px;max-width:46%}#mapLegend{max-width:56%;bottom:84px;font-size:10px;padding:4px 6px;gap:5px}}
 .mapnote{font-size:13px;color:var(--muted);margin-top:8px}
 .leaflet-container{font:inherit}
 .notice{border-left:4px solid var(--amber);background:rgba(255,179,0,.1);padding:12px;border-radius:10px;margin:10px 0}
@@ -234,6 +235,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
     <button data-mode="both" class="active" data-i="mapmodeBoth">Wind+rain</button>
     <button data-mode="rain" data-i="mapmodeRain">Rain</button>
     <button data-mode="wind" data-i="mapmodeWind">Wind</button>
+    <button id="btnMapHome" type="button" data-i="mapHome">⌂ Region</button>
+    <button id="btnMapDrag" type="button" data-i="mapDrag" aria-pressed="false">✋ Drag map</button>
     <span style="flex:1"></span>
     <button id="tglSat" aria-pressed="false" data-i="satellite">Satellite</button>
     <button id="tglCloud" aria-pressed="false" data-i="cloudL">Cloud</button>
@@ -357,17 +360,17 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Kodi's Weather App — GitHub Pages static version v1.3.2 — full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: dark base, hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles */
+/* Kodi's Weather App — GitHub Pages static version v1.3.4 — full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: dark base, hourly rain/wind grid + playback, centre + bottom readouts, Kaani/Bertrand tracks, satellite/cloud/AQI toggles */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
 const I18N={
-en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain dots are a small live grid — cached 30 minutes to respect the Open-Meteo daily limit.",mapmodeBoth:"Wind+rain",mapmodeRain:"Rain",mapmodeWind:"Wind",satellite:"Satellite",cloudL:"Cloud",aqiL:"Air pollution",tempShort:"TEMP",windShort:"WIND",rainShort:"RAIN",cloudShort:"CLOUD",gridUpdated:"Map grid updated",rechecks:"re-checks every 30 min",staleL:"STALE",gridLimit:"Open-Meteo daily limit reached — grid paused 1h",gridUnavail:"grid unavailable",mapStillWorks:"map still works",playL:"Play",pauseL:"Pause",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Weather fetched live in your browser from Open-Meteo. Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
+en:{app:"Weather App",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Tap the map for a place name. Zoom out stops at this region. Rain is a soft colour wash — coloured areas are rain, blank areas are dry. One grid cell is about 200 km. Grid cached 30 minutes to respect the Open-Meteo daily limit.",mapHome:"⌂ Region",mapDrag:"✋ Drag map",mapDragOn:"✓ Dragging map",mapmodeBoth:"Wind+rain",mapmodeRain:"Rain",mapmodeWind:"Wind",satellite:"Satellite",cloudL:"Cloud",aqiL:"Air pollution",tempShort:"TEMP",windShort:"WIND",rainShort:"RAIN",cloudShort:"CLOUD",gridUpdated:"Map grid updated",rechecks:"re-checks every 30 min",staleL:"STALE",gridLimit:"Open-Meteo daily limit reached — grid paused 1h",gridUnavail:"grid unavailable",mapStillWorks:"map still works",playL:"Play",pauseL:"Pause",cyc:"Cyclone watch",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras on kaani.io",foot:"Weather fetched live in your browser from Open-Meteo. Cyclone data is refreshed every 15 minutes and MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
 windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunrise:"Sunrise",sunset:"Sunset",feels:"Feels",gust:"Gust",visibility:"Visibility",
 govAlerts:"Government alerts",dispatches:"Official dispatches",notices:"Government notices & advisories",atollMap:"Atoll alert map",severity:"Severity timeline",islands:"Island conditions",hotlines:"Emergency hotlines",volunteer:"Volunteer & relief",trackers:"Live trackers & simulations",
 nowInEffect:"NOW IN EFFECT",areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"bridge closes at",belowLimit:"below the limit",closedNow:"CLOSED NOW",sourceL:"Source",officialAlert:"Official alert",officialBulletin:"Official bulletin",noAlerts:"No active MMS alerts right now.",worstHour:"Worst hour",peakGust:"Peak gust",rain48h:"Rain 48h",inEnglish:"In English",detailsEn:"Details in English below",bridgeNote:"Sinamalé Bridge & highway",liveVideo:"Live video",liveWind:"Live wind",videoPage:"Live video page",
 rainTotal:"Total rain",rainHeaviest:"Heaviest hour",rainWindow:"Rain window",rainNext48:"in the next 48 hours",rainNoWindow:"No rain window in the next 48h.",rainChances:"Chances, not certainty — a single weak model signal is only “possible showers”.",rainingNow:"Raining now",possibleShowers:"Possible showers — chance, not confirmed rain",noRain:"No rain",nowLbl:"Now",chanceLbl:"chance",waveLbl:"Wave",seaWave:"Wave height",seaDir:"direction",seaPeriod:"period",seaTemp:"Sea surface",island5day:"5-day max gust & rain",fc3h:"3-hourly forecast",outlook:"Multi-day outlook",tapAtoll:"tap an atoll",tapNumber:"tap a number to call",xHead:"Official X",camIntro:"Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",sevNote:"Model-derived severity guide (Open-Meteo, Hulhumalé) — not an official MMS score. Crossing window Dec 11, peak Dec 10 – 11.",newsPh:"Search headlines (English or Dhivehi)…"},
-dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",mapmodeBoth:"ވައި + ވާރޭ",mapmodeRain:"ވާރޭ",mapmodeWind:"ވައި",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",aqiL:"ވައި ތަޣައްޔަރުވުން",tempShort:"ފިނި",windShort:"ވައި",rainShort:"ވާރޭ",cloudShort:"ވިލާ",gridUpdated:"މެޕް ގްރިޑް އަޕްޑޭޓްކުރީ",rechecks:"ކޮންމެ 30 މިނެޓަކުން ރީޗެކްކުރޭ",staleL:"ޕުރާނަ",gridLimit:"Open-Meteo ގެ ދުވަހުގެ ލިމިޓް ފުރިއްޖެ — ގްރިޑް 1 ގަޑިއިރު ހުއްޓާލައިފި",gridUnavail:"ގްރިޑް ނުލިބޭ",mapStillWorks:"މެޕް މަސައްކަތްކުރޭ",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
+dv:{app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި. ވާރޭ ހުންނަނީ ލުއި ކުލައެއްގެ ގޮތުގައި — ކުލަ ހުރި ތަންތަނުގައި ވާރޭ ވެހޭ، ހުސް ތަންތަނުގައި ވާރޭ ނުވެހޭ.",mapHome:"⌂ ސަރަހައްދު",mapDrag:"✋ މެޕް ދަމާ",mapDragOn:"✓ މެޕް ދަމަނީ",mapmodeBoth:"ވައި + ވާރޭ",mapmodeRain:"ވާރޭ",mapmodeWind:"ވައި",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",aqiL:"ވައި ތަޣައްޔަރުވުން",tempShort:"ފިނި",windShort:"ވައި",rainShort:"ވާރޭ",cloudShort:"ވިލާ",gridUpdated:"މެޕް ގްރިޑް އަޕްޑޭޓްކުރީ",rechecks:"ކޮންމެ 30 މިނެޓަކުން ރީޗެކްކުރޭ",staleL:"ޕުރާނަ",gridLimit:"Open-Meteo ގެ ދުވަހުގެ ލިމިޓް ފުރިއްޖެ — ގްރިޑް 1 ގަޑިއިރު ހުއްޓާލައިފި",gridUnavail:"ގްރިޑް ނުލިބޭ",mapStillWorks:"މެޕް މަސައްކަތްކުރޭ",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",cyc:"ސައިކްލޯން ބަލަނީ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"kaani.io ގައި ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",
 windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު",
 govAlerts:"ސަރުކާރުގެ އެލާޓްތައް",dispatches:"ރަސްމީ ބަޔާންތައް",notices:"ސަރުކާރުގެ ނޯޓިސްތައް",atollMap:"އަތޮޅުތަކުގެ އެލާޓް މެޕް",severity:"ނުރައްކާތެރިކަމުގެ ޓައިމްލައިން",islands:"ރަށްރަށުގެ ހާލަތު",hotlines:"އެމަޖެންސީ ހޮޓްލައިންތައް",volunteer:"ވޮލަންޓިއަރ އަދި އެހީތެރިކަން",trackers:"ލައިވް ޓްރެކަރްތައް",
 nowInEffect:"މިހާރު އަމަލުކުރަނީ",areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ގަސްޓް",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް",
@@ -462,7 +465,7 @@ function renderAll(){
   const sev=c.wind_speed_10m>=64||code===95||code===96||code===99?"red":c.wind_speed_10m>=40?"orange":c.wind_speed_10m>=25||code>=80?"yellow":"";
   document.body.classList.remove("sev-yellow","sev-orange","sev-red");if(sev)document.body.classList.add("sev-"+sev);
   window.__storm=(code===95||code===96||code===99);
-  if(map){map.setView([place.lat,place.lon],7);if(marker)marker.setLatLng([place.lat,place.lon]).bindPopup(`<b>${place.name}</b><br><span class="num nw" dir="ltr">${f2(place.lat)}, ${f2(place.lon)}</span>`);else marker=L.marker([place.lat,place.lon]).addTo(map).bindPopup(`<b>${place.name}</b><br><span class="num nw" dir="ltr">${f2(place.lat)}, ${f2(place.lon)}</span>`).openPopup();}
+  if(map){if(place.lat>=-4&&place.lat<=11&&place.lon>=68&&place.lon<=83)map.panTo([place.lat,place.lon]);else map.setView([place.lat,place.lon],5);if(marker)marker.setLatLng([place.lat,place.lon]).bindPopup(`<b>${place.name}</b><br><span class="num nw" dir="ltr">${f2(place.lat)}, ${f2(place.lon)}</span>`);else marker=L.marker([place.lat,place.lon]).addTo(map).bindPopup(`<b>${place.name}</b><br><span class="num nw" dir="ltr">${f2(place.lat)}, ${f2(place.lon)}</span>`);}
   loadGrid();floatWind();
 }
 function renderHours(){
@@ -493,6 +496,13 @@ function renderSea(){
    axis (Kochi/Colombo are +05:30 locally — 30 min off their local time). */
 const GRID_LATS=[-0.5,1.3,3.1,4.9,6.7],GRID_LONS=[70,72,74,76,78];
 const PLACES=[["Hulhumalé",4.21,73.55],["Kochi",9.93,76.27],["Colombo",6.93,79.86],["Addu City",-0.63,73.15]];
+/* Regional home view — Maldives, southern India, Sri Lanka, nearby Indian
+   Ocean (live-app home ~76.4E, 2.5N, span ~50). The map MUST open on this
+   view every time: fitBounds picks the zoom that fits the container, so
+   phone and desktop both show the whole region, never a zoomed-in street
+   view. South edge -4 keeps Addu City clear of the bottom readout bar. */
+const HOME_BOUNDS=[[-4,68],[11,83]];
+function goHome(){if(map){map.invalidateSize();map.fitBounds(HOME_BOUNDS,{padding:[6,6]})}}
 let gridData=null,gridFetchedAt=0,gridRateLimitedUntil=0,gridStale=false;
 let aqiData=null,aqiFetchedAt=0;
 let playIdx=0,playing=false,playTimer=null,mapMode="both",satOn=false,cloudOn=false,aqiOn=false,baseIsOsm=false;
@@ -536,17 +546,23 @@ function renderGridLayers(){
   [rainLayer,windLayer,cloudLayer,aqiLayer].forEach(l=>l&&l.clearLayers());
   const hi=Math.min(gridNowIdx()+playIdx,gridData[0].h.time.length-1);
   const showRain=mapMode!=="wind",showWind=mapMode!=="rain";
-  for(const p of gridData){
+  gridData.forEach((p,idx)=>{
+    const laIdx=Math.floor(idx/GRID_LONS.length), loIdx=idx%GRID_LONS.length;
     const rain=p.h.precipitation?.[hi]??0, ws=p.h.wind_speed_10m?.[hi], wd=p.h.wind_direction_10m?.[hi];
+    const cell=[[p.lat-0.9,p.lon-1],[p.lat+0.9,p.lon+1]];
     if(showRain){const col=rainColor(rain);
-      if(col)L.circle([p.lat,p.lon],{radius:110000,color:col,weight:0,fillColor:col,fillOpacity:.5}).bindPopup(`Rain <b class="num">${f2(rain)} mm/h</b><br>Wind <span class="num">${ws!=null?wind(ws):"—"}</span> ${wd!=null?dir(wd):""}`).addTo(rainLayer)}
-    if(showWind&&ws!=null&&wd!=null){const deg=(wd+180)%360;const sz=Math.round(13+Math.min(ws,45)*0.35);
-      L.marker([p.lat,p.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:"wa-wrap",html:`<div class="wa" style="transform:rotate(${deg}deg);font-size:${sz}px"><i></i>➤</div>`,iconSize:null})}).addTo(windLayer)}
+      if(col)L.rectangle(cell,{color:col,weight:0,fillColor:col,fillOpacity:.32}).bindPopup(`Rain <b class="num">${f2(rain)} mm/h</b><br>Wind <span class="num">${ws!=null?wind(ws):"—"}</span> ${wd!=null?dir(wd):""}`).addTo(rainLayer)}
+    /* Wind: thin faint streaks, few and evenly spaced (every other grid
+       point = 9 streaks), never a dense arrow at every point. */
+    if(showWind&&ws!=null&&wd!=null&&laIdx%2===0&&loIdx%2===0){
+      const toRad=(wd+180)%360*Math.PI/180, len=0.35+Math.min(ws,40)*0.008;
+      const dLa=Math.cos(toRad)*len/2, dLo=Math.sin(toRad)*len/2;
+      L.polyline([[p.lat-dLa,p.lon-dLo],[p.lat+dLa,p.lon+dLo]],{color:"#ffffff",weight:1.5,opacity:.45,interactive:false}).addTo(windLayer)}
     if(cloudOn){const cl=p.h.cloud_cover?.[hi]??0;
-      if(cl>=5)L.circle([p.lat,p.lon],{radius:110000,color:"#cbd5e1",weight:0,fillColor:"#e2e8f0",fillOpacity:0.12+0.45*cl/100}).addTo(cloudLayer)}
+      if(cl>=5)L.rectangle(cell,{color:"#e2e8f0",weight:0,fillColor:"#e2e8f0",fillOpacity:0.08+0.22*cl/100}).addTo(cloudLayer)}
     if(aqiOn){const ap=nearestAqi(p.lat,p.lon,hi);const col=aqiColor(ap);
-      if(col)L.circle([p.lat,p.lon],{radius:80000,color:col,weight:1,fillColor:col,fillOpacity:.55}).bindPopup(`AQI (US) <b class="num">${Math.round(ap)}</b>`).addTo(aqiLayer)}
-  }
+      if(col)L.rectangle(cell,{color:col,weight:0,fillColor:col,fillOpacity:.30}).bindPopup(`AQI (US) <b class="num">${Math.round(ap)}</b>`).addTo(aqiLayer)}
+  });
   const lg=$("#mapLegend");if(lg)lg.style.display=showRain?"":"none";
 }
 function paintGrid(stale){
@@ -691,10 +707,9 @@ function drawCycloneOnMap(list){
   for(const c of list){
     const isKaani=/kaani/i.test(c.name||"");
     const col=isKaani?"#ff5252":"#fb923c";
-    if(c.cone&&c.cone.length>2&&isKaani)L.polygon(c.cone.map(p=>[p.lat,p.lon]),{color:col,weight:1,fillColor:col,fillOpacity:0.18}).addTo(cycLayer);
+    if(c.cone&&c.cone.length>2&&isKaani)L.polygon(c.cone.map(p=>[p.lat,p.lon]),{color:col,weight:1,fillColor:col,fillOpacity:0.12}).addTo(cycLayer);
     if(c.track&&c.track.length>1){
       L.polyline(c.track.map(p=>[p.lat,p.lon]),{color:col,weight:3}).addTo(cycLayer);
-      c.track.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:3,color:col,fillColor:col,fillOpacity:0.9,weight:1}).addTo(cycLayer));
     }
     L.circleMarker([c.lat,c.lon],{radius:8,color:col,fillColor:col,fillOpacity:0.9,weight:2}).bindPopup(`<b>${c.name}</b><br>${c.category||""}<br>Peak ${c.peakWindKmh!=null?c.peakWindKmh+" km/h":"—"}`).addTo(cycLayer);
     L.marker([c.lat,c.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:"cyclab-wrap",html:"<span class='cyclab' style='border-color:"+col+"'>🌀 "+c.name+"</span>",iconSize:null})}).addTo(cycLayer);
@@ -704,7 +719,10 @@ function drawCycloneOnMap(list){
 }
 function initMap(){
   if(typeof L==="undefined"){$("#map").innerHTML="<p style='padding:20px'>Map library could not load. Check your connection and reload.</p>";return}
-  map=L.map("map",{worldCopyJump:true,zoomControl:false}).setView([4.2,73.5],6);
+  const isTouch=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
+  map=L.map("map",{worldCopyJump:true,zoomControl:false,scrollWheelZoom:false,dragging:!isTouch,touchZoom:true,doubleClickZoom:true});
+  map.fitBounds(HOME_BOUNDS,{padding:[6,6]});
+  if(map.attributionControl)map.attributionControl.setPosition("topright");
   /* Dark base: CARTO's dark tiles now need an API key (every tile renders
      "API KEY REQUIRED" without one), so the dark base is Esri's free
      World Dark Gray Base + Reference (labels), no key needed. OSM stays
@@ -730,6 +748,11 @@ function initMap(){
   map.on("click",async e=>{const nm=await reverseName(e.latlng.lat,e.latlng.lng);pickPlace(e.latlng.lat,e.latlng.lng,nm);});
   map.on("moveend",()=>updateMapChrome());
   addEventListener("resize",()=>{if(map)map.invalidateSize()});
+  const hb=$("#btnMapHome");if(hb)hb.onclick=()=>goHome();
+  const bd=$("#btnMapDrag");
+  function syncDragBtn(){if(!bd)return;const on=map.dragging.enabled();bd.dataset.i=on?"mapDragOn":"mapDrag";bd.textContent=t(bd.dataset.i);bd.setAttribute("aria-pressed",on?"true":"false");}
+  if(bd)bd.onclick=()=>{const on=!map.dragging.enabled();if(on)map.dragging.enable();else map.dragging.disable();syncDragBtn();};
+  syncDragBtn();
   const sl=$("#playSlider");if(sl)sl.addEventListener("input",()=>setPlayIdx(+sl.value));
   const bp=$("#btnPlay");if(bp)bp.onclick=()=>setPlaying(!playing);
   $$("#mapModes [data-mode]").forEach(b=>b.onclick=()=>{mapMode=b.dataset.mode;$$("#mapModes [data-mode]").forEach(x=>x.classList.toggle("active",x===b));renderGridLayers()});
