@@ -24,6 +24,15 @@ name: Cyclone feed
 # without committing. Both workflows now share one concurrency group
 # (data-feed) so they never push at the same time, checkout uses
 # fetch-depth 0, and the push retries up to 3 times.
+#
+# FIXED 10 Dec 2026 (cyclone staleness): the script used to re-fetch GDACS
+# geometry only when the episode changed, and used the frozen Point_Centroid
+# (9 Dec 06:00 UTC) as the storm's "now" position, so Kaani stayed at
+# 1.40N 78.90E / 673 km for a whole day while it moved ~300 km closer.
+# The script now re-fetches on any advisory change, interpolates the timed
+# track at the present time, and prefers the fresher IMD bulletin / JTWC
+# warning position. Timeout raised 5 -> 15 min because the old urllib-first
+# GDACS fetch could take ~5 min on its own (curl is tried first now).
 
 on:
   schedule:
@@ -41,12 +50,15 @@ concurrency:
 jobs:
   update-cyclone:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Install pdftotext (for IMD bulletin PDFs)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils || echo "poppler-utils install failed — script falls back to JTWC/GDACS"
 
       - name: Fetch live cyclone data
         run: python3 scripts/fetch-cyclone.py --out data/cyclone.json
