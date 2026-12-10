@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-10T10:03:25.422586Z",
-  "generatedAt": "2026-12-10T10:03:25.422586Z",
+  "checkedAt": "2026-12-10T10:41:46.366458Z",
+  "generatedAt": "2026-12-10T10:41:46.366458Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -159,9 +159,9 @@
     }
   ],
   "bridge": {
-    "windKmh": 21.1,
-    "windMph": 13.11,
-    "gustKmh": 31.7,
+    "windKmh": 21.6,
+    "windMph": 13.42,
+    "gustKmh": 31.0,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -178,7 +178,7 @@
       "worstHour": "2026-12-12T06:00",
       "peakGustKmh": 41.4,
       "rain48mm": 2.5,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 573.8,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -190,7 +190,7 @@
       "worstHour": "2026-12-12T05:00",
       "peakGustKmh": 44.6,
       "rain48mm": 2.5,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 542.9,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -202,7 +202,7 @@
       "worstHour": "2026-12-12T05:00",
       "peakGustKmh": 47.5,
       "rain48mm": 13.9,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 500.9,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -214,7 +214,7 @@
       "worstHour": "2026-12-11T09:00",
       "peakGustKmh": 54.0,
       "rain48mm": 36.6,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 458.1,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -226,7 +226,7 @@
       "worstHour": "2026-12-11T09:00",
       "peakGustKmh": 52.6,
       "rain48mm": 49.7,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 433.7,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -238,7 +238,7 @@
       "worstHour": "2026-12-11T15:00",
       "peakGustKmh": 57.6,
       "rain48mm": 81.3,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 378.2,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -250,7 +250,7 @@
       "worstHour": "2026-12-11T13:00",
       "peakGustKmh": 56.9,
       "rain48mm": 73.4,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 416.8,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -262,7 +262,7 @@
       "worstHour": "2026-12-11T15:00",
       "peakGustKmh": 58.7,
       "rain48mm": 84.6,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 296.7,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -274,7 +274,7 @@
       "worstHour": "2026-12-11T14:00",
       "peakGustKmh": 61.6,
       "rain48mm": 84.5,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 255.7,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -286,7 +286,7 @@
       "worstHour": "2026-12-11T14:00",
       "peakGustKmh": 65.2,
       "rain48mm": 87.0,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 222.4,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -298,7 +298,7 @@
       "worstHour": "2026-12-11T15:00",
       "peakGustKmh": 64.8,
       "rain48mm": 76.9,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 200.4,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -310,7 +310,7 @@
       "worstHour": "2026-12-11T15:00",
       "peakGustKmh": 63.4,
       "rain48mm": 80.7,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 169.3,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -322,7 +322,7 @@
       "worstHour": "2026-12-11T15:00",
       "peakGustKmh": 68.4,
       "rain48mm": 99.2,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 156.1,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -334,7 +334,7 @@
       "worstHour": "2026-12-11T11:00",
       "peakGustKmh": 70.6,
       "rain48mm": 98.0,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 133.9,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -346,7 +346,7 @@
       "worstHour": "2026-12-11T09:00",
       "peakGustKmh": 86.4,
       "rain48mm": 112.6,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 84.7,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -358,7 +358,7 @@
       "worstHour": "2026-12-11T08:00",
       "peakGustKmh": 100.1,
       "rain48mm": 128.7,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 64.8,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -370,7 +370,7 @@
       "worstHour": "2026-12-11T03:00",
       "peakGustKmh": 68.0,
       "rain48mm": 76.1,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 124.3,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -382,7 +382,7 @@
       "worstHour": "2026-12-11T16:00",
       "peakGustKmh": 65.5,
       "rain48mm": 27.9,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 159.2,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -394,7 +394,7 @@
       "worstHour": "2026-12-10T19:00",
       "peakGustKmh": 49.0,
       "rain48mm": 16.8,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 222.4,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -406,7 +406,7 @@
       "worstHour": "2026-12-10T19:00",
       "peakGustKmh": 50.8,
       "rain48mm": 37.5,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 257.9,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     }
   ],
@@ -474,11 +474,11 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 21.1,
-      "gustKmh": 31.7,
+      "windKmh": 21.6,
+      "gustKmh": 31.0,
       "directionDeg": 7,
-      "pressureHpa": 1008.9,
-      "tempC": 27.1,
+      "pressureHpa": 1008.8,
+      "tempC": 27.2,
       "table5day": [
         {
           "date": "2026-12-10",
@@ -517,10 +517,10 @@
       "atoll": "Haa Dhaalu Atoll",
       "lat": 6.62,
       "lon": 73.07,
-      "windKmh": 19.2,
+      "windKmh": 18.2,
       "gustKmh": 25.6,
       "directionDeg": 26,
-      "pressureHpa": 1008.8,
+      "pressureHpa": 1008.7,
       "tempC": 29.0,
       "table5day": [
         {
@@ -560,11 +560,11 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 21.3,
-      "gustKmh": 34.9,
-      "directionDeg": 295,
-      "pressureHpa": 1008.7,
-      "tempC": 25.6,
+      "windKmh": 25.2,
+      "gustKmh": 38.9,
+      "directionDeg": 326,
+      "pressureHpa": 1008.4,
+      "tempC": 26.2,
       "table5day": [
         {
           "date": "2026-12-10",
@@ -603,11 +603,11 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 38.7,
-      "gustKmh": 51.1,
-      "directionDeg": 306,
-      "pressureHpa": 1008.7,
-      "tempC": 27.3,
+      "windKmh": 39.3,
+      "gustKmh": 52.6,
+      "directionDeg": 305,
+      "pressureHpa": 1008.5,
+      "tempC": 27.2,
       "table5day": [
         {
           "date": "2026-12-10",
@@ -646,11 +646,11 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 34.9,
-      "gustKmh": 47.2,
-      "directionDeg": 299,
-      "pressureHpa": 1008.5,
-      "tempC": 27.4,
+      "windKmh": 35.4,
+      "gustKmh": 47.5,
+      "directionDeg": 298,
+      "pressureHpa": 1008.3,
+      "tempC": 27.5,
       "table5day": [
         {
           "date": "2026-12-10",
@@ -689,10 +689,10 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 34.4,
-      "gustKmh": 45.4,
-      "directionDeg": 287,
-      "pressureHpa": 1008.6,
+      "windKmh": 35.2,
+      "gustKmh": 46.4,
+      "directionDeg": 290,
+      "pressureHpa": 1008.3,
       "tempC": 28.0,
       "table5day": [
         {
@@ -951,7 +951,8 @@
     },
     {
       "name": "Maldivian Red Crescent",
-      "note": "Join the Red Crescent volunteer network"
+      "note": "Join the Red Crescent volunteer network",
+      "url": "https://www.redcrescent.org.mv/"
     },
     {
       "name": "MNUSU Emergency Response Volunteer",
