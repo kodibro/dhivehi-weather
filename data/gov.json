@@ -2,21 +2,35 @@
   "version": 1,
   "status": "error",
   "updateFailed": true,
-  "checkedAt": "2026-12-11T09:14:54.984963Z",
-  "generatedAt": "2026-12-11T09:14:54.984963Z",
+  "checkedAt": "2026-12-11T18:06:53.360475Z",
+  "generatedAt": "2026-12-11T18:06:53.360475Z",
   "error": "Open-Meteo home failed: HTTP Error 429: Too Many Requests; atoll Haa Alif forecast failed: HTTP Error 429: Too Many Requests; atoll Haa Dhaalu forecast failed: HTTP Error 429: Too Many Requests; atoll Shaviyani forecast failed: HTTP Error 429: Too Many Requests; atoll Noonu forecast failed: HTTP Error 429: Too Many Requests; atoll Raa forecast failed: HTTP Error 429: Too Many Requests; atoll Baa forecast failed: HTTP Error 429: Too Many Requests; atoll Lhaviyani forecast failed: HTTP Error 429: Too Many Requests; atoll Kaafu forecast failed: HTTP Error 429: Too Many Requests; atoll Alif Alif forecast failed: HTTP Error 429: Too Many Requests; atoll Alif Dhaalu forecast failed: HTTP Error 429: Too Many Requests; atoll Vaavu forecast failed: HTTP Error 429: Too Many Requests; atoll Meemu forecast failed: HTTP Error 429: Too Many Requests; atoll Faafu forecast failed: HTTP Error 429: Too Many Requests; atoll Dhaalu forecast failed: HTTP Error 429: Too Many Requests; atoll Thaa forecast failed: HTTP Error 429: Too Many Requests; atoll Laamu forecast failed: HTTP Error 429: Too Many Requests; atoll Gaafu Alif forecast failed: HTTP Error 429: Too Many Requests; atoll Gaafu Dhaalu forecast failed: HTTP Error 429: Too Many Requests; atoll Gnaviyani forecast failed: HTTP Error 429: Too Many Requests; atoll Addu forecast failed: HTTP Error 429: Too Many Requests; island Male failed: HTTP Error 429: Too Many Requests; island Kulhudhuffushi failed: HTTP Error 429: Too Many Requests; island Laamu Gan failed: HTTP Error 429: Too Many Requests; island Thinadhoo failed: HTTP Error 429: Too Many Requests; island Fuvahmulah failed: HTTP Error 429: Too Many Requests; island Addu City failed: HTTP Error 429: Too Many Requests",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
     "headline": "Alert white",
-    "description": "Strong winds of 22 - 27 mph with gusts of 40 mph and rough seas expected.",
+    "description": "Strong winds of 22 – 27 mph with gusts of 45 mph and rough seas expected.",
     "area": "From Raa Atoll to Meemu Atoll",
-    "onset": "2026-12-11T09:00:00Z",
-    "expires": "2026-12-11T15:00:00Z",
-    "issuedAt": "2026-12-11T08:23:55Z",
-    "url": "https://cap.meteorology.gov.mv/rss/alerts/3519"
+    "onset": "2026-12-11T15:30:00Z",
+    "expires": "2026-12-11T21:00:00Z",
+    "issuedAt": "2026-12-11T15:10:03Z",
+    "url": "https://cap.meteorology.gov.mv/rss/alerts/3520"
   },
   "alerts": [
+    {
+      "headline": "Alert white",
+      "level": "White",
+      "description": "Strong winds of 22 – 27 mph with gusts of 45 mph and rough seas expected.",
+      "issuedAt": "2026-12-11T15:10:03Z",
+      "url": "https://cap.meteorology.gov.mv/rss/alerts/3520",
+      "area": "From Raa Atoll to Meemu Atoll",
+      "onset": "2026-12-11T15:30:00Z",
+      "expires": "2026-12-11T21:00:00Z",
+      "event": "Wind, Rough Seas, Gust",
+      "severity": "Minor",
+      "latMin": 2.70008,
+      "latMax": 6.04184
+    },
     {
       "headline": "Alert white",
       "level": "White",
@@ -142,20 +156,6 @@
       "severity": "Severe",
       "latMin": 1.70428,
       "latMax": 3.73579
-    },
-    {
-      "headline": "Orange Warning",
-      "level": "Orange",
-      "description": "The Severe Cyclonic Storm “Kaani” lies approximately 289 km east-southeast of L. Kahdhdhoo. Maximum sustained wind speed of 65 – 75 gusting to 80 mph is expected. The system is expected to move west-northweswards and is likley to make landfall over the Maldives between Meemu and Laamu Atoll within the next 12 hours.",
-      "issuedAt": "2026-12-10T11:26:41Z",
-      "url": "https://cap.meteorology.gov.mv/rss/alerts/3504",
-      "area": "Over the country",
-      "onset": "2026-12-10T12:00:00Z",
-      "expires": "2026-12-10T21:00:00Z",
-      "event": "Tropical Cyclone",
-      "severity": "Severe",
-      "latMin": -1.078476,
-      "latMax": 7.317017
     }
   ],
   "bridge": {
@@ -178,7 +178,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 512.0,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -190,7 +190,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 478.7,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -202,7 +202,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 434.9,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -214,7 +214,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 393.1,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -226,7 +226,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 367.1,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -238,7 +238,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 312.1,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -250,7 +250,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 353.3,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -262,7 +262,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 235.6,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -274,7 +274,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 189.4,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -286,7 +286,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 156.1,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -298,7 +298,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 144.9,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -310,7 +310,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 118.1,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -322,7 +322,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 91.7,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -334,7 +334,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 70.3,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -346,7 +346,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 45.8,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -358,7 +358,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 35.1,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -370,7 +370,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 133.9,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -382,7 +382,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 181.0,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -394,7 +394,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 223.8,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -406,7 +406,7 @@
       "worstHour": null,
       "peakGustKmh": null,
       "rain48mm": null,
-      "cycloneTrackKm": null,
+      "cycloneTrackKm": 263.6,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     }
   ],
