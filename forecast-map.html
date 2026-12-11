@@ -61,14 +61,14 @@
   <button id="btn-play" type="button" disabled title="Play radar loop">▶</button>
   <input id="timeline" type="range" min="0" max="0" value="0" step="1" title="Radar time">
   <span id="ftime"></span>
-  <button id="btn-rain" type="button">🌧 Rain %</button>
+  <button id="btn-rain" type="button" class="on">🌧 Rain %</button>
   <button id="btn-waves" type="button" class="on">🌊 Waves</button>
-  <button id="btn-wind" type="button">💨 Wind</button>
+  <button id="btn-wind" type="button" class="on">💨 Wind</button>
   <button id="btn-sat" type="button">🛰 Satellite</button>
   <button id="btn-refresh" type="button">↻</button>
 </div>
 <div class="legend" id="legend">
-  <strong>Wave height (m)</strong>
+  <strong>Wave (m) · Rain % — same colours</strong>
   <div class="bar"></div>
   <div class="lbl"><span>0.5 calm</span><span>5+ rough</span></div>
 </div>
@@ -80,12 +80,13 @@
     <div><div class="k">Waves</div><div class="v" id="p-wave">—</div></div>
     <div><div class="k">Updated</div><div class="v" id="p-time" style="font-weight:400">—</div></div>
   </div>
-  <div class="note">Live from Open-Meteo in your browser. Clouds from RainViewer satellite. Tap map for any spot. One layer at a time keeps it fast.</div>
+  <div class="note">Live from Open-Meteo in your browser. Clouds from RainViewer satellite. Tap map for any spot. Radar, waves, rain % and wind are all on — tap a button to hide a layer.</div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Light forecast map for the Maldives. One overlay at a time, no autoplay. */
+/* Light forecast map for the Maldives. All layers on by default (v1.4.9) — radar
+   latest frame only, no autoplay loop, to keep memory down in the iframe. */
 var map = L.map("map", { preferCanvas: true, zoomControl: true }).setView([3.2, 73.2], 6);
 map.setMinZoom(5);
 map.setMaxZoom(10);
@@ -213,8 +214,9 @@ document.getElementById("btn-refresh").onclick = function () {
   note("Refreshed just now.");
 };
 
-/* Rain chance at atolls, from today's forecast. Always visible weather. */
-var rainGroup = L.layerGroup(), rainOn = false, rainCache = {};
+/* Rain chance at atolls, from today's forecast. On by default (v1.4.9) —
+   markers sit slightly north of the wave dots so the two don't pile up. */
+var rainGroup = L.layerGroup().addTo(map), rainOn = true, rainCache = {};
 function rainColor(p) {
   if (p == null) return "#999";
   if (p < 20) return "#2dc937"; if (p < 40) return "#99cc33"; if (p < 60) return "#e7b416";
@@ -237,8 +239,8 @@ function drawRain() {
   ATOLLS.forEach(function (a) {
     rainAt(a[1], a[2]).then(function (p) {
       var label = p == null ? "?" : p + "%";
-      L.circleMarker([a[1], a[2]], {
-        radius: 11, color: "#fff", weight: 2, fillColor: rainColor(p), fillOpacity: 0.9
+      L.circleMarker([a[1] + 0.35, a[2] + 0.18], {
+        radius: 8, color: "#fff", weight: 2, fillColor: rainColor(p), fillOpacity: 0.9
       }).addTo(rainGroup).bindTooltip(a[0] + " rain " + label, { direction: "top" });
     });
   });
@@ -249,8 +251,9 @@ document.getElementById("btn-rain").onclick = function () {
   if (rainOn) { map.addLayer(rainGroup); drawRain(); } else map.removeLayer(rainGroup);
 };
 
-/* Wind arrows at atolls, from live direction and speed. */
-var windGroup = L.layerGroup(), windOn = false, windCache = {};
+/* Wind arrows at atolls, from live direction and speed. On by default (v1.4.9) —
+   arrows sit slightly south of the wave dots so the two don't pile up. */
+var windGroup = L.layerGroup().addTo(map), windOn = true, windCache = {};
 function windAt(lat, lon) {
   var key = lat.toFixed(2) + "," + lon.toFixed(2);
   if (windCache[key] != null && Date.now() - windCache[key].t < 30 * 60 * 1000)
@@ -273,7 +276,7 @@ function drawWind() {
         className: "", iconSize: [24, 24], iconAnchor: [12, 12],
         html: "<div class='arrow' style='transform:rotate(" + rot + "deg)'>➤</div>"
       });
-      L.marker([a[1], a[2]], { icon: icon }).addTo(windGroup)
+      L.marker([a[1] - 0.35, a[2] - 0.18], { icon: icon }).addTo(windGroup)
         .bindTooltip(a[0] + " · " + Math.round(w.wind_speed_10m) + " km/h", { direction: "top" });
     });
   });
@@ -318,6 +321,13 @@ function note(t) {
   if (el) el.textContent = t;
 }
 drawWaves();
+/* All data layers on by default (v1.4.9, Kodi: the map showed only the bare
+   base) — RainViewer clouds/radar latest frame, waves, rain % and wind all
+   visible on load, no tap needed. Radar shows the latest frame only, no
+   autoplay loop, to keep memory down in the embedded view. */
+setRadar(true);
+drawRain();
+drawWind();
 
 /* Tap or search any point: live numbers plus the next 12 hours. */
 var strip = document.createElement("div");
