@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhivehi Forecast Map — Maldives</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #map { height: 100vh; width: 100vw; background: #aad3df; }
+  .panel {
+    position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1000;
+    background: rgba(255,255,255,.96); border-radius: 10px; padding: 10px 12px;
+    font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.25); max-height: 38vh; overflow: auto;
+  }
+  .panel h2 { margin: 0 0 4px; font-size: 15px; }
+  .panel .row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+  .panel .k { color: #606770; font-size: 12px; }
+  .panel .v { font-weight: 700; font-size: 15px; }
+  .toolbar {
+    position: absolute; top: 10px; left: 10px; z-index: 1000; display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .toolbar button {
+    font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+    border: 1px solid #ccd0d5; background: #fff; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  }
+  .toolbar button.on { background: #0a58ca; border-color: #0a58ca; color: #fff; }
+  .legend {
+    position: absolute; bottom: 10px; right: 10px; z-index: 1000; background: rgba(255,255,255,.94);
+    border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  }
+  .legend .bar { height: 10px; width: 130px; border-radius: 5px;
+    background: linear-gradient(to right, #2dc937, #e7b416, #e76e16, #cc3232); margin: 4px 0; }
+  .legend .lbl { display: flex; justify-content: space-between; color: #606770; }
+  .note { font-size: 12px; color: #606770; margin-top: 6px; }
+  .brand {
+    position: absolute; top: 10px; right: 10px; z-index: 1000; font-size: 13px; font-weight: 700;
+    background: rgba(10,40,70,.85); color: #fff; padding: 7px 12px; border-radius: 8px;
+  }
+  #search { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 8px; border: 1px solid #ccd0d5; background: #fff; max-width: 150px; }
+  #timeline { width: 110px; accent-color: #0a58ca; }
+  #ftime { font-size: 12px; color: #fff; background: rgba(10,40,70,.85); padding: 7px 8px; border-radius: 8px; min-width: 44px; text-align: center; }
+  #btn-play.on { background: #0a58ca; border-color: #0a58ca; color: #fff; }
+  .strip { display: flex; gap: 8px; overflow-x: auto; margin-top: 6px; padding-bottom: 2px; }
+  .strip .h { flex: 0 0 auto; background: #f0f2f5; border-radius: 6px; padding: 4px 8px; font-size: 12px; text-align: center; }
+  .strip .h b { display: block; font-size: 13px; }
+  .arrow { font-size: 20px; line-height: 1; color: #0a58ca; text-shadow: 0 0 3px #fff; }
+  .wlabel { background: rgba(255,255,255,.9); border-radius: 6px; padding: 1px 6px; font-size: 11px; font-weight: 700; border: 1px solid #ccd0d5; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="brand">Dhivehi Forecast Map · Maldives</div>
+<div class="toolbar">
+  <select id="search" title="Fly to island"></select>
+  <button id="btn-radar" type="button">☁ Clouds</button>
+  <button id="btn-play" type="button" disabled title="Play radar loop">▶</button>
+  <input id="timeline" type="range" min="0" max="0" value="0" step="1" title="Radar time">
+  <span id="ftime"></span>
+  <button id="btn-rain" type="button">🌧 Rain %</button>
+  <button id="btn-waves" type="button" class="on">🌊 Waves</button>
+  <button id="btn-wind" type="button">💨 Wind</button>
+  <button id="btn-sat" type="button">🛰 Satellite</button>
+  <button id="btn-refresh" type="button">↻</button>
+</div>
+<div class="legend" id="legend">
+  <strong>Wave height (m)</strong>
+  <div class="bar"></div>
+  <div class="lbl"><span>0.5 calm</span><span>5+ rough</span></div>
+</div>
+<div class="panel" id="panel">
+  <h2>Tap any island or sea point</h2>
+  <div class="row">
+    <div><div class="k">Air</div><div class="v" id="p-temp">—</div></div>
+    <div><div class="k">Wind</div><div class="v" id="p-wind">—</div></div>
+    <div><div class="k">Waves</div><div class="v" id="p-wave">—</div></div>
+    <div><div class="k">Updated</div><div class="v" id="p-time" style="font-weight:400">—</div></div>
+  </div>
+  <div class="note">Live from Open-Meteo in your browser. Clouds from RainViewer satellite. Tap map for any spot. One layer at a time keeps it fast.</div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+/* Light forecast map for the Maldives. One overlay at a time, no autoplay. */
+var map = L.map("map", { preferCanvas: true, zoomControl: true }).setView([3.2, 73.2], 6);
+map.setMinZoom(5);
+map.setMaxZoom(10);
+map.setMaxBounds([[ -2.5, 70.5 ], [ 9.0, 75.5 ]]);
+map.options.maxBoundsViscosity = 1.0;
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "Esri, GEBCO, NOAA, NGDC and other contributors", maxZoom: 10, maxNativeZoom: 9
+}).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 10, maxNativeZoom: 9, zIndex: 5
+}).addTo(map);
+
+/* Animated RainViewer radar. One frame on the map at a time. */
+var radarFrames = [], radarHost = "", radarStyle = "/2/1_1.png", radarIdx = 0, radarOn = false, radarTimer = null;
+function radarTime(ts) {
+  var d = new Date(ts * 1000);
+  return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+}
+function showFrame(i) {
+  if (!radarFrames.length) return;
+  radarIdx = (i + radarFrames.length) % radarFrames.length;
+  if (window._rl) map.removeLayer(window._rl);
+  window._rl = L.tileLayer(radarHost + radarFrames[radarIdx].path + "/256/{z}/{x}/{y}" + radarStyle, {
+    tileSize: 256, opacity: 0.6, zIndex: 10, maxZoom: 10
+  }).addTo(map);
+  document.getElementById("timeline").value = radarIdx;
+  document.getElementById("ftime").textContent = radarTime(radarFrames[radarIdx].time);
+}
+function stopRadarLoop() {
+  if (radarTimer) { clearInterval(radarTimer); radarTimer = null; }
+  document.getElementById("btn-play").classList.remove("on");
+  document.getElementById("btn-play").textContent = "▶";
+}
+function setRadar(on) {
+  radarOn = on;
+  document.getElementById("btn-radar").classList.toggle("on", on);
+  stopRadarLoop();
+  if (window._rl) { map.removeLayer(window._rl); window._rl = null; }
+  document.getElementById("btn-play").disabled = true;
+  document.getElementById("ftime").textContent = "";
+  if (!on) return;
+  fetch("https://api.rainviewer.com/public/weather-maps.json").then(function (r) { return r.json(); }).then(function (j) {
+    if (!radarOn) return;
+    var sat = j.satellite && j.satellite.infrared;
+    if (sat && sat.length) { radarFrames = sat.slice(-8); radarStyle = "/0/0_0.png"; }
+    else if (j.radar && j.radar.past && j.radar.past.length) { radarFrames = j.radar.past.slice(-8); radarStyle = "/2/1_1.png"; }
+    else return;
+    radarHost = j.host;
+    var tl = document.getElementById("timeline");
+    tl.max = radarFrames.length - 1; tl.value = radarFrames.length - 1;
+    document.getElementById("btn-play").disabled = false;
+    showFrame(radarFrames.length - 1);
+  }).catch(function () { setRadar(false); note("Radar is offline."); });
+}
+document.getElementById("btn-radar").onclick = function () { setRadar(!radarOn); };
+document.getElementById("btn-play").onclick = function () {
+  if (!radarFrames.length) return;
+  if (radarTimer) { stopRadarLoop(); return; }
+  this.classList.add("on"); this.textContent = "⏸";
+  radarTimer = setInterval(function () { showFrame(radarIdx + 1); }, 800);
+};
+document.getElementById("timeline").oninput = function () {
+  stopRadarLoop(); showFrame(parseInt(this.value, 10));
+};
+
+/* Wave markers at inhabited atolls, colored by live height. */
+var ATOLLS = [
+  ["Malé", 4.1755, 73.5089], ["Hulhumalé", 4.211, 73.543], ["Maafushi", 3.94, 73.49],
+  ["Naifaru", 5.443, 73.365], ["Eydhafushi", 5.103, 73.132], ["Kulhudhuffushi", 6.622, 73.07],
+  ["Thinadhoo", 0.533, 72.997], ["Fuvahmulah", -0.298, 73.424], ["Hithadhoo", 0.602, 73.089],
+  ["Vilufushi", 3.12, 73.31]
+];
+var waveGroup = L.layerGroup().addTo(map);
+var waveCache = {};
+function waveColor(h) {
+  if (h == null) return "#999";
+  if (h < 1) return "#2dc937"; if (h < 2) return "#99cc33";
+  if (h < 3) return "#e7b416"; if (h < 4) return "#e76e16"; return "#cc3232";
+}
+function waveHeight(lat, lon) {
+  var key = lat.toFixed(2) + "," + lon.toFixed(2);
+  if (waveCache[key] != null && Date.now() - waveCache[key].t < 30 * 60 * 1000)
+    return Promise.resolve(waveCache[key].h);
+  var u = "https://marine-api.open-meteo.com/v1/marine?latitude=" + lat + "&longitude=" + lon +
+    "&current=wave_height&timezone=auto";
+  return fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+    var h = (j.current && j.current.wave_height != null) ? j.current.wave_height : null;
+    waveCache[key] = { h: h, t: Date.now() };
+    return h;
+  }).catch(function () { return null; });
+}
+function drawWaves() {
+  waveGroup.clearLayers();
+  ATOLLS.forEach(function (a) {
+    waveHeight(a[1], a[2]).then(function (h) {
+      var label = h == null ? "?" : h.toFixed(1) + "m";
+      L.circleMarker([a[1], a[2]], {
+        radius: 11, color: "#fff", weight: 2, fillColor: waveColor(h), fillOpacity: 0.9
+      }).addTo(waveGroup).bindTooltip(a[0] + " · " + label, { direction: "top" });
+    });
+  });
+}
+var wavesOn = true;
+document.getElementById("btn-waves").onclick = function () {
+  wavesOn = !wavesOn;
+  this.classList.toggle("on", wavesOn);
+  document.getElementById("legend").style.display = wavesOn ? "" : "none";
+  if (wavesOn) { map.addLayer(waveGroup); drawWaves(); } else map.removeLayer(waveGroup);
+};
+document.getElementById("btn-refresh").onclick = function () {
+  waveCache = {}; windCache = {}; rainCache = {}; drawWaves();
+  if (windOn) drawWind();
+  if (rainOn) drawRain();
+  if (radarOn) setRadar(true);
+  note("Refreshed just now.");
+};
+
+/* Rain chance at atolls, from today's forecast. Always visible weather. */
+var rainGroup = L.layerGroup(), rainOn = false, rainCache = {};
+function rainColor(p) {
+  if (p == null) return "#999";
+  if (p < 20) return "#2dc937"; if (p < 40) return "#99cc33"; if (p < 60) return "#e7b416";
+  if (p < 80) return "#e76e16"; return "#cc3232";
+}
+function rainAt(lat, lon) {
+  var key = lat.toFixed(2) + "," + lon.toFixed(2);
+  if (rainCache[key] != null && Date.now() - rainCache[key].t < 60 * 60 * 1000)
+    return Promise.resolve(rainCache[key].p);
+  var u = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+    "&daily=precipitation_probability_max&forecast_days=1&timezone=auto";
+  return fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+    var p = (j.daily && j.daily.precipitation_probability_max) ? j.daily.precipitation_probability_max[0] : null;
+    rainCache[key] = { p: p, t: Date.now() };
+    return p;
+  }).catch(function () { return null; });
+}
+function drawRain() {
+  rainGroup.clearLayers();
+  ATOLLS.forEach(function (a) {
+    rainAt(a[1], a[2]).then(function (p) {
+      var label = p == null ? "?" : p + "%";
+      L.circleMarker([a[1], a[2]], {
+        radius: 11, color: "#fff", weight: 2, fillColor: rainColor(p), fillOpacity: 0.9
+      }).addTo(rainGroup).bindTooltip(a[0] + " rain " + label, { direction: "top" });
+    });
+  });
+}
+document.getElementById("btn-rain").onclick = function () {
+  rainOn = !rainOn;
+  this.classList.toggle("on", rainOn);
+  if (rainOn) { map.addLayer(rainGroup); drawRain(); } else map.removeLayer(rainGroup);
+};
+
+/* Wind arrows at atolls, from live direction and speed. */
+var windGroup = L.layerGroup(), windOn = false, windCache = {};
+function windAt(lat, lon) {
+  var key = lat.toFixed(2) + "," + lon.toFixed(2);
+  if (windCache[key] != null && Date.now() - windCache[key].t < 30 * 60 * 1000)
+    return Promise.resolve(windCache[key].w);
+  var u = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+    "&current=wind_speed_10m,wind_direction_10m&timezone=auto";
+  return fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+    var w = j.current || {};
+    windCache[key] = { w: w, t: Date.now() };
+    return w;
+  }).catch(function () { return {}; });
+}
+function drawWind() {
+  windGroup.clearLayers();
+  ATOLLS.forEach(function (a) {
+    windAt(a[1], a[2]).then(function (w) {
+      if (w.wind_speed_10m == null) return;
+      var rot = ((w.wind_direction_10m || 0) + 180) % 360;
+      var icon = L.divIcon({
+        className: "", iconSize: [24, 24], iconAnchor: [12, 12],
+        html: "<div class='arrow' style='transform:rotate(" + rot + "deg)'>➤</div>"
+      });
+      L.marker([a[1], a[2]], { icon: icon }).addTo(windGroup)
+        .bindTooltip(a[0] + " · " + Math.round(w.wind_speed_10m) + " km/h", { direction: "top" });
+    });
+  });
+}
+document.getElementById("btn-wind").onclick = function () {
+  windOn = !windOn;
+  this.classList.toggle("on", windOn);
+  if (windOn) { map.addLayer(windGroup); drawWind(); } else map.removeLayer(windGroup);
+};
+
+/* Free satellite view, off by default to save RAM. */
+var satLayer = null, satOn = false;
+document.getElementById("btn-sat").onclick = function () {
+  satOn = !satOn;
+  this.classList.toggle("on", satOn);
+  if (satOn) {
+    satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics", maxZoom: 10, zIndex: 1
+    }).addTo(map);
+  } else if (satLayer) { map.removeLayer(satLayer); satLayer = null; }
+};
+
+/* Island search. */
+(function () {
+  var s = document.getElementById("search");
+  var opt = document.createElement("option");
+  opt.textContent = "🔍 Island…"; s.appendChild(opt);
+  ATOLLS.forEach(function (a, i) {
+    var o = document.createElement("option");
+    o.value = i; o.textContent = a[0]; s.appendChild(o);
+  });
+  s.onchange = function () {
+    if (this.value === "") return;
+    var a = ATOLLS[parseInt(this.value, 10)];
+    map.flyTo([a[1], a[2]], 8, { duration: 1 });
+    forecastAt(a[1], a[2], a[0]);
+    this.value = "";
+  };
+})();
+function note(t) {
+  var el = document.querySelector(".panel .note");
+  if (el) el.textContent = t;
+}
+drawWaves();
+
+/* Tap or search any point: live numbers plus the next 12 hours. */
+var strip = document.createElement("div");
+strip.className = "strip"; strip.id = "strip";
+document.getElementById("panel").appendChild(strip);
+function setText(id, t) { document.getElementById(id).textContent = t; }
+function startIndex(times, now) {
+  for (var i = 0; i < times.length; i++) if (times[i] >= now) return i;
+  return 0;
+}
+function forecastAt(lat, lon, label) {
+  setText("p-temp", "…"); setText("p-wind", "…"); setText("p-wave", "…"); setText("p-time", "…");
+  strip.innerHTML = "";
+  var f = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+    "&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,wind_speed_10m&forecast_days=2&timezone=auto";
+  var m = "https://marine-api.open-meteo.com/v1/marine?latitude=" + lat + "&longitude=" + lon +
+    "&current=wave_height&hourly=wave_height&forecast_days=2&timezone=auto";
+  Promise.all([fetch(f).then(function (r) { return r.json(); }),
+               fetch(m).then(function (r) { return r.json(); }).catch(function () { return {}; })]
+  ).then(function (both) {
+    var F = both[0], M = both[1] || {}, c = F.current || {}, w = (M.current || {}).wave_height;
+    setText("p-temp", c.temperature_2m != null ? Math.round(c.temperature_2m) + "°C" : "—");
+    setText("p-wind", c.wind_speed_10m != null ? Math.round(c.wind_speed_10m) + " km/h" : "—");
+    setText("p-wave", w != null ? Number(w).toFixed(1) + " m" : "—");
+    setText("p-time", (c.time || "").slice(11, 16));
+    document.querySelector(".panel h2").textContent = label || ("Sea point " + lat + ", " + lon);
+    if (F.hourly && F.hourly.time) {
+      var si = startIndex(F.hourly.time, c.time || F.hourly.time[0]);
+      var mh = (M.hourly && M.hourly.wave_height) || [];
+      var html = "";
+      for (var k = si; k < Math.min(si + 12, F.hourly.time.length); k++) {
+        var wv = mh[k] != null ? Number(mh[k]).toFixed(1) + "m" : "—";
+        html += "<div class='h'>" + F.hourly.time[k].slice(11, 16) + "<b>" +
+          Math.round(F.hourly.temperature_2m[k]) + "°</b>" +
+          Math.round(F.hourly.wind_speed_10m[k]) + "km/h<br>" + wv + "</div>";
+      }
+      strip.innerHTML = html;
+    }
+  }).catch(function () { note("No connection. Try again."); });
+}
+map.on("click", function (e) {
+  forecastAt(e.latlng.lat.toFixed(3), e.latlng.lng.toFixed(3), null);
+});
+/* Satellite is the default view. */
+document.getElementById("btn-sat").click();
+</script>
+</body>
+</html>
