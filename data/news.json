@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T11:52:39.620336Z",
-  "generatedAt": "2026-12-12T11:52:39.620336Z",
+  "checkedAt": "2026-12-12T11:57:01.083030Z",
+  "generatedAt": "2026-12-12T11:57:01.083030Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -146,24 +147,6 @@
       "publishedAt": "2026-12-12T06:01:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Thoofaanun salaamaiyvee Allah ge rahumathun, dhulaai hithaai amalun shukuruverivaan jehey: Minister Dr. Shaheem",
-      "url": "https://sun.mv/231878",
-      "publishedAt": "2026-12-12T05:38:43Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Thoofaan kaanyah fahu jaluthah aammu haalathah, gaidheennah aailee ziyaarathah hulhuvaalaifi",
-      "url": "https://sun.mv/231876",
-      "publishedAt": "2026-12-12T05:18:43Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Interior furihama hallakaa eku ''Gawin 360'' ge showroom Hulhumale'gai hulhuvaifi",
-      "url": "https://sun.mv/231877",
-      "publishedAt": "2026-12-12T05:13:44Z"
-    },
-    {
       "source": "Dhauru",
       "title": "REPORT - Kaani thofaanuge 'engine' Raajje aa hamain huttunee keevve?",
       "url": "https://dhauru.com/post/report/47348",
@@ -174,24 +157,6 @@
       "title": "ރައްޔިތުންނާއި ރަށްރަށުގެ ހާލު ބެެއްލެވުމަށް ރައީސް ތ. އަތޮޅަށް، ފުރަތަމަ ވިލުފުއްޓަށް",
       "url": "https://dhuvas.mv/story/12-12-2026-0924-rayyithunnaai-rahrashuge-haalu-bellevumah-raees-th-atholhah-furathama-vilufuttah",
       "publishedAt": "2026-12-12T04:24:49Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Kolhigan'dahfahu Shukuruverivumaai Filaavalhu libigathun",
-      "url": "https://sun.mv/231855",
-      "publishedAt": "2026-12-12T04:18:44Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Dhuniyege mash'hooru leaderunnaai shakhusiyyathuthakuge passport mauloomaathu cyber hamalaaehgai leekuvejje",
-      "url": "https://sun.mv/231868",
-      "publishedAt": "2026-12-12T02:43:44Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "#VAAHAKA: Ridham... 02",
-      "url": "https://sun.mv/231867",
-      "publishedAt": "2026-12-12T02:43:43Z"
     },
     {
       "source": "Dhuvas",
