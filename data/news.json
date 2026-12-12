@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T07:01:47.164085Z",
-  "generatedAt": "2026-12-12T07:01:47.164085Z",
+  "checkedAt": "2026-12-12T07:06:12.463226Z",
+  "generatedAt": "2026-12-12T07:06:12.463226Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Gellun libunu dhanduverinnah malee ehee dheynan: Raees",
+      "url": "https://dhauru.com/post/news/47350",
+      "publishedAt": "2026-12-12T07:05:02Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ކާރިސާތަކަށް ތައްޔާރުވުމުގެ ނިޒާމު ހަރުދަނާކޮށް 187 ރަށަށް ވަސީލަތްތައް ފޯރުކޮށްދެނީ",
@@ -157,12 +163,6 @@
       "title": "Thoofaanu ge gadha vayaai vissaaraagai bodu gellumeh Th. atholhah",
       "url": "https://dhauru.com/post/news/47346",
       "publishedAt": "2026-12-11T15:26:07Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "VIDEO STORY - Thoofan Kaani ah fahu moosun rangalhuvaan feshun",
-      "url": "https://dhauru.com/post/video-story/47343",
-      "publishedAt": "2026-12-11T07:02:14Z"
     }
   ],
   "x": {
