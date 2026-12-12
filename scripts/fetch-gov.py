@@ -288,16 +288,32 @@ def main():
                 bridge_next = tt
                 break
 
-        # Cyclone track for atoll distance (reuse data/cyclone.json if present).
+        # Cyclone track for atoll distance (reuse data/cyclone.json).
+        # Freshness gates so a dead storm never leaks into gov.json:
+        # the feed must have been checked within 6 h, the storm must
+        # still be at tropical-storm strength (>=63 km/h) with an
+        # advisory under 24 h old. (Before: the "kaani" track was
+        # preferred by name with no age check, so dissipated Kaani
+        # kept producing atoll distances days after it died.)
         track = []
         try:
             with open(os.path.join(out_dir, "cyclone.json"), encoding="utf-8") as f:
                 cyc = json.load(f)
-            for c in cyc.get("cyclones") or []:
-                if c.get("name", "").lower() == "kaani":
-                    track = c.get("track") or []
-                    break
-                track = track or (c.get("track") or [])
+            def _dt(v):
+                try:
+                    return datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+                except Exception:
+                    return parse_dt(v)
+            checked = _dt(cyc.get("checkedAt"))
+            if checked and (now - checked).total_seconds() <= 6 * 3600:
+                for c in cyc.get("cyclones") or []:
+                    adv = _dt(c.get("advisoryTime")) or _dt(c.get("updatedAt"))
+                    peak = c.get("peakWindKmh")
+                    if (isinstance(peak, (int, float)) and peak >= 63 and adv
+                            and (now - adv).total_seconds() <= 24 * 3600
+                            and c.get("track")):
+                        track = c["track"]
+                        break
         except Exception:
             track = []
 
@@ -424,7 +440,7 @@ def main():
             "hotlines": [{"name": n, "number": num} for n, num in HOTLINES],
             "volunteer": [
                 {"name": "Hadhunmathi Gan Council", "note": "Island Council volunteer registration"},
-                {"name": "Maldivian Red Crescent", "note": "Join the Red Crescent volunteer network"},
+                {"name": "Maldivian Red Crescent", "note": "Join the Red Crescent volunteer network", "url": "https://www.redcrescent.org.mv/"},
                 {"name": "MNUSU Emergency Response Volunteer", "note": "Student Union emergency response volunteer signup"}],
             "trackers": [
                 {"name": "MV Kaani Telegram", "url": "https://t.me/mvkaani"},

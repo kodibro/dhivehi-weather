@@ -73,7 +73,12 @@ JTWC_WARNING_URL = "https://tgftp.nws.noaa.gov/data/raw/wt/wtio31.pgtw..txt"
 # Hulhumale / Male — the reference point for distance / closest approach.
 HOME_LAT, HOME_LON = 4.21, 73.53
 REGION = dict(lon_min=35, lon_max=115, lat_min=-40, lat_max=35)
-MAX_AGE_HOURS = 72
+# A live storm gets a fresh advisory roughly every 6 h. GDACS keeps
+# iscurrent=true and a recent datemodified for days after a storm
+# dissipates (Kaani: dissipated 11 Dec 2026, still republished as a
+# 46 km/h "Tropical Depression" on 12 Dec) — 72 h kept dead storms on
+# the map, so the freshness cap is 24 h.
+MAX_AGE_HOURS = 24
 KT_TO_KMH = 1.852
 NUMBER_WORDS = {
     "ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN",
@@ -565,16 +570,24 @@ def main():
         if "<rss" not in xml:
             raise RuntimeError("GDACS response was not RSS (firewall rejection page?)")
     except Exception as exc:
-        # Keep last known data, flagged stale — never invent, never claim fresh.
-        if previous and previous.get("cyclones"):
+        # Keep last known data, flagged stale — never invent, never claim
+        # fresh, and never keep a storm whose last advisory is over
+        # MAX_AGE_HOURS old: a dead storm must disappear, not freeze.
+        kept = []
+        for c in (previous or {}).get("cyclones") or []:
+            adv = parse_dt(c.get("advisoryTime")) or parse_dt(c.get("updatedAt"))
+            if adv and (now - adv).total_seconds() <= MAX_AGE_HOURS * 3600:
+                kept.append(c)
+        if kept:
             payload = dict(previous)
+            payload["cyclones"] = kept
             payload.update({
                 "status": "error", "updateFailed": True,
                 "checkedAt": checked_at,
                 "error": f"GDACS fetch failed: {exc}",
             })
             write(payload)
-            print(f"GDACS failed ({exc}); kept {len(previous['cyclones'])} previous cyclone(s), flagged stale.")
+            print(f"GDACS failed ({exc}); kept {len(kept)} fresh previous cyclone(s), flagged stale.")
             return 0
         payload = {
             "version": 1, "status": "error", "updateFailed": True,
@@ -791,6 +804,22 @@ def main():
         entry["closestApproachKm"] = ca_km
         entry["closestApproachTime"] = ca_time
         cyclones.append(entry)
+
+    # Dissipated-remnant gate: below tropical-storm strength (63 km/h)
+    # AND no advisory for 12 h = the storm is gone, whatever GDACS
+    # iscurrent says. (Kaani, 12 Dec 2026: 46 km/h, advisory 34 h old,
+    # still listed — Kodi: "whats cyclone kaani doing in map".)
+    alive = []
+    for c in cyclones:
+        adv = parse_dt(c.get("advisoryTime")) or parse_dt(c.get("updatedAt"))
+        peak = c.get("peakWindKmh")
+        if (isinstance(peak, (int, float)) and peak < 63 and adv
+                and (now - adv).total_seconds() > 12 * 3600):
+            print(f"Dropped dissipated {c['name']}: peak {peak} km/h, "
+                  f"last advisory {c.get('advisoryTime')}.")
+            continue
+        alive.append(c)
+    cyclones = alive
 
     payload = {
         "version": 1,
