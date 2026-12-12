@@ -67,7 +67,7 @@ body.dv .intro{font-size:16px;color:var(--ink)}
 .cam .media:fullscreen video,.cam .media:fullscreen iframe,.cam .media:-webkit-full-screen video,.cam .media:-webkit-full-screen iframe{object-fit:contain}
 .cam .unavail{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(4,18,26,.88);padding:16px;text-align:center;font-size:14px;line-height:1.6}
 .cam .tapplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#d4a017;color:#122;border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.4)}
-/* v1.3.25: CCTV wall — one button, all 15 cameras at once, fullscreen,
+/* v1.3.25: CCTV wall — one button, all 14 cameras at once, fullscreen,
    like a CCTV control-room monitor wall. The wall is a fixed full-screen
    overlay, so it also works on iPhone Safari (no element fullscreen there).
    Real tiles are moved into the wall, never copied, so feeds keep playing. */
@@ -118,7 +118,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <p class="intro" data-i="intro">ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).</p>
   <div class="camgrid" id="camGrid"></div>
   <div class="camlink">🏖 <b>SkylineWebcams — Maldives resort cams</b> <span data-i="skyline">އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):</span> <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — Live Cams in Maldives ↗</a></div>
-  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="sources">މަސްދަރުތައް:</span> <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council, Manhattan Grand Hotel) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a> · <a href="https://kaani.milandhoo.net/" target="_blank" rel="noopener">Milandhoo School</a>. <span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="sources">މަސްދަރުތައް:</span> <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a> · <a href="https://kaani.milandhoo.net/" target="_blank" rel="noopener">Milandhoo School</a>. <span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
 </section>
 
 <footer>
@@ -126,22 +126,22 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <span data-i="foot2">އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.</span>
 </footer>
 </div>
-<!-- v1.3.26: mobile playback fix (retries, tap-to-play, auto-retry) — v1.3.25: CCTV monitor wall — all 15 cameras at once, fullscreen. -->
+<!-- v1.3.26: mobile playback fix (retries, tap-to-play, auto-retry) — v1.3.25: CCTV monitor wall — all 14 cameras at once, fullscreen. -->
 <div id="cctvWall" class="cctv-wall hidden" role="dialog" aria-label="CCTV wall">
   <div class="cctv-bar"><b data-i="cctvTitle">ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ</b><span id="cctvCount"></span><button id="btnCctvExit" type="button">✕ Exit</button></div>
   <div class="cctv-grid" id="cctvGrid"></div>
 </div>
 <script>
 "use strict";
-/* Dhivehi Weather — live video page (static, no server). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
-   wall — one big 📺 CCTV button opens all 15 cameras at once in a
+/* Dhivehi Weather — live video page (static, no server). v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
+   wall — one big 📺 CCTV button opens all 14 cameras at once in a
    fullscreen monitor grid; ✕ Exit / CCTV again / Escape closes it.
    Camera list, stream URLs, weather points and player logic are copied
    faithfully from index.html (CAMS / CAM_WX_POINTS) — no new stream URLs. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I18N={
 en:{app1:"Dhivehi",app:"Weather",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",cctv:"📺 CCTV",cctvExit:"✕ Exit CCTV",cctvExitBtn:"✕ Exit",cctvTitle:"CCTV — all live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",skyline:"Skyline blocks embedding, so these open on their site (Meeru Beach, Veligandu Sunset Beach and more):",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",tapPlay:"▶ Tap to play",full:"Full screen",min:"Minimise"},
-dv:{app1:"ދިވެހި",app:"މޫސުން",back:"← މައި ޕޭޖަށް · Main app",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",cctv:"📺 ސީސީޓީވީ",cctvExit:"✕ ސީސީޓީވީ ނިންމާ",cctvExitBtn:"✕ ނިންމާ",cctvTitle:"ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ގަސްޓް",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ސްޓިލް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް Retry ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",tapPlay:"▶ ޖަހާލައިގެން ކުޅޭ",full:"ފުލް ސްކްރީން",min:"ޗުނުކުރާ"}};
+dv:{app1:"ދިވެހި",app:"މޫސުން",back:"← މައި ޕޭޖަށް · Main app",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",cctv:"📺 ސީސީޓީވީ",cctvExit:"✕ ސީސީޓީވީ ނިންމާ",cctvExitBtn:"✕ ނިންމާ",cctvTitle:"ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ގަސްޓް",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ސްޓިލް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް Retry ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",tapPlay:"▶ ޖަހާލައިގެން ކުޅޭ",full:"ފުލް ސްކްރީން",min:"ކުޑަކުރޭ"}};
 let lang=localStorage.getItem("kw-lang2")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
@@ -156,14 +156,14 @@ $("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unit
 $("#btnEN").onclick=()=>{lang="en";localStorage.setItem("kw-lang2",lang);applyLang()};
 $("#btnDV").onclick=()=>{lang="dv";localStorage.setItem("kw-lang2",lang);applyLang()};
 async function jget(url,ms=15000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(to)}}
-/* ---------- Live cameras — 15 embedded in-page + Skyline link-only ----------
+/* ---------- Live cameras — 14 embedded in-page + Skyline link-only ----------
    Copied faithfully from index.html (CAMS / CAM_WX_POINTS) — same order,
    Hulhumalé first, same HLS/snapshot/YouTube ids. No new stream URLs.
    - kaani.io HLS: /live/{id}_sd/index.m3u8, snapshot /snap/{id}.jpg.
      kaani.io itself sends X-Frame-Options DENY, so its SITE cannot be iframed —
      but the raw HLS streams are public and CORS-open, so they play here.
-   - YouTube (youtube-nocookie embeds): Fuvahmulah City Council x3, Manhattan
-     Grand Hotel x1.
+   - YouTube (youtube-nocookie embeds): Fuvahmulah City Council x3.
+     (Manhattan Grand Hotel removed 12 Dec 2026 — offline more than a day.)
    - SAR Link HLS: manifests CORS-open.
    - NEW 10 Dec 2026: Milandhoo School (kaani.milandhoo.net, HLS SD 854x480, CORS *, no snapshot).
    - SkylineWebcams: X-Frame-Options SAMEORIGIN + 403 to curl — cannot be
@@ -181,8 +181,6 @@ const CAMS=[
  {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"dJ3lcom_xk8",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=dJ3lcom_xk8",wx:5},
  {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"HMmVUTWDN3s",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=HMmVUTWDN3s",wx:5},
  {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"GW5qgbT80oA",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=GW5qgbT80oA",wx:5},
- /* MGH stream ENDED 10 Dec 2026 18:02 MVT (YouTube endTimestamp 13:02:31Z) — audit 23:06 MVT: isLive false, live thumb frozen. dead:true makes the tile show OFFLINE + Retry, never the ended stream's last frame. Remove dead:true when the hotel restarts a live stream. */
- {id:"mgh",name:"Hulhumalé — Manhattan Grand Hotel",dv:"ހުޅުމާލެ — މެންހެޓަން ގްރޭންޑް ހޮޓެލް",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"yt",yt:"mDEs0snJ-Wg",src:"Manhattan Grand Hotel",link:"https://www.youtube.com/watch?v=mDEs0snJ-Wg",wx:0,dead:true},
  {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",hls:"https://jettycam.sarlink.net/hls/stream.m3u8",snap:null,src:"SAR Link",link:"https://kaani.aslu.fyi/#services",wx:6},
  {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_03/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
  {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_04/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
@@ -410,7 +408,7 @@ function toggleCamFs(tile){
 }
 function paintCamFs(){const fs=!!camFsEl();$$(".cam .fs").forEach(b=>{b.textContent=fs?"✕":"⛶";b.title=fs?t("min"):t("full")})}
 if(!window._camFsBound){window._camFsBound=true;document.addEventListener("fullscreenchange",paintCamFs);document.addEventListener("webkitfullscreenchange",paintCamFs)}
-/* CCTV wall (v1.3.25): one big button opens ALL 15 cameras at once in a
+/* CCTV wall (v1.3.25): one big button opens ALL 14 cameras at once in a
    fullscreen monitor wall, like a CCTV control room. The real tiles are
    MOVED into the wall (never copied), so every feed keeps playing exactly
    as it was — no stream restarts, no old footage. Exit with the big ✕
