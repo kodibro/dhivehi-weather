@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T09:15:14.158005Z",
-  "generatedAt": "2026-12-12T09:15:14.158005Z",
+  "checkedAt": "2026-12-12T09:19:35.397466Z",
+  "generatedAt": "2026-12-12T09:19:35.397466Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -60,12 +61,6 @@
       "title": "ކާރިސާގެ ހާލަތުން އަރައިގަތުމަށް ބޭނުންވާނެ ވަސީލަތްތައް ހުރިހާ ރަށެއްގައި ގާއިމްކުރަނީ",
       "url": "https://voice.mv/story/12-12-2026-1357-kaarisaa-ge-haalathun-araigathumah-beynunvaane-vaseelayytah-hurihaa-raseh-gai",
       "publishedAt": "2026-12-12T08:57:37Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Thoofaan Kaaneege nurakkaa kendunu namaves Lanka ge iru uthurah vissaara",
-      "url": "https://sun.mv/231874",
-      "publishedAt": "2026-12-12T07:31:49Z"
     },
     {
       "source": "Dhauru",
@@ -96,12 +91,6 @@
       "title": "Tsunami ah 20 aharu vee iruves karisaa thakah thayyaaruvumuge nizaam tharaggee koffai neiy; ekan badhalu kuraanan: Raees",
       "url": "https://dhauru.com/post/news/47349",
       "publishedAt": "2026-12-12T06:52:49Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Thoofaanuge sababun dhanduverinnah libunu gellumun araigathumah maalee ehee dheynan: Raees",
-      "url": "https://sun.mv/231872",
-      "publishedAt": "2026-12-12T06:35:54Z"
     },
     {
       "source": "Dhuvas",
@@ -156,30 +145,6 @@
       "title": "KAANI faibaigen dhiyaee Kandoodhoo ge dhaduthah hifaigen",
       "url": "https://dhauru.com/post/report/47344",
       "publishedAt": "2026-12-12T03:39:26Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Dhuniyege mash'hooru leaderunnaai shakhusiyyathuthakuge passport mauloomaathu cyber hamalaaehgai leekuvejje",
-      "url": "https://sun.mv/231868",
-      "publishedAt": "2026-12-12T02:43:44Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "#VAAHAKA: Ridham... 02",
-      "url": "https://sun.mv/231867",
-      "publishedAt": "2026-12-12T02:43:43Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Tsunami ah 20 aharu vee iru, kaarisaa ah thahyaaru vumuge nizaamu tharahgee kurevifa eh neih, ekan badhalukuraanan: Raees",
-      "url": "https://sun.mv/231875",
-      "publishedAt": "2026-12-12T02:38:42Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Kaarisaage haalaiythakah beynun kureveyhen konme rashakah mini fire lorry aai, fen hindhaa pump fadha thakethi foarukodhdhenee",
-      "url": "https://sun.mv/231873",
-      "publishedAt": "2026-12-12T01:53:44Z"
     },
     {
       "source": "Dhuvas",
