@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T13:51:16.631670Z",
-  "generatedAt": "2026-12-12T13:51:16.631670Z",
+  "checkedAt": "2026-12-12T13:55:44.585060Z",
+  "generatedAt": "2026-12-12T13:55:44.585060Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Taskforce ge iss meehun 5 atholhu ge hurihaa rashakah fonuvanee",
+      "url": "https://dhauru.com/post/news/47354",
+      "publishedAt": "2026-12-12T13:53:49Z"
+    },
     {
       "source": "VOICE",
       "title": "ދަރަވަންދޫ ކައުންސިލަށް ލިބެންޖެހޭ ފައިސާ ހޯދުމަށް ފިޔަވަޅު އެޅުމުގައި ފަރުވާކުޑަ: އޮޑިޓް",
@@ -145,12 +151,6 @@
       "title": "ތޫފާން ކާނީގައި ލިބުނު ގެއްލުންތައް ދެނެގަތުމަށް އެމްޑީޕީން ރިޕޯޓެއް އެކުލަވާލަނީ",
       "url": "https://voice.mv/story/12-12-2026-1122-thoofaan-kaanee-gai-libunu-gelluntah-dhenegathumah-mdp-in-report-eh",
       "publishedAt": "2026-12-12T06:32:00Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "REPORT - Kaani thofaanuge 'engine' Raajje aa hamain huttunee keevve?",
-      "url": "https://dhauru.com/post/report/47348",
-      "publishedAt": "2026-12-12T05:01:08Z"
     },
     {
       "source": "Dhuvas",
