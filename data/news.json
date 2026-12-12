@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T15:20:40.690417Z",
-  "generatedAt": "2026-12-12T15:20:40.690417Z",
+  "checkedAt": "2026-12-12T15:25:17.438218Z",
+  "generatedAt": "2026-12-12T15:25:17.438218Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -41,9 +41,8 @@
     },
     {
       "name": "Dhauru",
-      "status": "unavailable",
-      "error": "The read operation timed out",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "VOICE",
@@ -58,6 +57,12 @@
   ],
   "items": [
     {
+      "source": "Dhauru",
+      "title": "Thoofaanu ge gellun thakun araigathumah ehee foarukohdheyn US ai UK ves thayyaaru",
+      "url": "https://dhauru.com/post/news/47355",
+      "publishedAt": "2026-12-12T14:44:22Z"
+    },
+    {
       "source": "VOICE",
       "title": "ޤުނޫތު ނާޒިލާ ދުޢާ މިވަގުތައް ހުއްޓާލިޔަސް އެންމެ ރަނގަޅު: ވަޒީރު",
       "url": "https://voice.mv/story/12-12-2026-1942-qunoothu-naazilaa-dua-mivaguthah-huttaaliyas-emme-rangalhu",
@@ -68,6 +73,12 @@
       "title": "ސަރުކާރުގެ ވިސްނުމަކީ ކޮންމެ ރަށެއްގައި ރަނގަޅު ފެންވަރުގެ ސޭފްހައުސްތައް ޤާއިމްކުރުން: ރައީސް",
       "url": "https://voice.mv/story/12-12-2026-1941-sarukaaruge-visnumakee-konme-raseh-gai-rangalhu-fenvaruge-safehouse-tah",
       "publishedAt": "2026-12-12T14:41:56Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Taskforce ge iss meehun 5 atholhu ge hurihaa rashakah fonuvanee",
+      "url": "https://dhauru.com/post/news/47354",
+      "publishedAt": "2026-12-12T13:53:49Z"
     },
     {
       "source": "VOICE",
@@ -94,6 +105,18 @@
       "publishedAt": "2026-12-12T10:40:00Z"
     },
     {
+      "source": "Dhauru",
+      "title": "Kuirnves raavaafaiva gothah konme rashehge 70% annna aharu ninmeyne: Raees",
+      "url": "https://dhauru.com/post/news/47352",
+      "publishedAt": "2026-12-12T10:05:04Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Thoofaanuga resort akah bodu gellumeh nulibey; fathuruverikan aanmu haalathuga: ministry",
+      "url": "https://dhauru.com/post/business/47353",
+      "publishedAt": "2026-12-12T09:58:14Z"
+    },
+    {
       "source": "VOICE",
       "title": "ލޯނުތައް ދެެއްކުމަށް 11 ބިލިއަނަށްވުރެ ގިނަ ރުފިޔާ ހަރަދުވެއްޖެ",
       "url": "https://voice.mv/story/12-12-2026-1457-loan-tah-amburaa-dhekkumah-11bn-ah-vure-gina-rufiya-kharadhuvejje",
@@ -104,6 +127,18 @@
       "title": "ކާރިސާގެ ހާލަތުން އަރައިގަތުމަށް ބޭނުންވާނެ ވަސީލަތްތައް ހުރިހާ ރަށެއްގައި ގާއިމްކުރަނީ",
       "url": "https://voice.mv/story/12-12-2026-1357-kaarisaa-ge-haalathun-araigathumah-beynunvaane-vaseelayytah-hurihaa-raseh-gai",
       "publishedAt": "2026-12-12T08:57:37Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Interior ge furihama halluthaka eku GAWIN360 hulhuvaifi",
+      "url": "https://dhauru.com/post/business/47351",
+      "publishedAt": "2026-12-12T07:15:19Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Gellun libunu dhanduverinnah malee ehee dheynan: Raees",
+      "url": "https://dhauru.com/post/news/47350",
+      "publishedAt": "2026-12-12T07:05:02Z"
     },
     {
       "source": "Dhuvas",
