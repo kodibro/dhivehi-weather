@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-12T06:39:46.439891Z",
-  "generatedAt": "2026-12-12T06:39:46.439891Z",
-  "error": "atoll Haa Dhaalu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-12T06:44:34.729886Z",
+  "generatedAt": "2026-12-12T06:44:34.729886Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "Green",
@@ -187,9 +187,9 @@
       "lon": 73.0,
       "alertLevel": "Green",
       "alertSource": "Alert Green",
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-12T13:00",
+      "peakGustKmh": 38.9,
+      "rain48mm": 12.0,
       "cycloneTrackKm": 478.7,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
