@@ -74,6 +74,17 @@ name: Gov + news feed
 # To stop the chain entirely, disable this workflow in the Actions tab
 # (cancelling one run is not enough — the kicker would restart it).
 #
+# TAG-PUSH FIX (12 Dec 2026): run #72 was triggered by pushing the
+# v8.0.5 release tag. actions/checkout leaves a tag run in detached
+# HEAD, so the bare `git push` in the commit step had no branch to
+# push and the run failed (the chain itself survived via the restart
+# job). Two guards below so it cannot recur: the push trigger is
+# restricted to the main branch (tag pushes no longer trigger this
+# workflow at all), and the commit step pulls/pushes explicitly
+# against main (`git push origin HEAD:main`), so even a manual
+# workflow_dispatch started from a tag ref commits onto main instead
+# of dying in detached HEAD. The chain is unchanged.
+#
 on:
   schedule:
     # Backup kicker only — the self-restarting chain (restart job below)
@@ -83,6 +94,7 @@ on:
     - cron: "3,18,33,48 * * * *"
   workflow_dispatch:  # allow a manual run from the Actions tab
   push:  # re-register + self-test when this workflow or its script changes
+    branches: [main]  # main only — a tag push (e.g. a release) must not trigger this
     paths:
       - ".github/workflows/gov-feed.yml"
       - "scripts/fetch-gov.py"
@@ -125,15 +137,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Pull first: the cyclone workflow may have pushed since checkout.
-          git pull --rebase || true
+          # Explicit `origin main` everywhere: a run started from a tag ref
+          # sits in detached HEAD, where bare `git pull`/`git push` have no
+          # branch and fail (run #72, v8.0.5 tag). HEAD:main always lands
+          # the data commit on main.
+          git pull --rebase origin main || true
           git add data/gov.json data/news.json
           git commit -m "Update gov + news feed (MMS CAP + Open-Meteo + news RSS)"
           # Push with retries: the cyclone workflow may have pushed first.
           for i in 1 2 3; do
-            if git push; then echo "Pushed."; exit 0; fi
+            if git push origin HEAD:main; then echo "Pushed."; exit 0; fi
             echo "Push failed (attempt $i) — rebasing and retrying…"
             sleep 10
-            git pull --rebase || true
+            git pull --rebase origin main || true
           done
           echo "Push failed after 3 attempts."; exit 1
 
