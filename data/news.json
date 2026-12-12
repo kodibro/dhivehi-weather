@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T11:25:18.193866Z",
-  "generatedAt": "2026-12-12T11:25:18.193866Z",
+  "checkedAt": "2026-12-12T11:30:34.226823Z",
+  "generatedAt": "2026-12-12T11:30:34.226823Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ތޫފާނުގެ ހާލަތުގައި ރައްޔިތުން ދެއްކީ އެއްބައިވަންތަކަމުގެ ނަމޫނާއެއް: ރައީސް",
+      "url": "https://dhuvas.mv/story/12-12-2026-1627-thoofaanuge-haalathugai-rayyithun-dhekkee-ebbaivanthakamuge-namoonaaeh-raees",
+      "publishedAt": "2026-12-12T11:27:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ތޫފާނުގެ ގެއްލުމުން އަރައިގަތުމުގެ މަސައްކަތާއެކު ތަރައްގީގެ މަޝްރޫއުތައް މެދުނުކެނޑި ކުރިއަށްދާނެ: ރައީސް",
@@ -157,12 +163,6 @@
       "title": "ކާނި އުފެދުނު ސަރަހައްދުގައި އިތުރު ކޮޅިގަނޑެއް އުފެދުމުގެ މެދު މިންވަރެއްގެ ފުރުސަތެއް",
       "url": "https://dhuvas.mv/story/12-12-2026-0512-kaani-ufedhunu-sarahahdhugai-ithuru-kolhigandeh-ufedhumuge-medhu-minvarehge",
       "publishedAt": "2026-12-12T00:12:19Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ތޫފާން ކާންޏަށްފަހު މެޓުން މޫސުމީ އާންމު ހާލަތު \"ފެހި ސަމާލު\" އިޢުލާނު ކޮށްފި",
-      "url": "https://dhuvas.mv/story/12-12-2026-0449-thoofaan-kaagnah-fahu-met-in-moosumee-aammu-haalathu-fehi-samaalu-iulaanu-koffi",
-      "publishedAt": "2026-12-11T23:49:00Z"
     }
   ],
   "x": {
