@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T06:29:59.173089Z",
-  "generatedAt": "2026-12-12T06:29:59.173089Z",
+  "checkedAt": "2026-12-12T06:34:21.984300Z",
+  "generatedAt": "2026-12-12T06:34:21.984300Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ތޫފާން ކާނީގައި ލިބުނު ގެއްލުންތައް ދެނެގަތުމަށް އެމްޑީޕީން ރިޕޯޓެއް އެކުލަވާލަނީ",
+      "url": "https://voice.mv/story/12-12-2026-1122-thoofaan-kaanee-gai-libunu-gelluntah-dhenegathumah-mdp-in-report-eh",
+      "publishedAt": "2026-12-12T06:32:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ސައުދީއަށް އަމާޒުކޮށް ހޫތީން ފޮނުވާލި ތިން ޑްރޯނެއް ހުއްޓުވައި، ތަމްރީނު ކޭމްޕެއް ސުންނާފަތިކޮށްލައިފި",
@@ -145,12 +151,6 @@
       "title": "Thoofaanu ge gadha vayaai vissaaraagai bodu gellumeh Th. atholhah",
       "url": "https://dhauru.com/post/news/47346",
       "publishedAt": "2026-12-11T15:26:07Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޠޫފާން \"ކާނި\" އާ ގުޅިގެން ދޫކުރި ވެލިބަސްތާތައް އެޗްޑީސީއަށް ރައްދުކުރެވޭނެ ގޮތް ހަމަޖައްސައިފި",
-      "url": "https://voice.mv/story/11-12-2026-1603-thoofaan-kaani-aa-gulhigen-dhookuri-velibasthaathah-hdc-ah-radhdhukureveyne-goiy",
-      "publishedAt": "2026-12-11T11:03:00Z"
     },
     {
       "source": "Dhauru",
