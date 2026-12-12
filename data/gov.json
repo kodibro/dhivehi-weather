@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-12T11:20:53.772585Z",
-  "generatedAt": "2026-12-12T11:20:53.772585Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-12T11:25:18.193866Z",
+  "generatedAt": "2026-12-12T11:25:18.193866Z",
+  "error": "atoll Vaavu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Laamu Gan failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "Green",
@@ -295,9 +295,9 @@
       "lon": 73.5,
       "alertLevel": "Green",
       "alertSource": "Alert Green",
-      "worstHour": "2026-12-12T22:00",
-      "peakGustKmh": 34.9,
-      "rain48mm": 35.7,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": 144.9,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -546,43 +546,8 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 19.9,
-      "gustKmh": 28.1,
-      "directionDeg": 108,
-      "pressureHpa": 1009.1,
-      "tempC": 27.9,
-      "table5day": [
-        {
-          "date": "2026-12-12",
-          "maxGustKmh": 21.0,
-          "rainMm": 10.3
-        },
-        {
-          "date": "2026-12-13",
-          "maxGustKmh": 18.4,
-          "rainMm": 11.3
-        },
-        {
-          "date": "2026-12-14",
-          "maxGustKmh": 21.7,
-          "rainMm": 2.7
-        },
-        {
-          "date": "2026-12-15",
-          "maxGustKmh": 21.0,
-          "rainMm": 16.0
-        },
-        {
-          "date": "2026-12-16",
-          "maxGustKmh": 9.5,
-          "rainMm": 1.2
-        },
-        {
-          "date": "2026-12-17",
-          "maxGustKmh": 13.0,
-          "rainMm": 40.5
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Thinadhoo",
