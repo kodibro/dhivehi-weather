@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T16:14:22.579218Z",
-  "generatedAt": "2026-12-12T16:14:22.579218Z",
+  "checkedAt": "2026-12-12T16:18:46.566464Z",
+  "generatedAt": "2026-12-12T16:18:46.566464Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -36,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Thoofaanu ge thayyaaree ai ehee aa gulhey gothun 2 vazeerakaa suvaalu kuravvanee",
+      "url": "https://dhauru.com/post/news/47356",
+      "publishedAt": "2026-12-12T16:17:57Z"
+    },
     {
       "source": "VOICE",
       "title": "ހަަލާކުވި ފުޓްސަލްދަނޑުގެ ބަދަލުގައި ގާދިއްފުއްޓަށް އާ ދަނޑެއް",
@@ -133,12 +139,6 @@
       "title": "Interior ge furihama halluthaka eku GAWIN360 hulhuvaifi",
       "url": "https://dhauru.com/post/business/47351",
       "publishedAt": "2026-12-12T07:15:19Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Gellun libunu dhanduverinnah malee ehee dheynan: Raees",
-      "url": "https://dhauru.com/post/news/47350",
-      "publishedAt": "2026-12-12T07:05:02Z"
     },
     {
       "source": "Dhuvas",
