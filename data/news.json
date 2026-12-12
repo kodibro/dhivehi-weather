@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T05:39:32.889787Z",
-  "generatedAt": "2026-12-12T05:39:32.889787Z",
+  "checkedAt": "2026-12-12T05:43:57.233424Z",
+  "generatedAt": "2026-12-12T05:43:57.233424Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ތޫފާން ކާންޏާ ގުޅިގެން 84 ހާހަށްވުރެ ގިނަ ބޭހާއި ތަކެތި އަތޮޅުތެރެއަށް ފޮނުވި: ސްޓޭޓް ފާމާ",
+      "url": "https://voice.mv/story/12-12-2026-1014-thoofaan-kaannaa-gulhigen-84-haahah-vure-gina-beyhaai-thakethi-atholhu-thereyah",
+      "publishedAt": "2026-12-12T05:14:24Z"
+    },
     {
       "source": "Dhauru",
       "title": "REPORT - Kaani thofaanuge 'engine' Raajje aa hamain huttunee keevve?",
@@ -145,12 +151,6 @@
       "title": "ޒުވާން އާޓިސްޓް ބާޗި ނިޔާވެއްޖެ",
       "url": "https://voice.mv/story/11-12-2026-1101-zuvaan-artist-barchi-niyaavejje",
       "publishedAt": "2026-12-11T11:01:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތޫފާން ކާނީގެ ބާރު ދަށްވެ، \"ސިވިއަރ ސައިކްލޯނިކް ސްޓޯމް\" އަކުން \"ސައިކްލޯނިކް ސްޓޯމް\" އަކަށް ބަދަލުވެއްޖެ",
-      "url": "https://voice.mv/story/11-12-2026-1446-thoofan-kaanige-baaru-dhahvve-cyclonic-storm-akah-badhaluvehjje",
-      "publishedAt": "2026-12-11T09:46:46Z"
     },
     {
       "source": "Dhauru",
