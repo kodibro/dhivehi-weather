@@ -54,10 +54,33 @@ name: Gov + news feed
 # run from the Actions tab to prove the workflow commits, and consider
 # an external trigger — GitHub's scheduler is outside this repo's control.
 #
+# SELF-RESTARTING CHAIN (12 Dec 2026): GitHub's scheduler turned out to
+# fire only ~4 times in ~43 hours instead of every 5 minutes, so
+# data/gov.json went stale and new MMS alerts (e.g. the Green alert on
+# 12 Dec) never reached the site without a manual upload. Kodi: "Dont
+# just put alerts there .. make it auto". Fix: this workflow now keeps
+# ITSELF alive. Each run, after fetching + committing, waits 4 minutes
+# and dispatches the next run via the workflow_dispatch API.
+# GITHUB_TOKEN is allowed to trigger workflow_dispatch (the anti-loop
+# rule only blocks push/pull_request events), so no external service,
+# cron website or personal token is needed. The schedule below is now
+# just a backup "kicker" on odd minutes: if the chain ever dies (a run
+# is cancelled, GitHub has an outage, the dispatch call fails), the
+# next kicker run within 15 minutes restarts it. Duplicate chains
+# cannot pile up: the restart job sits in its own concurrency group
+# with cancel-in-progress, so if two chains ever exist, the newer
+# restart cancels the older one's wait and only one chain survives.
+# Fetch/commit steps are unchanged — they were never the problem.
+# To stop the chain entirely, disable this workflow in the Actions tab
+# (cancelling one run is not enough — the kicker would restart it).
+#
 on:
   schedule:
-    # Every 5 minutes, all day — the shortest interval GitHub allows.
-    - cron: "*/5 * * * *"
+    # Backup kicker only — the self-restarting chain (restart job below)
+    # is what keeps data fresh every ~5 minutes. Odd minutes dodge
+    # GitHub's top-of-the-hour scheduler congestion. If the chain ever
+    # dies, the next kicker run (within 15 min) restarts it.
+    - cron: "3,18,33,48 * * * *"
   workflow_dispatch:  # allow a manual run from the Actions tab
   push:  # re-register + self-test when this workflow or its script changes
     paths:
@@ -65,16 +88,19 @@ on:
       - "scripts/fetch-gov.py"
 
 permissions:
-  contents: write
-
-concurrency:
-  group: data-feed
-  cancel-in-progress: false
+  contents: write  # commit data/gov.json + data/news.json
+  actions: write   # dispatch the next run of this workflow (the chain)
 
 jobs:
   update-gov:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Shared with cyclone.yml: the two workflows never push at the same
+    # time. Job-level (not workflow-level) so the restart job's 4-minute
+    # wait below does not block the cyclone workflow.
+    concurrency:
+      group: data-feed
+      cancel-in-progress: false
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
@@ -110,3 +136,46 @@ jobs:
             git pull --rebase || true
           done
           echo "Push failed after 3 attempts."; exit 1
+
+  restart:
+    # The chain link: wait, then dispatch the next run of this workflow.
+    # Runs even if fetch/commit failed (always), so one bad run cannot
+    # kill the chain — but not if a human cancelled the run.
+    needs: update-gov
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Duplicate-chain guard: only one restart wait can exist at a time.
+    # If a second chain (or a cron kicker run) reaches its restart job
+    # while this one is still waiting, this wait is cancelled before it
+    # can dispatch, and the newer chain carries on alone.
+    concurrency:
+      group: gov-feed-chain
+      cancel-in-progress: true
+    steps:
+      - name: Wait 4 minutes, then dispatch the next run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          echo "Chain: sleeping 240s, then dispatching the next gov-feed run…"
+          sleep 240
+          for i in 1 2 3; do
+            code=$(curl -sS -o /tmp/dispatch-response.json -w '%{http_code}' -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/$REPO/actions/workflows/gov-feed.yml/dispatches" \
+              -d '{"ref":"main"}') || code=000
+            echo "Dispatch attempt $i -> HTTP $code"
+            if [ "$code" = "204" ]; then
+              echo "Next run dispatched — chain alive."
+              exit 0
+            fi
+            cat /tmp/dispatch-response.json 2>/dev/null || true
+            echo
+            sleep 15
+          done
+          echo "Dispatch failed after 3 attempts. The cron kicker"
+          echo "(3,18,33,48 * * * *) will restart the chain within 15 min."
+          exit 1
