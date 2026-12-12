@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T05:16:44.713408Z",
-  "generatedAt": "2026-12-12T05:16:44.713408Z",
+  "checkedAt": "2026-12-12T05:21:15.618955Z",
+  "generatedAt": "2026-12-12T05:21:15.618955Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -99,10 +98,34 @@
       "publishedAt": "2026-12-12T00:24:06Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Taza meyvaa in thayyaarukuraa juice eyee, heekuraahaa faidhaahuri echcheththa?",
+      "url": "https://sun.mv/231860",
+      "publishedAt": "2026-12-12T00:18:44Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Adobe ge tool thah Meta Muse, Copilot adhi Claude ah thaarafukoffi",
+      "url": "https://sun.mv/231858",
+      "publishedAt": "2026-12-12T00:18:42Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Sakhkha noon degree ehggai 33 aharu India gai kiyavaidhin teacher aku hayyarukoffi",
+      "url": "https://sun.mv/231866",
+      "publishedAt": "2026-12-12T00:13:42Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ކާނި އުފެދުނު ސަރަހައްދުގައި އިތުރު ކޮޅިގަނޑެއް އުފެދުމުގެ މެދު މިންވަރެއްގެ ފުރުސަތެއް",
       "url": "https://dhuvas.mv/story/12-12-2026-0512-kaani-ufedhunu-sarahahdhugai-ithuru-kolhigandeh-ufedhumuge-medhu-minvarehge",
       "publishedAt": "2026-12-12T00:12:19Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Gauri Khan ge restaurant ge license hifehetti masala court ah!",
+      "url": "https://sun.mv/231865",
+      "publishedAt": "2026-12-12T00:08:44Z"
     },
     {
       "source": "Dhuvas",
@@ -121,6 +144,18 @@
       "title": "ތޫފާން ކާނިއާ ގުޅިގެން ލިބުނު ގެއްލުން މަރާމާތު ކުރަން ފަށައިފި",
       "url": "https://dhuvas.mv/story/11-12-2026-2330-thoofaan-kaani-aai-gulhigen-libunu-gellunthah-maraamaathu-kuran-fashaifi",
       "publishedAt": "2026-12-11T18:30:42Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Thoofaan kaaneege kaarisaagai Thauleemee dhaairaage 1,400 ahvure gina muvazzafun nikume kuri khidhumathah Minister ge thaureef",
+      "url": "https://sun.mv/231861",
+      "publishedAt": "2026-12-11T16:29:07Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Male ah godhadi, atholhuthakah satharikamah bunaathee NDMA: Ehee dhenee gavaidhaa eggothah, thafaathunukoh",
+      "url": "https://sun.mv/231859",
+      "publishedAt": "2026-12-11T16:29:05Z"
     },
     {
       "source": "Dhuvas",
