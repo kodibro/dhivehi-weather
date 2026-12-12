@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T10:41:05.202025Z",
-  "generatedAt": "2026-12-12T10:41:05.202025Z",
+  "checkedAt": "2026-12-12T10:45:29.310758Z",
+  "generatedAt": "2026-12-12T10:45:29.310758Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ތޫފާނުގެ ގެއްލުމުން އަރައިގަތުމުގެ މަސައްކަތާއެކު ތަރައްގީގެ މަޝްރޫއުތައް މެދުނުކެނޑި ކުރިއަށްދާނެ: ރައީސް",
+      "url": "https://dhuvas.mv/story/12-12-2026-1540-thoofaanuge-gellumun-araigathumuge-masakkathaa-eku-tharaqqeege-mashroouthah",
+      "publishedAt": "2026-12-12T10:40:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Kuirnves raavaafaiva gothah konme rashehge 70% annna aharu ninmeyne: Raees",
@@ -157,12 +163,6 @@
       "title": "ތޫފާން ކާންޏަށްފަހު މެޓުން މޫސުމީ އާންމު ހާލަތު \"ފެހި ސަމާލު\" އިޢުލާނު ކޮށްފި",
       "url": "https://dhuvas.mv/story/12-12-2026-0449-thoofaan-kaagnah-fahu-met-in-moosumee-aammu-haalathu-fehi-samaalu-iulaanu-koffi",
       "publishedAt": "2026-12-11T23:49:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ތޫފާނުގައި ރަށްރަށުން މީހުން ބަދަލުނުކުރުމަކީ ރައީސްގެ އެންމެ އުނދަގޫ ނިންމެވުން: އިހުސާން",
-      "url": "https://dhuvas.mv/story/11-12-2026-2346-thoofaanugai-rahrashun-meehun-badhalu-nukurumakee-raees-ge-enme-undhagoo",
-      "publishedAt": "2026-12-11T18:46:36Z"
     }
   ],
   "x": {
