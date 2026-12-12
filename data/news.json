@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T06:34:21.984300Z",
-  "generatedAt": "2026-12-12T06:34:21.984300Z",
+  "checkedAt": "2026-12-12T06:39:46.439891Z",
+  "generatedAt": "2026-12-12T06:39:46.439891Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ކަނޑޫދޫ ދަނޑުވެރިންނަށް ލިބުނު ގެއްލުން ފޫބެއްދުމަށް ސަރުކާރުން މާލީ އެހީ ދޭން ނިންމާފައިވާކަން ރައީސް ހާމަކުރައްވައިފި",
+      "url": "https://dhuvas.mv/story/12-12-2026-1133-kandoodhoo-dhanduverinnah-libunu-gellun-foobehdhumah-sarukaarun-maalee-ehee",
+      "publishedAt": "2026-12-12T06:33:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ތޫފާން ކާނީގައި ލިބުނު ގެއްލުންތައް ދެނެގަތުމަށް އެމްޑީޕީން ރިޕޯޓެއް އެކުލަވާލަނީ",
@@ -139,12 +145,6 @@
       "title": "ތޫފާން ކާނިއާ ގުޅިގެން ލިބުނު ގެއްލުން މަރާމާތު ކުރަން ފަށައިފި",
       "url": "https://dhuvas.mv/story/11-12-2026-2330-thoofaan-kaani-aai-gulhigen-libunu-gellunthah-maraamaathu-kuran-fashaifi",
       "publishedAt": "2026-12-11T18:30:42Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ސައޫދީގައި ކެންޔާ އަންހެނަކަށް އިއްވި ހައްދު ޖެހުމުގެ ހުކުމެއް ބާތިލުކޮށް ޑީޕޯޓުކޮށްފި",
-      "url": "https://dhuvas.mv/story/11-12-2026-2042-saudi-gai-kenya-anhenakah-ivvi-hahdhu-jehumuge-hukumeh-baathil-koh-deport",
-      "publishedAt": "2026-12-11T15:42:12Z"
     },
     {
       "source": "Dhauru",
