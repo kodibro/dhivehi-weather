@@ -8,10 +8,10 @@
 <style>
 @font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf') format('opentype');font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:#0b2b38;--card2:#0e3242;--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
+:root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(13,33,56,.55);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
 html,body{min-height:100%}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#0b3d5c 0%,#0e5a6d 45%,#0a2e3f 100%);overflow-x:hidden}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
 body.dv{font-family:'MV Faseyha',system-ui,sans-serif;font-size:17px}
 body.dv h1{font-size:clamp(24px,4.5vw,34px)}
 body.dv .card h2{font-size:20px}
@@ -46,17 +46,18 @@ body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:system-ui,-
 @media (max-width:560px){.windbar{font-size:14px;padding:10px 12px}.windbar .kmh,.windbar .gust{display:none}}
 html[dir="rtl"] .notice{border-left:0;border-right:4px solid var(--amber)}
 html[dir="rtl"] .notice.red{border-right-color:var(--red)}
-#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
-#rain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* WebGL shader sea strip (bottom 28%, horizon at 72% to match the 2D sky) */
+#seaGl{position:fixed;left:0;right:0;bottom:0;width:100%;height:28%;z-index:1;pointer-events:none}
 /* No severity darkening of the page background: it stays the rain / cloud /
    sea sky from before, whatever the alert level is. Severity is shown in
    the alerts section, not by darkening the whole app. */
 .wrap{position:relative;z-index:2;max-width:1800px;margin:0 auto;padding:14px 14px 40px}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#0b2b38;border:1px solid var(--line);border-radius:18px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 header img.logo{width:56px;height:56px;border-radius:14px;object-fit:cover;box-shadow:0 4px 18px rgba(0,0,0,.4)}
 h1{font-size:clamp(22px,4vw,32px);line-height:1.1}
 h1 .gold{color:var(--gold)}
-.ver{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap;background:#0e3242}
+.ver{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap;background:rgba(255,255,255,.08)}
 .toggles{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
 button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
 button:hover{border-color:var(--gold)}
@@ -65,12 +66,12 @@ button.active{background:var(--teal);border-color:var(--teal)}
 .searchrow input{flex:1;min-width:0;font:inherit;color:#062a30;background:#fff;border:none;border-radius:99px;padding:11px 16px;direction:ltr;text-align:left}
 .searchrow input::placeholder{color:#6b8a96;opacity:1}
 #results{position:relative}
-#results ul{list-style:none;position:absolute;left:0;right:0;top:6px;z-index:20;background:#0b2b33;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#results ul{list-style:none;position:absolute;left:0;right:0;top:6px;z-index:20;background:rgba(11,43,51,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 #results li{padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
 #results li:hover{background:#134e5a}
 #results li small{display:block;color:var(--muted)}
-#status{font-size:13px;color:var(--muted);padding:8px 12px;margin:10px 0;min-height:22px;background:#0b2b38;border:1px solid var(--line);border-radius:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+#status{font-size:13px;color:var(--muted);padding:8px 12px;margin:10px 0;min-height:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 .card h2{font-size:18px;margin-bottom:10px}
 .card h2 small{color:var(--muted);font-weight:400}
 .bigtemp{font-size:56px;font-weight:700;line-height:1.35;overflow-wrap:break-word}
@@ -113,7 +114,7 @@ body.dv .rline .rlab{font-size:16px;color:var(--ink);font-weight:700}
 .rnote{color:var(--muted);font-size:13px;line-height:1.6;margin-top:6px}
 body.dv .rnote{font-size:14px;color:var(--ink)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb)}
-.notice{border-left:4px solid var(--amber);background:#123240;padding:12px;border-radius:10px;margin:10px 0}
+.notice{border-left:4px solid var(--amber);background:rgba(18,50,64,.65);padding:12px;border-radius:10px;margin:10px 0}
 /* Minimal top alert strip — one thin line, auto-shows only while a current MMS alert exists (v1.4.9). */
 /* Alert strip v1.4.13 (Kodi: "too small and dont notice it" + "highlight alerts
    according to status"): bigger, taller, and the WHOLE strip is the solid level
@@ -143,7 +144,7 @@ body.dv .rnote{font-size:14px;color:var(--ink)}
 .notice.lv-Green b,.notice.lv-White b,.notice.lv-Yellow b,.notice.lv-Orange b,.notice.lv-Red b{color:inherit}
 .notice.lv-Green a,.notice.lv-White a,.notice.lv-Yellow a,.notice.lv-Orange a,.notice.lv-Red a{color:inherit}
 a{color:#7dd3fc}
-footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;line-height:1.7;background:#0b2b38;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;line-height:1.7;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 /* v1.4.17: Windows app download (Kodi: "make it downloadable through live web") */
 .dlwin{text-align:center}
 .dlwin p{margin:4px 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
@@ -210,7 +211,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 </style>
 </head>
 <body>
-<canvas id="sky"></canvas><canvas id="rain"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="seaGl" aria-hidden="true"></canvas>
 <div class="wrap">
 <div id="alertStrip" style="display:none" role="status"></div>
 <header>
@@ -296,12 +297,12 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.20 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.21 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
 "use strict";
-/* Dhivehi Weather — GitHub Pages static version v1.4.12 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. v1.3.22: blank-map fix — the map card was short while the cameras column is ~8 rows tall, so align-items:start left a huge empty teal void under the map card that read as a blank map; the map card now stretches to the full row height and the map grows to fill it (desktop only, phone unchanged), with a ResizeObserver calling invalidateSize on size changes, a pale #map fallback background, and a plain "tiles not loading" note after 8 failed tiles. v1.3.23: YouTube badge fix — ● LIVE only on Player API PLAYING event, onError keeps the tile OFFLINE; Retry on a dead stream no longer flips the badge to LIVE. v1.3.24: Kodi — "streach the map and keep videos aranged below" — forecast map is now full width on its own row (560px tall desktop) and Live cameras sit BELOW it in a grid (4 per row wide desktop, 3 desktop, 2 tablet/larger phone, 1 small phone); the side-by-side map/cameras row and the v1.3.22 stretch fix are gone, so the void under the map cannot come back. v1.3.25: bridge wind is LIVE — the page fetches Open-Meteo current wind for Hulhumalé/Malé every 10 minutes (Kodi: "hourly is too long", "10mins") and overrides the gov.json bridge wind, which can sit hours stale; same 40 mph closure rule and motorcycle warnings; gust + live time shown in the wind line. v1.3.26: mobile camera playback fix — HLS now retries with backoff instead of marking OFFLINE on the first dropped segment (phones/tablets showed 6 tiles OFFLINE while PC worked), tap-to-play when autoplay is blocked, and OFFLINE HLS tiles auto-retry while on screen. v1.3.27: place search — the Open-Meteo geocoder does not know atolls, so "laamu" returned "No place found"; a built-in list of all 20 atolls + 27 major islands (approx. centre coords) now resolves locally first, case-insensitive and partial, merged with geocoder results, and still works if the geocoder is down. v1.3.28: alert banner + bridge box moved into the gap under the Rain card (right column, top of page) — Kodi: "can u put that in this gap"; the bridge box now renders at the top even with no live alert, and the notices bridge line is removed so it never appears twice. v1.3.29: map label fix — cyclone "Kaani eye" label uses direction auto so Leaflet flips it inside the map instead of cutting it off as "Kaa…" at the right edge on phones; eye shrinks to 84px on narrow maps; Gan station pill moved left so it no longer sits on the Addu City label (Addu label shifted down 24px for the same reason); Malé pill raised so it clears the "Malé" place label; Kadhdhoo pill moved left/up clear of the "Kaani eye" label; +12/+24/+48h pills also direction auto, and only labelled when on screen (Bertrand's sat off the map edge). v1.3.30: LIVE cyclone — the page now fetches the storm itself (NASA EONET JTWC points, CORS *, primary; JTWC warning text via allorigins proxy, best effort) and merges the live position into the track, so Kaani moves without any manual upload; a live position only wins when its anchor is newer than the file's, EONET extrapolation is capped at 3 h then held and labelled estimated; data/cyclone.json (refreshed 11 Dec 2026 09:02 UTC: Kaani 2.40N 72.40E, 46 km/h) is fallback only. v1.4.0: storm gone — Kodi: "Since the storm is gone .. lets make a normal weather app": cyclone watch panel, cyclone eye/track/wind-field/forecast markers/station labels and the cyclone-distance readout are gone (including the v1.3.30 live EONET/JTWC fetch); the Red alert banner at the top is gone — gov alerts are a normal section showing only alerts inside their [onset, expires) window; no storm factor in the sky background; severity timeline and live-trackers sections removed; gov.json + news.json refreshed 11 Dec 2026 09:06 UTC (current alert: White, strong winds 22–27 mph, Raa–Meemu, valid to 15:00 UTC). v1.4.1: new forecast map colours — Kodi: "make a new forcast map with nice coulours": CartoDB Voyager base (soft green land, rich blue sea), vivid wave wash (teal→sky→blue→violet→magenta→rose), NEW rain wash (pale blue→deep purple for heavy rain) with its own toggle, warm amber wind arrows with white halo, ocean-blue map fallback, teal place pills, legend now shows wave + rain scales. v1.4.2: Voyager base BROKEN live — it serves an "API KEY REQUIRED" watermark tile on every request, so the map was white with no land/sea; base is now OSM Humanitarian tiles (verified HTTP 200, real geography, no key) with plain OSM standard as an automatic fallback after 8 failed tiles; rain wash recoloured to warm radar colours (green→yellow→orange→red) so rain and the cool wave wash are easy to tell apart where they overlap, legend updated to match. v1.4.3: renamed Kodi's Weather App → Dhivehi Weather (title, header, footer, meta; header is Dhivehi މޫސުން in Dhivehi mode, Dhivehi Weather in English mode). v1.4.4: Zoom Earth LOOK (visuals only, our own Open-Meteo data underneath): satellite imagery is the default base (Esri World Imagery, key-free; OSM Humanitarian is the toggle/fallback), rain radar recoloured to Zoom Earth blue->yellow->orange->red->purple, time slider is a dark pill overlaid on the map showing '11 Dec 20:53', gradient Light/Moderate/Heavy/Extreme legend bar + model pill overlaid on the map, place labels are clean white text with a dot (no pills), Chennai + Indian Ocean labels added, home view extended north to 14N so Chennai shows; storm track (red line + intensity-coloured dots) draws only when cyclone.json has a live storm >=63 km/h -- Kaani is dissipated (46 km/h) so no track shows now. v1.4.5: smooth radar — continuous colour ramps (no flat bands), blur + smoothstep edge dissolve (no hard rectangle), sea grid expanded 7x7=49 to 12x10=120 points covering the whole visible region (lat -4..14, lon 64..86) so data fills the map, including wide desktop; grid cache 30->60 min to stay inside the Open-Meteo daily limit. v1.4.6: Kodi — "remove ur map replace this": our Leaflet forecast map is gone (sea grid, rain/wave washes, wind arrows, risk dots, playback, legend, toggles, Leaflet lib) — the Forecast map section is now Kodi's own forecast-map.html embedded as a full-width iframe (Esri ocean/satellite, RainViewer live radar, island fly-to, tap-for-forecast). v1.4.7: Kodi — "delete useless things... make normal weather app": removed atoll alert map, official dispatches, 3-hourly/outlook, gov notices, hotlines/volunteer, sea & tide, 10-day outlook, news, X feed, island conditions, model chips/note, live wind bar, camera intro/sources notes. Kept: current conditions, rain 48h, hourly, Kodi's forecast-map iframe, bridge, live cameras, gov alerts. CRASH FIX (iOS Safari + Brave Android 'something went wrong while displaying this webpage' = out of memory): loadGov() called renderRisk(), deleted with the old map — it threw on every load and every 5-min refresh; off-screen cameras now fully unload (hls.js destroyed, YouTube paused) instead of holding 15 live players; sky animation paints every 3rd frame; floatWind + loadNews timers gone. v1.4.7 repair: the simplify pass had dropped loadGov's closing brace (whole script failed to parse) and the alerts card was missing from the HTML — both restored. Sinamalé Bridge box + highway removed for now (Kodi) — bridgeBox(), loadBridgeWind(), bridge CSS gone. v1.4.8: embedded map width — Kodi's photo showed the map filling only the left half of its box: forecast-map.html #map used width:100vw, which breaks inside an iframe; #map is now position:absolute inset:0 width/height 100%, plus map.invalidateSize() on load/resize so Leaflet re-fills if the iframe is sized after init. Language default — code already defaulted to Dhivehi, but a stored "en" under kw-lang from earlier visits kept reopening the site in English; preference key bumped to kw-lang2 (index + live-video) so everyone opens in Dhivehi once, toggle still remembered after that. Search in Dhivehi mode — Kodi: English city/country search must work in Dhivehi mode: local search now accent-folds (male/mala/Malé all match), a built-in worldwide list (Colombo, London, New York, Dubai…) answers even when the geocoder is down, and the search box is dir=ltr so English typing feels right in RTL mode; the rest of the page stays Dhivehi. v1.4.9: minimal top alert strip — one thin line at the very top, auto-shows from data/gov.json whenever a current MMS alert exists (load + 5-min refresh + tab-visible + Refresh button + language toggle via loadGov), hides when none; Dhivehi-first, level + one short sentence, no duplication with the gov alerts section below. v1.4.10: Kodi picked Windy — the Forecast map iframe is now the Windy embed (Maldives view, radar overlay, free, no key), lazy-loaded so phones don't crash again; Windy logo stays visible inside the embed (required credit) plus a 'Map by Windy' credit line under the map; Kodi's forecast-map.html stays in the repo and 'Open full-screen map' still links to it as fallback. v1.4.11: Kodi — Windy map was flat grey, no satellite: embed switched from radar overlay to satellite overlay (overlay=satellite & product=satellite, verified against real Windy satellite embed URLs), so the default view is satellite imagery with clouds/rain like Zoom Earth; radar is still one tap away in Windy's own in-embed layer switcher; lazy loading and 'Map by Windy' credit unchanged. v1.4.12: Kodi — 'Make those available to user' + 'All modes on windy': a row of mode buttons above the Windy map — Satellite (default), Radar, Wind, Rain, Clouds, Temperature, Waves — tapping one swaps the embed's overlay+product in its URL and reloads the iframe; labels in Dhivehi + English via the page dictionary (new keys radar/waves, Dhivehi wording draft for Kodi to correct). v1.4.13: Kodi — alert strip "too small and dont notice it" + "highlight alerts according to status": strip is bigger/taller (18px bold) and the whole strip is the solid level colour (White white bg dark text / Yellow yellow / Orange orange / Red red white text); gov alert cards are the same level colours. v1.4.14: Green alert support — MMS declared Alert Green (normal weather) 12 Dec 2026 and it did not show: the strip and gov cards had no Green colour rules (Green fell back to the white strip / dark card) and the live data/gov.json was stale. Whole strip + gov card now solid green (#16a34a, white text) like the other levels; Dhivehi level name/meaning, headline and summary patterns and the levels legend now include Green (wording draft for Kodi to correct). v1.4.15: Kodi Dhivehi correction — rainWindow/rainNoWindow wording fixed per his screenshot. v1.4.16: Kodi "update live also" — same fixes as exe: minimise button Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras; Dhivehi scrambling fixes: gov-age line no longer forced LTR, updated/model line and stale-data date/age values LTR-isolated, alert valid range in one LTR span so onset/expires cannot flip. v1.4.19: model fetch retry — one retry on transient Open-Meteo failure (never 429) so models do not vanish on a single dropped request, same as exe. v1.4.18: location naming fix — pressing location in Hulhumalé/Malé showed Thulusdhoo (reverse-geocode/IP ISP city); Maldives coords now name by nearest known island within 20 km first, geocoder only elsewhere. v1.4.17: Kodi "make it downloadable through live web" — Windows app download section above the footer: big Download for Windows button (Dhivehi + English) linking to github.com/kodibro/dhivehi-weather/releases/latest (DhivehiWeather.exe + DhivehiWeather-Setup.exe). v1.4.20: language sweep — every visible string follows the selected language: camera tiles (badge, source, offline, retry, tap-to-play, fullscreen/minimise titles) and the status line repaint on language toggle instead of staying in the old language; Windy map credit, NDMA/Refresh/Windy-frame titles and logo alt follow the language; Dhivehi compass directions and weekday/month names; location-failure and low-data lines no longer English-only in Dhivehi mode. */
+/* Dhivehi Weather — GitHub Pages static version v1.4.12 — live background: sky/sea follow live cloud, wind, rain and hourly wave height, like rain / cloud / sea: light OpenStreetMap map base (no dark base), animated sky-and-sea background on the sky canvas, no severity darkening of the page. Full sweep: Dhivehi condition/rain-call/sea/headings, torrential-rain summary, islands 5-day chips: Dhivehi-first block lines, values LTR-isolated; forecast map ported from the live app: hourly rain/wind grid + playback, centre + bottom readouts, satellite/cloud/AQI toggles. v1.3.11: map playback moves the cyclone marker along its track (past + forecast) as the played hour changes, with position/distance/wind at that hour. v1.3.12: distance-to-Hulhumalé readout under the forecast map, auto-updating with playback (closest ~242 km at Fri 11 Dec 06:00 UTC, then growing) and with every cyclone feed refresh, in km + miles with the time it refers to. v1.3.13: no duplicated alert or bridge text — the banner alert (matched by CAP url) is excluded from the alerts card, dispatches and notices, which show a one-line pointer instead; the notices bridge note only appears when the banner is not already showing the bridge box (its 40 mph forecast time moved into the banner box). v1.3.14: removed the Raa Atoll resort-beach feed (a YouTube ambience loop, not a live weather camera) — 14 cameras, 9 weather points. v1.3.15: added Sh. Milandhoo School live camera (kaani.milandhoo.net, HLS SD 854x480, CORS *, free to share/rebroadcast) — 15 cameras, 10 weather points. v1.3.16: mobile hourly cards compact (58px, tighter padding) so 5-6 hours fit across a phone — desktop unchanged. v1.3.18: cyclone eye — a rotating spiral with a clear eye at the live position, spin speed follows the wind at that hour (faster when stronger), counter-clockwise north / clockwise south, moves with playback and feed refreshes without restarting the spin; label "Kaani eye". v1.3.17: desktop map/cameras gap 14px→10px, page container 1440px→1800px, map/cameras columns 1.55fr/1fr→1.25fr/1fr so the cameras column fits 2 videos per row — phone layout unchanged. v1.3.19: camera fullscreen is a real toggle — the ⛶ button minimises again, a big ✕ Minimise button shows while fullscreen, tapping the black bars around the video exits, and iPhone falls back to native video fullscreen (Done exits); Escape still works too. v1.3.20: JTWC-style cyclone track - track segments coloured by intensity (TD grey / TS cyan / Cat 1-5 yellow to pink), estimated 34/50/64kt wind-field shading around forecast points, +12h/+24h/+48h forecast markers, and live model-wind station labels (Male / Kadhdhoo / Gan, kt) that follow the played hour; wind-field radii are estimates from forecast wind speed, not official JTWC radii. v1.3.21: camera audit 10 Dec 2026 23:06 MVT — all 14 other cameras verified live (HLS sequences advancing, YouTube isLive true); Manhattan Grand Hotel YouTube stream ended 18:02 MVT, marked dead:true so its tile shows OFFLINE + Retry and never the ended stream's last frame. v1.3.22: blank-map fix — the map card was short while the cameras column is ~8 rows tall, so align-items:start left a huge empty teal void under the map card that read as a blank map; the map card now stretches to the full row height and the map grows to fill it (desktop only, phone unchanged), with a ResizeObserver calling invalidateSize on size changes, a pale #map fallback background, and a plain "tiles not loading" note after 8 failed tiles. v1.3.23: YouTube badge fix — ● LIVE only on Player API PLAYING event, onError keeps the tile OFFLINE; Retry on a dead stream no longer flips the badge to LIVE. v1.3.24: Kodi — "streach the map and keep videos aranged below" — forecast map is now full width on its own row (560px tall desktop) and Live cameras sit BELOW it in a grid (4 per row wide desktop, 3 desktop, 2 tablet/larger phone, 1 small phone); the side-by-side map/cameras row and the v1.3.22 stretch fix are gone, so the void under the map cannot come back. v1.3.25: bridge wind is LIVE — the page fetches Open-Meteo current wind for Hulhumalé/Malé every 10 minutes (Kodi: "hourly is too long", "10mins") and overrides the gov.json bridge wind, which can sit hours stale; same 40 mph closure rule and motorcycle warnings; gust + live time shown in the wind line. v1.3.26: mobile camera playback fix — HLS now retries with backoff instead of marking OFFLINE on the first dropped segment (phones/tablets showed 6 tiles OFFLINE while PC worked), tap-to-play when autoplay is blocked, and OFFLINE HLS tiles auto-retry while on screen. v1.3.27: place search — the Open-Meteo geocoder does not know atolls, so "laamu" returned "No place found"; a built-in list of all 20 atolls + 27 major islands (approx. centre coords) now resolves locally first, case-insensitive and partial, merged with geocoder results, and still works if the geocoder is down. v1.3.28: alert banner + bridge box moved into the gap under the Rain card (right column, top of page) — Kodi: "can u put that in this gap"; the bridge box now renders at the top even with no live alert, and the notices bridge line is removed so it never appears twice. v1.3.29: map label fix — cyclone "Kaani eye" label uses direction auto so Leaflet flips it inside the map instead of cutting it off as "Kaa…" at the right edge on phones; eye shrinks to 84px on narrow maps; Gan station pill moved left so it no longer sits on the Addu City label (Addu label shifted down 24px for the same reason); Malé pill raised so it clears the "Malé" place label; Kadhdhoo pill moved left/up clear of the "Kaani eye" label; +12/+24/+48h pills also direction auto, and only labelled when on screen (Bertrand's sat off the map edge). v1.3.30: LIVE cyclone — the page now fetches the storm itself (NASA EONET JTWC points, CORS *, primary; JTWC warning text via allorigins proxy, best effort) and merges the live position into the track, so Kaani moves without any manual upload; a live position only wins when its anchor is newer than the file's, EONET extrapolation is capped at 3 h then held and labelled estimated; data/cyclone.json (refreshed 11 Dec 2026 09:02 UTC: Kaani 2.40N 72.40E, 46 km/h) is fallback only. v1.4.0: storm gone — Kodi: "Since the storm is gone .. lets make a normal weather app": cyclone watch panel, cyclone eye/track/wind-field/forecast markers/station labels and the cyclone-distance readout are gone (including the v1.3.30 live EONET/JTWC fetch); the Red alert banner at the top is gone — gov alerts are a normal section showing only alerts inside their [onset, expires) window; no storm factor in the sky background; severity timeline and live-trackers sections removed; gov.json + news.json refreshed 11 Dec 2026 09:06 UTC (current alert: White, strong winds 22–27 mph, Raa–Meemu, valid to 15:00 UTC). v1.4.1: new forecast map colours — Kodi: "make a new forcast map with nice coulours": CartoDB Voyager base (soft green land, rich blue sea), vivid wave wash (teal→sky→blue→violet→magenta→rose), NEW rain wash (pale blue→deep purple for heavy rain) with its own toggle, warm amber wind arrows with white halo, ocean-blue map fallback, teal place pills, legend now shows wave + rain scales. v1.4.2: Voyager base BROKEN live — it serves an "API KEY REQUIRED" watermark tile on every request, so the map was white with no land/sea; base is now OSM Humanitarian tiles (verified HTTP 200, real geography, no key) with plain OSM standard as an automatic fallback after 8 failed tiles; rain wash recoloured to warm radar colours (green→yellow→orange→red) so rain and the cool wave wash are easy to tell apart where they overlap, legend updated to match. v1.4.3: renamed Kodi's Weather App → Dhivehi Weather (title, header, footer, meta; header is Dhivehi މޫސުން in Dhivehi mode, Dhivehi Weather in English mode). v1.4.4: Zoom Earth LOOK (visuals only, our own Open-Meteo data underneath): satellite imagery is the default base (Esri World Imagery, key-free; OSM Humanitarian is the toggle/fallback), rain radar recoloured to Zoom Earth blue->yellow->orange->red->purple, time slider is a dark pill overlaid on the map showing '11 Dec 20:53', gradient Light/Moderate/Heavy/Extreme legend bar + model pill overlaid on the map, place labels are clean white text with a dot (no pills), Chennai + Indian Ocean labels added, home view extended north to 14N so Chennai shows; storm track (red line + intensity-coloured dots) draws only when cyclone.json has a live storm >=63 km/h -- Kaani is dissipated (46 km/h) so no track shows now. v1.4.5: smooth radar — continuous colour ramps (no flat bands), blur + smoothstep edge dissolve (no hard rectangle), sea grid expanded 7x7=49 to 12x10=120 points covering the whole visible region (lat -4..14, lon 64..86) so data fills the map, including wide desktop; grid cache 30->60 min to stay inside the Open-Meteo daily limit. v1.4.6: Kodi — "remove ur map replace this": our Leaflet forecast map is gone (sea grid, rain/wave washes, wind arrows, risk dots, playback, legend, toggles, Leaflet lib) — the Forecast map section is now Kodi's own forecast-map.html embedded as a full-width iframe (Esri ocean/satellite, RainViewer live radar, island fly-to, tap-for-forecast). v1.4.7: Kodi — "delete useless things... make normal weather app": removed atoll alert map, official dispatches, 3-hourly/outlook, gov notices, hotlines/volunteer, sea & tide, 10-day outlook, news, X feed, island conditions, model chips/note, live wind bar, camera intro/sources notes. Kept: current conditions, rain 48h, hourly, Kodi's forecast-map iframe, bridge, live cameras, gov alerts. CRASH FIX (iOS Safari + Brave Android 'something went wrong while displaying this webpage' = out of memory): loadGov() called renderRisk(), deleted with the old map — it threw on every load and every 5-min refresh; off-screen cameras now fully unload (hls.js destroyed, YouTube paused) instead of holding 15 live players; sky animation paints every 3rd frame; floatWind + loadNews timers gone. v1.4.7 repair: the simplify pass had dropped loadGov's closing brace (whole script failed to parse) and the alerts card was missing from the HTML — both restored. Sinamalé Bridge box + highway removed for now (Kodi) — bridgeBox(), loadBridgeWind(), bridge CSS gone. v1.4.8: embedded map width — Kodi's photo showed the map filling only the left half of its box: forecast-map.html #map used width:100vw, which breaks inside an iframe; #map is now position:absolute inset:0 width/height 100%, plus map.invalidateSize() on load/resize so Leaflet re-fills if the iframe is sized after init. Language default — code already defaulted to Dhivehi, but a stored "en" under kw-lang from earlier visits kept reopening the site in English; preference key bumped to kw-lang2 (index + live-video) so everyone opens in Dhivehi once, toggle still remembered after that. Search in Dhivehi mode — Kodi: English city/country search must work in Dhivehi mode: local search now accent-folds (male/mala/Malé all match), a built-in worldwide list (Colombo, London, New York, Dubai…) answers even when the geocoder is down, and the search box is dir=ltr so English typing feels right in RTL mode; the rest of the page stays Dhivehi. v1.4.9: minimal top alert strip — one thin line at the very top, auto-shows from data/gov.json whenever a current MMS alert exists (load + 5-min refresh + tab-visible + Refresh button + language toggle via loadGov), hides when none; Dhivehi-first, level + one short sentence, no duplication with the gov alerts section below. v1.4.10: Kodi picked Windy — the Forecast map iframe is now the Windy embed (Maldives view, radar overlay, free, no key), lazy-loaded so phones don't crash again; Windy logo stays visible inside the embed (required credit) plus a 'Map by Windy' credit line under the map; Kodi's forecast-map.html stays in the repo and 'Open full-screen map' still links to it as fallback. v1.4.11: Kodi — Windy map was flat grey, no satellite: embed switched from radar overlay to satellite overlay (overlay=satellite & product=satellite, verified against real Windy satellite embed URLs), so the default view is satellite imagery with clouds/rain like Zoom Earth; radar is still one tap away in Windy's own in-embed layer switcher; lazy loading and 'Map by Windy' credit unchanged. v1.4.12: Kodi — 'Make those available to user' + 'All modes on windy': a row of mode buttons above the Windy map — Satellite (default), Radar, Wind, Rain, Clouds, Temperature, Waves — tapping one swaps the embed's overlay+product in its URL and reloads the iframe; labels in Dhivehi + English via the page dictionary (new keys radar/waves, Dhivehi wording draft for Kodi to correct). v1.4.13: Kodi — alert strip "too small and dont notice it" + "highlight alerts according to status": strip is bigger/taller (18px bold) and the whole strip is the solid level colour (White white bg dark text / Yellow yellow / Orange orange / Red red white text); gov alert cards are the same level colours. v1.4.14: Green alert support — MMS declared Alert Green (normal weather) 12 Dec 2026 and it did not show: the strip and gov cards had no Green colour rules (Green fell back to the white strip / dark card) and the live data/gov.json was stale. Whole strip + gov card now solid green (#16a34a, white text) like the other levels; Dhivehi level name/meaning, headline and summary patterns and the levels legend now include Green (wording draft for Kodi to correct). v1.4.15: Kodi Dhivehi correction — rainWindow/rainNoWindow wording fixed per his screenshot. v1.4.16: Kodi "update live also" — same fixes as exe: minimise button Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras; Dhivehi scrambling fixes: gov-age line no longer forced LTR, updated/model line and stale-data date/age values LTR-isolated, alert valid range in one LTR span so onset/expires cannot flip. v1.4.19: model fetch retry — one retry on transient Open-Meteo failure (never 429) so models do not vanish on a single dropped request, same as exe. v1.4.18: location naming fix — pressing location in Hulhumalé/Malé showed Thulusdhoo (reverse-geocode/IP ISP city); Maldives coords now name by nearest known island within 20 km first, geocoder only elsewhere. v1.4.17: Kodi "make it downloadable through live web" — Windows app download section above the footer: big Download for Windows button (Dhivehi + English) linking to github.com/kodibro/dhivehi-weather/releases/latest (DhivehiWeather.exe + DhivehiWeather-Setup.exe). v1.4.20: language sweep — every visible string follows the selected language: camera tiles (badge, source, offline, retry, tap-to-play, fullscreen/minimise titles) and the status line repaint on language toggle instead of staying in the old language; Windy map credit, NDMA/Refresh/Windy-frame titles and logo alt follow the language; Dhivehi compass directions and weekday/month names; location-failure and low-data lines no longer English-only in Dhivehi mode. v1.4.21: approved space-app visuals (Web v54) ported to web — layered cloud sprites by live cloud cover, sun/moon, birds/island when sunny, three-depth rain, WebGL shader sea strip (calm lagoon soft reflections / rough whitecaps by wind+wave, rain ripples) with 2D sea fallback, gentle lightning ONLY in a real thunderstorm (thin cloud-to-cloud + downward bolts, 7-14s apart, slow fade, no flash/strobe, epilepsy-safe), translucent tiles with 12px backdrop blur, 30fps cap + adaptive quality governor + hidden-tab pause + reduced-motion still frame. Dead-storm fix: cyclone feed no longer keeps dissipated storms (see scripts/fetch-cyclone.py + fetch-gov.py freshness gates). */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
@@ -435,7 +436,7 @@ function renderAll(){
   const code=c.weather_code;
   /* Live background: the sky/sea behind the page mirrors this hour's real
      conditions — cloud cover, wind, rain and wave height. */
-  if(typeof setSkyLive==="function")setSkyLive({cloud:h.cloud?h.cloud[ci]:null,wind:c.wind_speed_10m,wdir:c.wind_direction_10m,rain:c.precipitation,wave:wx.marine?wx.marine.wave_height:null,waveDir:wx.marine?wx.marine.wave_direction:null,code});
+  if(typeof setSkyLive==="function")setSkyLive({cloud:h.cloud?h.cloud[ci]:null,wind:c.wind_speed_10m,wdir:c.wind_direction_10m,rain:c.precipitation,wave:wx.marine?wx.marine.wave_height:null,waveDir:wx.marine?wx.marine.wave_direction:null,code,rise:wx.sun?wx.sun.rise:null,set:wx.sun?wx.sun.set:null});
   $("#curBody").innerHTML=`
    <div class="bigtemp num">${temp(con.temp??c.temperature_2m)}</div>
    <div class="cond">${codeText(code)} · <span class="badge ${rc.cls}">${rc.txt}</span></div>
@@ -627,100 +628,1108 @@ function ageText(iso){if(!iso)return"";const mins=Math.max(0,Math.round((Date.no
 /* Hulhumalé and Malé are 4 km apart — at the regional zoom their name
    labels sit on top of each other. Hide Hulhumalé's label until the
    user zooms in close (zoom 7+), where the two no longer collide. */
-/* Animated sky-and-sea background, like before: rain, clouds and sea.
-   The sky canvas paints a living sky (soft drifting clouds, sun glow by day,
-   moon glow by night) over a sea band at the bottom; the rain canvas adds
-   falling rain streaks only — soft rain, clouds and sea, easy on the eyes.
-   The page background is never darkened for severity — severity lives in
-   the alerts section, not in the background. */
-/* Live background state — driven by the real forecast at the user's
-   place, never invented: cloud cover %, wind km/h + direction, rain mm,
-   wave height m. renderAll() feeds the current hour. Defaults are a calm partly-cloudy sea
-   until the first live fetch lands. NO flashes ever — no flash code
-   exists in this file on purpose: Kodi's eyes were blinded by it. */
-let BG={cloud:40,wind:12,wdir:45,rain:0,wave:0.8,waveDir:0,code:0};
-function setSkyLive(s){if(!s)return;for(const k of ["cloud","wind","wdir","rain","wave","waveDir","code"]){const v=s[k];if(v!=null&&isFinite(v))BG[k]=v}}
-/* Animated sky-and-sea background, like before: rain, clouds and sea.
-   The sky canvas paints a living sky over a sea band at the bottom; the
-   rain canvas adds falling rain streaks only — soft rain, clouds and sea,
-   easy on the eyes. What changes with the live weather:
-   - Cloud cover: 0% = 2 small faint clouds + strong sun; 100% = 11 soft
-     clouds, greyer sky, sun glow faded — never a dark sky.
-   - Wind: clouds drift faster and rain slants more as wind rises; drift
-     direction follows the wind direction (wind from the east pushes
-     clouds westward, etc.).
-   - Rain: no rain = no drops at all; heavier rain = more, longer drops.
-   - Sea: wave height drives the waves — calm sea is 3 gentle lines,
-     rough sea (2m+) is 5 taller, faster, whiter-capped lines.
-   - No lightning ever. */
-function initSky(){
-  const c=$("#sky"),x=c.getContext("2d"),r=$("#rain"),rx=r.getContext("2d");
-  let W,H,drops=[],clouds=[];
-  function isDay(){const h=new Date().getHours();return h>=6&&h<18}
-  function size(){W=c.width=r.width=innerWidth;H=c.height=r.height=innerHeight;
-    drops=Array.from({length:170},()=>({x:Math.random()*W,y:Math.random()*H,l:12+Math.random()*14,s:9+Math.random()*8}));
-    clouds=Array.from({length:14},(_,i)=>({x:Math.random()*W,y:H*(0.06+Math.random()*0.5),s:36+Math.random()*54,v:0.12+Math.random()*0.2,a:0.08+Math.random()*0.08}));}
-  size();addEventListener("resize",size);
-  function skyColors(){
-    const cl=Math.max(0,Math.min(100,BG.cloud||0))/100; /* 0 clear → 1 overcast */
-    if(isDay()){
-      /* Clear sky is bright blue; overcast fades to soft grey-blue.
-         Sun glow fades out as cloud cover rises. */
-      const mix=(a,b)=>Math.round(a+(b-a)*cl);
-      return{top:`rgb(${mix(29,90)},${mix(106,127)},${mix(148,150)})`,mid:`rgb(${mix(61,110)},${mix(143,143)},${mix(184,172)})`,low:`rgb(${mix(143,168)},${mix(195,190)},${mix(217,205)})`,sunA:0.55*(1-cl*0.7)};
-    }
-    return{top:"#0b3d5c",mid:"#155e75",low:"#2a7a8c",sunA:0.4};
+/* =====================================================================
+   Live sky-and-sea background v1.4.21 — ported from the approved
+   space app (Web v54: scene.tsx + sea-gl.tsx + perf.ts, 12 Dec 2026).
+   Layered pre-rendered cloud sprites by live cloud cover, sun/moon,
+   birds + island on a sunny sky, three-depth rain, a WebGL shader
+   sea strip along the bottom (calm lagoon with soft reflections when
+   sunny, whitecaps + foam when the wind is up, rain ripples on the
+   water), and gentle lightning ONLY in a real thunderstorm: thin
+   fractal bolts, cloud-to-cloud and down toward the sea, one at a
+   time, 7-14 s apart, slow smooth fade, NO screen flash and no
+   strobe — epilepsy-safe. The page background is never darkened for
+   alert severity; severity lives in the alerts section.
+   Light as possible: 30 fps cap, backing-store caps, an adaptive
+   quality governor that steps frame rate + resolution down on weak
+   devices, nothing drawn while the tab is hidden, one still frame
+   for prefers-reduced-motion, and the full 2D sea underneath as the
+   fallback if WebGL is unavailable or its context is lost.
+   Driven by the real forecast at the user's place via setSkyLive()
+   (renderAll feeds cloud %, wind, rain mm, wave m, weather code and
+   sunrise/sunset) — never invented. Defaults are a calm partly
+   cloudy sea until the first live fetch lands. */
+
+let BG={cloud:40,wind:12,wdir:45,rain:0,wave:0.8,waveDir:0,code:2,rise:null,set:null,dayOverride:null};
+function setSkyLive(s){if(!s)return;
+  for(const k of ["cloud","wind","wdir","rain","wave","waveDir","code"]){const v=s[k];if(v!=null&&isFinite(v))BG[k]=v}
+  if(s.rise)BG.rise=s.rise; if(s.set)BG.set=s.set;
+  if(s.day===true||s.day===false)BG.dayOverride=s.day;
+  if(s.day===null)BG.dayOverride=null;}
+function bgCondition(){const c=BG.code;
+  if(c===0)return"clear"; if(c===1||c===2)return"partly"; if(c===3)return"cloudy";
+  if(c===45||c===48)return"fog";
+  if(c===51||c===53||c===55||c===56||c===57)return"drizzle";
+  if(c===71||c===73||c===75||c===77||c===85||c===86)return"snow";
+  if(c===95||c===96||c===99)return"thunderstorm";
+  if(c>=61&&c<=82)return"rain";
+  return"partly";}
+function bgIsDay(){if(BG.dayOverride!=null)return BG.dayOverride;
+  if(BG.rise&&BG.set){const now=Date.now(),r=Date.parse(BG.rise),s=Date.parse(BG.set);
+    if(isFinite(r)&&isFinite(s)&&s>r)return now>=r&&now<s;}
+  const h=new Date().getHours();return h>=6&&h<18;}
+/* Rain intensity 0-1 from live precip mm (same /4 scale as the space app). */
+function bgRainIntensity(){const r=BG.rain;return isFinite(r)?Math.min(1,Math.max(0,r/4)):0;}
+
+/* --- perf.ts port: adaptive quality governor + backing-store fit --- */
+const GOV_LEVELS=[{fps:30,scale:1},{fps:24,scale:0.8},{fps:18,scale:0.62},{fps:12,scale:0.45}];
+function makeGovernor(){return{level:0,ema:16.7,lastCb:0,lastChange:0,samples:0,displayPeriod:16.7,
+  get fps(){return GOV_LEVELS[this.level].fps},
+  get scale(){return GOV_LEVELS[this.level].scale},
+  get frameMs(){return 1000/this.fps},
+  /* Feed every rAF timestamp (even skipped ones — late callbacks are
+     the overload signal). True when the level changed. */
+  tick(now){if(this.lastCb===0){this.lastCb=now;this.lastChange=now;return false}
+    const interval=now-this.lastCb;this.lastCb=now;
+    if(interval<=0||interval>250){this.ema=this.displayPeriod;return false}
+    if(this.samples<90){this.samples++;
+      if(interval<this.displayPeriod||this.samples===1)this.displayPeriod=Math.max(4,interval)}
+    this.ema=this.ema*0.92+interval*0.08;
+    const overloaded=this.ema>Math.max(27,this.displayPeriod*1.7);
+    if(overloaded&&this.level<GOV_LEVELS.length-1&&now-this.lastChange>2500){
+      this.level++;this.lastChange=now;this.ema=Math.max(this.displayPeriod,20);return true}
+    const headroom=this.ema<Math.max(19,this.displayPeriod*1.18);
+    if(headroom&&this.level>0&&now-this.lastChange>8000){
+      this.level--;this.lastChange=now;return true}
+    return false}};}
+function fitScale(cssW,cssH,maxScale,maxPixels,scaleMul){
+  const dpr=Math.min(window.devicePixelRatio||1,maxScale);
+  let scale=dpr*scaleMul;
+  const pixels=cssW*cssH*scale*scale;
+  if(pixels>maxPixels&&pixels>0)scale*=Math.sqrt(maxPixels/pixels);
+  return Math.max(0.25,scale);}
+
+/* --- scene.tsx port: cloud sprites, overcast deck, sea texture --- */
+function mulberry32(seed){let a=seed>>>0;return()=>{
+  a|=0;a=(a+0x6d2b79f5)|0;
+  let t=Math.imul(a^(a>>>15),1|a);
+  t=(t+Math.imul(t^(t>>>7),61|t))^t;
+  return((t^(t>>>14))>>>0)/4294967296;};}
+const CLOUD_TONES={
+  bright:{lit:"255,255,255",mid:"238,244,250",shade:"178,196,216",belly:"120,144,172"},
+  grey:{lit:"216,226,236",mid:"178,192,208",shade:"120,138,160",belly:"78,96,120"},
+  dark:{lit:"168,180,198",mid:"128,142,164",shade:"84,98,122",belly:"52,64,86"},
+  night:{lit:"148,164,192",mid:"104,120,150",shade:"66,80,108",belly:"40,52,78"}};
+/* One realistic cloud: ~160 overlapping soft puffs lit from the upper
+   right, vertical shade pass, silver-lining rims, shadow pockets,
+   fine detail noise, feathered elliptical mask. */
+function makeCloudSprite(seed,tone){
+  const W=720,H=360,c=document.createElement("canvas");c.width=W;c.height=H;
+  const g=c.getContext("2d");if(!g)return c;
+  const rnd=mulberry32(seed),pal=CLOUD_TONES[tone],cx=W/2,baseY=H*0.62;
+  const puffs=[];
+  for(let i=0;i<26;i++){const u=i/25,spread=Math.sin(u*Math.PI);
+    puffs.push({x:cx+(u-0.5)*W*0.78+(rnd()-0.5)*36,
+      y:baseY-spread*(40+rnd()*66)-rnd()*22,r:34+spread*78+rnd()*30});}
+  for(let i=0;i<135;i++){const u=rnd(),spread=Math.sin(u*Math.PI);
+    puffs.push({x:cx+(u-0.5)*W*0.84+(rnd()-0.5)*30,
+      y:baseY-rnd()*(30+spread*120),r:12+rnd()*34});}
+  puffs.sort((a,b)=>b.r-a.r);
+  const paint=(dy,rgb,aMul)=>{for(const p of puffs){
+    const grad=g.createRadialGradient(p.x+p.r*0.28,p.y+dy-p.r*0.34,p.r*0.08,p.x,p.y+dy,p.r);
+    grad.addColorStop(0,`rgba(${rgb},${0.85*aMul})`);
+    grad.addColorStop(0.55,`rgba(${rgb},${0.5*aMul})`);
+    grad.addColorStop(1,`rgba(${rgb},0)`);
+    g.fillStyle=grad;g.beginPath();g.arc(p.x,p.y+dy,p.r,0,Math.PI*2);g.fill();}};
+  paint(20,pal.belly,0.75);paint(6,pal.shade,0.8);paint(0,pal.mid,0.9);paint(-10,pal.lit,0.55);
+  g.globalCompositeOperation="source-atop";
+  const shade=g.createLinearGradient(0,H*0.08,0,H*0.92);
+  shade.addColorStop(0,`rgba(${pal.lit},0.34)`);
+  shade.addColorStop(0.45,"rgba(255,255,255,0)");
+  shade.addColorStop(1,`rgba(${pal.belly},0.5)`);
+  g.fillStyle=shade;g.fillRect(0,0,W,H);
+  for(const p of puffs){if(p.r<46)continue;
+    const rim=g.createRadialGradient(p.x+p.r*0.3,p.y-p.r*0.62,p.r*0.05,p.x+p.r*0.3,p.y-p.r*0.62,p.r*0.62);
+    rim.addColorStop(0,`rgba(${pal.lit},0.5)`);rim.addColorStop(1,`rgba(${pal.lit},0)`);
+    g.fillStyle=rim;g.beginPath();g.arc(p.x+p.r*0.3,p.y-p.r*0.62,p.r*0.62,0,Math.PI*2);g.fill();
+    const pocket=g.createRadialGradient(p.x-p.r*0.15,p.y+p.r*0.55,p.r*0.05,p.x-p.r*0.15,p.y+p.r*0.55,p.r*0.7);
+    pocket.addColorStop(0,`rgba(${pal.belly},0.34)`);pocket.addColorStop(1,`rgba(${pal.belly},0)`);
+    g.fillStyle=pocket;g.beginPath();g.arc(p.x-p.r*0.15,p.y+p.r*0.55,p.r*0.7,0,Math.PI*2);g.fill();}
+  for(let i=0;i<400;i++){const u=rnd(),spread=Math.sin(u*Math.PI);
+    const x=cx+(u-0.5)*W*0.82,y=baseY-rnd()*(24+spread*128),r=4+rnd()*16,dark=rnd()>0.5;
+    const grad=g.createRadialGradient(x,y,0,x,y,r);
+    grad.addColorStop(0,dark?`rgba(${pal.shade},0.16)`:`rgba(${pal.lit},0.18)`);
+    grad.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle=grad;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();}
+  g.globalCompositeOperation="destination-in";
+  g.save();g.translate(cx,H*0.52);g.scale(1,0.52);
+  const mask=g.createRadialGradient(0,0,W*0.18,0,0,W*0.5);
+  mask.addColorStop(0,"rgba(0,0,0,1)");mask.addColorStop(0.78,"rgba(0,0,0,0.92)");
+  mask.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=mask;g.fillRect(-W/2,-W/2,W,W);g.restore();
+  g.globalCompositeOperation="source-over";
+  return c;}
+/* Wide soft overcast deck for cloudy / rain / storm skies. */
+function makeOvercastSprite(seed,tone){
+  const W=1024,H=340,c=document.createElement("canvas");c.width=W;c.height=H;
+  const g=c.getContext("2d");if(!g)return c;
+  const rnd=mulberry32(seed),pal=CLOUD_TONES[tone];
+  for(let i=0;i<190;i++){const x=rnd()*W,y=rnd()*H*0.72,r=46+rnd()*130;
+    const rgb=rnd()>0.55?pal.mid:pal.shade;
+    const grad=g.createRadialGradient(x+r*0.2,y-r*0.3,r*0.1,x,y,r);
+    grad.addColorStop(0,`rgba(${rgb},0.5)`);grad.addColorStop(1,`rgba(${rgb},0)`);
+    g.fillStyle=grad;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();}
+  g.globalCompositeOperation="source-atop";
+  const shade=g.createLinearGradient(0,0,0,H);
+  shade.addColorStop(0,`rgba(${pal.lit},0.22)`);
+  shade.addColorStop(0.55,"rgba(255,255,255,0)");
+  shade.addColorStop(1,`rgba(${pal.belly},0.55)`);
+  g.fillStyle=shade;g.fillRect(0,0,W,H);
+  g.globalCompositeOperation="destination-in";
+  const mask=g.createLinearGradient(0,0,0,H);
+  mask.addColorStop(0,"rgba(0,0,0,1)");mask.addColorStop(0.62,"rgba(0,0,0,0.95)");
+  mask.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=mask;g.fillRect(0,0,W,H);
+  g.globalCompositeOperation="source-over";
+  return c;}
+/* Choppy-ocean texture tile for the 2D fallback sea: thousands of
+   tiny wave strokes, foam flecks and glints in a seamless 512px tile,
+   scrolled toward the viewer in perspective strips. */
+function makeSeaTexture(){
+  const S=512,c=document.createElement("canvas");c.width=S;c.height=S;
+  const g=c.getContext("2d");if(!g)return c;
+  const rnd=mulberry32(20261212);
+  const wrapped=draw=>{for(const ox of[0,-S])for(const oy of[0,-S])draw(ox,oy);};
+  for(let i=0;i<46;i++){const x=rnd()*S,y=rnd()*S,r=40+rnd()*130,teal=rnd()>0.45;
+    wrapped((ox,oy)=>{const grad=g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,r);
+      grad.addColorStop(0,teal?"rgba(38,124,140,0.16)":"rgba(6,26,48,0.2)");
+      grad.addColorStop(1,"rgba(0,0,0,0)");
+      g.fillStyle=grad;g.fillRect(x+ox-r,y+oy-r,r*2,r*2);});}
+  const palette=[["8,32,54",0.3],["16,54,80",0.28],["34,104,124",0.18],
+    ["96,150,176",0.14],["168,205,226",0.1]];
+  g.lineCap="round";
+  for(let i=0;i<3400;i++){const x=rnd()*S,y=rnd()*S,len=5+rnd()*26;
+    const arc=(rnd()-0.5)*5,slope=(rnd()-0.5)*4;
+    let pick=rnd(),rgb=palette[0];
+    for(const entry of palette){if(pick<entry[1]){rgb=entry;break}pick-=entry[1];}
+    g.strokeStyle=`rgba(${rgb[0]},${0.06+rnd()*0.2})`;
+    g.lineWidth=0.7+rnd()*1.3;
+    wrapped((ox,oy)=>{g.beginPath();g.moveTo(x+ox,y+oy);
+      g.quadraticCurveTo(x+ox+len/2,y+oy+arc,x+ox+len,y+oy+slope);g.stroke();});}
+  for(let i=0;i<110;i++){const x=rnd()*S,y=rnd()*S,dots=4+Math.floor(rnd()*9);
+    for(let d=0;d<dots;d++){const dx=(rnd()-0.5)*26,dy=(rnd()-0.5)*7,r=0.6+rnd()*1.7;
+      g.fillStyle=`rgba(238,248,252,${0.12+rnd()*0.3})`;
+      wrapped((ox,oy)=>{g.beginPath();g.arc(x+dx+ox,y+dy+oy,r,0,Math.PI*2);g.fill();});}}
+  for(let i=0;i<650;i++){const x=rnd()*S,y=rnd()*S,len=2+rnd()*7;
+    g.strokeStyle=`rgba(245,252,255,${0.25+rnd()*0.55})`;
+    g.lineWidth=0.8+rnd()*0.9;
+    wrapped((ox,oy)=>{g.beginPath();g.moveTo(x+ox,y+oy);
+      g.lineTo(x+ox+len,y+oy+(rnd()-0.5)*1.6);g.stroke();});}
+  return c;}
+/* Sky gradient for a condition + day/night — muted, photographic
+   tones (scene.tsx skyGradient). Painted on <body> under the canvas. */
+function skyGradient(cond,day){
+  if(!day){switch(cond){
+    case"thunderstorm":return"linear-gradient(180deg,#101625 0%,#1a2138 48%,#262c46 82%,#2e3350 100%)";
+    case"rain":case"drizzle":return"linear-gradient(180deg,#0e1828 0%,#182740 55%,#22354f 100%)";
+    case"snow":return"linear-gradient(180deg,#18253e 0%,#283c5c 60%,#3a5174 100%)";
+    case"cloudy":case"fog":return"linear-gradient(180deg,#141d2e 0%,#202e44 58%,#2c3e58 100%)";
+    default:return"linear-gradient(180deg,#060d1f 0%,#0d1b36 52%,#18304f 84%,#1f3c5c 100%)";}}
+  switch(cond){
+    case"clear":return"linear-gradient(180deg,#0f6fb8 0%,#2b96d8 34%,#6fc3e8 62%,#b8e2f2 84%,#e8f2e2 100%)";
+    case"partly":return"linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%)";
+    case"cloudy":return"linear-gradient(180deg,#42566b 0%,#63798e 50%,#8ea2b2 84%,#aebcc4 100%)";
+    case"fog":return"linear-gradient(180deg,#576775 0%,#7e8e9b 55%,#a3aeb6 100%)";
+    case"rain":case"drizzle":return"linear-gradient(180deg,#2c4763 0%,#46637f 50%,#6d8aa3 84%,#93a9b8 100%)";
+    case"thunderstorm":return"linear-gradient(180deg,#1e2740 0%,#333f5e 50%,#525e7e 86%,#6b7592 100%)";
+    case"snow":return"linear-gradient(180deg,#54769e 0%,#85a3c2 55%,#b7c9dc 100%)";
+    default:return"linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%)";}}
+
+/* --- sea-gl.tsx port: WebGL shader sea over the bottom 28% strip.
+   Perspective ocean plane, layered directional waves with sharp
+   crests, fresnel sky reflection, sun/moon glitter, foam on crest
+   tops, rain ripples. Live wind (+ forecast wave height as a floor)
+   sets chop/foam; sunny is a calm lagoon with soft reflections
+   only. Colours lerp every frame so states melt, never snap.
+   No WebGL -> canvas hides, 2D sea underneath shows. --- */
+const SEA_VERT=`attribute vec2 a_pos;
+void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+const SEA_FRAG=`precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform float u_chop;      /* 0 glassy .. 1 storm */
+uniform float u_rain;      /* 0..1 ripple density */
+uniform vec3 u_deep;
+uniform vec3 u_shallow;
+uniform vec3 u_sky;        /* reflected sky / horizon haze */
+uniform vec3 u_sunCol;
+uniform float u_sunAmt;    /* glitter strength, 0 under full cloud */
+uniform float u_sunX;      /* sun azimuth, -1..1 across screen */
+uniform float u_foamAmt;
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y);
+}
+float fbm(vec2 p) {
+  /* 3 octaves (was 4): the 4th added cost, not visible detail,
+     at background resolution (light-as-possible, 12 Dec 2026). */
+  float v = 0.0;
+  float a = 0.55;
+  for (int i = 0; i < 3; i++) {
+    v += a * noise(p);
+    p = p * 2.13 + vec2(19.7, 7.3);
+    a *= 0.5;
   }
-  function paintSky(t){
-    const col=skyColors();
-    const g=x.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,col.top);g.addColorStop(.55,col.mid);g.addColorStop(.84,col.low);g.addColorStop(.84,"#0a4a63");g.addColorStop(1,"#083344");
-    x.fillStyle=g;x.fillRect(0,0,W,H);
-    /* Sun glow by day, moon glow by night, top right — fainter when cloudy. */
-    const gx=W*0.78,gy=H*0.12,gr=Math.min(W,H)*0.38;
-    const glow=x.createRadialGradient(gx,gy,0,gx,gy,gr);
-    if(isDay()){glow.addColorStop(0,`rgba(255,214,120,${col.sunA})`);glow.addColorStop(1,"rgba(255,214,120,0)");x.fillStyle=glow;x.fillRect(gx-gr,gy-gr,gr*2,gr*2);
-      x.fillStyle=`rgba(255,236,180,${0.9*(1-(BG.cloud||0)/200)})`;x.beginPath();x.arc(gx,gy,Math.min(W,H)*0.045,0,7);x.fill()}
-    else{glow.addColorStop(0,"rgba(220,235,245,.4)");glow.addColorStop(1,"rgba(220,235,245,0)");x.fillStyle=glow;x.fillRect(gx-gr,gy-gr,gr*2,gr*2);
-      x.fillStyle="rgba(235,242,248,.92)";x.beginPath();x.arc(gx,gy,Math.min(W,H)*0.032,0,7);x.fill()}
-    /* Clouds: count and softness follow the live cloud cover; drift speed
-       and direction follow the live wind (direction wind comes FROM). */
-    const nClouds=Math.min(14,2+Math.round((BG.cloud||0)/100*9));
-    const toRad=(BG.wdir||0)*Math.PI/180;
-    const vx=(0.15+(BG.wind||0)*0.022)*Math.sin(toRad+Math.PI); /* toward dir+180 */
-    for(let n=0;n<Math.min(nClouds,clouds.length);n++){const cl=clouds[n];cl.x+=vx*(0.7+cl.v);
-      if(vx>=0){if(cl.x-W*0.2>W)cl.x=-W*0.2}else{if(cl.x+W*0.2<0)cl.x=W*1.2}
-      const a=Math.min(0.28,cl.a*(0.7+(BG.cloud||0)/150));
-      x.fillStyle=`rgba(255,255,255,${a})`;
-      for(const [dx,dy,rr] of [[0,0,1],[-0.9,0.25,0.7],[0.9,0.3,0.75],[-0.4,-0.35,0.65],[0.5,-0.3,0.6]]){
-        x.beginPath();x.arc(cl.x+dx*cl.s,cl.y+dy*cl.s,rr*cl.s,0,7);x.fill()}}
-    /* Sea: waves follow the forecast wave height for the hour shown.
-       Calm (~0.5 m): 3 gentle lines, small swell. Rough (2 m+): 5 taller,
-       faster lines with whiter crests. */
-    const wave=Math.max(0,Math.min(4,BG.wave||0));
-    const amp=2+wave*3.2, speed=0.0012+wave*0.0006;
-    const rows=wave>=2.5?5:(wave>=1.5?4:3);
-    const seaTop=H*0.84;
-    x.strokeStyle="rgba(255,255,255,.28)";x.lineWidth=1.2;x.beginPath();x.moveTo(0,seaTop);x.lineTo(W,seaTop);x.stroke();
-    for(let k=0;k<rows;k++){const y=seaTop+H*(0.045+k*0.04);
-      x.strokeStyle=`rgba(255,255,255,${Math.min(0.5,0.14+wave*0.035-k*0.03)})`;x.lineWidth=1.4;x.beginPath();
-      for(let px=0;px<=W;px+=14){const py=y+Math.sin(px*0.02+t*speed+k*2)*amp+Math.sin(px*0.055+t*speed*1.7+k)*amp*0.3;px===0?x.moveTo(px,py):x.lineTo(px,py)}
-      x.stroke()}}
-  function loop(){loop._f=(loop._f||0)+1;if(loop._f%3){requestAnimationFrame(loop);return}const t=Date.now();
-    paintSky(t);
-    rx.clearRect(0,0,W,H);
-    /* Rain: only when it is actually raining at the hour shown; more rain
-       = more and longer streaks, slanting with the wind. Dry = no drops. */
-    const rain=BG.rain||0;
-    const nDrops=rain<0.05?0:Math.min(170,Math.round(20+rain*30));
-    if(nDrops>0){
-      const slant=(BG.wind||0)*0.06*Math.sin(((BG.wdir||0)*Math.PI/180)+Math.PI);
-      rx.strokeStyle="rgba(174,194,224,.5)";rx.lineWidth=1;rx.beginPath();
-      for(let n=0;n<nDrops;n++){const d=drops[n];rx.moveTo(d.x,d.y);rx.lineTo(d.x-2+slant,d.y+d.l);d.y+=d.s;d.x+=slant*0.4;if(d.y>H){d.y=-20;d.x=Math.random()*W}}
-      rx.stroke();}
-    window.__skyState={cloud:BG.cloud,wind:BG.wind,wdir:BG.wdir,rain:BG.rain,wave:BG.wave,cloudsDrawn:Math.min(14,2+Math.round((BG.cloud||0)/100*9)),dropsDrawn:nDrops,waveAmp:2+Math.min(4,BG.wave||0)*3.2};
-    requestAnimationFrame(loop)}
-  loop();
+  return v;
+}
+
+/* Layered directional waves with sharpened crests — the shape
+   that reads as choppy game water instead of rolling hills.
+   Domain-warped by slow noise so wave trains bend and break
+   up instead of marching in ruled lines. */
+float waveHeight(vec2 p, float t) {
+  vec2 warp = vec2(
+    fbm(p * 0.16 + vec2(t * 0.03, 0.0)),
+    fbm(p * 0.16 + vec2(4.7, -t * 0.025))) - 0.5;
+  p += warp * (0.7 + u_chop * 2.6);
+  float h = 0.0;
+  float amp = 0.26 + u_chop * 1.18;
+  float freq = 0.85;
+  float speed = 0.42 + u_chop * 1.7;
+  vec2 dir = normalize(vec2(0.28, 1.0));
+  for (int i = 0; i < 4; i++) {
+    float ph = dot(p, dir) * freq + t * speed;
+    float w = 1.0 - abs(sin(ph));
+    w = pow(w, 2.6);                 /* sharp crest, wide trough */
+    h += w * amp;
+    /* Second train crossing at an angle, phase-shifted. */
+    vec2 dir2 = vec2(-dir.y, dir.x);
+    float ph2 = dot(p, dir2) * freq * 1.31 - t * speed * 0.82 + 1.7;
+    float w2 = pow(1.0 - abs(sin(ph2)), 3.0);
+    h += w2 * amp * 0.42;
+    dir = normalize(vec2(dir.x * 0.82 - dir.y * 0.57,
+                         dir.x * 0.57 + dir.y * 0.82));
+    freq *= 1.92;
+    amp *= 0.52;
+    speed *= 1.24;
+  }
+  return h;
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;   /* y: 0 bottom, 1 horizon */
+  float aspect = u_res.x / u_res.y;
+  float t = u_time;
+
+  /* Perspective sea plane: near the bottom we are close to the
+     water, at the top it runs away to the horizon. */
+  float horizon = 1.0 - uv.y;          /* 0 at horizon */
+  float z = 1.0 / (horizon * 1.35 + 0.035);
+  vec2 p = vec2((uv.x - 0.5) * aspect * z * 0.62, z * 1.15);
+  p.y += t * (0.07 + u_chop * 0.65);   /* swell travelling to us */
+  p.x += t * (0.02 + u_chop * 0.18);   /* wind drift sideways */
+
+  /* Footprint-scaled finite differences: far water samples a
+     wider area, which kills horizon shimmer/aliasing. */
+  float e = 0.055 * z * 0.32 + 0.012;
+  float hC = waveHeight(p, t);
+  float hX = waveHeight(p + vec2(e, 0.0), t);
+  float hZ = waveHeight(p + vec2(0.0, e), t);
+  float relief = 0.45 + u_chop * 2.25;
+  vec3 n = normalize(vec3(-(hX - hC) / e * 0.30 * relief,
+                          1.0,
+                          -(hZ - hC) / e * 0.30 * relief));
+
+  /* Fine grain normal detail, fading with distance. */
+  float detailFade = exp(-z * 0.16);
+  if (detailFade > 0.02) {
+    vec2 dp = p * 6.5 + vec2(t * 0.7, -t * 1.1);
+    float d0 = fbm(dp);
+    float dx = fbm(dp + vec2(0.35, 0.0));
+    float dz = fbm(dp + vec2(0.0, 0.35));
+    n.xz += vec2(dx - d0, dz - d0) * (0.30 + u_chop * 1.5) * detailFade;
+    n = normalize(n);
+  }
+
+  /* Rain ripples: expanding rings in hashed cells, dimpling
+     the normal and catching a little light. */
+  float rippleLight = 0.0;
+  if (u_rain > 0.01) {
+    vec2 rp = p * 2.6;
+    vec2 cell = floor(rp);
+    vec2 f = fract(rp);
+    for (int i = -1; i <= 1; i++) {
+      for (int j = -1; j <= 1; j++) {
+        vec2 g = vec2(float(i), float(j));
+        vec2 id = cell + g;
+        float rnd = hash(id);
+        vec2 centre = g + vec2(hash(id + 7.1), hash(id + 3.7)) - f;
+        float life = fract(t * (0.55 + rnd * 0.5) + rnd * 7.0);
+        float dist = length(centre * vec2(1.0, 1.6));
+        float ring = smoothstep(0.09, 0.0, abs(dist - life * 0.42))
+                   * (1.0 - life);
+        rippleLight += ring;
+        n.xz += normalize(centre + 0.001) * ring * 0.16;
+      }
+    }
+    n = normalize(n);
+    rippleLight *= u_rain * detailFade;
+  }
+
+  /* View + fresnel: grazing angles at the horizon mirror the
+     sky; looking down near the bottom we see into the water. */
+  vec3 viewDir = normalize(vec3((uv.x - 0.5) * 0.7, 0.42 + horizon * 0.85, -1.0));
+  float fres = pow(1.0 - max(dot(viewDir, n), 0.0), 3.0);
+  fres = mix(0.10, 0.80, fres);
+
+  float crest = clamp(hC * 0.62, 0.0, 1.0);
+  /* Patchy depth colour — real lagoon water is never one flat
+     tone; slow large patches drift under the surface. */
+  float patch = fbm(p * 0.22 + vec2(t * 0.012, -t * 0.008));
+  vec3 water = mix(u_deep, u_shallow,
+                   crest * (0.55 + (1.0 - u_chop) * 0.35)
+                   + n.y * 0.12 + (patch - 0.5) * 0.22);
+  /* Troughs go darker, faces toward the light lift; the
+     contrast deepens as the sea roughens. */
+  water *= (0.74 - u_chop * 0.15) + crest * (0.34 + u_chop * 0.32);
+  vec3 col = mix(water, u_sky, fres * 0.30);
+
+  /* Sun / moon glitter path. */
+  vec3 sunDir = normalize(vec3(u_sunX * 0.85, 0.38, 0.72));
+  vec3 halfV = normalize(sunDir + viewDir);
+  float ndh = max(dot(n, halfV), 0.0);
+  float glitter = pow(ndh, 340.0) * 0.55 + pow(ndh, 36.0) * 0.10;
+  col += u_sunCol * glitter * u_sunAmt;
+  /* Broad sky sheen so even cloudy water has living light. */
+  col += u_sky * pow(ndh, 9.0) * 0.05;
+
+  /* Foam breaking on the highest crests, laced with noise so
+     it forms and dissolves in patches, never a ruled line. */
+  float foamNoise = fbm(p * 2.9 + vec2(-t * 0.35, t * 0.5));
+  float foam = smoothstep(0.86 - u_chop * 0.34, 1.12,
+                          crest + foamNoise * 0.34)
+             * u_foamAmt;
+  foam += smoothstep(0.93, 1.05, crest) * u_foamAmt * (0.5 + u_chop * 0.7);
+  /* Wind streaks: foam smeared downwind in long lanes once
+     the sea is properly rough (whitecap weather). */
+  float streak = fbm(vec2(p.x * 0.55, p.y * 3.1) + vec2(0.0, -t * 0.9));
+  foam += smoothstep(0.68, 0.92, streak) * smoothstep(0.5, 0.85, u_chop)
+        * u_foamAmt * 0.45;
+  col = mix(col, vec3(0.93, 0.97, 0.99), clamp(foam, 0.0, 0.9));
+
+  col += vec3(0.75, 0.86, 0.95) * rippleLight * 0.35;
+
+  /* Distance haze melts the far sea into the horizon sky. */
+  float haze = pow(uv.y, 3.2) * 0.36;
+  col = mix(col, u_sky, haze);
+
+  /* Feather the top edge into the 2D horizon. */
+  float alpha = 1.0 - smoothstep(0.965, 1.0, uv.y);
+  gl_FragColor = vec4(col, alpha);
+}`;
+function hexRGB(s){return[parseInt(s.slice(1,3),16)/255,parseInt(s.slice(3,5),16)/255,parseInt(s.slice(5,7),16)/255];}
+function seaTarget(cond,day,ri,windKmh,cloudCover,waveM){
+  const wind=isFinite(windKmh)?windKmh:12;
+  const stormy=cond==="thunderstorm",raining=cond==="rain"||stormy;
+  let chop=Math.pow(Math.max(0.03,Math.min(1,(wind-4)/42)),1.25)*(stormy?1.15:1);
+  /* Forecast wave height floors the chop: a big swell with light
+     local wind still reads rough (web page has live marine data). */
+  if(isFinite(waveM))chop=Math.max(chop,Math.min(0.85,Math.max(0,(waveM-0.4)/2.2)));
+  const cover=isFinite(cloudCover)?Math.min(1,Math.max(0,cloudCover/100))
+    :stormy?0.96:raining?0.9:cond==="cloudy"?0.8:cond==="partly"?0.38:0.1;
+  const rain=raining?Math.max(0.35,ri):cond==="drizzle"?0.4:0;
+  const foam=Math.max(0.06,Math.min(1,(wind-14)/26))*(stormy?1.2:1);
+  if(!day)return{chop,rain,foam:foam*0.8,sunAmt:Math.max(0,1-cover*1.3)*0.85,
+    deep:hexRGB("#06182c"),shallow:hexRGB("#16395c"),
+    sky:hexRGB(cover>0.6?"#22344e":"#33507a"),sun:hexRGB("#cfe0f8")};
+  if(stormy)return{chop,rain,foam,sunAmt:0.05,
+    deep:hexRGB("#0d2136"),shallow:hexRGB("#2c4a63"),
+    sky:hexRGB("#5d6a86"),sun:hexRGB("#dfe8f5")};
+  if(raining||cond==="drizzle"||cond==="cloudy"||cond==="fog")
+    return{chop,rain,foam,sunAmt:Math.max(0.04,0.5-cover*0.5),
+      deep:hexRGB("#12304a"),shallow:hexRGB("#38617e"),
+      sky:hexRGB("#8ba3b5"),sun:hexRGB("#f2e8d2")};
+  /* Sunny/partly: calm lagoon — chop capped low, almost no foam,
+     deeper less-neon turquoise, only a soft sun glint. */
+  return{chop:Math.min(chop*0.45,0.14),rain,foam:foam*0.25,
+    sunAmt:Math.max(0.12,0.42-cover*0.35),
+    deep:hexRGB("#0b3d5e"),shallow:hexRGB("#1e7d9f"),
+    sky:hexRGB("#8fc3d9"),sun:hexRGB("#ffe3ae")};}
+let seaGLActive=false;
+function initSeaGL(){
+  const canvas=$("#seaGl");if(!canvas)return;
+  let gl=null;
+  try{gl=canvas.getContext("webgl",{alpha:true,antialias:false,depth:false,
+    stencil:false,powerPreference:"low-power"});}catch(e){gl=null;}
+  if(!gl){canvas.style.display="none";seaGLActive=false;return;}
+  const compile=(type,src)=>{const sh=gl.createShader(type);if(!sh)return null;
+    gl.shaderSource(sh,src);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);return null;}
+    return sh;};
+  const vs=compile(gl.VERTEX_SHADER,SEA_VERT),fs=compile(gl.FRAGMENT_SHADER,SEA_FRAG);
+  const prog=gl.createProgram();
+  if(!vs||!fs||!prog){canvas.style.display="none";seaGLActive=false;return;}
+  gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){
+    canvas.style.display="none";seaGLActive=false;return;}
+  gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const aPos=gl.getAttribLocation(prog,"a_pos");
+  gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  const U=n=>gl.getUniformLocation(prog,n);
+  const uRes=U("u_res"),uTime=U("u_time"),uChop=U("u_chop"),uRain=U("u_rain"),
+    uDeep=U("u_deep"),uShallow=U("u_shallow"),uSky=U("u_sky"),uSunCol=U("u_sunCol"),
+    uSunAmt=U("u_sunAmt"),uSunX=U("u_sunX"),uFoam=U("u_foamAmt");
+  const governor=makeGovernor();
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let redrawStill=null;
+  const resize=()=>{const scale=fitScale(canvas.clientWidth,canvas.clientHeight,1.25,420000,governor.scale);
+    canvas.width=Math.max(2,Math.round(canvas.clientWidth*scale));
+    canvas.height=Math.max(2,Math.round(canvas.clientHeight*scale));
+    gl.viewport(0,0,canvas.width,canvas.height);
+    if(redrawStill)redrawStill();};
+  resize();
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);
+  else addEventListener("resize",resize);
+  let contextLost=false;
+  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();contextLost=true;
+    canvas.style.display="none";seaGLActive=false;});
+  const cur=seaTarget(bgCondition(),bgIsDay(),bgRainIntensity(),BG.wind,BG.cloud,BG.wave);
+  const lerp=(a,b,k)=>a+(b-a)*k;
+  const lerpRGB=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k),lerp(a[2],b[2],k)];
+  let lastDraw=0,t=Math.random()*100;
+  const frame=now=>{
+    if(contextLost)return;
+    if(!reduced)requestAnimationFrame(frame);
+    if(governor.tick(now))resize();
+    if(document.hidden||now-lastDraw<governor.frameMs-1)return;
+    const dt=Math.min(80,Math.max(0,now-lastDraw));lastDraw=now;
+    if(!reduced)t+=dt*0.001;
+    const tgt=seaTarget(bgCondition(),bgIsDay(),bgRainIntensity(),BG.wind,BG.cloud,BG.wave);
+    const k=reduced?1:1-Math.exp(-dt*0.0016);
+    cur.chop=lerp(cur.chop,tgt.chop,k);cur.rain=lerp(cur.rain,tgt.rain,k);
+    cur.foam=lerp(cur.foam,tgt.foam,k);cur.sunAmt=lerp(cur.sunAmt,tgt.sunAmt,k);
+    cur.deep=lerpRGB(cur.deep,tgt.deep,k);cur.shallow=lerpRGB(cur.shallow,tgt.shallow,k);
+    cur.sky=lerpRGB(cur.sky,tgt.sky,k);cur.sun=lerpRGB(cur.sun,tgt.sun,k);
+    gl.uniform2f(uRes,canvas.width,canvas.height);
+    gl.uniform1f(uTime,t);
+    gl.uniform1f(uChop,Math.min(1,cur.chop));
+    gl.uniform1f(uRain,cur.rain);
+    gl.uniform1f(uFoam,Math.min(1,cur.foam));
+    gl.uniform1f(uSunAmt,cur.sunAmt);
+    gl.uniform1f(uSunX,0.6);
+    gl.uniform3fv(uDeep,cur.deep);gl.uniform3fv(uShallow,cur.shallow);
+    gl.uniform3fv(uSky,cur.sky);gl.uniform3fv(uSunCol,cur.sun);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    seaGLActive=true;};
+  if(reduced){redrawStill=()=>{lastDraw=0;frame(performance.now());};
+    frame(performance.now());
+    setInterval(()=>{lastDraw=0;frame(performance.now());},4000);return;}
+  requestAnimationFrame(frame);}
+
+/* --- scene.tsx port: the 2D sky canvas (clouds/sun/moon/rain/
+   lightning + 2D sea fallback under the shader strip) --- */
+function initSky(){
+  const canvas=$("#sky");if(!canvas)return;
+  const ctx=canvas.getContext("2d",{desynchronized:true});if(!ctx)return;
+  let w=0,h=0;
+  const governor=makeGovernor();
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const resize=()=>{w=canvas.clientWidth;h=canvas.clientHeight;
+    const scale=fitScale(w,h,1.25,1150000,governor.scale);
+    canvas.width=Math.max(2,Math.round(w*scale));
+    canvas.height=Math.max(2,Math.round(h*scale));
+    ctx.setTransform(scale,0,0,scale,0,0);};
+  resize();
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);
+  else addEventListener("resize",resize);
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  const seeded=mulberry32(20261206);
+  /* Sprites rendered lazily, only the tone the sky actually needs. */
+  const spriteCache={},deckCache={};let seaTexCache=null;
+  const spritesFor=tone=>{if(!spriteCache[tone]){
+      const base={bright:1100,grey:2200,dark:3300,night:4400}[tone];
+      const step={bright:37,grey:41,dark:43,night:47}[tone];
+      spriteCache[tone]=[0,1,2].map(i=>makeCloudSprite(base+i*step,tone));}
+    return spriteCache[tone];};
+  const deckFor=tone=>{if(!deckCache[tone])
+      deckCache[tone]=makeOvercastSprite({bright:5100,grey:5200,dark:5300,night:5400}[tone],tone);
+    return deckCache[tone];};
+  const seaTex=()=>seaTexCache||(seaTexCache=makeSeaTexture());
+  const drops=Array.from({length:300},()=>{const depth=Math.random();
+    return{x:Math.random(),y:Math.random(),len:9+depth*24,speed:0.5+depth*0.85,depth};});
+  const drizzle=Array.from({length:110},()=>{const depth=Math.random()*0.6;
+    return{x:Math.random(),y:Math.random(),len:5+depth*9,speed:0.32+depth*0.5,depth};});
+  const flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),
+    r:rand(1.1,3.1),speed:rand(0.04,0.12),sway:rand(8,26),phase:rand(0,Math.PI*2)}));
+  /* Far clouds small/slow/faint, near large/quicker; live cover %
+     decides how many are on screen. */
+  const clouds=Array.from({length:16},(_,i)=>{const depth=i/15;
+    return{x:seeded(),y:0.01+seeded()*0.34,scale:0.5+depth*1.35,depth,
+      variant:i%3,alpha:0.45+depth*0.55,flip:seeded()>0.5};})
+    .sort((a,b)=>a.depth-b.depth);
+  const cirrus=Array.from({length:4},(_,i)=>({x:seeded(),y:0.02+seeded()*0.12,
+    scale:1.1+seeded()*0.9,depth:0.1,variant:i%3,
+    alpha:0.16+seeded()*0.12,flip:seeded()>0.5}));
+  const stars=Array.from({length:170},()=>({x:seeded(),
+    y:Math.pow(seeded(),1.4)*0.7,r:0.4+seeded()*1.1,phase:seeded()*Math.PI*2}));
+  const sparkles=Array.from({length:240},()=>({
+    x:(seeded()+seeded()+seeded())/3-0.5,y:Math.pow(seeded(),1.6),
+    len:4+seeded()*16,phase:seeded()*Math.PI*2,spread:seeded()}));
+  const wavelets=Array.from({length:340},()=>({x:seeded(),
+    y:Math.pow(seeded(),1.25),len:8+seeded()*46,
+    phase:seeded()*Math.PI*2,speed:0.4+seeded()}));
+  const foamPatches=Array.from({length:120},()=>({x:seeded(),
+    y:Math.pow(seeded(),1.2),seed:seeded(),life:2600+seeded()*3400}));
+  const ripples=Array.from({length:220},(_,i)=>({seed:i*7919+104729,
+    offset:seeded(),life:650+seeded()*800}));
+  const hash01=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+  /* Gentle lightning: thin bolts, never a bright flash — NO
+     full-screen flash, no strobing, one bolt at a time, 7-14 s
+     apart, fading slowly like distant lightning behind cloud. */
+  let lightningAt=-10000,nextBolt=performance.now()+rand(1500,3500);
+  let bolt=[],boltBranches=[],boltKind="sea",t=0,lastGradient="";
+
+  const drawSun=diffused=>{
+    const sx=w*0.8,sy=h*0.15,R=Math.max(16,Math.min(w,h)*0.042);
+    ctx.save();
+    const bloomR=R*(7+diffused*5);
+    const bloom=ctx.createRadialGradient(sx,sy,0,sx,sy,bloomR);
+    bloom.addColorStop(0,`rgba(255,236,190,${0.75-diffused*0.3})`);
+    bloom.addColorStop(0.18,`rgba(255,214,140,${0.42-diffused*0.16})`);
+    bloom.addColorStop(0.5,"rgba(255,196,110,0.14)");
+    bloom.addColorStop(1,"rgba(255,196,110,0)");
+    ctx.fillStyle=bloom;ctx.fillRect(sx-bloomR,sy-bloomR,bloomR*2,bloomR*2);
+    if(diffused<0.35){ctx.save();ctx.translate(sx,sy);ctx.rotate(t*0.000012);
+      const rayLen=bloomR*1.15;
+      for(let i=0;i<12;i++){const a=(i/12)*Math.PI*2;
+        const breathe=0.55+0.45*Math.sin(t*0.0004+i*1.7);
+        const rg=ctx.createLinearGradient(0,0,Math.cos(a)*rayLen,Math.sin(a)*rayLen);
+        rg.addColorStop(0,`rgba(255,240,200,${0.1*breathe*(1-diffused*2)})`);
+        rg.addColorStop(1,"rgba(255,240,200,0)");
+        ctx.fillStyle=rg;ctx.beginPath();ctx.moveTo(0,0);
+        ctx.lineTo(Math.cos(a-0.045)*rayLen,Math.sin(a-0.045)*rayLen);
+        ctx.lineTo(Math.cos(a+0.045)*rayLen,Math.sin(a+0.045)*rayLen);
+        ctx.closePath();ctx.fill();}
+      ctx.restore();}
+    const streak=ctx.createLinearGradient(sx-bloomR*0.9,sy,sx+bloomR*0.9,sy);
+    streak.addColorStop(0,"rgba(255,230,180,0)");
+    streak.addColorStop(0.5,`rgba(255,240,205,${0.16-diffused*0.07})`);
+    streak.addColorStop(1,"rgba(255,230,180,0)");
+    ctx.fillStyle=streak;ctx.fillRect(sx-bloomR*0.9,sy-1.2,bloomR*1.8,2.4);
+    const core=ctx.createRadialGradient(sx,sy,0,sx,sy,R*1.7);
+    core.addColorStop(0,`rgba(255,255,250,${1-diffused*0.45})`);
+    core.addColorStop(0.42,`rgba(255,246,214,${0.96-diffused*0.4})`);
+    core.addColorStop(0.72,`rgba(255,224,150,${0.55-diffused*0.25})`);
+    core.addColorStop(1,"rgba(255,210,120,0)");
+    ctx.fillStyle=core;ctx.beginPath();ctx.arc(sx,sy,R*1.7,0,Math.PI*2);ctx.fill();
+    ctx.restore();};
+  const drawMoon=()=>{
+    const mx=w*0.8,my=h*0.14,R=Math.max(13,Math.min(w,h)*0.034);
+    ctx.save();
+    const halo=ctx.createRadialGradient(mx,my,R*0.4,mx,my,R*4.6);
+    halo.addColorStop(0,"rgba(205,220,248,0.32)");
+    halo.addColorStop(0.5,"rgba(190,208,240,0.1)");
+    halo.addColorStop(1,"rgba(190,208,240,0)");
+    ctx.fillStyle=halo;ctx.fillRect(mx-R*4.6,my-R*4.6,R*9.2,R*9.2);
+    const body=ctx.createRadialGradient(mx-R*0.35,my-R*0.35,R*0.1,mx,my,R);
+    body.addColorStop(0,"#f4f7fd");body.addColorStop(0.75,"#d9e1f0");
+    body.addColorStop(1,"#b9c4da");
+    ctx.fillStyle=body;ctx.beginPath();ctx.arc(mx,my,R,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="rgba(150,164,192,0.28)";
+    for(const[ox,oy,rr]of[[-0.3,-0.18,0.2],[0.22,0.28,0.14],[0.34,-0.3,0.1],[-0.12,0.4,0.1]]){
+      ctx.beginPath();ctx.arc(mx+ox*R,my+oy*R,rr*R,0,Math.PI*2);ctx.fill();}
+    ctx.restore();};
+  const drawRainLayer=(list,count,slant,alphaMul)=>{
+    for(const[lo,hi,alpha,widthPx]of[[0,0.4,0.13,0.7],[0.4,0.75,0.24,0.95],[0.75,1.01,0.4,1.25]]){
+      ctx.save();ctx.strokeStyle=`rgba(196,224,246,${alpha*alphaMul})`;
+      ctx.lineWidth=widthPx;ctx.lineCap="round";ctx.beginPath();
+      for(let i=0;i<count;i++){const d=list[i];
+        if(d.depth<lo||d.depth>=hi)continue;
+        const x=d.x*w,y=d.y*h;ctx.moveTo(x,y);ctx.lineTo(x+slant*d.len,y+d.len);}
+      ctx.stroke();ctx.restore();}};
+  const stepRain=(list,count,dt,slant)=>{
+    for(let i=0;i<count;i++){const d=list[i];
+      d.y+=d.speed*dt*0.00105;d.x+=slant*d.speed*dt*0.00042;
+      if(d.y>1.03){d.y=rand(-0.06,-0.01);d.x=Math.random();}
+      if(d.x>1.03)d.x-=1.06;if(d.x<-0.03)d.x+=1.06;}};
+
+  let last=performance.now(),lastDraw=0;
+  const frame=now=>{
+    if(!reduced){
+      if(governor.tick(now))resize();
+      if(document.hidden||now-lastDraw<governor.frameMs-1){
+        requestAnimationFrame(frame);return;}}
+    lastDraw=now;
+    if(!reduced)requestAnimationFrame(frame);
+    const dt=reduced?0:Math.max(0,Math.min(now-last,100));
+    last=now;t+=dt;
+    if(!isFinite(w)||!isFinite(h)||w===0||h===0||!isFinite(t))return;
+    const cond=bgCondition(),day=bgIsDay(),ri=bgRainIntensity();
+    const wk=isFinite(BG.wind)?BG.wind:null;
+    const cc=isFinite(BG.cloud)?BG.cloud:null;
+    const grad=skyGradient(cond,day);
+    if(grad!==lastGradient){lastGradient=grad;document.body.style.background=grad;}
+    ctx.clearRect(0,0,w,h);
+    const windFactor=Math.max(0.35,Math.min(3.2,(wk==null?12:wk)/14));
+    const stormy=cond==="thunderstorm";
+    const raining=cond==="rain"||stormy;
+    const seaTop=h*0.72;
+    const impliedCover=stormy?0.96:cond==="rain"?0.9:cond==="fog"?1
+      :cond==="cloudy"?0.8:cond==="snow"?0.85
+      :cond==="drizzle"?0.72:cond==="partly"?0.38:0.1;
+    const cover=Math.max(impliedCover*(raining||cond==="fog"?1:0.55),
+      cc!=null?Math.min(1,Math.max(0,cc/100)):impliedCover);
+    const tone=!day?(cover>0.55?"dark":"night")
+      :stormy?"dark"
+      :(raining||cond==="cloudy"||cond==="fog"||cond==="snow")?"grey":"bright";
+    if(!day&&cover<0.75){ctx.save();
+      for(const s of stars){
+        const tw=0.45+0.55*Math.abs(Math.sin(t*0.0007+s.phase));
+        ctx.globalAlpha=tw*(1-s.y)*(1-cover)*1.05;
+        ctx.fillStyle="#e6efff";ctx.beginPath();
+        ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);ctx.fill();}
+      ctx.restore();}
+    if(day&&cover<0.92)drawSun(Math.min(0.92,cover*1.05));
+    if(!day&&cover<0.65)drawMoon();
+    /* Overcast deck fades in as cover passes ~55%, two parallax layers. */
+    const deckAlpha=Math.max(0,Math.min(0.94,(cover-0.55)/0.45))*0.94;
+    if(deckAlpha>0){const deck=deckFor(tone);
+      const dw=Math.max(w*1.5,900),dh=Math.min(h*0.52,dw*(340/1024));
+      const drift=(t*0.004*windFactor)%dw;
+      ctx.save();ctx.globalAlpha=deckAlpha;
+      for(let x=-drift;x<w;x+=dw)ctx.drawImage(deck,x,-dh*0.22,dw,dh);
+      ctx.globalAlpha=deckAlpha*0.55;
+      const drift2=(t*0.0075*windFactor)%dw;
+      for(let x=-dw+drift2;x<w;x+=dw)ctx.drawImage(deck,x,dh*0.06,dw*1.15,dh*1.1);
+      ctx.restore();}
+    if(cover>0.08&&cover<0.8){
+      const baseWc=Math.max(340,Math.min(w,900)*0.8);
+      for(const c of cirrus){
+        c.x+=0.0035*windFactor*dt*0.00016;if(c.x>1.6)c.x=-0.6;
+        const cw=baseWc*c.scale,ch=cw*0.16;
+        ctx.save();
+        ctx.globalAlpha=c.alpha*Math.sin(Math.min(1,cover/0.8)*Math.PI*0.5);
+        ctx.drawImage(spritesFor(tone)[c.variant],c.x*w-cw/2,c.y*h,cw,ch);
+        ctx.restore();}}
+    const cloudCount=Math.round(2+cover*14);
+    const baseW=Math.max(300,Math.min(w,900)*0.62);
+    for(let i=0;i<Math.min(cloudCount,clouds.length);i++){
+      const c=clouds[i];
+      c.x+=(0.004+c.depth*0.011)*windFactor*dt*0.00016;
+      if(c.x>1.45)c.x=-0.45;
+      const cw=baseW*c.scale*(0.78+cover*0.5),ch=cw*0.5,x=c.x*w-cw/2;
+      if(x+cw<0||x>w)continue;
+      const y=(c.y*(0.55+cover*0.75))*h-ch*0.35;
+      ctx.save();ctx.globalAlpha=c.alpha*(0.42+cover*0.58);
+      if(c.flip){ctx.translate(x+cw,y);ctx.scale(-1,1);
+        ctx.drawImage(spritesFor(tone)[c.variant],0,0,cw,ch);}
+      else ctx.drawImage(spritesFor(tone)[c.variant],x,y,cw,ch);
+      ctx.restore();}
+    if(day&&cover<0.6){const sx=w*0.8,sy=h*0.15,bloomR=Math.min(w,h)*0.34;
+      const bloom=ctx.createRadialGradient(sx,sy,0,sx,sy,bloomR);
+      bloom.addColorStop(0,"rgba(255,238,200,0.18)");
+      bloom.addColorStop(1,"rgba(255,238,200,0)");
+      ctx.fillStyle=bloom;ctx.fillRect(sx-bloomR,sy-bloomR,bloomR*2,bloomR*2);}
+    /* Readability scrim over the top of the sky. */
+    {const scrim=ctx.createLinearGradient(0,0,0,h*0.58);
+     scrim.addColorStop(0,"rgba(7,18,34,0.38)");
+     scrim.addColorStop(0.55,"rgba(7,18,34,0.2)");
+     scrim.addColorStop(1,"rgba(7,18,34,0)");
+     ctx.fillStyle=scrim;ctx.fillRect(0,0,w,h*0.58);}
+    {const haze=ctx.createLinearGradient(0,h*0.55,0,seaTop);
+     const rgb=!day?"120,150,200":(stormy||raining)?"168,186,206":"214,232,248";
+     haze.addColorStop(0,`rgba(${rgb},0)`);
+     haze.addColorStop(1,`rgba(${rgb},${cond==="fog"?0.34:0.16})`);
+     ctx.fillStyle=haze;ctx.fillRect(0,h*0.55,w,seaTop-h*0.55);}
+    /* Sunny life: distant birds gliding across a clear/partly sky. */
+    const sunnySky=day&&(cond==="clear"||cond==="partly")&&cover<0.55;
+    if(sunnySky){ctx.save();ctx.strokeStyle="rgba(18,42,66,0.55)";ctx.lineCap="round";
+      for(let i=0;i<7;i++){
+        const speed=0.000008+(i%3)*0.0000035;
+        const bx=(((i*0.19+t*speed*windFactor)%1.25)-0.12)*w;
+        const by=h*(0.16+(i%4)*0.055)+Math.sin(t*0.0006+i*2.3)*7;
+        const s=5+(i%3)*2.2,flap=Math.sin(t*0.006+i*1.9)*s*0.55;
+        ctx.lineWidth=1.5;ctx.beginPath();
+        ctx.moveTo(bx-s,by+flap);
+        ctx.quadraticCurveTo(bx-s*0.35,by-s*0.45,bx,by);
+        ctx.quadraticCurveTo(bx+s*0.35,by-s*0.45,bx+s,by+flap);
+        ctx.stroke();}
+      ctx.restore();}
+    if(cond==="fog"){for(let i=0;i<6;i++){
+      const fy=h*(0.3+i*0.11)+Math.sin(t*0.00035+i*1.7)*10,fh=h*0.1;
+      const grad2=ctx.createLinearGradient(0,fy-fh/2,0,fy+fh/2);
+      grad2.addColorStop(0,"rgba(208,218,230,0)");
+      grad2.addColorStop(0.5,"rgba(208,218,230,0.2)");
+      grad2.addColorStop(1,"rgba(208,218,230,0)");
+      ctx.fillStyle=grad2;ctx.fillRect(0,fy-fh/2,w,fh);}}
+    if(raining&&ri>0.35){ctx.save();
+      const veil=ctx.createLinearGradient(0,h*0.2,0,seaTop);
+      veil.addColorStop(0,`rgba(170,196,224,${0.1+ri*0.1})`);
+      veil.addColorStop(1,"rgba(170,196,224,0.02)");
+      ctx.fillStyle=veil;ctx.fillRect(0,h*0.2,w,seaTop-h*0.2);ctx.restore();}
+    const slant=Math.max(-0.42,Math.min(0.12,-((wk==null?10:wk)/160)));
+    let dropsDrawn=0;
+    if(raining){
+      const active=Math.max(50,Math.min(drops.length,Math.round(drops.length*(0.35+ri*0.85))));
+      dropsDrawn=active;stepRain(drops,active,dt,slant);
+      drawRainLayer(drops,active,slant,stormy?1.15:0.75+ri*0.45);}
+    else if(cond==="drizzle"){dropsDrawn=drizzle.length;
+      stepRain(drizzle,drizzle.length,dt,slant*0.6);
+      drawRainLayer(drizzle,drizzle.length,slant*0.6,0.7);}
+    if(cond==="snow"){ctx.save();
+      for(const f of flakes){f.y+=f.speed*dt*0.016;
+        if(f.y>1.02){f.y=-0.02;f.x=Math.random();}
+        const fx=f.x*w+Math.sin(t*0.001+f.phase)*f.sway*0.4;
+        ctx.globalAlpha=0.45+f.r*0.16;ctx.fillStyle="#ffffff";
+        ctx.beginPath();ctx.arc(fx,f.y*h,f.r,0,Math.PI*2);ctx.fill();}
+      ctx.restore();}
+    /* Sea base + island always drawn; the detailed 2D sea below is
+       skipped while the WebGL sea covers the strip (invisible work),
+       and returns instantly if WebGL is lost. */
+    {const seaH=h-seaTop,wind=wk==null?12:wk;
+     let chop=Math.max(0,Math.min(1,(wind-6)/46))*(stormy?1.15:1);
+     if(isFinite(BG.wave))chop=Math.max(chop,Math.min(0.85,Math.max(0,(BG.wave-0.4)/2.2)));
+     const glassy=Math.max(0,1-wind/14)*(raining?0.25:1);
+     const seaGrad=ctx.createLinearGradient(0,seaTop,0,h);
+     if(!day){seaGrad.addColorStop(0,"#1a3a5c");seaGrad.addColorStop(0.25,"#122a46");seaGrad.addColorStop(1,"#081a2e");}
+     else if(stormy){seaGrad.addColorStop(0,"#2e4a63");seaGrad.addColorStop(0.3,"#203c55");seaGrad.addColorStop(1,"#10263c");}
+     else if(raining||cond==="drizzle"||cond==="cloudy"||cond==="fog"){
+       seaGrad.addColorStop(0,"#3d6079");seaGrad.addColorStop(0.3,"#2a4c66");seaGrad.addColorStop(1,"#17334a");}
+     else{seaGrad.addColorStop(0,"#3d97b8");seaGrad.addColorStop(0.3,"#22749c");
+       seaGrad.addColorStop(0.7,"#155a84");seaGrad.addColorStop(1,"#0d4266");}
+     ctx.fillStyle=seaGrad;ctx.fillRect(0,seaTop,w,seaH);
+     /* Distant island with palms on the horizon, sunny/partly only. */
+     if(day&&(cond==="clear"||cond==="partly")&&cover<0.55){ctx.save();
+       const ix=w*0.04,iw=Math.min(w*0.34,460);
+       ctx.fillStyle="rgba(22,74,84,0.5)";ctx.beginPath();
+       ctx.ellipse(ix+iw/2,seaTop+1,iw/2,Math.max(4,h*0.008),0,Math.PI,Math.PI*2);
+       ctx.fill();
+       ctx.strokeStyle="rgba(18,62,72,0.62)";ctx.lineCap="round";
+       for(let i=0;i<6;i++){const px=ix+iw*(0.14+i*0.15);
+         const ph=15+((i*37)%13),lean=((i*53)%9)-4;
+         ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,seaTop);
+         ctx.quadraticCurveTo(px+lean*0.4,seaTop-ph*0.6,px+lean,seaTop-ph);ctx.stroke();
+         ctx.lineWidth=1.5;
+         for(let f=0;f<5;f++){const fa=Math.PI*(0.08+f*0.21),fl=10+((i+f)%3)*3;
+           ctx.beginPath();ctx.moveTo(px+lean,seaTop-ph);
+           ctx.quadraticCurveTo(px+lean+Math.cos(fa)*fl*0.7,seaTop-ph-Math.sin(fa)*fl*0.75,
+             px+lean+Math.cos(fa)*fl,seaTop-ph-Math.sin(fa)*fl*0.35+3);
+           ctx.stroke();}}
+       ctx.restore();}
+     if(!seaGLActive){
+       const sheen=ctx.createLinearGradient(0,seaTop,0,seaTop+seaH*(0.4+glassy*0.45));
+       sheen.addColorStop(0,day?`rgba(205,232,248,${0.26+glassy*0.22})`:`rgba(145,175,218,${0.15+glassy*0.14})`);
+       sheen.addColorStop(1,"rgba(200,226,246,0)");
+       ctx.fillStyle=sheen;ctx.fillRect(0,seaTop,w,seaH*(0.4+glassy*0.45));
+       /* Broad soft patches of sky-light/shadow drifting on the water. */
+       for(let i=0;i<7;i++){
+         const speed=0.000012+i*0.000004+chop*0.00003;
+         const px=(((i*0.37+t*speed*windFactor)%1.5)-0.25)*w;
+         const py=seaTop+seaH*(0.14+(i%4)*0.24)+Math.sin(t*0.0006+i*2.1)*seaH*0.03;
+         const pr=(0.16+(i%3)*0.07)*Math.max(w,500),light=i%2===0;
+         const pg=ctx.createRadialGradient(px,py,0,px,py,pr);
+         const pa=(light?0.1+chop*0.08:0.12+chop*0.1)*(day?1:0.75);
+         pg.addColorStop(0,light?`rgba(190,226,248,${pa})`:`rgba(4,20,38,${pa})`);
+         pg.addColorStop(1,"rgba(0,0,0,0)");
+         ctx.fillStyle=pg;ctx.save();
+         ctx.translate(px,py);ctx.scale(1,0.26);ctx.translate(-px,-py);
+         ctx.fillRect(px-pr,py-pr,pr*2,pr*2);ctx.restore();}
+       /* Choppy texture in perspective strips scrolling to the viewer. */
+       {const tex=seaTex();
+        const texAlpha=Math.min(0.88,(day?0.52:0.4)+chop*0.38)*(1-glassy*0.45);
+        const strips=30,sliceH=512/strips;
+        const scroll=t*(0.02+chop*0.045)*(0.6+windFactor*0.4);
+        ctx.save();
+        for(let i=0;i<strips;i++){const d0=i/strips,d1=(i+1)/strips;
+          const y0=seaTop+Math.pow(d0,1.5)*seaH,y1=seaTop+Math.pow(d1,1.5)*seaH;
+          const sy=(d0*512+scroll)%512;
+          const tileW=Math.max(320,w*(0.55+d0*0.9));
+          const xoff=-(((t*0.006*windFactor+i*17)%tileW)+tileW)%tileW;
+          ctx.globalAlpha=texAlpha*(0.5+d0*0.5);
+          for(let x=xoff-tileW;x<w;x+=tileW){
+            if(sy+sliceH<=512)ctx.drawImage(tex,0,sy,512,sliceH,x,y0,tileW,y1-y0+1);
+            else{const part=512-sy,partH=((y1-y0+1)*part)/sliceH;
+              ctx.drawImage(tex,0,sy,512,part,x,y0,tileW,partH);
+              ctx.drawImage(tex,0,0,512,sliceH-part,x,y0+partH,tileW,y1-y0+1-partH);}}}
+        ctx.restore();}
+       if(cover>0.25){ctx.save();
+         for(let i=6;i<Math.min(cloudCount,clouds.length);i++){const c=clouds[i];
+           const sx=c.x*w,sy=seaTop+seaH*(0.12+c.depth*0.5);
+           const sr=(90+c.depth*190)*(0.7+cover*0.5);
+           const sh=ctx.createRadialGradient(sx,sy,0,sx,sy,sr);
+           sh.addColorStop(0,`rgba(5,22,40,${0.16*cover})`);
+           sh.addColorStop(1,"rgba(5,22,40,0)");
+           ctx.fillStyle=sh;ctx.save();
+           ctx.translate(sx,sy);ctx.scale(1,0.22);ctx.translate(-sx,-sy);
+           ctx.fillRect(sx-sr,sy-sr,sr*2,sr*2);ctx.restore();}
+         ctx.restore();}
+       const wavePhase=wv=>(wv.y+t*(0.000032+chop*0.000052)*wv.speed)%1;
+       const depthY=p=>seaTop+2+Math.pow(p,1.55)*(seaH-4);
+       /* Swell bands travelling horizon -> foreground. */
+       const swellSpeed=0.000055+chop*0.000095;
+       for(let i=0;i<9;i++){
+         const fracRaw=(t*swellSpeed*(0.75+windFactor*0.35)+i/9)%1;
+         const frac=fracRaw<0?fracRaw+1:fracRaw;
+         const yy=seaTop+Math.pow(frac,1.55)*seaH;
+         const bandH=seaH*(0.05+frac*0.2);
+         const amp=(1.2+frac*5.5)*(0.45+chop*0.9);
+         const phase=t*(0.0011+chop*0.0012)+i*1.93;
+         const a=Math.sin(frac*Math.PI)*(0.1+chop*0.17);
+         const grad3=ctx.createLinearGradient(0,yy-bandH/2,0,yy+bandH/2);
+         grad3.addColorStop(0,"rgba(6,26,44,0)");
+         grad3.addColorStop(0.5,`rgba(6,26,44,${a})`);
+         grad3.addColorStop(0.82,`rgba(205,235,250,${a*0.85})`);
+         grad3.addColorStop(1,"rgba(205,235,250,0)");
+         ctx.fillStyle=grad3;ctx.beginPath();
+         const steps=26;
+         for(let k=0;k<=steps;k++){const x=(k/steps)*w;
+           const y=yy-bandH/2+(x/w-0.5)*(i%2?1:-1)*frac*seaH*0.055
+             +Math.sin(x*0.011+phase)*amp+Math.sin(x*0.004-phase*0.7)*amp*0.7;
+           if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+         for(let k=steps;k>=0;k--){const x=(k/steps)*w;
+           const y=yy+bandH/2+(x/w-0.5)*(i%2?1:-1)*frac*seaH*0.055
+             +Math.sin(x*0.011+phase)*amp;
+           ctx.lineTo(x,y);}
+         ctx.closePath();ctx.fill();
+         ctx.strokeStyle=`rgba(220,242,252,${Math.sin(frac*Math.PI)*(0.12+chop*0.26)})`;
+         ctx.lineWidth=0.8+frac*1.7;ctx.beginPath();
+         for(let k=0;k<=steps;k++){const x=(k/steps)*w;
+           const y=yy+bandH*0.3+(x/w-0.5)*(i%2?1:-1)*frac*seaH*0.055
+             +Math.sin(x*0.011+phase)*amp+Math.sin(x*0.023-phase*1.6)*amp*0.35;
+           const seg=Math.sin(k*1.35+i*4.7+phase*0.55)+Math.sin(k*0.42-phase*0.3);
+           if(k===0||seg<-0.55)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+         ctx.stroke();}
+       /* Wave crests in perspective, trough shadows then lit crests. */
+       ctx.save();ctx.lineCap="round";
+       const crestBuckets=[[0,0.38,0.17+chop*0.22,1],
+         [0.38,0.72,0.22+chop*0.28,1.5],[0.72,1.01,0.28+chop*0.34,2.1]];
+       for(const pass of[0,1]){
+         for(const[yLo,yHi,alpha,widthPx]of crestBuckets){
+           ctx.strokeStyle=pass===0?`rgba(5,24,42,${alpha*(0.55+chop*0.6)})`
+             :day?`rgba(205,236,250,${alpha})`:`rgba(160,192,228,${alpha})`;
+           ctx.lineWidth=widthPx;ctx.beginPath();
+           for(const wv of wavelets){const p=wavePhase(wv);
+             if(p<yLo||p>=yHi)continue;
+             const drift=((wv.x+t*0.00003*windFactor*wv.speed*(0.4+p))%1.12)-0.06;
+             const x=drift*w;
+             const bob=Math.sin(t*(0.0017+chop*0.0024)*wv.speed+wv.phase)*(1.1+chop*4.6)*(0.3+p);
+             const y=depthY(p)+bob+(pass===0?1.6+chop*2:0);
+             const len=wv.len*(0.3+p*1.35)*(1.25-chop*0.45);
+             const arc=(0.8+chop*4.6)*(0.25+p);
+             ctx.moveTo(x,y);ctx.quadraticCurveTo(x+len/2,y-arc,x+len,y);}
+           ctx.stroke();}}
+       if(wind>15){const foam=Math.min(1,(wind-15)/34);
+         ctx.strokeStyle=`rgba(240,250,255,${0.34+foam*0.5})`;
+         ctx.lineWidth=1.6;ctx.beginPath();
+         for(const wv of wavelets){const p=wavePhase(wv);if(p<0.25)continue;
+           const on=Math.sin(t*0.0022*wv.speed+wv.phase*3.1);
+           if(on<1-foam*0.85)continue;
+           const drift=((wv.x+t*0.00003*windFactor*wv.speed*(0.4+p))%1.12)-0.06;
+           const x=drift*w+wv.len*0.2;
+           const bob=Math.sin(t*(0.0017+chop*0.0024)*wv.speed+wv.phase)*(1.1+chop*4.6)*(0.3+p);
+           const y=depthY(p)+bob-1,len=(7+p*26)*foam+4;
+           ctx.moveTo(x,y);ctx.quadraticCurveTo(x+len/2,y-1.6,x+len,y+0.6);}
+         ctx.stroke();}
+       ctx.restore();
+       /* Breaking foam lace patches: born bright, spread, dissolve. */
+       {const active=Math.round(16+chop*(foamPatches.length-16));
+        ctx.save();
+        for(let i=0;i<active;i++){const fp=foamPatches[i];
+          const q=(t/fp.life+fp.seed)%1,p=Math.min(1,fp.y+q*0.16);
+          const x=(((fp.x+t*0.000012*windFactor)%1.1)-0.05)*w,y=depthY(p);
+          const spread=(5+p*30)*(0.35+q*1.15);
+          const a=Math.sin(q*Math.PI)*(0.16+chop*0.4)*(0.35+p*0.65)*(day?1:0.7);
+          if(a<0.015)continue;
+          ctx.fillStyle=`rgba(242,250,255,${a})`;
+          for(let k=0;k<6;k++){
+            const ox=(hash01(fp.seed*997+k*131)-0.5)*spread*2;
+            const oy=(hash01(fp.seed*613+k*197)-0.5)*spread*0.34;
+            const r=(1.1+p*3.4)*(0.5+hash01(fp.seed*389+k*71))*(1.15-q*0.45);
+            ctx.beginPath();ctx.ellipse(x+ox,y+oy,r*2.1,r*0.55,0,0,Math.PI*2);ctx.fill();}}
+        ctx.restore();}
+       /* Ambient glints across the whole sea. */
+       ctx.save();ctx.lineCap="round";
+       for(let i=0;i<wavelets.length;i+=2){const wv=wavelets[i];
+         const tw=Math.sin(t*(0.0021+chop*0.002)*wv.speed+wv.phase*5.3);
+         if(tw<0.45)continue;
+         const p=wavePhase(wv);
+         const drift=((wv.x+t*0.00003*windFactor*wv.speed*(0.4+p))%1.12)-0.06;
+         const x=drift*w+wv.len*0.3;
+         const y=depthY(p)+Math.sin(t*(0.0017+chop*0.0024)*wv.speed+wv.phase)*(1.1+chop*4.6)*(0.3+p);
+         const a=(tw-0.45)*(0.34+p*0.5)*(day?1:0.8)
+           *((day&&(cond==="clear"||cond==="partly"))?0.45:1);
+         ctx.strokeStyle=day?`rgba(225,245,255,${a})`:`rgba(185,212,242,${a})`;
+         ctx.lineWidth=0.9+p*1.4;
+         const gl=(4+p*18)*(0.6+tw*0.6);
+         ctx.beginPath();ctx.moveTo(x-gl/2,y);ctx.lineTo(x+gl/2,y-0.8);ctx.stroke();
+         if(tw>0.86){ctx.fillStyle=`rgba(250,253,255,${(tw-0.86)*4.5})`;
+           ctx.beginPath();ctx.arc(x,y-0.4,1.1+p*1.2,0,Math.PI*2);ctx.fill();}}
+       ctx.restore();
+       /* Glitter path under the sun/moon. */
+       const glitterStrength=Math.max(0,1-cover*1.25)
+         *(cond==="clear"&&day?0.5:cond==="partly"&&day?0.65:1);
+       if(glitterStrength>0.03){ctx.save();ctx.lineCap="round";
+         for(const s of sparkles){
+           const spreadPx=(14+s.y*w*0.16)*(0.7+s.spread*0.6)*(1.15-glassy*0.4);
+           const x=w*0.8+s.x*2*spreadPx,y=seaTop+2+s.y*(seaH-4);
+           const tw=0.35+0.65*Math.abs(Math.sin(t*(0.0011+chop*0.0012)+s.phase));
+           const a=tw*(0.26+s.y*0.55)*glitterStrength;
+           ctx.strokeStyle=day?`rgba(255,226,160,${a})`:`rgba(205,224,250,${a})`;
+           ctx.lineWidth=0.9+s.y*1.1;
+           const len=s.len*(0.4+s.y*1.1)*(1+glassy*0.7);
+           ctx.beginPath();ctx.moveTo(x-len/2,y);ctx.lineTo(x+len/2,y);ctx.stroke();}
+         ctx.restore();}
+       /* Rain ripples on the water, density follows live rain. */
+       if(raining||cond==="drizzle"){
+         const active=cond==="drizzle"?42:Math.round(60+ri*(ripples.length-60));
+         ctx.save();ctx.lineWidth=1.35;
+         for(let i=0;i<active;i++){const r=ripples[i];
+           const cycle=Math.floor(t/r.life+r.offset),phase=(t/r.life+r.offset)%1;
+           const rx=hash01(r.seed+cycle*131)*w;
+           const depth=Math.pow(hash01(r.seed+cycle*197+7),1.2);
+           const ry=seaTop+3+depth*(seaH-6);
+           const maxR=(6+depth*27)*(0.8+ri*0.55);
+           const rr=Math.max(0.4,phase*maxR),fade=(1-phase)*(0.3+depth*0.52);
+           ctx.strokeStyle=`rgba(215,238,252,${fade})`;
+           ctx.beginPath();ctx.ellipse(rx,ry,rr,rr*0.3,0,0,Math.PI*2);ctx.stroke();
+           if(phase>0.22){const rr2=Math.max(0.3,(phase-0.22)*maxR*0.8);
+             ctx.strokeStyle=`rgba(215,238,252,${fade*0.55})`;
+             ctx.beginPath();ctx.ellipse(rx,ry,rr2,rr2*0.3,0,0,Math.PI*2);ctx.stroke();}
+           if(phase<0.16){const sa=(1-phase/0.16)*(0.42+depth*0.55);
+             const sh2=(3+depth*8)*(phase/0.16);
+             ctx.strokeStyle=`rgba(230,245,255,${sa})`;ctx.beginPath();
+             ctx.moveTo(rx,ry);ctx.lineTo(rx,ry-sh2);
+             ctx.moveTo(rx-1.6-depth*2,ry-sh2*0.55);
+             ctx.lineTo(rx-2.4-depth*3,ry-sh2*0.2);
+             ctx.moveTo(rx+1.6+depth*2,ry-sh2*0.55);
+             ctx.lineTo(rx+2.4+depth*3,ry-sh2*0.2);ctx.stroke();}}
+         ctx.restore();}
+     }
+     ctx.fillStyle=day?"rgba(228,242,252,0.4)":"rgba(165,192,228,0.26)";
+     ctx.fillRect(0,seaTop-0.5,w,1);
+     if(wind>18){ctx.save();
+       ctx.strokeStyle=`rgba(240,250,255,${Math.min(0.55,0.16+(wind-18)/90)})`;
+       ctx.lineWidth=1.7;ctx.lineCap="round";ctx.beginPath();
+       const off=(t*0.02*windFactor)%46;
+       for(let x=-46+off;x<w;x+=46){
+         ctx.moveTo(x,seaTop+1.6+Math.sin(x*0.05+t*0.004)*0.8);
+         ctx.lineTo(x+24,seaTop+1.6+Math.sin((x+24)*0.05+t*0.004)*0.8);}
+       ctx.stroke();ctx.restore();}}
+    /* Lightning — thunderstorm ONLY. Fractal bolt (midpoint
+       displacement), tapered, forked branches, violet halo, clouds
+       lit from inside along the channel, reflection on the sea.
+       About half arc cloud-to-cloud, half strike down toward the
+       sea. Draws on over ~0.2 s, fades over ~1.5 s, one pulse,
+       7-14 s apart, brightness ramps smoothly — no flash, no
+       strobe, epilepsy-safe. */
+    if(!stormy){nextBolt=now+1200;}
+    else if(!reduced){
+      if(now>nextBolt){
+        lightningAt=now;
+        nextBolt=now+rand(7000,14000);
+        boltBranches=[];
+        const makeBolt=(x1,y1,x2,y2,rough,iters)=>{
+          let pts=[{x:x1,y:y1},{x:x2,y:y2}];
+          for(let it=0;it<iters;it++){
+            const next=[pts[0]];
+            for(let i=1;i<pts.length;i++){
+              const a=pts[i-1],b=pts[i],dx=b.x-a.x,dy=b.y-a.y;
+              const len=Math.hypot(dx,dy)||1,off=rand(-1,1)*rough*len*0.16;
+              next.push({x:(a.x+b.x)/2+(-dy/len)*off,y:(a.y+b.y)/2+(dx/len)*off});
+              next.push(b);}
+            pts=next;}
+          return pts;};
+        boltKind=Math.random()<0.5?"cloud":"sea";
+        if(boltKind==="cloud"){
+          const x1=w*rand(0.06,0.36),y1=h*rand(0.08,0.18);
+          const x2=Math.min(w*0.96,x1+w*rand(0.4,0.62)),y2=y1+h*rand(-0.03,0.08);
+          bolt=makeBolt(x1,y1,x2,y2,1,6);
+          const sag=h*rand(0.025,0.05);
+          bolt.forEach((pt,i)=>{pt.y+=Math.sin((i/(bolt.length-1))*Math.PI)*sag;});}
+        else{
+          const x1=w*rand(0.12,0.88),y1=h*rand(0.04,0.1);
+          bolt=makeBolt(x1,y1,x1+w*rand(-0.09,0.09),h*rand(0.52,0.69),1.15,6);}
+        const head=bolt[0],tailPt=bolt[bolt.length-1];
+        const mainLen=Math.hypot(tailPt.x-head.x,tailPt.y-head.y);
+        const mainAng=Math.atan2(tailPt.y-head.y,tailPt.x-head.x);
+        const branchCount=Math.random()<0.3?4:Math.random()<0.65?3:2;
+        for(let b=0;b<branchCount;b++){
+          const startU=rand(0.15,0.8);
+          const from=bolt[Math.floor(startU*(bolt.length-1))];
+          const dir=Math.random()<0.5?-1:1;
+          const ang=mainAng+dir*rand(0.45,1.05);
+          const blen=mainLen*rand(0.14,0.34)*(1-startU*0.45);
+          const pts=makeBolt(from.x,from.y,
+            from.x+Math.cos(ang)*blen,
+            from.y+Math.sin(ang)*blen+(boltKind==="sea"?blen*0.25:0),1.3,4);
+          boltBranches.push({pts,startU,a:rand(0.35,0.65)});}}
+      const since=now-lightningAt,BOLT_MS=1500;
+      if(since<BOLT_MS&&bolt.length>1){
+        const p=since/BOLT_MS;
+        const rampRaw=Math.min(1,since/160);
+        const ramp=rampRaw*rampRaw*(3-2*rampRaw);
+        const decay=p<0.18?1:Math.pow(1-(p-0.18)/0.82,1.35);
+        const alpha=ramp*decay;
+        const revealRaw=Math.min(1,since/210);
+        const reveal=1-Math.pow(1-revealRaw,2);
+        const visible=Math.max(2,Math.floor(bolt.length*reveal));
+        ctx.save();ctx.lineJoin="round";ctx.lineCap="round";
+        const top=bolt[0],tail=bolt[bolt.length-1];
+        const glowR=Math.max(130,Math.min(w,h)*0.36);
+        for(let i=0;i<visible;i+=7){const pt=bolt[i];
+          const r=glowR*(i===0?0.85:0.55);
+          const glow=ctx.createRadialGradient(pt.x,pt.y,0,pt.x,pt.y,r);
+          glow.addColorStop(0,`rgba(178,192,248,${alpha*(i===0?0.15:0.09)})`);
+          glow.addColorStop(1,"rgba(178,192,248,0)");
+          ctx.fillStyle=glow;ctx.fillRect(pt.x-r,pt.y-r,r*2,r*2);}
+        if(!seaGLActive){
+          const baseX=boltKind==="sea"?tail.x:(top.x+tail.x)/2,seaH2=h-seaTop;
+          ctx.lineCap="round";
+          for(let i=0;i<26;i++){const d=i/26;
+            const yy=seaTop+3+Math.pow(d,1.25)*(seaH2-6);
+            const jitter=Math.sin(i*127.1+Math.floor(now/90)*311.7)*(4+d*26);
+            const len=(8+d*46)*(0.6+0.4*Math.abs(Math.sin(i*57.3+now*0.006)));
+            ctx.strokeStyle=`rgba(198,214,250,${alpha*0.2*(1-d*0.75)})`;
+            ctx.lineWidth=1+d*1.6;ctx.beginPath();
+            ctx.moveTo(baseX+jitter-len/2,yy);
+            ctx.lineTo(baseX+jitter+len/2,yy);ctx.stroke();}}
+        const strokeTapered=(pts,count,widthScale,style,taper)=>{
+          ctx.strokeStyle=style;
+          for(let i=1;i<count;i++){const a=pts[i-1],b=pts[i];
+            const u=i/(pts.length-1);
+            const profile=!taper?1:boltKind==="cloud"
+              ?0.55+1.9*Math.pow(Math.sin(u*Math.PI),0.7)
+              :2.7*(1-u)+0.55*u;
+            ctx.lineWidth=Math.max(0.4,profile*widthScale);
+            ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}};
+        for(const br of boltBranches){
+          const brReveal=Math.max(0,Math.min(1,(reveal-br.startU)/0.3));
+          if(brReveal<=0)continue;
+          const count=Math.max(2,Math.floor(br.pts.length*brReveal));
+          strokeTapered(br.pts,count,1.5,`rgba(160,178,246,${alpha*0.16*br.a})`,false);
+          strokeTapered(br.pts,count,0.65,`rgba(232,238,255,${alpha*0.55*br.a})`,false);}
+        ctx.shadowColor=`rgba(150,170,250,${alpha*0.45})`;ctx.shadowBlur=16;
+        strokeTapered(bolt,visible,3.1,`rgba(148,168,246,${alpha*0.15})`,true);
+        ctx.shadowBlur=0;
+        strokeTapered(bolt,visible,1.65,`rgba(190,202,252,${alpha*0.32})`,true);
+        strokeTapered(bolt,visible,0.85,`rgba(246,248,255,${alpha*0.9})`,true);
+        if(revealRaw<1){const tip=bolt[visible-1];
+          const tg=ctx.createRadialGradient(tip.x,tip.y,0,tip.x,tip.y,26);
+          tg.addColorStop(0,`rgba(240,244,255,${alpha*0.5})`);
+          tg.addColorStop(1,"rgba(240,244,255,0)");
+          ctx.fillStyle=tg;ctx.fillRect(tip.x-26,tip.y-26,52,52);}
+        ctx.restore();}}
+    window.__skyState={condition:cond,day,cover:Math.round(cover*100),
+      cloud:BG.cloud,wind:BG.wind,rain:BG.rain,wave:BG.wave,code:BG.code,
+      cloudsDrawn:cloudCount,dropsDrawn,seaGL:seaGLActive,
+      bolt:stormy&&now-lightningAt<1500?boltKind:null,
+      fpsCap:governor.fps,reduced};
+  };
+  if(reduced){frame(performance.now());
+    setInterval(()=>frame(performance.now()),4000);return;}
+  requestAnimationFrame(frame);
 }
 /* ---------- Live cameras — 14 embedded in-page + Skyline link-only ----------
    Verified live via curl on 10 Dec 2026:
@@ -1246,7 +2255,7 @@ async function loadGov(){
 
 $("#btnRefresh") && ($("#btnRefresh").onclick=()=>{loadGov();statusKind="refreshed";paintStatus();});
 
-applyLang();setUnits();initSky();loadGov();initCams();
+applyLang();setUnits();initSky();initSeaGL();loadGov();initCams();
 /* Gov alerts refresh live while the page
    stays open (every 5 min, and when the tab becomes visible again) — the
    alerts card must never sit on a stale Yellow while Orange is in force. */
