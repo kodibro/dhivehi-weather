@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T15:52:02.490767Z",
-  "generatedAt": "2026-12-12T15:52:02.490767Z",
+  "checkedAt": "2026-12-12T15:56:29.842335Z",
+  "generatedAt": "2026-12-12T15:56:29.842335Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -111,10 +110,28 @@
       "publishedAt": "2026-12-12T11:27:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Thoofaan Kaani: Lanka ge ithurun America aai UK in ves bunee Raajje ah eheetherivaan thayyaaru kamah",
+      "url": "https://sun.mv/231888",
+      "publishedAt": "2026-12-12T10:53:15Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Mudhalah gellun dhinumuge massala ehgai 51 aharuge dhivessaku hayyaru koffi",
+      "url": "https://sun.mv/231883",
+      "publishedAt": "2026-12-12T10:43:15Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ތޫފާނުގެ ގެއްލުމުން އަރައިގަތުމުގެ މަސައްކަތާއެކު ތަރައްގީގެ މަޝްރޫއުތައް މެދުނުކެނޑި ކުރިއަށްދާނެ: ރައީސް",
       "url": "https://dhuvas.mv/story/12-12-2026-1540-thoofaanuge-gellumun-araigathumuge-masakkathaa-eku-tharaqqeege-mashroouthah",
       "publishedAt": "2026-12-12T10:40:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Thoofaanu 'Kaani' ge asaru filaifaivaathee mi vaguthah qunooth huttailiyas ran'galhu: Shaheem",
+      "url": "https://sun.mv/231886",
+      "publishedAt": "2026-12-12T10:33:16Z"
     },
     {
       "source": "Dhauru",
@@ -127,6 +144,24 @@
       "title": "Thoofaanuga resort akah bodu gellumeh nulibey; fathuruverikan aanmu haalathuga: ministry",
       "url": "https://dhauru.com/post/business/47353",
       "publishedAt": "2026-12-12T09:58:14Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Thoofaanugai Thimarafusheege 83 geah gellun: Council raees edhivadaigathee safehouse eh imaaraaiy kohdhinumah",
+      "url": "https://sun.mv/231884",
+      "publishedAt": "2026-12-12T09:33:15Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Moosun goasvumaa gulhigen ''Keevve'' ge show thah cancel kurumah fahu mirey alun fashanee",
+      "url": "https://sun.mv/231882",
+      "publishedAt": "2026-12-12T08:33:43Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Maadhamaa in feshigen Umrah ah dhaa meehun ithuru vaanethee, dhuraalaa airport ah dhiyumah ilthimaaskoffi",
+      "url": "https://sun.mv/231881",
+      "publishedAt": "2026-12-12T08:23:44Z"
     },
     {
       "source": "Dhauru",
