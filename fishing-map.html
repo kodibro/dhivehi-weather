@@ -43,8 +43,10 @@ aside label{display:flex;gap:9px;align-items:center;padding:8px 10px;border:1px 
 .buoy.sport{background:#facc15;color:#422006}
 .buoy.shore{background:#14b8a6;color:#042f2e}
 .buoy.boat{background:#38bdf8;color:#082f49}
+.buoy.harbour{background:#123c5e;color:#facc15;border-color:#facc15}
+.speeds{display:grid;gap:7px}.speeds label{margin:0}.speeds input[type=number]{width:64px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:inherit;direction:ltr;text-align:center}
+.travel{margin-top:8px;border-top:1px solid #cbd5e1;padding-top:7px}.travel .row{margin:6px 0;line-height:1.55}.travel .times{color:#334155;font-size:14px}
 .grat-label{background:rgba(255,255,255,.82);border:1px solid #7aa7bd;color:#123c5e;font-size:11px;padding:1px 5px;border-radius:3px;direction:ltr;white-space:nowrap}
-.depth-label{background:transparent;border:0;color:#2f6f8f;font-style:normal;font-size:12px;text-shadow:0 1px 0 #fff;direction:ltr;white-space:nowrap}
 .compass{background:rgba(255,255,255,.88);border:2px solid #123c5e;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .chart-title{background:rgba(255,255,255,.9);border:2px double #123c5e;color:#123c5e;padding:8px 12px;text-align:center;line-height:1.5;max-width:280px}
 .chart-title b{font-size:17px;letter-spacing:.04em}
@@ -76,7 +78,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
   <label><input type="checkbox" data-layer="shore" checked><span class="sym">🎣</span><span data-t="shore">ރަށުން މަސްވެރިކަން · Shore spots (general)</span></label>
   <label><input type="checkbox" data-layer="boat" checked><span class="sym">🚤</span><span data-t="boat">ބޯޓުން މަސްވެރިކަން · Boat / reef-edge spots (general)</span></label>
   <label><input type="checkbox" data-layer="sea" checked><span class="sym">⚓</span><span data-t="sea">ސީ މާކްސް · Sea marks (OpenSeaMap)</span></label>
-  <label><input type="checkbox" data-layer="depth" checked><span class="sym">〰</span><span data-t="depth">ޑެޕްތް ކޮންޓޫރ (ސްކީމެޓިކް) · Depth contours (schematic)</span></label>
+  <label><input type="checkbox" data-layer="harbour" checked><span class="sym">⚓</span><span data-t="harbour">ބަނދަރުތައް · Harbours (atoll capitals)</span></label>
 
   <h2 id="legendHead">ލެޖެންޑް · Legend</h2>
   <p class="legend-note" id="legendNote">
@@ -84,8 +86,17 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
     🟡 <span data-t="legSport">Yellow buoy = sports FAD (Vadhu Kandhufathi)</span><br>
     🎣 <span data-t="legShore">Teal = general shore area</span><br>
     🚤 <span data-t="legBoat">Blue = general boat / reef-edge area</span><br>
+    ⚓ <span data-t="legHarbour">Navy anchor = harbour (atoll capital, approx. position) — click a spot for distance + travel hours from the nearest harbours</span><br>
     <span data-t="legApprox">“approx.” = position worked out from reported distance/bearing, or a general area — not exact, not a guarantee of fish.</span>
   </p>
+
+  <h2 id="speedHead">ދަތުރު ވަގުތު · Travel speeds (approx, editable)</h2>
+  <div class="speeds">
+    <label><span class="sym">🐢</span><span>Slow boat · knots</span><input type="number" id="spSlow" value="5" min="1" max="60" step="0.5"></label>
+    <label><span class="sym">⛵</span><span>Fishing dhoni · knots</span><input type="number" id="spDhoni" value="8" min="1" max="60" step="0.5"></label>
+    <label><span class="sym">🚤</span><span>Speedboat (outboard) · knots</span><input type="number" id="spSpeed" value="25" min="1" max="60" step="0.5"></label>
+  </div>
+  <p class="legend-note">Hours in spot popups use these speeds, straight-line distance. Sea, wind and current change real time — approx only.</p>
 
   <h2 id="listHead">ތަންތަން · Places</h2>
   <ul id="list"></ul>
@@ -98,7 +109,8 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
     (Tuna + Sport lists, 29 Nov 2026). Buoys break loose and are replaced — check the ministry list before a trip.<br>
     Sports buoys: ministry deployment reports (PSM / MMTV / Atoll Times) giving distance + bearing from an island; coordinates here are approx. from those reports.<br>
     Shore/boat spots: general atoll areas only, approx.<br>
-    Base chart: Esri Ocean. Sea marks: OpenSeaMap. Depth contours: schematic rings around atolls, not surveyed depths.
+    Harbours: atoll-capital harbours, approx. positions. Travel hours: straight-line distance at the editable speeds above (slow boat / fishing dhoni / speedboat), approx only.<br>
+    Base chart: Esri Ocean. Sea marks: OpenSeaMap.
   </p>
 </aside>
 
@@ -191,14 +203,6 @@ for(let lon=72;lon<=75;lon++){
   L.polyline([[-2,lon],[8,lon]],{color:"#2f6f8f",weight:1,dashArray:"4 5",opacity:.55}).addTo(grat);
   L.marker([7.82,lon],{interactive:false,icon:L.divIcon({className:"",html:'<span class="grat-label">'+lon+"°E</span>",iconSize:[44,16]})}).addTo(grat);
 }
-/* Schematic depth contours around atolls (not surveyed) */
-const depthLayer=L.layerGroup().addTo(map);
-ATOLLS.forEach(a=>{
-  [[42000,"200 m"],[80000,"1000 m"],[125000,"2000 m"]].forEach((r,i)=>{
-    L.circle([a[1],a[2]],{radius:r[0],color:i?"#7fb3cc":"#3d84a8",weight:i?1:1.6,dashArray:i?"2 6":null,fill:false,opacity:.75}).addTo(depthLayer);
-  });
-  L.marker([a[1]+0.72,a[2]+0.35],{interactive:false,icon:L.divIcon({className:"",html:'<span class="depth-label">1000 m</span>',iconSize:[52,16]})}).addTo(depthLayer);
-});
 L.control.scale({imperial:true,metric:true,position:"bottomleft"}).addTo(map);
 
 /* Compass rose + chart title block */
@@ -217,19 +221,57 @@ const Compass=L.Control.extend({options:{position:"topright"},onAdd(){
 map.addControl(new Compass());
 const TitleBlock=L.Control.extend({options:{position:"bottomright"},onAdd(){
   const d=L.DomUtil.create("div","chart-title");
-  d.innerHTML="<b>MALDIVES FISHING CHART</b><small>ދިވެހިރާއްޖެ · WGS 84 · Depths in metres (schematic)</small><small><b>NOT FOR NAVIGATION</b></small>";
+  d.innerHTML="<b>MALDIVES FISHING CHART</b><small>ދިވެހިރާއްޖެ · WGS 84 · Harbours + spots approx.</small><small><b>NOT FOR NAVIGATION</b></small>";
   return d;}});
 map.addControl(new TitleBlock());
 
 function icon(kind,glyph){
   return L.divIcon({className:"buoy-icon",html:'<div class="buoy '+kind+'"><span>'+glyph+"</span></div>",iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]});
 }
+/* Known harbours: atoll capitals (+ Malé/Hulhumalé, Gan). Positions approx. */
+const HARBOURS=[
+["Dhidhdhoo harbour · Haa Alifu",6.891,73.107],["Kulhudhufushi harbour · Haa Dhaalu",6.622,73.070],
+["Funadhoo harbour · Shaviyani",6.163,73.287],["Manadhoo harbour · Noonu",5.667,73.288],
+["Ungoofaaru harbour · Raa",5.666,72.991],["Eydhafushi harbour · Baa",5.103,73.073],
+["Naifaru harbour · Lhaviyani",5.444,73.367],["Malé harbour · Kaafu",4.178,73.509],
+["Hulhumalé harbour · Kaafu",4.211,73.540],["Rasdhoo harbour · Alifu Alifu",4.263,72.991],
+["Mahibadhoo harbour · Alifu Dhaalu",3.756,72.970],["Felidhoo harbour · Vaavu",3.472,73.517],
+["Muli harbour · Meemu",3.117,73.573],["Nilandhoo harbour · Faafu",3.058,72.969],
+["Kudahuvadhoo harbour · Dhaalu",2.674,72.894],["Veymandoo harbour · Thaa",2.183,73.099],
+["Fonadhoo harbour · Laamu",1.826,73.524],["Villingili harbour · Gaafu Alifu",0.688,73.432],
+["Thinadhoo harbour · Gaafu Dhaalu",0.532,72.995],["Fuvahmulah harbour · Gnaviyani",-0.282,73.413],
+["Hithadhoo harbour · Seenu",-0.600,73.100],["Gan harbour · Seenu",-0.693,73.155]
+];
+function distNm(lat1,lon1,lat2,lon2){
+  const R=3440.065,dLa=(lat2-lat1)*Math.PI/180,dLo=(lon2-lon1)*Math.PI/180;
+  const a=Math.sin(dLa/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLo/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+function speedKn(id,def){const v=parseFloat(document.getElementById(id).value);return (isFinite(v)&&v>=1&&v<=60)?v:def;}
+function fmtHours(h){
+  if(h<1)return "~"+Math.max(1,Math.round(h*60))+" min";
+  const H=Math.floor(h),M=Math.round((h-H)*60);
+  return "~"+H+" h"+(M?" "+M+" min":"");
+}
+function travelHtml(lat,lon){
+  const slow=speedKn("spSlow",5),dhoni=speedKn("spDhoni",8),speed=speedKn("spSpeed",25);
+  const near=HARBOURS.map(h=>({name:h[0],nm:distNm(lat,lon,h[1],h[2])}))
+    .sort((a,b)=>a.nm-b.nm).slice(0,3);
+  return '<div class="travel"><b>Nearest harbours — distance + hours (approx)</b>'
+    +near.map(h=>'<div class="row"><b>'+h.name+'</b><br><span class="coord">'
+      +h.nm.toFixed(1)+' nm ('+(h.nm*1.852).toFixed(1)+' km)</span><br><span class="times">'
+      +'🐢 slow '+slow+' kn: '+fmtHours(h.nm/slow)
+      +' · ⛵ dhoni '+dhoni+' kn: '+fmtHours(h.nm/dhoni)
+      +' · 🚤 speedboat '+speed+' kn: '+fmtHours(h.nm/speed)+'</span></div>').join("")
+    +'<div class="times">Straight-line, speeds editable in the side panel. Sea/wind/current change real time.</div></div>';
+}
 const layers={tuna:L.layerGroup().addTo(map),sport:L.layerGroup().addTo(map),
-              shore:L.layerGroup().addTo(map),boat:L.layerGroup().addTo(map)};
+              shore:L.layerGroup().addTo(map),boat:L.layerGroup().addTo(map),harbour:L.layerGroup().addTo(map)};
 const all=[];
 function add(kind,name,lat,lon,note){
-  const m=L.marker([lat,lon],{icon:icon(kind,kind==="tuna"?"⚓":kind==="sport"?"🟡":kind==="shore"?"🎣":"🚤")})
-    .bindPopup("<b>"+name+"</b><br><span class='coord'>"+lat.toFixed(4)+", "+lon.toFixed(4)+"</span><br>"+note);
+  const m=L.marker([lat,lon],{icon:icon(kind,kind==="tuna"?"⚓":kind==="sport"?"🟡":kind==="shore"?"🎣":kind==="harbour"?"⚓":"🚤")})
+    .bindPopup(()=>"<b>"+name+"</b><br><span class='coord'>"+lat.toFixed(4)+", "+lon.toFixed(4)+"</span><br>"+note
+      +(kind==="harbour"?"":travelHtml(lat,lon)));
   m.addTo(layers[kind]);all.push({kind,name,lat,lon,marker:m});return m;
 }
 TUNA.forEach(t=>add("tuna",t[0],t[1],t[2],
@@ -241,17 +283,19 @@ ATOLLS.forEach(a=>{
   add("shore",a[0]+" — shore (general area)",a[1],a[2],"approx. general shore / harbour-edge area. Not a guaranteed spot.");
   add("boat",a[0]+" — boat / reef edge (general area)",a[1]+0.16,a[2]+0.22,"approx. general reef-edge / channel area for boats. Not a guaranteed spot.");
 });
+HARBOURS.forEach(h=>add("harbour",h[0],h[1],h[2],
+  "Harbour (approx. position). Click any fishing spot/buoy to see distance + travel hours from the nearest harbours."));
 document.querySelectorAll("[data-layer]").forEach(cb=>{
   cb.addEventListener("change",()=>{
     const k=cb.dataset.layer;
-    const layer=k==="sea"?seaLayer:k==="depth"?depthLayer:layers[k];
+    const layer=k==="sea"?seaLayer:layers[k];
     if(cb.checked)layer.addTo(map);else map.removeLayer(layer);
   });
 });
 const list=document.getElementById("list");
 all.forEach(p=>{
   const li=document.createElement("li");
-  li.innerHTML=(p.kind==="tuna"?"◆ ":p.kind==="sport"?"🟡 ":p.kind==="shore"?"🎣 ":"🚤 ")
+  li.innerHTML=(p.kind==="tuna"?"◆ ":p.kind==="sport"?"🟡 ":p.kind==="shore"?"🎣 ":p.kind==="harbour"?"⚓ ":"🚤 ")
     +p.name+'<br><span class="coord">'+p.lat.toFixed(4)+", "+p.lon.toFixed(4)+"</span>";
   li.onclick=()=>{map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),9));p.marker.openPopup();};
   list.appendChild(li);
