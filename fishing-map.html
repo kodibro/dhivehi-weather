@@ -85,7 +85,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
   <h2 id="layersHead">ލޭޔަރތައް · Layers</h2>
   <label><input type="checkbox" data-layer="tuna" checked><span class="sym">🐟</span><span data-t="tuna">ކަނޑު މަސް ކަނޑުފަތި · Tuna FAD buoys</span></label>
   <label><input type="checkbox" data-layer="sport" checked><span class="sym">🎣</span><span data-t="sport">ސްޕޯޓްސް ބޯއި · Sports-fishing buoys</span></label>
-  <label><input type="checkbox" data-layer="shore" checked><span class="sym">🌴</span><span data-t="shore">ރަށުން މަސްވެރިކަން · Shore spots (general)</span></label>
+  <label><input type="checkbox" data-layer="shore" checked><span class="sym">🌙</span><span data-t="shore">ރޭގަނޑު މަސްވެރިކަން · Night fishing spots (general)</span></label>
   <label><input type="checkbox" data-layer="boat" checked><span class="sym">🚤</span><span data-t="boat">ބޯޓުން މަސްވެރިކަން · Boat / reef-edge spots (general)</span></label>
   <label><input type="checkbox" data-layer="sea" checked><span class="sym">⚓</span><span data-t="sea">ސީ މާކްސް · Sea marks (OpenSeaMap)</span></label>
   <label><input type="checkbox" data-layer="harbour" checked><span class="sym">⚓</span><span data-t="harbour">ބަނދަރުތައް · Harbours (all inhabited islands)</span></label>
@@ -94,7 +94,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
   <p class="legend-note" id="legendNote">
     🐟 <span data-t="legTuna">Orange diamond + fish = tuna FAD (Dhoshi Kandhufathi)</span><br>
     🎣 <span data-t="legSport">Yellow + fishing rod = sports FAD (Vadhu Kandhufathi)</span><br>
-    🌴 <span data-t="legShore">Teal palm = general shore area</span><br>
+    🌙 <span data-t="legShore">Teal moon = general night fishing area (on sea)</span><br>
     🚤 <span data-t="legBoat">Blue = general boat / reef-edge area</span><br>
     ⚓ <span data-t="legHarbour">Navy anchor = inhabited-island harbour (189 islands + Gan, island-centre approx.) — clusters show counts, tap to zoom in. Pick a start harbour above (search + list by atoll) or click a harbour, then click a spot for hours from your harbour + nearest harbours</span><br>
     <span data-t="legApprox">“approx.” = position worked out from reported distance/bearing, or a general area — not exact, not a guarantee of fish.</span>
@@ -118,7 +118,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
     current lists: <a href="https://www.fisheries.gov.mv/fad" target="_blank" rel="noopener">fisheries.gov.mv/fad</a>
     (Tuna + Sport lists, 29 Nov 2026). Buoys break loose and are replaced — check the ministry list before a trip.<br>
     Sports buoys: ministry deployment reports (PSM / MMTV / Atoll Times) giving distance + bearing from an island; coordinates here are approx. from those reports.<br>
-    Shore/boat spots: general atoll areas only, approx.<br>
+    Night fishing/boat spots: general atoll areas only, approx.<br>
     Harbours: all 189 inhabited islands (+ Gan airport-island port), island-centre coordinates approx. from the <a href="https://mv-islands.vercel.app/downloads" target="_blank" rel="noopener">Maldives Island Registry</a> (consolidated OneMap/census sources, snapshot 2026-06-11) — centre of island, not the harbour entrance. Travel hours: straight-line distance at the editable speeds above (slow boat / fishing dhoni / speedboat), approx only.<br>
     Base chart: Esri Ocean. Sea marks: OpenSeaMap.
   </p>
@@ -352,7 +352,7 @@ const layers={tuna:L.layerGroup().addTo(map),sport:L.layerGroup().addTo(map),
               shore:L.layerGroup().addTo(map),boat:L.layerGroup().addTo(map),harbour:L.layerGroup().addTo(map)};
 const all=[];
 function add(kind,name,lat,lon,note,hIdx){
-  const m=L.marker([lat,lon],{icon:icon(kind,kind==="tuna"?"🐟":kind==="sport"?"🎣":kind==="shore"?"🌴":kind==="harbour"?"⚓":"🚤")})
+  const m=L.marker([lat,lon],{icon:icon(kind,kind==="tuna"?"🐟":kind==="sport"?"🎣":kind==="shore"?"🌙":kind==="harbour"?"⚓":"🚤")})
     .bindPopup(()=>"<b>"+name+"</b><br><span class='coord'>"+lat.toFixed(4)+", "+lon.toFixed(4)+"</span><br>"+note
       +(kind==="harbour"
         ?'<br><button type="button" class="setstart" onclick="setStartHarbour('+hIdx+',true)">⚓ Set as my start harbour</button>'
@@ -365,7 +365,7 @@ TUNA.forEach(t=>add("tuna",t[0],t[1],t[2],
 SPORT.forEach(t=>add("sport",t[0],t[1],t[2],
   "approx. position from reported distance/bearing. Sports-fishing buoy (Vadhu Kandhufathi, yellow)."));
 ATOLLS.forEach(a=>{
-  add("shore",a[0]+" — shore (general area)",a[1],a[2],"approx. general shore / harbour-edge area. Not a guaranteed spot.");
+  add("shore",a[0]+" — night fishing (general area)",a[1],a[2],"approx. general night fishing area on sea. Not a guaranteed spot.");
   add("boat",a[0]+" — boat / reef edge (general area)",a[1]+0.16,a[2]+0.22,"approx. general reef-edge / channel area for boats. Not a guaranteed spot.");
 });
 /* Harbour markers clustered by zoom (190 anchors would bury the chart):
@@ -426,7 +426,7 @@ document.querySelectorAll("[data-layer]").forEach(cb=>{
 const list=document.getElementById("list");
 all.forEach(p=>{
   const li=document.createElement("li");
-  li.innerHTML=(p.kind==="tuna"?"🐟 ":p.kind==="sport"?"🎣 ":p.kind==="shore"?"🌴 ":p.kind==="harbour"?"⚓ ":"🚤 ")
+  li.innerHTML=(p.kind==="tuna"?"🐟 ":p.kind==="sport"?"🎣 ":p.kind==="shore"?"🌙 ":p.kind==="harbour"?"⚓ ":"🚤 ")
     +p.name+'<br><span class="coord">'+p.lat.toFixed(4)+", "+p.lon.toFixed(4)+"</span>";
   li.onclick=()=>{map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),9));p.marker.openPopup();};
   list.appendChild(li);
