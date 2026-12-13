@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-13T14:44:52.228843Z",
-  "generatedAt": "2026-12-13T14:44:52.228843Z",
+  "checkedAt": "2026-12-13T14:49:18.581158Z",
+  "generatedAt": "2026-12-13T14:49:18.581158Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -159,8 +159,8 @@
     }
   ],
   "bridge": {
-    "windKmh": 15.3,
-    "windMph": 9.51,
+    "windKmh": 14.8,
+    "windMph": 9.2,
     "gustKmh": 22.0,
     "limitMph": 40.0,
     "limitKmh": 64.37,
@@ -453,11 +453,11 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 15.3,
+      "windKmh": 14.8,
       "gustKmh": 22.0,
-      "directionDeg": 90,
-      "pressureHpa": 1010.1,
-      "tempC": 28.1,
+      "directionDeg": 95,
+      "pressureHpa": 1010.4,
+      "tempC": 28.3,
       "table5day": [
         {
           "date": "2026-12-13",
