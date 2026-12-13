@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T08:10:02.553135Z",
-  "generatedAt": "2026-12-13T08:10:02.553135Z",
+  "checkedAt": "2026-12-13T08:14:30.649994Z",
+  "generatedAt": "2026-12-13T08:14:30.649994Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Kudhin thakakaa behunu massala eh gai dhemafiri akah dhauvaakohfi",
+      "url": "https://dhauru.com/post/news/47365",
+      "publishedAt": "2026-12-13T08:12:15Z"
+    },
     {
       "source": "VOICE",
       "title": "ސައިކަލުތަކުގެ ސަބަބުން މާލޭގައި އެމްބިއުލަންސް ތަކަށްވެސް ނުދުއްވޭ، ހައްލަކީ ކޮބާ؟",
@@ -145,12 +151,6 @@
       "title": "ދުނިޔޭގެ އެންމެ ދުވަސްވީ މީހާ މިހާރު ހުރީ އެމެރިކާގައި",
       "url": "https://dhuvas.mv/story/13-12-2026-1014-dhuniyeyge-enme-dhuvasvee-meehaa-mihaaru-huree-america-gai",
       "publishedAt": "2026-12-13T05:14:38Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Canada aa India in 95% mudhalun tariff kuda kuran thaareehee viyafaareege ebbasvumeh",
-      "url": "https://dhauru.com/post/world/47359",
-      "publishedAt": "2026-12-13T04:42:26Z"
     },
     {
       "source": "VOICE",
