@@ -229,7 +229,8 @@ def main():
         p = os.path.join(out_dir, name)
         tmp = p + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=2, ensure_ascii=False)
+            json.dump(payload, f, indent=2, ensure_ascii=False,
+                      default=lambda o: iso(o) if isinstance(o, datetime) else str(o))
             f.write("\n")
         os.replace(tmp, p)
 
@@ -304,8 +305,8 @@ def main():
                     return datetime.fromisoformat(str(v).replace("Z", "+00:00"))
                 except Exception:
                     return parse_dt(v)
-            checked = _dt(cyc.get("checkedAt"))
-            if checked and (now - checked).total_seconds() <= 6 * 3600:
+            cyc_checked = _dt(cyc.get("checkedAt"))
+            if cyc_checked and (now - cyc_checked).total_seconds() <= 6 * 3600:
                 for c in cyc.get("cyclones") or []:
                     adv = _dt(c.get("advisoryTime")) or _dt(c.get("updatedAt"))
                     peak = c.get("peakWindKmh")
