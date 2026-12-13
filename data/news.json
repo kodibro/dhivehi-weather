@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T06:24:39.983356Z",
-  "generatedAt": "2026-12-13T06:24:39.983356Z",
+  "checkedAt": "2026-12-13T06:29:01.672005Z",
+  "generatedAt": "2026-12-13T06:29:01.672005Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Israel ge aa Eisenkot sarukaara dhekolhashai ekkolhah ethah haas bayaku evvejje",
+      "url": "https://dhauru.com/post/world/47361",
+      "publishedAt": "2026-12-13T06:27:48Z"
+    },
     {
       "source": "Dhauru",
       "title": "Raees miadhu Bangladesh ah vadaigannavanee",
@@ -157,12 +163,6 @@
       "title": "Thoofaanu ge thayyaaree ai ehee aa gulhey gothun 2 vazeerakaa suvaalu kuravvanee",
       "url": "https://dhauru.com/post/news/47356",
       "publishedAt": "2026-12-12T16:17:57Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Thoofaanu ge gellun thakun araigathumah ehee foarukohdheyn US ai UK ves thayyaaru",
-      "url": "https://dhauru.com/post/news/47355",
-      "publishedAt": "2026-12-12T14:44:22Z"
     }
   ],
   "x": {
