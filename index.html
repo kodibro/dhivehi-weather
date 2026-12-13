@@ -383,8 +383,12 @@ body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
 .drag-handle{float:inline-end;padding:2px 10px;margin-inline-start:6px;font-size:16px;line-height:1.4;cursor:grab;touch-action:none}
 .card.dragging{opacity:.45;outline:2px dashed var(--gold)}
 #tiles .camgrid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-#tiles .mapframe{height:420px}
-@media(max-width:560px){#tiles .mapframe{height:360px}}
+/* v1.4.34: map big full-width tile (kodi: "map should be big"), Windows download kept at bottom */
+#tiles>#mapFull{column-span:all;-webkit-column-span:all}
+#tiles .mapframe{height:min(72vh,680px);min-height:540px}
+@media(max-width:860px){#tiles .mapframe{height:520px;min-height:460px}}
+@media(max-width:560px){#tiles .mapframe{height:460px;min-height:420px}}
+.dlwin{margin:10px 0}
 </style>
 </head>
 <body>
@@ -494,7 +498,7 @@ body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.33 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.34 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -593,7 +597,7 @@ paintCollapse();
 /* v1.4.33 movable tile order, remembered */
 (function(){const status=document.getElementById("status");if(!status)return;
 const tiles=document.createElement("div");tiles.id="tiles";status.after(tiles);
-const cards=$$(".card");cards.forEach((c,i)=>{if(!c.id)c.id="sec-"+i;tiles.appendChild(c)});
+const cards=$$(".card").filter(c=>!c.classList.contains("dlwin"));cards.forEach((c,i)=>{if(!c.id)c.id="sec-"+i;tiles.appendChild(c)});
 try{JSON.parse(localStorage.getItem("kw-tile-order")||"[]").forEach(id=>{const c=document.getElementById(id);if(c&&c.parentNode===tiles)tiles.appendChild(c)})}catch(e){}
 let drag=null;
 cards.forEach(card=>{const h=card.querySelector("h2");if(!h)return;const hd=document.createElement("button");hd.type="button";hd.className="drag-handle";hd.textContent="⠿";hd.title=lang==="dv"?"ދަމައިގެން ބަދަލުކުރޭ":"Drag to move";h.appendChild(document.createTextNode(" "));h.appendChild(hd);
