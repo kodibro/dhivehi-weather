@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T15:02:32.195163Z",
-  "generatedAt": "2026-12-13T15:02:32.195163Z",
+  "checkedAt": "2026-12-13T15:06:57.310075Z",
+  "generatedAt": "2026-12-13T15:06:57.310075Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Thoofaanun libunu gellun thakun araigathumah Aima construction in MVR 1 million ge ehee",
+      "url": "https://dhauru.com/post/news/47367",
+      "publishedAt": "2026-12-13T15:05:31Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ހޯމް ސްކޫލިން ބިލު ނުވަ އިސްލާހާއެކު ޖޮއިންޓް ކޮމިޓީން ފާސްކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "Mihaaru mivehey vaare akee vihsaara vilaathakehge asaru: MET",
       "url": "https://dhauru.com/post/news/47362",
       "publishedAt": "2026-12-13T06:48:31Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Israel ge aa Eisenkot sarukaara dhekolhashai ekkolhah ethah haas bayaku evvejje",
-      "url": "https://dhauru.com/post/world/47361",
-      "publishedAt": "2026-12-13T06:27:48Z"
     }
   ],
   "x": {
