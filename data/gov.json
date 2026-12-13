@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-13T05:30:39.535988Z",
-  "generatedAt": "2026-12-13T05:30:39.535988Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-13T05:35:06.497644Z",
+  "generatedAt": "2026-12-13T05:35:06.497644Z",
+  "error": "atoll Baa forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Thinadhoo failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "Green",
@@ -235,9 +235,9 @@
       "lon": 73.0,
       "alertLevel": "Green",
       "alertSource": "Alert Green",
-      "worstHour": "2026-12-13T15:00",
-      "peakGustKmh": 36.7,
-      "rain48mm": 29.5,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -582,43 +582,8 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 3.7,
-      "gustKmh": 9.0,
-      "directionDeg": 305,
-      "pressureHpa": 1012.2,
-      "tempC": 27.3,
-      "table5day": [
-        {
-          "date": "2026-12-13",
-          "maxGustKmh": 12.0,
-          "rainMm": 4.7
-        },
-        {
-          "date": "2026-12-14",
-          "maxGustKmh": 11.7,
-          "rainMm": 0.1
-        },
-        {
-          "date": "2026-12-15",
-          "maxGustKmh": 20.2,
-          "rainMm": 9.2
-        },
-        {
-          "date": "2026-12-16",
-          "maxGustKmh": 14.6,
-          "rainMm": 14.1
-        },
-        {
-          "date": "2026-12-17",
-          "maxGustKmh": 10.6,
-          "rainMm": 12.0
-        },
-        {
-          "date": "2026-12-18",
-          "maxGustKmh": 12.4,
-          "rainMm": 18.6
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Fuvahmulah",
