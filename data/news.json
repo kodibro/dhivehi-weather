@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T09:58:13.589485Z",
-  "generatedAt": "2026-12-13T09:58:13.589485Z",
+  "checkedAt": "2026-12-13T10:02:39.089997Z",
+  "generatedAt": "2026-12-13T10:02:39.089997Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ކުޑަކުދިންނާއި ބެހުނު މައްސަލައިގައި ފަރީދާއި އަންހެނުންގެ މައްޗަށް 66 ދައުވާ އުފުލައިފި",
+      "url": "https://dhuvas.mv/story/13-12-2026-1457-kudakudhinnaai-behunu-massalaiga-fareed-aai-anhenunge-mahchah-66-dhauvaa",
+      "publishedAt": "2026-12-13T09:57:11Z"
+    },
     {
       "source": "VOICE",
       "title": "ތޫފާނާ ގުޅިގެން ވަރަށް ގިނަ ބަޔަކު ހިލޭސާބަހަށް ނިކުތް: ރެޑް ކްރެސެންޓް",
@@ -157,12 +163,6 @@
       "title": "Raees miadhu Bangladesh ah vadaigannavanee",
       "url": "https://dhauru.com/post/news/47360",
       "publishedAt": "2026-12-13T05:44:19Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އިޒްރޭލުގެ ވައިގެ ހަމަލާއެއްގަ ޝަހީދުވި ގައްޒާ އަންހެނެއްގެ ބަނޑުގަ އޮތް ދަރިފުޅު ދިރިހުއްޓަ ސަލާމަތްކޮށްފި",
-      "url": "https://dhuvas.mv/story/13-12-2026-1035-israel-ge-vaige-hamalaa-eggai-shaheedvi-gaza-anhenegge-bandugai-oiy-dharifulhu",
-      "publishedAt": "2026-12-13T05:35:42Z"
     }
   ],
   "x": {
