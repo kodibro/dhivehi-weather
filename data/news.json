@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T18:18:08.725726Z",
-  "generatedAt": "2026-12-13T18:18:08.725726Z",
+  "checkedAt": "2026-12-13T18:22:34.535357Z",
+  "generatedAt": "2026-12-13T18:22:34.535357Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ތޫފާން ކާނީގައި 27 ސްކޫލަކަށާއި 9 ސިއްހީމަރުކަޒަކަށް ގެއްލުންތައް ލިބުނު: އެންޑީއެމްއޭ",
+      "url": "https://voice.mv/story/13-12-2026-2319-thoofaan-kaani-gai-27-school-akashaai-9-sihheemarukazakah-gelluntah-libunu-ndma",
+      "publishedAt": "2026-12-13T18:19:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ކާރިސާގައިވެސް އެއަރޕޯޓްގެ ޚިދުމަތް ނުހުއްޓި ކުރިއަަށް ގެންދެވުމަކީ ކާމިޔާބެއް: ޝަރީފް",
@@ -133,12 +139,6 @@
       "title": "މި ދަތުރުފުޅާއެކު ދެ ޤައުމުގެ ގުޅުމުގެ އައު ބާބެއް ފެށިގެންދާނެ ކަމަށް އުންމީދުކުރެވޭ: ރައީސް މުޢިއްޒު",
       "url": "https://dhuvas.mv/story/13-12-2026-1628-mi-dhathurufulhaaeku-2-gaumuge-gulhumuge-au-baabeh-feshigendhaane-kamah-ummeedhu",
       "publishedAt": "2026-12-13T11:28:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބަންގްލަދޭޝްގެ އެކްޓިން ފޮރިން މިނިސްޓަރު، ރައީސްގެ އަރިހަށް އިޙްތިރާމުގެ ޒިޔާރަތެއް ކުރައްވައިފި",
-      "url": "https://voice.mv/story/13-12-2026-1624-bangladesh-ge-acting-foreign-minister-raees-ge-arihah-ihuthiraamge-ziyaaratheh",
-      "publishedAt": "2026-12-13T11:24:51Z"
     },
     {
       "source": "Dhauru",
