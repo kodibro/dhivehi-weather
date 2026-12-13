@@ -44,6 +44,9 @@ aside label{display:flex;gap:9px;align-items:center;padding:8px 10px;border:1px 
 .buoy.shore{background:#14b8a6;color:#042f2e}
 .buoy.boat{background:#38bdf8;color:#082f49}
 .buoy.harbour{background:#123c5e;color:#facc15;border-color:#facc15}
+#startHarbour{width:100%;padding:10px;border-radius:12px;border:2px solid #d4a017;background:#123c5e;color:#fff;font:inherit;font-size:16px;margin:4px 0}
+.travel .sel{background:#fef3c7;border:1px solid #d4a017;border-radius:10px;padding:7px 9px}
+.setstart{margin-top:8px;background:#d4a017;color:#122;border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
 .speeds{display:grid;gap:7px}.speeds label{margin:0}.speeds input[type=number]{width:64px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:inherit;direction:ltr;text-align:center}
 .travel{margin-top:8px;border-top:1px solid #cbd5e1;padding-top:7px}.travel .row{margin:6px 0;line-height:1.55}.travel .times{color:#334155;font-size:14px}
 .grat-label{background:rgba(255,255,255,.82);border:1px solid #7aa7bd;color:#123c5e;font-size:11px;padding:1px 5px;border-radius:3px;direction:ltr;white-space:nowrap}
@@ -72,21 +75,25 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
 
 <div class="layout">
 <aside>
+  <h2 id="startHead">⚓ ފެށޭ ބަނދަރު · Start harbour</h2>
+  <select id="startHarbour" aria-label="Start harbour"></select>
+  <p class="legend-note" id="startNote">Pick your harbour (or click a ⚓ harbour on the map), then click any spot/buoy — popup shows hours from your harbour, any distance, plus nearest harbours.</p>
+
   <h2 id="layersHead">ލޭޔަރތައް · Layers</h2>
-  <label><input type="checkbox" data-layer="tuna" checked><span class="sym">◆</span><span data-t="tuna">ކަނޑު މަސް ކަނޑުފަތި · Tuna FAD buoys</span></label>
-  <label><input type="checkbox" data-layer="sport" checked><span class="sym">🟡</span><span data-t="sport">ސްޕޯޓްސް ބޯއި · Sports-fishing buoys</span></label>
-  <label><input type="checkbox" data-layer="shore" checked><span class="sym">🎣</span><span data-t="shore">ރަށުން މަސްވެރިކަން · Shore spots (general)</span></label>
+  <label><input type="checkbox" data-layer="tuna" checked><span class="sym">🐟</span><span data-t="tuna">ކަނޑު މަސް ކަނޑުފަތި · Tuna FAD buoys</span></label>
+  <label><input type="checkbox" data-layer="sport" checked><span class="sym">🎣</span><span data-t="sport">ސްޕޯޓްސް ބޯއި · Sports-fishing buoys</span></label>
+  <label><input type="checkbox" data-layer="shore" checked><span class="sym">🌴</span><span data-t="shore">ރަށުން މަސްވެރިކަން · Shore spots (general)</span></label>
   <label><input type="checkbox" data-layer="boat" checked><span class="sym">🚤</span><span data-t="boat">ބޯޓުން މަސްވެރިކަން · Boat / reef-edge spots (general)</span></label>
   <label><input type="checkbox" data-layer="sea" checked><span class="sym">⚓</span><span data-t="sea">ސީ މާކްސް · Sea marks (OpenSeaMap)</span></label>
   <label><input type="checkbox" data-layer="harbour" checked><span class="sym">⚓</span><span data-t="harbour">ބަނދަރުތައް · Harbours (atoll capitals)</span></label>
 
   <h2 id="legendHead">ލެޖެންޑް · Legend</h2>
   <p class="legend-note" id="legendNote">
-    ◆ <span data-t="legTuna">Orange diamond = tuna FAD (Dhoshi Kandhufathi)</span><br>
-    🟡 <span data-t="legSport">Yellow buoy = sports FAD (Vadhu Kandhufathi)</span><br>
-    🎣 <span data-t="legShore">Teal = general shore area</span><br>
+    🐟 <span data-t="legTuna">Orange diamond + fish = tuna FAD (Dhoshi Kandhufathi)</span><br>
+    🎣 <span data-t="legSport">Yellow + fishing rod = sports FAD (Vadhu Kandhufathi)</span><br>
+    🌴 <span data-t="legShore">Teal palm = general shore area</span><br>
     🚤 <span data-t="legBoat">Blue = general boat / reef-edge area</span><br>
-    ⚓ <span data-t="legHarbour">Navy anchor = harbour (atoll capital, approx. position) — click a spot for distance + travel hours from the nearest harbours</span><br>
+    ⚓ <span data-t="legHarbour">Navy anchor = harbour (atoll capital, approx. position) — pick a start harbour above or click a harbour, then click a spot for hours from your harbour + nearest harbours</span><br>
     <span data-t="legApprox">“approx.” = position worked out from reported distance/bearing, or a general area — not exact, not a guarantee of fish.</span>
   </p>
 
@@ -187,11 +194,11 @@ const ATOLLS=[
 ["Faafu",3.20,73.00],["Dhaalu",2.80,73.00],["Thaa",2.30,73.20],["Laamu",1.90,73.35],
 ["Gaafu Alifu",0.70,73.40],["Gaafu Dhaalu",0.30,73.20],["Gnaviyani · Fuvahmulah",-0.30,73.18],["Seenu · Addu",-0.60,73.10]
 ];
-const map=L.map("map",{zoomControl:true,attributionControl:true}).setView([3.2,73.3],7);
+const map=L.map("map",{zoomControl:true,attributionControl:true,maxZoom:16}).setView([3.2,73.3],7);
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
- {attribution:"Esri Ocean · OpenSeaMap seamarks · FAD data: Ministry of Fisheries (see Sources)",maxZoom:13}).addTo(map);
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:13,opacity:.85}).addTo(map);
-const seaLayer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{maxZoom:18,opacity:.9}).addTo(map);
+ {attribution:"Esri Ocean · OpenSeaMap seamarks · FAD data: Ministry of Fisheries (see Sources)",maxZoom:16,maxNativeZoom:10}).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,maxNativeZoom:10,opacity:.85}).addTo(map);
+const seaLayer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{maxZoom:16,maxNativeZoom:18,opacity:.9}).addTo(map);
 
 /* Coordinate graticule every 1 degree with edge labels */
 const grat=L.layerGroup().addTo(map);
@@ -253,25 +260,45 @@ function fmtHours(h){
   const H=Math.floor(h),M=Math.round((h-H)*60);
   return "~"+H+" h"+(M?" "+M+" min":"");
 }
+let startIdx=8; /* Hulhumalé default */
+try{const v=parseInt(localStorage.getItem("kw-start-harbour"),10);
+  if(isFinite(v)&&v>=0&&v<HARBOURS.length)startIdx=v;}catch(e){}
+function harbourRow(h,slow,dhoni,speed,cls){
+  return '<div class="row '+cls+'"><b>'+h.name+'</b><br><span class="coord">'
+    +h.nm.toFixed(1)+' nm ('+(h.nm*1.852).toFixed(1)+' km)</span><br><span class="times">'
+    +'🐢 slow '+slow+' kn: '+fmtHours(h.nm/slow)
+    +' · ⛵ dhoni '+dhoni+' kn: '+fmtHours(h.nm/dhoni)
+    +' · 🚤 speedboat '+speed+' kn: '+fmtHours(h.nm/speed)+'</span></div>';
+}
 function travelHtml(lat,lon){
   const slow=speedKn("spSlow",5),dhoni=speedKn("spDhoni",8),speed=speedKn("spSpeed",25);
-  const near=HARBOURS.map(h=>({name:h[0],nm:distNm(lat,lon,h[1],h[2])}))
-    .sort((a,b)=>a.nm-b.nm).slice(0,3);
-  return '<div class="travel"><b>Nearest harbours — distance + hours (approx)</b>'
-    +near.map(h=>'<div class="row"><b>'+h.name+'</b><br><span class="coord">'
-      +h.nm.toFixed(1)+' nm ('+(h.nm*1.852).toFixed(1)+' km)</span><br><span class="times">'
-      +'🐢 slow '+slow+' kn: '+fmtHours(h.nm/slow)
-      +' · ⛵ dhoni '+dhoni+' kn: '+fmtHours(h.nm/dhoni)
-      +' · 🚤 speedboat '+speed+' kn: '+fmtHours(h.nm/speed)+'</span></div>').join("")
-    +'<div class="times">Straight-line, speeds editable in the side panel. Sea/wind/current change real time.</div></div>';
+  const allH=HARBOURS.map((h,i)=>({i,name:h[0],nm:distNm(lat,lon,h[1],h[2])}));
+  const sel=allH[startIdx];
+  const near=allH.slice().sort((a,b)=>a.nm-b.nm).slice(0,3);
+  return '<div class="travel"><b>⚓ From your start harbour (approx)</b>'
+    +harbourRow(sel,slow,dhoni,speed,"sel")
+    +'<b>Nearest harbours</b>'
+    +near.map(h=>harbourRow(h,slow,dhoni,speed,"")).join("")
+    +'<div class="times">Straight-line, speeds editable in the side panel. Sea/wind/current change real time. Change start harbour in the side panel or click a ⚓ harbour.</div></div>';
+}
+function setStartHarbour(i,announce){
+  if(!(i>=0&&i<HARBOURS.length))return;
+  startIdx=i;
+  const sel=document.getElementById("startHarbour");if(sel)sel.value=String(i);
+  try{localStorage.setItem("kw-start-harbour",String(i));}catch(e){}
+  const note=document.getElementById("startNote");
+  if(note)note.textContent="Start harbour: "+HARBOURS[i][0]+" — now click any spot/buoy for hours from here (any distance), plus nearest harbours.";
+  if(announce)map.closePopup();
 }
 const layers={tuna:L.layerGroup().addTo(map),sport:L.layerGroup().addTo(map),
               shore:L.layerGroup().addTo(map),boat:L.layerGroup().addTo(map),harbour:L.layerGroup().addTo(map)};
 const all=[];
-function add(kind,name,lat,lon,note){
-  const m=L.marker([lat,lon],{icon:icon(kind,kind==="tuna"?"⚓":kind==="sport"?"🟡":kind==="shore"?"🎣":kind==="harbour"?"⚓":"🚤")})
+function add(kind,name,lat,lon,note,hIdx){
+  const m=L.marker([lat,lon],{icon:icon(kind,kind==="tuna"?"🐟":kind==="sport"?"🎣":kind==="shore"?"🌴":kind==="harbour"?"⚓":"🚤")})
     .bindPopup(()=>"<b>"+name+"</b><br><span class='coord'>"+lat.toFixed(4)+", "+lon.toFixed(4)+"</span><br>"+note
-      +(kind==="harbour"?"":travelHtml(lat,lon)));
+      +(kind==="harbour"
+        ?'<br><button type="button" class="setstart" onclick="setStartHarbour('+hIdx+',true)">⚓ Set as my start harbour</button>'
+        :travelHtml(lat,lon)));
   m.addTo(layers[kind]);all.push({kind,name,lat,lon,marker:m});return m;
 }
 TUNA.forEach(t=>add("tuna",t[0],t[1],t[2],
@@ -283,8 +310,16 @@ ATOLLS.forEach(a=>{
   add("shore",a[0]+" — shore (general area)",a[1],a[2],"approx. general shore / harbour-edge area. Not a guaranteed spot.");
   add("boat",a[0]+" — boat / reef edge (general area)",a[1]+0.16,a[2]+0.22,"approx. general reef-edge / channel area for boats. Not a guaranteed spot.");
 });
-HARBOURS.forEach(h=>add("harbour",h[0],h[1],h[2],
-  "Harbour (approx. position). Click any fishing spot/buoy to see distance + travel hours from the nearest harbours."));
+HARBOURS.forEach((h,i)=>add("harbour",h[0],h[1],h[2],
+  "Harbour (approx. position). Set it as your start harbour, then click any spot/buoy — even far away — for distance + hours from here.",i));
+/* Start-harbour dropdown */
+(function(){
+  const sel=document.getElementById("startHarbour");
+  HARBOURS.forEach((h,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent="⚓ "+h[0];sel.appendChild(o);});
+  sel.value=String(startIdx);
+  sel.addEventListener("change",()=>setStartHarbour(parseInt(sel.value,10),false));
+  setStartHarbour(startIdx,false);
+})();
 document.querySelectorAll("[data-layer]").forEach(cb=>{
   cb.addEventListener("change",()=>{
     const k=cb.dataset.layer;
@@ -295,7 +330,7 @@ document.querySelectorAll("[data-layer]").forEach(cb=>{
 const list=document.getElementById("list");
 all.forEach(p=>{
   const li=document.createElement("li");
-  li.innerHTML=(p.kind==="tuna"?"◆ ":p.kind==="sport"?"🟡 ":p.kind==="shore"?"🎣 ":p.kind==="harbour"?"⚓ ":"🚤 ")
+  li.innerHTML=(p.kind==="tuna"?"🐟 ":p.kind==="sport"?"🎣 ":p.kind==="shore"?"🌴 ":p.kind==="harbour"?"⚓ ":"🚤 ")
     +p.name+'<br><span class="coord">'+p.lat.toFixed(4)+", "+p.lon.toFixed(4)+"</span>";
   li.onclick=()=>{map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),9));p.marker.openPopup();};
   list.appendChild(li);
