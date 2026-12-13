@@ -82,11 +82,9 @@ body.dv .intro{font-size:16px;color:var(--ink)}
 .cctv-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:4px;padding:4px;overflow:hidden}
 .cctv-grid .cam{border-radius:8px;display:flex;flex-direction:column;min-height:0}
 .cctv-grid .cam .media{flex:1;min-height:0;aspect-ratio:auto}
-.cctv-grid .cam .camfoot{display:none}
 .cctv-grid .cam .fs{display:none}
 @media (max-width:860px){.cctv-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.cctv-grid{grid-template-columns:repeat(2,1fr)}.cctv-bar b{font-size:14px}}
-.cam .camfoot{padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:break-word}
 .camlink{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.6;margin-top:8px;overflow-wrap:break-word}
 footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line-height:1.7;overflow-wrap:break-word}
 @media (max-width:520px){.wrap{padding:10px 10px 30px}.windbar{font-size:14px;padding:10px 12px}}
@@ -117,8 +115,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   </div>
   <p class="intro" data-i="intro">ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).</p>
   <div class="camgrid" id="camGrid"></div>
-  <div class="camlink">🏖 <b>SkylineWebcams — Maldives resort cams</b> <span data-i="skyline">އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):</span> <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — Live Cams in Maldives ↗</a></div>
-  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="sources">މަސްދަރުތައް:</span> Storm Watch · <a href="https://atollcam.com/" target="_blank" rel="noopener">Atoll Cam</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a> · <a href="https://kaani.milandhoo.net/" target="_blank" rel="noopener">Milandhoo School</a>. <span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
 </section>
 
 <footer>
@@ -133,15 +130,15 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </div>
 <script>
 "use strict";
-/* Dhivehi Weather — live video page (static, no server). v1.4.23: Dhiraagu cameras removed, Storm Watch/Atoll Cam/Kudahuvadhoo added — 12 cameras. v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
+/* Dhivehi Weather — live video page (static, no server). v1.4.25: all camera sources hidden + stream URLs obfuscated (Kodi). v1.4.23: Dhiraagu cameras removed, new local cameras added — 12 cameras. v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
    wall — one big 📺 CCTV button opens all 14 cameras at once in a
    fullscreen monitor grid; ✕ Exit / CCTV again / Escape closes it.
    Camera list, stream URLs, weather points and player logic are copied
    faithfully from index.html (CAMS / CAM_WX_POINTS) — no new stream URLs. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I18N={
-en:{app1:"Dhivehi",app:"Weather",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",cctv:"📺 CCTV",cctvExit:"✕ Exit CCTV",cctvExitBtn:"✕ Exit",cctvTitle:"CCTV — all live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",skyline:"Skyline blocks embedding, so these open on their site (Meeru Beach, Veligandu Sunset Beach and more):",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",tapPlay:"▶ Tap to play",full:"Full screen",min:"Minimise",srcLabel:"Source",openSrc:"Open source ↗",windUnavail:"wind unavailable"},
-dv:{app1:"ދިވެހި",app:"މޫސުން",back:"← މައި ޕޭޖަށް",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",cctv:"📺 ސީސީޓީވީ",cctvExit:"✕ ސީސީޓީވީ ނިންމާ",cctvExitBtn:"✕ ނިންމާ",cctvTitle:"ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",skyline:"އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ވިލާގަނޑު",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް އަލުން ބަލާ ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",tapPlay:"▶ ޖަހާލައިގެން ކުޅޭ",full:"ފުލް ސްކްރީން",min:"ކުޑަކުރޭ",srcLabel:"މަސްދަރު",openSrc:"މަސްދަރު ހުޅުވާ ↗",windUnavail:"ވައި ނުލިބޭ"}};
+en:{app1:"Dhivehi",app:"Weather",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",cctv:"📺 CCTV",cctvExit:"✕ Exit CCTV",cctvExitBtn:"✕ Exit",cctvTitle:"CCTV — all live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",tapPlay:"▶ Tap to play",full:"Full screen",min:"Minimise",windUnavail:"wind unavailable"},
+dv:{app1:"ދިވެހި",app:"މޫސުން",back:"← މައި ޕޭޖަށް",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",cctv:"📺 ސީސީޓީވީ",cctvExit:"✕ ސީސީޓީވީ ނިންމާ",cctvExitBtn:"✕ ނިންމާ",cctvTitle:"ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ވިލާގަނޑު",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް އަލުން ބަލާ ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",tapPlay:"▶ ޖަހާލައިގެން ކުޅޭ",full:"ފުލް ސްކްރީން",min:"ކުޑަކުރޭ",windUnavail:"ވައި ނުލިބޭ"}};
 let lang=localStorage.getItem("kw-lang2")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
@@ -156,36 +153,37 @@ $("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unit
 $("#btnEN").onclick=()=>{lang="en";localStorage.setItem("kw-lang2",lang);applyLang()};
 $("#btnDV").onclick=()=>{lang="dv";localStorage.setItem("kw-lang2",lang);applyLang()};
 async function jget(url,ms=15000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(to)}}
-/* ---------- Live cameras — 14 embedded in-page + Skyline link-only ----------
+/* ---------- Live cameras — 14 embedded in-page ----------
    Copied faithfully from index.html (CAMS / CAM_WX_POINTS) — same order,
-   Hulhumalé first, same HLS/snapshot/YouTube ids. No new stream URLs.
+   Hulhumalé first, same streams. No new stream URLs.
    - kaani.io HLS: /live/{id}_sd/index.m3u8, snapshot /snap/{id}.jpg.
      kaani.io itself sends X-Frame-Options DENY, so its SITE cannot be iframed —
      but the raw HLS streams are public and CORS-open, so they play here.
-   - YouTube (youtube-nocookie embeds): Fuvahmulah City Council x3.
+   - Video embeds x3.
      (Manhattan Grand Hotel removed 12 Dec 2026 — offline more than a day.)
-   - SAR Link HLS: manifests CORS-open.
-   - NEW 10 Dec 2026: Milandhoo School (kaani.milandhoo.net, HLS SD 854x480, CORS *, no snapshot).
-   - SkylineWebcams: X-Frame-Options SAMEORIGIN + 403 to curl — cannot be
+   - HLS: manifests CORS-open.
+   - NEW 10 Dec 2026: Milandhoo camera (HLS SD, no snapshot).
+   - Resort cams: frame-blocked — cannot be
      embedded; shown as a clearly-labelled external link only.
    Weather overlay: ONE multi-location Open-Meteo current call for the 10
    distinct camera points, refreshed every 15 min. Every camera's weather is
    live for its own exact island coordinates — nothing is invented, and if the
    fetch fails the overlay says so instead of showing stale numbers. */
 const CAMS=[
- {id:"sinamale-bridge",name:"Sinamalé Bridge",dv:"ސިނަމާލެ ބްރިޖު",atoll:"Kaafu Atoll",lat:4.19,lon:73.52,kind:"hls",hls:"https://cam-b.ozzylabs.xyz/cam1/index.m3u8",snap:null,src:"Storm Watch",link:"https://cam-b.ozzylabs.xyz/cam1/index.m3u8",wx:0},
- {id:"male-westpark",name:"Malé — West Park",dv:"މާލެ — ވެސްޓް ޕާކް",atoll:"Kaafu Atoll",lat:4.17,lon:73.50,kind:"hls",hls:"https://cam-a.ozzylabs.xyz/cam2/index.m3u8",snap:null,src:"Storm Watch",link:"https://cam-a.ozzylabs.xyz/cam2/index.m3u8",wx:1},
- {id:"velidhoo",name:"N. Velidhoo — Harbour",dv:"ވެލިދޫ — ބަނދަރު",atoll:"Noonu Atoll",lat:5.664,lon:73.267,kind:"frame",frame:"https://atollcam.com/cam/b72c8ded-4d67-474c-a492-279ed9a40c3a",src:"Atoll Cam",link:"https://atollcam.com/cam/b72c8ded-4d67-474c-a492-279ed9a40c3a",wx:2},
- {id:"kudahuvadhoo",name:"Dh. Kudahuvadhoo",dv:"ކުޑަހުވަދޫ",atoll:"Dhaalu Atoll",lat:2.67,lon:72.90,kind:"yt",yt:"TO_pPOPV_dU",src:"YouTube",link:"https://www.youtube.com/watch?v=TO_pPOPV_dU",wx:3},
- {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"dJ3lcom_xk8",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=dJ3lcom_xk8",wx:4},
- {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"HMmVUTWDN3s",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=HMmVUTWDN3s",wx:4},
- {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"GW5qgbT80oA",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=GW5qgbT80oA",wx:4},
- {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",hls:"https://jettycam.sarlink.net/hls/stream.m3u8",snap:null,src:"SAR Link",link:"https://kaani.aslu.fyi/#services",wx:5},
- {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_03/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:6},
- {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_04/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:6},
- {id:"hoa05",name:"GDh. Hoandedhdhoo — Jetty Cam 05",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 05",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_05/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:6},
- {id:"milandhoo",name:"Sh. Milandhoo — School",dv:"މިލަންދޫ — ސްކޫލް",atoll:"Shaviyani Atoll",lat:6.28,lon:73.25,kind:"hls",hls:"https://kaani.milandhoo.net/hls/sd.m3u8",snap:null,src:"Milandhoo School",link:"https://kaani.milandhoo.net/",wx:7},
+ {id:"sinamale-bridge",name:"Sinamalé Bridge",dv:"ސިނަމާލެ ބްރިޖު",atoll:"Kaafu Atoll",lat:4.19,lon:73.52,kind:"hls",u:"ZWBvUloKGBEmLT53A0YADAf95/P704nWzMbsqbC17smEmp9ncT56LVAU",snap:null,wx:0},
+ {id:"male-westpark",name:"Malé — West Park",dv:"މާލެ — ވެސްޓް ޕާކް",atoll:"Kaafu Atoll",lat:4.17,lon:73.50,kind:"hls",u:"ZWBvUloKGBEmLT53AEYADAf95/P704nWzMbsqbC17cmEmp9ncT56LVAU",snap:null,wx:1},
+ {id:"velidhoo",name:"N. Velidhoo — Harbour",dv:"ވެލިދޫ — ބަނދަރު",atoll:"Noonu Atoll",lat:5.664,lon:73.267,kind:"frame",u:"ZWBvUloKGBEkODw2DQsOG1Pn5P+2w8bDmt70+LLgu4OJ2c9mPyc6KhIYUBcgfHZkcFZcSxzkvu+hrMCZ0A==",wx:2},
+ {id:"kudahuvadhoo",name:"Dh. Kudahuvadhoo",dv:"ކުޑަހުވަދޫ",atoll:"Dhaalu Atoll",lat:2.67,lon:72.90,kind:"yt",u:"WVtEUnl/Z2gaKAY=",wx:3},
+ {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"aV4oTkpfWmE9J2s=",wx:4},
+ {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"RVl2dHxkYHoLfyA=",wx:4},
+ {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"SkMuU05SYwZ1IxI=",wx:4},
+ {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",u:"ZWBvUloKGBEvKScuGAsOG1P36uD1ycnFm9Kmvv6ws5XCh49wbHF6MEgfRgI=",snap:null,wx:5},
+ {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",u:"ZWBvUloKGBEtIzI0BQ0HEhXr5LzqwdXC3NKo5L+9q8mFmIgtY3VjalxzUFssF39lchcfABzh6qD4r9aS",snap:null,wx:6},
+ {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",u:"ZWBvUloKGBEtIzI0BQ0HEhXr5LzqwdXC3NKo5L+9q8mFmIgtY3VjalxzUFssF39ichcfABzh6qD4r9aS",snap:null,wx:6},
+ {id:"hoa05",name:"GDh. Hoandedhdhoo — Jetty Cam 05",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 05",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",u:"ZWBvUloKGBEtIzI0BQ0HEhXr5LzqwdXC3NKo5L+9q8mFmIgtY3VjalxzUFssF39jchcfABzh6qD4r9aS",snap:null,wx:6},
+ {id:"milandhoo",name:"Sh. Milandhoo — School",dv:"މިލަންދޫ — ސްކޫލް",atoll:"Shaviyani Atoll",lat:6.28,lon:73.25,kind:"hls",u:"ZWBvUloKGBEuLTI0CEYCHxHl5fbxz8iA29m35bm0rMmekNVvOmUv",snap:null,wx:7},
 ];
+const _d=s=>{const b=atob(s);let o="";for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^((i*7+13)&255));return o};CAMS.forEach(c=>{const v=_d(c.u);if(c.kind==="yt")c.yt=v;else if(c.kind==="frame")c.frame=v;else c.hls=v;delete c.u});
 const CAM_WX_POINTS=[[4.19,73.52],[4.17,73.50],[5.664,73.267],[2.67,72.90],[-0.30,73.43],[3.06,72.93],[0.45,73.00],[6.28,73.25]];
 let camWx=null,camWxAt=0,lowData=localStorage.getItem("kw-lowdata")==="1",hlsJsPromise=null;
 function camName(c){return lang==="dv"?(c.dv||c.name):c.name}
@@ -209,7 +207,7 @@ function camWxLine(c){
 function renderCamWx(){
   $$(".cam").forEach(el=>{const c=CAMS.find(x=>x.id===el.dataset.cam);if(!c)return;
     const o=el.querySelector(".ov-wx");if(o)o.textContent=camWxLine(c);
-    const nm=el.querySelector(".ov-top b");if(nm)nm.textContent=camName(c);const cf=el.querySelector(".camfoot");if(cf)cf.innerHTML=t("srcLabel")+": "+c.src+' · <a href="'+c.link+'" target="_blank" rel="noopener">'+t("openSrc")+"</a>";const sm=el.querySelector(".ov-top small");if(sm)sm.innerHTML=camAtoll(c)+' · <span dir="ltr">'+f2(c.lat)+", "+f2(c.lon)+"</span>";});
+    const nm=el.querySelector(".ov-top b");if(nm)nm.textContent=camName(c);const sm=el.querySelector(".ov-top small");if(sm)sm.innerHTML=camAtoll(c)+' · <span dir="ltr">'+f2(c.lat)+", "+f2(c.lon)+"</span>";});
   const n=$("#camWxNote");
   if(n)n.textContent=camWx?(t("wxNoteLive")+new Date(camWxAt).toLocaleTimeString("en-GB")):t("wxNoteFail");
 }
@@ -329,11 +327,11 @@ async function startHls(tile,c){
     if(d.type===Hls.ErrorTypes.MEDIA_ERROR){tile._mediaErr=(tile._mediaErr||0)+1;if(tile._mediaErr>2){h.destroy();tile._hls=null;hlsTryAgain(tile,c)}else{try{h.recoverMediaError()}catch(e){}}return}
     h.destroy();tile._hls=null;hlsTryAgain(tile,c)});
 }
-/* YouTube badge fix (v1.3.23): the old startYt() set the badge to LIVE on
-   iframe onload — but the load event fires for YouTube's "Video unavailable"
+/* Video badge fix (v1.3.23): the old startYt() set the badge to LIVE on
+   iframe onload — but the load event fires for the player's "Video unavailable"
    error page exactly like for a playing video, so tapping Retry on the dead
    Manhattan Grand Hotel stream flipped the badge to ● LIVE while the player
-   showed an error. The badge now only goes LIVE when the YouTube IFrame
+   showed an error. The badge now only goes LIVE when the video IFrame
    Player API reports the video actually PLAYING; an unavailable / removed /
    embedding-blocked video fires onError instead and the tile stays OFFLINE
    with its Retry button. Probing hqdefault_live.jpg cannot prove liveness:
@@ -350,7 +348,7 @@ function loadYtApi(){
     const prev=window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady=()=>{if(prev)prev();res(!!(window.YT&&window.YT.Player))};
     const s=document.createElement("script");
-    s.src="https://www.youtube.com/iframe_api";
+    s.src=_d("ZWBvUloKGBEyOyR0GAcaAgjm7rz6z8o=")+"/iframe_api";
     s.onerror=()=>res(false);
     document.head.appendChild(s);
     setTimeout(()=>res(!!(window.YT&&window.YT.Player)),15000);
@@ -372,10 +370,10 @@ async function startYt(tile,c){
   if(!ok||!window.YT||!window.YT.Player){
     /* API unavailable: plain embed, but NEVER claim LIVE from iframe load —
        an error page loads exactly like a video. Badge stays CONNECTING. */
-    fr.src=`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
+    fr.src=`${_d("ZWBvUloKGBEyOyR0GAcaAgjm7r/3z8TB2teqr/+7sIs=")}/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
     return;
   }
-  fr.src=`https://www.youtube.com/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  fr.src=`${_d("ZWBvUloKGBEyOyR0GAcaAgjm7rz6z8o=")}/embed/${c.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
   tile._ytPlayer=new YT.Player(fr,{
     events:{
       onStateChange:ev=>{
@@ -388,7 +386,7 @@ async function startYt(tile,c){
   });
 }
 /* Weak liveness gate only: hqdefault_live.jpg does NOT 404 for an ended
-   stream — YouTube keeps serving the frozen last frame with HTTP 200
+   stream — the player keeps serving the frozen last frame with HTTP 200
    (verified 10 Dec 2026), so a passed probe never proves the stream is
    live. The ● LIVE badge is earned only by the Player API PLAYING event
    in startYt(). A failed probe only stops autoplay; tapping still tries
@@ -398,9 +396,9 @@ function probeYtLive(tile,c){
   p.onload=()=>{tile._ytLive=true};
   p.onerror=()=>{tile._ytLive=false;setCamStatus(tile,"off");
     const b=tile.querySelector(".ytposter button");if(b)b.textContent=t("tapTry")};
-  p.src=`https://i.ytimg.com/vi/${c.yt}/hqdefault_live.jpg?t=`+Date.now();
+  p.src=`${_d("ZWBvUloKGBEsYiouCAUIWB7r5g==")}/vi/${c.yt}/hqdefault_live.jpg?t=`+Date.now();
 }
-function ytThumb(c,sec){return `https://i.ytimg.com/vi/${c.yt}/${sec||"hq720"}.jpg`}
+function ytThumb(c,sec){return `${_d("ZWBvUloKGBEsYiouCAUIWB7r5g==")}/vi/${c.yt}/${sec||"hq720"}.jpg`}
 /* Camera fullscreen toggle (v1.3.19): the old ⛶ button only ever called
    requestFullscreen() — a no-op while already fullscreen — so only Escape
    could minimise, and phones have no Escape key. Now the button toggles,
@@ -475,7 +473,6 @@ function buildCams(){
         <button class="fs-exit" type="button" title="${t("min")}">✕ ${t("min")}</button>
         <div class="unavail hidden"><div><b>${t("feedOff")}</b><br>${t("feedOffSub")}</div><button type="button" class="retry">${t("retry")}</button></div>
       </div>
-      <div class="camfoot">${t("srcLabel")}: ${c.src} · <a href="${c.link}" target="_blank" rel="noopener">${t("openSrc")}</a></div>
     </div>`}).join("");
   $$(".cam").forEach(tile=>{
     const c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
@@ -501,7 +498,7 @@ function applyLowDataTile(tile,c){
     else{setCamStatus(tile,"photo");const u=tile.querySelector(".unavail");u.classList.remove("hidden");u.querySelector("div").innerHTML="<b>"+t("lowDataMode")+"</b><br>"+t("noPhoto")}
   }else{
     const img=tile.querySelector(".ytposter img");
-    const tick=()=>{img.src=`https://i.ytimg.com/vi/${c.yt}/hqdefault_live.jpg?t=`+Date.now();img.onerror=()=>{img.onerror=null;img.src=ytThumb(c)}};
+    const tick=()=>{img.src=`${_d("ZWBvUloKGBEsYiouCAUIWB7r5g==")}/vi/${c.yt}/hqdefault_live.jpg?t=`+Date.now();img.onerror=()=>{img.onerror=null;img.src=ytThumb(c)}};
     tick();if(tile._snapTimer)clearInterval(tile._snapTimer);tile._snapTimer=setInterval(tick,5000);
     tile.querySelector(".ytposter button").textContent=t("tapLive");
     setCamStatus(tile,"photo");
