@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T22:56:55.087666Z",
-  "generatedAt": "2026-12-13T22:56:55.087666Z",
+  "checkedAt": "2026-12-13T23:01:18.445642Z",
+  "generatedAt": "2026-12-13T23:01:18.445642Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ހަތްވަނަ ފަހަރަށް ދުނިޔޭގެ އެންމެ މަގުބޫލު މަންޒިލްގެ އެވޯޑް ރާއްޖެއަށް؛ ރައީސް ވިދާޅުވީ މިއީ ހުރިހާ ދިވެހިން ފަޚުރުވެރިވާފަދަ ކާމިޔާބީއެއް ކަމަށް",
+      "url": "https://voice.mv/story/14-12-2026-0204-raajje-ah-bodu-sharafeh-raees-vidhaulhuve-mee-hurihaa-dhivehin-fakhuruveriyaa",
+      "publishedAt": "2026-12-13T21:04:26Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ވިހާ ގަދަވުމުން ފަރީދުގެ ބަންގްލަދޭޝް އަނބިމީހާ ވެސް ހައްޔަރުކޮށްފި",
       "url": "https://voice.mv/story/14-12-2026-0056-vihaa-gadhavumun-fareedhu-ge-anbi-meehaa-ves-hayyaru-koffi",
       "publishedAt": "2026-12-13T19:56:16Z"
@@ -91,12 +97,6 @@
       "title": "ޠާރިޤު ރަޙްމާން ޒައާމަތުގެ ފުރަތަމަ ފުރަމާނަ ދަތުރުގެ ޝަރަފު ރައީސް ޑރ.މުއިއްޒަށް",
       "url": "https://voice.mv/story/13-12-2026-2214-thaariq-rahmaan-zaammathuge-furathama-furamaana-dhathuruge-sharaf-raees-dr-muizz",
       "publishedAt": "2026-12-13T17:14:26Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކާރިސާގައިވެސް އެއަރޕޯޓްގެ ޚިދުމަތް ނުހުއްޓި ކުރިއަަށް ގެންދެވުމަކީ ކާމިޔާބެއް: ޝަރީފް",
-      "url": "https://voice.mv/story/13-12-2026-2148-kaarisaagaves-airportge-hidumah-nuhuti-dinumaky-amaazeh-shareef",
-      "publishedAt": "2026-12-13T16:48:25Z"
     },
     {
       "source": "Dhuvas",
