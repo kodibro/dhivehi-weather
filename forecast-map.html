@@ -6,8 +6,13 @@
 <title>Dhivehi Forecast Map — Maldives</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
+/* UPRIGHT Thaana: Bolhu (italicAngle 0, geometric upright). Noto Sans Thaana + MV Faseyha glyphs are slanted by design - removed. */
+@font-face{font-family:'Bolhu';src:url('Bolhu-Regular.woff2?v=137') format('woff2');font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
+@font-face{font-family:'Bolhu';src:url('Bolhu-Bold.woff2?v=137') format('woff2');font-weight:700 900;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
+*{font-synthesis:none!important}
+body.dv,body.dv *,[lang=dv],[lang=dv] *{font-style:normal!important}
   * { box-sizing: border-box; }
-  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; font-family:'Bolhu',-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   /* v1.4.8: #map used width:100vw — vw breaks inside an iframe (the map
      rendered at ~half the iframe width on Kodi's tablet) — it is now
      position:absolute inset:0 with width/height 100% of the iframe. */

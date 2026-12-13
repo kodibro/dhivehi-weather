@@ -2,19 +2,24 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
-<link rel="preload" href="MV_Faseyha.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="Bolhu-Regular.woff2?v=137" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Bolhu-Bold.woff2?v=137" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dhivehi Weather — Live video</title>
 <meta name="description" content="Dhivehi Weather — live cameras across the Maldives with live weather on each feed.">
 <style>
-@font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf') format('opentype');font-display:swap;unicode-range:U+0780-07BF}
+/* UPRIGHT Thaana: Bolhu (italicAngle 0, geometric upright). Noto Sans Thaana + MV Faseyha glyphs are slanted by design - removed. */
+@font-face{font-family:'Bolhu';src:url('Bolhu-Regular.woff2?v=137') format('woff2');font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
+@font-face{font-family:'Bolhu';src:url('Bolhu-Bold.woff2?v=137') format('woff2');font-weight:700 900;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
+*{font-synthesis:none!important}
+body.dv,body.dv *,[lang=dv],[lang=dv] *{font-style:normal!important}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(8,32,38,.72);--card2:rgba(8,32,38,.55);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
 html,body{min-height:100%}
-body{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#0b3d5c 0%,#0e5a6d 45%,#0a2e3f 100%);overflow-x:hidden}
-body.dv{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
+body{font-family:'Bolhu',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#0b3d5c 0%,#0e5a6d 45%,#0a2e3f 100%);overflow-x:hidden}
+body.dv{font-family:'Bolhu',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
 body.dv h1{font-size:clamp(24px,4.5vw,34px)}
-body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'Bolhu',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 /* v1.4.30 Dhivehi rendering fix (kodi: odd ones throughout web): MV Faseyha is
    Regular-only calligraphic Thaana. Odd glyphs came from (1) Thaana falling
    back to system fonts in English mode / .num / camera overlays, (2) synthetic
@@ -23,7 +28,7 @@ body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'MV Faseyha
    stack so ALL Thaana uses it, Latin/digits stay system; no synthetic bold/italic;
    no letter-spacing/text-transform on Dhivehi; roomier line-height. */
 body{font-synthesis:none}
-:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
+:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'Bolhu',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
 body.dv{line-height:1.7;text-shadow:0 1px 2px rgba(4,18,38,.35)}
 body.dv h1,body.dv h2,body.dv h3{line-height:1.6;font-weight:400}
 body.dv button,body.dv .badge,body.dv .lab,body.dv .rlab{line-height:1.6}
