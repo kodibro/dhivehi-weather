@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T11:32:05.312085Z",
-  "generatedAt": "2026-12-13T11:32:05.312085Z",
+  "checkedAt": "2026-12-13T11:36:36.413928Z",
+  "generatedAt": "2026-12-13T11:36:36.413928Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "މި ދަތުރުފުޅާއެކު ދެ ޤައުމުގެ ގުޅުމުގެ އައު ބާބެއް ފެށިގެންދާނެ ކަމަށް އުންމީދުކުރެވޭ: ރައީސް މުޢިއްޒު",
+      "url": "https://dhuvas.mv/story/13-12-2026-1628-mi-dhathurufulhaaeku-2-gaumuge-gulhumuge-au-baabeh-feshigendhaane-kamah-ummeedhu",
+      "publishedAt": "2026-12-13T11:28:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ރައީސްގެ ދެކަނބަލުން ބަންގްލަދޭޝްއަށް ވަޑައިގެންފި، ރަސްމީ މަޝްވަރާތަކާއި ގުޅުން ބަދަހިކުރުމުގެ އެއްބަސްވުންތައް ގާއިމުކުރައްވާނެ",
@@ -145,12 +151,6 @@
       "title": "Mihaaru mivehey vaare akee vihsaara vilaathakehge asaru: MET",
       "url": "https://dhauru.com/post/news/47362",
       "publishedAt": "2026-12-13T06:48:31Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރަސްމީ ދަތުރުފުޅެއްގައި ރައީސް މުއިއްޒު ބަންގްލަދޭޝްއަށް ފުރާވަޑައިގެންފި",
-      "url": "https://dhuvas.mv/story/13-12-2026-1131-rasmee-dhathurufulheggai-raees-muizzu-bangaldesh-ah-furaavadaigenfi",
-      "publishedAt": "2026-12-13T06:31:07Z"
     },
     {
       "source": "Dhauru",
