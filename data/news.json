@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T05:03:32.909944Z",
-  "generatedAt": "2026-12-13T05:03:32.909944Z",
+  "checkedAt": "2026-12-13T05:08:05.844439Z",
+  "generatedAt": "2026-12-13T05:08:05.844439Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,6 +56,12 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "Kaamine Magu maaraamaaree: Ekaku hayyarukoffi, thahugeegu kuriah",
+      "url": "https://sun.mv/231905",
+      "publishedAt": "2026-12-13T04:48:38Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ލަންކާއަށް ހިކިމަސް އެތެރެކުރުން 2030 ގެ ނިޔަލަށް އެ ގައުމުން ހުއްޓައިލަނީ",
       "url": "https://dhuvas.mv/story/13-12-2026-0947-lanka-ah-hikimas-etherekurun-2030-ge-niyalah-e-gaumun-huttailanee",
@@ -69,6 +74,12 @@
       "publishedAt": "2026-12-13T04:42:26Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Midhiya hafthaa gai sifain eheevee kulli 19 haadhisaa: Ginaee Alifaanuge haadhisaa",
+      "url": "https://sun.mv/231904",
+      "publishedAt": "2026-12-13T04:39:53Z"
+    },
+    {
       "source": "VOICE",
       "title": "ރެމިޓެންސްގެ ގޮތުގައި ސްރީލަންކާއަށް  8 ބިލިއަނަށްވުރެ ގިނަ ޑޮލަރު",
       "url": "https://voice.mv/story/13-12-2026-0920-srilanka-ah-remitance-ge-gothugai-8bn-ah-vure-gina-dollaru",
@@ -79,6 +90,30 @@
       "title": "ރަސްމީ ދަތުރުފުޅެއްގައި ރައީސް މުޢިއްޒު މިއަދު ބަންގްލަދޭޝް އަށް",
       "url": "https://dhuvas.mv/story/13-12-2026-0920-rasmee-dhathurufulhehgai-raees-muizzu-miadhu-bangladesh-ah",
       "publishedAt": "2026-12-13T04:20:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "AI bot thakah nukiyey font eh Australia ge dhiraasaaverin ufahdhaifi",
+      "url": "https://sun.mv/231902",
+      "publishedAt": "2026-12-13T04:15:26Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Meta ge 'Edits' app ah 10GB ge hiley cloud storage aai aa subscription plan eh thaarafukoffi",
+      "url": "https://sun.mv/231900",
+      "publishedAt": "2026-12-13T04:12:52Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Oagaatherikamuge video thakun ethah million baehge loabi hoadhamundhaa Hussain Mansooreege vaahaka",
+      "url": "https://sun.mv/231903",
+      "publishedAt": "2026-12-13T04:01:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Gulhunthah varugadhakurumah muhimmee baiveriya ge ihusaasthah dhenegathun",
+      "url": "https://sun.mv/231891",
+      "publishedAt": "2026-12-13T03:49:37Z"
     },
     {
       "source": "Dhuvas",
