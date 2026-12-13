@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T07:16:51.415351Z",
-  "generatedAt": "2026-12-13T07:16:51.415351Z",
+  "checkedAt": "2026-12-13T07:21:19.107040Z",
+  "generatedAt": "2026-12-13T07:21:19.107040Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "65 އަހަރު ފުރުމުގެ ސަބަބުން ރިޓަޔަރކޮށްފައިވާ މުވައްޒަފުންނަށް އެމްއޭސީއެލްއިން އަލުން ވަޒީފާގެ ފުރުސަތު ހުޅުވާލައިފި",
+      "url": "https://voice.mv/story/13-12-2026-1217-65-aharu-furumuge-sababun-retire-koffaivaa-muvazzafunnah-macl-in-alun-vazeefaa",
+      "publishedAt": "2026-12-13T07:17:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ތޫފާނުގައި ލިބުނު ގެއްލުންތަކުން އަރައިގަތުމަށް އެހީވާން ލަންކާ ތައްޔާރަށް އޮތް ކަމަށް ބުނެފި",
+      "url": "https://dhuvas.mv/story/13-12-2026-1215-thoofaan-gai-libunu-gellunthakun-araigathumah-eheevaan-lanka-thayyaarah-oiy",
+      "publishedAt": "2026-12-13T07:15:40Z"
+    },
     {
       "source": "Dhauru",
       "title": "7 vana faharah dhuniyeyge enmme maguboolu manzilakah raajje",
@@ -123,12 +135,6 @@
       "publishedAt": "2026-12-13T04:42:26Z"
     },
     {
-      "source": "Dhuvas",
-      "title": "ޒުވާނުން ދިރިއުޅުމުގެ ލަނޑުދަނޑިތައް ދޫކޮށް އިޚުތިޔާރުކުރާ ހަ ކަމެއް",
-      "url": "https://dhuvas.mv/story/13-12-2026-0929-zuvaanun-dhiriulhumuge-landudhandithah-dhookoh-ihthiyaaru-kuraa-6-kameh",
-      "publishedAt": "2026-12-13T04:29:00Z"
-    },
-    {
       "source": "VOICE",
       "title": "ރެމިޓެންސްގެ ގޮތުގައި ސްރީލަންކާއަށް  8 ބިލިއަނަށްވުރެ ގިނަ ޑޮލަރު",
       "url": "https://voice.mv/story/13-12-2026-0920-srilanka-ah-remitance-ge-gothugai-8bn-ah-vure-gina-dollaru",
@@ -151,12 +157,6 @@
       "title": "މެންޗެސްޓަރ ސިޓީ އާއި ޗެލްސީގެ ކުރިމަތިލުން އެއްވަރު",
       "url": "https://voice.mv/story/13-12-2026-0622-manchester-city-aai-chelsea-ge-kurimathilun-evvaru",
       "publishedAt": "2026-12-13T01:22:14Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ދިވެހި ޒުވާން އަންހެނަކު ބްރިޖު މަތީން ފުންމާލައިފި",
-      "url": "https://voice.mv/story/13-12-2026-0002-sina-male-bridge-mathin-anhenaku-funmaalaifi",
-      "publishedAt": "2026-12-12T19:02:28Z"
     },
     {
       "source": "Dhauru",
