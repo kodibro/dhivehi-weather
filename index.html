@@ -2,7 +2,9 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
-<link rel="preload" href="MV_Faseyha.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thaana:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dhivehi Weather</title>
 <meta name="description" content="Dhivehi Weather — live weather from Open-Meteo, multi-model consensus, rain, wind and map.">
@@ -12,13 +14,13 @@
 :root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(13,33,56,.55);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
 html,body{min-height:100%}
 html{scroll-behavior:smooth}
-body{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
-body.dv{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
+body{font-family:'Noto Sans Thaana','MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
+body.dv{font-family:'Noto Sans Thaana','MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
 body.dv h1{font-size:clamp(24px,4.5vw,34px)}
 body.dv .card h2{font-size:20px}
 body.dv .stat .val{font-size:19px}
 body.dv .bigtemp{font-size:60px}
-body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'Noto Sans Thaana','MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 /* v1.4.30 Dhivehi rendering fix (kodi: odd ones throughout web): MV Faseyha is
    Regular-only calligraphic Thaana. Odd glyphs came from (1) Thaana falling
    back to system fonts in English mode / .num / camera overlays, (2) synthetic
@@ -27,7 +29,7 @@ body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'MV Faseyha
    stack so ALL Thaana uses it, Latin/digits stay system; no synthetic bold/italic;
    no letter-spacing/text-transform on Dhivehi; roomier line-height. */
 body{font-synthesis:none}
-:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
+:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'Noto Sans Thaana','MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
 body.dv{line-height:1.7;text-shadow:0 1px 2px rgba(4,18,38,.35)}
 body.dv h1,body.dv h2,body.dv h3{line-height:1.6;font-weight:400}
 body.dv button,body.dv .badge,body.dv .lab,body.dv .rlab{line-height:1.6}
@@ -232,6 +234,115 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
   .grid2{grid-template-columns:repeat(4,1fr)}
   .wrap{padding:16px 20px 48px}
 }
+
+/* v1.4.31 Fishing card: after Current conditions, before Rain.
+   Desktop: Current (top) + Rain (under it) in one column, Fishing tall
+   beside them, so the order reads Current -> Fishing -> Rain without
+   squeezing the fishing content into a short half-row. Phone: stacked
+   in that same order. Windy map below is untouched. */
+@media (min-width:861px){
+  .pairrow{grid-template-areas:"cur fish" "rain fish"}
+  #curCard{grid-area:cur}
+  #fishCard{grid-area:fish}
+  .pairrow>.paircol{grid-area:rain}
+}
+#fishCard{font-size:17px;line-height:1.65}
+#fishCard h2{font-size:22px}
+body.dv #fishCard h2{font-size:23px;line-height:1.6}
+.fish-place{font-size:15px;color:var(--muted);margin-bottom:8px;line-height:1.6}
+body.dv .fish-place{font-size:16px;color:var(--ink)}
+.fish-line{margin:4px 0;overflow-wrap:break-word}
+.fish-verdict{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.fish-score{font-size:56px;font-weight:700;line-height:1.1;white-space:nowrap}
+.fish-score small{font-size:22px;color:var(--muted)}
+.fish-grade{display:inline-block;border-radius:99px;padding:5px 16px;font-size:19px;font-weight:700;line-height:1.5;color:#122}
+.fish-grade.g-good{background:#4ade80}
+.fish-grade.g-fair{background:#facc15}
+.fish-grade.g-rough{background:#fb923c}
+.fish-grade.g-bad{background:#f87171}
+.fish-phrase{font-size:20px;line-height:1.7;flex:1;min-width:220px}
+body.dv .fish-phrase{font-size:21px;line-height:1.8}
+.fish-subhead{font-size:19px;margin:18px 0 8px;line-height:1.6}
+body.dv .fish-subhead{font-size:20px}
+.fish-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:10px 0}
+.fish-tile{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px}
+.fish-tile .lab{font-size:15px;color:var(--muted);line-height:1.55}
+body.dv .fish-tile .lab{font-size:16px;color:var(--ink)}
+.fish-tile .val{font-size:25px;font-weight:700;line-height:1.35;margin:2px 0;overflow-wrap:break-word}
+.fish-tile .sub{font-size:15px;line-height:1.6}
+.fish-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.fish-box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:17px;line-height:1.65}
+.fish-box .fish-grade{font-size:17px;padding:3px 13px}
+.fish-safety{border:2px solid var(--amber);background:rgba(18,50,64,.65);border-radius:14px;padding:13px 15px;margin:14px 0;font-size:17px;line-height:1.7}
+.fish-safety.danger{border-color:var(--red);background:rgba(87,21,18,.72)}
+.fish-row{display:flex;gap:13px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.fish-pic{flex:0 0 96px;width:96px;height:72px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#0f766e,#1f639e)}
+.fish-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.fish-row .fish-name{font-size:20px;font-weight:700;line-height:1.5}
+body.dv .fish-row .fish-name{font-size:21px}
+.fish-row .fish-why{font-size:16px;line-height:1.65}
+.fish-row .fish-grade{font-size:16px;padding:2px 12px;margin-inline-start:8px;vertical-align:middle}
+.fish-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:9px;margin:10px 0}
+.fish-day{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:16px;line-height:1.6}
+.fish-day .fish-grade{font-size:16px;padding:2px 12px}
+.fish-note{font-size:14px;color:var(--muted);line-height:1.65;margin-top:10px}
+body.dv .fish-note{font-size:15px;color:var(--ink)}
+@media (max-width:520px){
+  .fish-score{font-size:46px}
+  .fish-pic{flex-basis:76px;width:76px;height:60px}
+  .fish-tiles{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+}
+
+/* v1.4.32 rich Rain + Hourly (space panels ported) + collapsible added sections */
+.card h2 .collapse-btn{float:inline-end;padding:2px 12px;font-size:18px;line-height:1.4;border-radius:99px}
+.card.collapsed>*:not(h2):not(.hourly-head){display:none!important}
+.rain-note{float:inline-end;font-size:12.5px;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
+body.dv .rain-note{font-size:14px;color:var(--ink)}
+.rain-head{font-size:24px;font-weight:700;line-height:1.45;margin:6px 0 12px}
+body.dv .rain-head{font-size:25px;line-height:1.7}
+.rain-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.rain-tile{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.rain-tile .lab{font-size:13px;color:var(--muted);letter-spacing:.08em}
+.rain-tile .val{font-size:24px;font-weight:700;margin:3px 0}
+.rain-tile .sub{font-size:13px;color:var(--muted)}
+body.dv .rain-tile .sub{color:var(--ink);font-size:14px}
+.rain-chart{display:flex;align-items:flex-end;gap:2px;height:110px;margin:16px 0 0;direction:ltr}
+.rain-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;min-width:0}
+.rain-bar .blab{font-size:11px;text-align:center;color:var(--ink);margin-bottom:2px}
+.rain-bar i{display:block;border-radius:3px 3px 0 0;background:#5ec8d8;min-height:2px}
+.rain-bar.mod i{background:#38bdf8}.rain-bar.heavy i{background:#2563eb}
+.rain-agree{display:flex;gap:2px;direction:ltr;margin-top:3px}
+.rain-agree i{flex:1;height:4px;border-radius:2px;background:#facc15}
+.rain-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);direction:ltr;margin-top:5px}
+.rain-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin:12px 0 4px;line-height:1.6}
+body.dv .rain-legend{font-size:15px}
+.rain-legend .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.rain-win{font-size:16px;line-height:1.75;margin:5px 0}
+body.dv .rain-win{font-size:17px;line-height:1.9}
+.hourly-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hrange{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:99px;padding:3px}
+.hrange button{border:0;background:transparent;padding:5px 14px;border-radius:99px;font-weight:600}
+.hrange button.active{background:#fff;color:#122}
+.htab{border-radius:99px;padding:8px 18px;font-size:16px}
+.htab.active{background:#fff;color:#122;border-color:#fff}
+#hourGraph{width:100%;height:auto;display:block;margin-top:6px;direction:ltr}
+.graph-note{font-size:13.5px;color:var(--muted);line-height:1.65;margin:4px 0 10px}
+body.dv .graph-note{font-size:15px;color:var(--ink)}
+.hcard{cursor:pointer;min-width:96px}
+.hcard .ic{font-size:24px;line-height:1.3}
+.hcard .pill{background:rgba(212,160,23,.35);border-radius:8px;padding:5px 2px;margin:5px 0;font-size:14px;line-height:1.45}
+.hcard .pill b{display:block;font-size:16px}
+.hcard.sel{background:#fff;color:#122;border-color:#fff}
+.hcard.sel .d,.hcard.sel .s{color:#334155!important}
+.hcard .agree{height:4px;border-radius:2px;margin-top:7px;background:#facc15}
+.hour-detail{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:10px;font-size:17px;line-height:1.7}
+body.dv .hour-detail{font-size:18px;line-height:1.9}
+.hour-detail b{font-size:18px}
+@media (max-width:560px){
+  .rain-tiles{gap:6px}.rain-tile .val{font-size:18px}.rain-head{font-size:20px}
+  .hcard{flex:0 0 78px;min-width:78px}
+  .rain-note{display:block;float:none;margin-top:2px}
+}
 </style>
 </head>
 <body>
@@ -265,23 +376,42 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
   <div id="curBody"><p data-i="pick">Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.</p></div>
 </section>
 
+<section class="card" id="fishCard" aria-label="Fishing">
+  <h2 id="fishHead">މިހާރު މަސްވެރިކަމުގެ ހާލަތު <button type="button" class="collapse-btn" data-collapse="fishCard" aria-expanded="true" title="ކުޑަކުރޭ">−</button></h2>
+  <div id="fishBody"><p class="fish-line">ކަނޑުގެ ހާލަތު ލޯޑްކުރަނީ…</p></div>
+</section>
+
 <div class="paircol">
-<section class="card">
-  <h2><span data-i="rain48">Rain · next 48 hours</span></h2>
+<section class="card" id="rainCard">
+  <h2><span data-i="rain48">Rain · next 48 hours</span> <span class="rain-note" id="rainNote">chance shown, never a promise</span> <button type="button" class="collapse-btn" data-collapse="rainCard" aria-expanded="true" title="ކުޑަކުރޭ">−</button></h2>
   <div id="rainBody"><p>—</p></div>
 </section>
 </div>
 
 </div>
 
-<section class="card hourly-card">
-  <h2><span data-i="hourly">Hourly</span> <small id="hourlySub"></small></h2>
-  <div class="toggles" style="margin:0 0 10px">
-    <button data-tab="temp" class="active htab">🌡 <span data-i="temp">Temperature</span></button>
-    <button data-tab="rain" class="htab">🌧 <span data-i="rain">Rain</span></button>
-    <button data-tab="wind" class="htab">💨 <span data-i="wind">Wind</span></button>
+<section class="card hourly-card" id="hourlyCard">
+  <div class="hourly-head">
+    <h2 style="margin:0"><span id="hourlyHead">Next 48 hours</span> <small id="hourlySub"></small></h2>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="hrange" role="group" aria-label="Hours shown">
+        <button type="button" data-range="24">24h</button><button type="button" data-range="48" class="active">48h</button><button type="button" data-range="96">96h</button>
+      </div>
+      <button type="button" class="collapse-btn" data-collapse="hourlyCard" aria-expanded="true" title="ކުޑަކުރޭ">−</button>
+    </div>
   </div>
+  <div id="hourlyBody">
+  <div class="toggles" style="margin:12px 0 10px">
+    <button data-tab="temp" class="active htab"><span data-i="temp">Temperature</span></button>
+    <button data-tab="rain" class="htab"><span data-i="rain">Rain</span></button>
+    <button data-tab="wind" class="htab"><span data-i="wind">Wind</span></button>
+  </div>
+  <div id="hourGraphWrap"></div>
+  <div class="graph-note" id="graphNote"></div>
   <div class="hours" id="hours"></div>
+  <div id="hourDetail"></div>
+  <div class="graph-note" id="agreeNote"></div>
+  </div>
 </section>
 
 <section class="card" id="mapFull">
@@ -322,7 +452,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.30 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.32 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -345,7 +475,7 @@ areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާން
 rainTotal:"ޖުމްލަ ވާރޭ",rainHeaviest:"އެންމެ ބޮޑު ވާރޭ ގަޑި",rainWindow:"ވާރޭ ވެހޭ ވަގުތު",rainNext48:"އަންނަ 48 ގަޑިއިރު",rainNoWindow:"އަންނަ 48 ގަޑިއިރު ވާރޭ ވެހޭ ވަގުތެއް ނެތް.",rainChances:"މިއީ އަންދާޒާ، ޔަގީން ކަމެއް ނޫން.",rainingNow:"މިހާރު ވާރޭ ވެހޭ",possibleShowers:"ވާރޭ ވެދާނެ — ޗާންސެކެވެ، ޔަގީން ނޫން",noRain:"ވާރޭ ނެތް",nowLbl:"މިހާރު",chanceLbl:"ޗާންސް",waveLbl:"ރާޅު",seaWave:"ރާޅުގެ އުސްމިން",seaDir:"ދިމާ",seaPeriod:"ވަގުތު",seaTemp:"ކަނޑުގެ ފިނިހޫނުމިން",island5day:"5 ދުވަހުގެ އެންމެ ބާރު ގަސްޓް އަދި ވާރޭ",fc3h:"3 ގަޑިއަކަށް ފޯރްކާސްޓް",outlook:"އަންނަ ދުވަސްތަކުގެ ފޯރްކާސްޓް",tapAtoll:"އަތޮޅެއް ޖަހާ",tapNumber:"ނަންބަރެއް ޖަހައިގެން ގުޅާ",xHead:"އޮފިޝަލް X",camIntro:"ލައިވް ވީޑިއޯ މި ޕޭޖުގައި — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި 5 ސިކުންތަކުން ފޮޓޯއެއް ފެންނާނެ.",newsPh:"ހެޑްލައިން ހޯދާ (އިނގިރޭސި ނުވަތަ ދިވެހި)…",
 refresh:"↻ އަލުން ލޯޑްކުރާ",mapBy:"މެޕް:",mapFull:"ފުލް ސްކްރީން މެޕް ހުޅުވާ",ndmaTitle:"NDMA އެމަޖެންސީ",refreshTitle:"ލައިވް މަޢުލޫމާތު އަލުން ލޯޑްކުރާ",windyTitle:"ފޯރްކާސްޓް މެޕް — Windy",legWave:"ރާޅު (m)",legRain:"ވާރޭ (mm/h)",legFlood:"ފެން ބޮޑުވުމުގެ ޗާންސް",legLow:"ދަށް",legMod:"މެދުމިން",legHigh:"ބޮޑު",legVHigh:"ވަރަށް ބޮޑު",wavesTgl:"🌊 ރާޅު",rainTgl:"🌧 ވާރޭ",windTgl:"💨 ވައި",riskTgl:"⚠️ އަތޮޅުގެ ނުރައްކާ",islandsPick:"ރަށްތަކާއި އަތޮޅުތައް…",lowDataOff:"📶 ލޯ ޑޭޓާ: ނިއްވާފައި",lowDataOn:"📶 ލޯ ޑޭޓާ: ހުޅުވާފައި",newsHead:"ނިއުސް — ދިވެހިރާއްޖެ",allTab:"ހުރިހާ",officialLbl:"ރަސްމީ",atollTapNote:"އަތޮޅެއްގެ އެލާޓް ލެވެލް، އެންމެ ގަދަ ގަޑި، އެންމެ ބާރު ގަސްޓް، ވާރޭ އަދި ކަނޑު ބެލުމަށް މަތީގައި އަތޮޅެއް ޖަހާ.",atollDisclaimer:"އެލާޓް ލެވެލްތައް ރަސްމީ MMS (CAP feed). އެންމެ ގަދަ ގަޑި / އެންމެ ބާރު ގަސްޓް / ވާރޭ އަކީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް — ރަސްމީ MMS ފިގަރެއް ނޫން.",fc3hNote:"MMS އިން 3 ގަޑިއަކަށް ފީޑެއް ނުލިބޭ — މިއީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް.",sourcesNote:"ފީޑެއް ބަންދުވެއްޖެނަމަ އެކަން ފެންނާނެ — ދާދި ވީޑިއޯ ނުދައްކާ."}};
 let lang=localStorage.getItem("kw-lang2")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
-let place=null, wx=null, tab="temp", statusKind="loading", statusArg="";
+let place=null, wx=null, tab="temp", statusKind="loading", statusArg="", hourRange=48, selHour=-1;
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
 const temp=v=>unitT==="F"?f2(v*9/5+32)+" °F":f2(v)+" °C";
@@ -391,6 +521,8 @@ function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";documen
   document.title=lang==="dv"?"ދިވެހި މޫސުން":"Dhivehi Weather";
   const gb=$("#govBody");if(gb&&gb.dataset.kwLoaded!=="1")gb.innerHTML="<p>"+(lang==="dv"?"ރަސްމީ MMS އެލާޓް ލޯޑްކުރަނީ…":"Loading official MMS alerts…")+"</p>";
   paintStatus();
+  if(typeof paintCollapse==="function")paintCollapse();
+  const rn=$("#rainNote");if(rn)rn.textContent=lang==="dv"?"ޗާންސް ދައްކަނީ، ވައުދެއް ނޫން":"chance shown, never a promise";
   if(typeof repaintCamLang==="function")repaintCamLang();
   /* Cameras/gov repaint before renderAll, and renderAll is guarded:
      if the weather fetch failed (wx null) it can throw, and that must
@@ -408,6 +540,12 @@ $("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unit
 $("#btnEN").onclick=()=>{lang="en";localStorage.setItem("kw-lang2",lang);applyLang()};
 $("#btnDV").onclick=()=>{lang="dv";localStorage.setItem("kw-lang2",lang);applyLang()};
 $$(".htab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$(".htab").forEach(x=>x.classList.toggle("active",x===b));renderHours();});
+$$(".hrange button").forEach(b=>b.onclick=()=>{hourRange=+b.dataset.range;$$(".hrange button").forEach(x=>x.classList.toggle("active",x===b));renderHours();});
+/* Collapsible added sections (fishing / rain / hourly), like the exe tiles:
+   − minimises to the heading, + expands; choice remembered per section. */
+function paintCollapse(){$$(".collapse-btn").forEach(b=>{const card=document.getElementById(b.dataset.collapse);if(!card)return;const c=card.classList.contains("collapsed");b.textContent=c?"+":"−";b.setAttribute("aria-expanded",String(!c));b.title=c?(lang==="dv"?"ހުޅުވާ":"Expand"):(lang==="dv"?"ކުޑަކުރޭ":"Minimise")})}
+$$(".collapse-btn").forEach(b=>{const card=document.getElementById(b.dataset.collapse);if(card&&localStorage.getItem("kw-collapse-"+b.dataset.collapse)==="1")card.classList.add("collapsed");b.onclick=()=>{if(!card)return;card.classList.toggle("collapsed");localStorage.setItem("kw-collapse-"+b.dataset.collapse,card.classList.contains("collapsed")?"1":"0");paintCollapse()}});
+paintCollapse();
 /* Windy map modes (v1.4.12): Satellite / Radar / Wind / Rain / Clouds / Temperature / Waves — tapping a button swaps the embed's overlay+product in its URL and reloads the iframe; Satellite is the default. */
 $$(".maptab").forEach(b=>b.onclick=()=>{const f=$("#windyFrame");if(!f)return;try{const u=new URL(f.src);u.searchParams.set("overlay",b.dataset.overlay);u.searchParams.set("product",b.dataset.product);f.src=u.toString();}catch(e){} $$(".maptab").forEach(x=>x.classList.toggle("active",x===b));});
 function locFailMsg(){return lang==="dv"?"ތިބާގެ ލޮކޭޝަން ނުފެނުނު. މަތީގައި ތަނެއް ހޯދާ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.":"We couldn't find your location. Search for your place above — never Hulhumalé by default."}
@@ -434,7 +572,7 @@ async function jget(url,ms=15000){const c=new AbortController();const to=setTime
 function nearestMvName(lat,lon){if(typeof MV_PLACES==="undefined")return"";let best="",bd=1e9;for(const q of MV_PLACES){if(/ Atoll$/.test(q.n))continue;const r=Math.PI/180,dLa=(q.lat-lat)*r,dLo=(q.lon-lon)*r,h=Math.sin(dLa/2)**2+Math.cos(lat*r)*Math.cos(q.lat*r)*Math.sin(dLo/2)**2,d=12742*Math.asin(Math.min(1,Math.sqrt(h)));if(d<bd){bd=d;best=q.n}}return bd<=20?best:""}
 async function reverseName(lat,lon){const mv=nearestMvName(lat,lon);if(mv)return mv;try{const d=await jget(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`,8000);const city=d.city||d.locality||"";const area=d.principalSubdivision||"";const country=d.countryName||"";const name=dedupeName([city,area,country]);if(name)return name}catch(e){}try{const d=await jget(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`,8000);return d.display_name||""}catch(e){}return""}
 async function loadWeather(lat,lon){
-  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&hourly=temperature_2m,apparent_temperature,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code,cloud_cover&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset&models=${MODEL_PARAM}&forecast_days=10&timezone=auto`;
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&hourly=temperature_2m,apparent_temperature,precipitation,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code,cloud_cover,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset&models=${MODEL_PARAM}&forecast_days=10&timezone=auto`;
   /* One retry on a transient failure (5xx/network/timeout) so a single
      dropped request does not take all 9 models out; HTTP 429 (daily
      limit) is never retried. Same fix as exe 12 Dec 2026. */
@@ -446,7 +584,7 @@ async function loadWeather(lat,lon){
   const meanS=(base,src)=>H.time.map((_,i)=>{const v=live.map(m=>src[base+"_"+m.key]?.[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
   const meanD=(base,src)=>D.time.map((_,i)=>{const v=live.map(m=>src[base+"_"+m.key]?.[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
   const bm=(base,src)=>src[base+"_best_match"]||src[base+"_"+(live[0]?.key||"best_match")]||[];
-  const hn={time:H.time,temp:meanS("temperature_2m",H),feels:meanS("apparent_temperature",H),rain:meanS("precipitation",H),prob:meanS("precipitation_probability",H),wind:meanS("wind_speed_10m",H),gust:meanS("wind_gusts_10m",H),wdir:bm("wind_direction_10m",H),code:bm("weather_code",H),cloud:bm("cloud_cover",H)};
+  const hn={time:H.time,temp:meanS("temperature_2m",H),feels:meanS("apparent_temperature",H),rain:meanS("precipitation",H),prob:meanS("precipitation_probability",H),wind:meanS("wind_speed_10m",H),gust:meanS("wind_gusts_10m",H),wdir:bm("wind_direction_10m",H),code:bm("weather_code",H),cloud:bm("cloud_cover",H),hum:meanS("relative_humidity_2m",H)};
   const dn={time:D.time,tmax:meanD("temperature_2m_max",D),tmin:meanD("temperature_2m_min",D),psum:meanD("precipitation_sum",D),pmax:meanD("precipitation_probability_max",D),wmax:meanD("wind_speed_10m_max",D)};
   let sun={rise:null,set:null};
   try{const s=await jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunrise,sunset&forecast_days=1&timezone=auto`,12000);sun={rise:s.daily.sunrise?.[0]||null,set:s.daily.sunset?.[0]||null}}catch(e){}
@@ -486,41 +624,129 @@ function renderAll(){
     <div class="stat"><div class="lab">${t("sunset")}</div><div class="val num">${wx.sun.set?fmtTime(wx.sun.set):"—"}</div></div>
     <div class="stat"><div class="lab">🌊 ${t("waveLbl")}</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div class="sub">${wx.marine?((lang==="dv"?"ކަނޑު ":"Sea ")+f2(wx.marine.sea_surface_temperature)+" °C"):""}</div></div>
    </div>`;
-  // Rain 48h
-  let tot=0,heavy={mm:0,at:""},win=null,cur=null;
-  for(let i=ci;i<Math.min(ci+48,h.time.length);i++){const r=consensusHour(i).rain||0;tot+=r;if(r>heavy.mm)heavy={mm:r,at:h.time[i]};
-    if(r>=0.1&&!cur)cur={s:h.time[i]};if(r<0.1&&cur){win=win||{s:cur.s,e:h.time[i]};cur=null}}
-  if(cur)win=win||{s:cur.s,e:h.time[Math.min(ci+47,h.time.length-1)]};
-  // Rain 48h — one block line per fact, so RTL (Dhivehi) can never reorder
-  // the numbers: each value is its own LTR isolate, and the whole window
-  // range lives inside ONE LTR span so start/end can never flip visually.
-  const winStart = win ? fmtDayTime(win.s) : null;
-  const winEnd = win ? fmtDayTime(win.e) : null;
-  const heavyAt = heavy.at ? fmtDayTime(heavy.at) : null;
-  const next48 = t("rainNext48").replace("48",'<span class="num" dir="ltr">48</span>');
-  /* Dhivehi mode shows ONLY the Dhivehi rain lines above — the English
-     block below used to follow in dv mode too (Kodi: "why there is
-     english shit"). English mode shows the same lines via t() in English.
-     One fact per line; window start/end on separate lines so RTL can
-     never flip the range (kodi screenshot 13 Dec). */
-  $("#rainBody").innerHTML = `<div class="rline"><span class="rlab">${next48} ${t("rainTotal")}</span> <b class="num nw" dir="ltr">${f2(tot)} mm</b></div>
-   <div class="rline"><span class="rlab">${t("rainHeaviest")}</span> <b class="num nw" dir="ltr">${f2(heavy.mm)} mm</b></div>
-   ${heavyAt ? `<div class="rline">${heavyAt}</div>` : ""}
-   <div class="rline"><span class="rlab">${t("rainWindow")}</span>${win ? "" : " " + t("rainNoWindow")}</div>
-   ${win ? `<div class="rline">${lang==="dv"?"ފެށޭ":"From"} ${winStart}</div><div class="rline">${lang==="dv"?"ނިމޭ":"To"} ${winEnd}</div>` : ""}
-   <div class="rnote">${t("rainChances")}</div>
-   <div class="bar"><i style="width:${Math.min(100, tot / 2)}%"></i></div>`;
+  // Rain 48h — rich panel ported from the space app (v1.4.32): headline,
+  // 6/12/24/48h tiles, 48-bar chance chart (colour = mm/h, glow + strip =
+  // model agreement), heaviest hour, rain windows. Dhivehi: one fact per
+  // line, numbers/times LTR isolates so RTL can never flip them.
+  const L=(en,dv)=>lang==="dv"?dv:en;
+  const N48=Math.min(48,h.time.length-ci);
+  const hrs=[];for(let k=0;k<N48;k++){const i=ci+k,con=consensusHour(i);
+    const prob=h.prob&&h.prob[i]!=null?h.prob[i]:(con.models?con.agree/con.models*100:0);
+    hrs.push({i,t:h.time[i],mm:con.rain||0,prob,agree:con.models?con.agree/con.models:0});}
+  const tile=(span)=>{const part=hrs.slice(0,span);const mm=part.reduce((a,x)=>a+x.mm,0);
+    const up=part.length?Math.max(...part.map(x=>x.prob)):0;
+    return `<div class="rain-tile"><div class="lab num" dir="ltr">${span}H</div><div class="val num" dir="ltr">${f2(mm)} mm</div><div class="sub">${L("up to","އެންމެ ބޮޑަށް")} <span class="num" dir="ltr">${Math.round(up)}%</span></div></div>`};
+  // Rain windows: wet hours (consensus >=0.1 mm), dry gaps up to 3h merged.
+  const wins=[];let curW=null,gap=0;
+  hrs.forEach((x,k)=>{if(x.mm>=0.1){if(!curW)curW={s:k,e:k,mm:0,peak:0};curW.e=k;curW.mm+=x.mm;curW.peak=Math.max(curW.peak,x.mm);gap=0}
+    else if(curW){gap++;if(gap>3){wins.push(curW);curW=null;gap=0}else curW.mm+=x.mm}});
+  if(curW)wins.push(curW);
+  const rainingNow=rc.cls==="bad"||(hrs[0]&&hrs[0].mm>=0.1);
+  let headline;
+  if(rainingNow&&wins.length&&wins[0].s===0)
+    headline=L(`Raining now — expected to ease after ${fmtTime(h.time[ci+wins[0].e+1]||h.time[ci+wins[0].e])}`,
+               `މިހާރު ވާރޭ ވެހޭ — މަޑުވާނީ ${fmtDayTime(h.time[ci+wins[0].e+1]||h.time[ci+wins[0].e])} ފަހުން`);
+  else if(wins.length)
+    headline=L(`Rain likely from ${fmtDay(h.time[ci+wins[0].s])}, ${fmtTime(h.time[ci+wins[0].s])}`,
+               `ވާރޭ ވެދާނެ — ފެށޭ ${fmtDayTime(h.time[ci+wins[0].s])}`);
+  else headline=L("No rain expected in the next 48 hours","އަންނަ 48 ގަޑިއިރު ވާރޭ ނުވެހޭނެ");
+  const peakLab={};for(let b=0;b<N48;b+=6){let best=b;for(let k=b;k<Math.min(b+6,N48);k++)if(hrs[k].prob>hrs[best].prob)best=k;if(hrs[best].prob>=10)peakLab[best]=Math.round(hrs[best].prob)}
+  const bars=hrs.map((x,k)=>{const cls=x.mm>=4?"heavy":x.mm>=1?"mod":"";
+    const glow=(0.15+x.agree*0.55).toFixed(2);
+    return `<div class="rain-bar ${cls}" title="${fmtDay(x.t)} ${fmtTime(x.t)} · ${f2(x.mm)} mm · ${Math.round(x.prob)}%"><div class="blab num">${peakLab[k]||""}</div><i style="height:${Math.max(2,x.prob)}%;box-shadow:0 0 7px rgba(94,200,216,${glow})"></i></div>`}).join("");
+  const agreeCol=a=>a>=0.75?"#4ade80":a>=0.5?"#facc15":a>=0.25?"#fb923c":"#f87171";
+  const strip=hrs.map(x=>`<i style="background:${agreeCol(x.agree)}"></i>`).join("");
+  const heavyX=hrs.reduce((a,x)=>x.mm>(a?a.mm:-1)?x:a,null);
+  const winLines=wins.slice(0,3).map(w=>{
+    const sT=h.time[ci+w.s],eT=h.time[Math.min(ci+w.e+1,h.time.length-1)],dur=w.e-w.s+1;
+    if(lang==="dv")return `<div class="rain-win">☔ ވާރޭ ވެދާނެ<br>ފެށޭ ${fmtDayTime(sT)}<br>ނިމޭ ${fmtDayTime(eT)}<br><span class="num" dir="ltr">~${f2(w.mm)} mm</span> · <span class="num" dir="ltr">${dur}h</span></div>`;
+    return `<div class="rain-win">☔ Rain likely <span class="num nw" dir="ltr">${fmtDay(sT)}, ${fmtTime(sT)} → ${fmtDay(eT)}, ${fmtTime(eT)}</span> · <span class="num nw" dir="ltr">~${f2(w.mm)} mm over ${dur}h, peak ${f2(w.peak)} mm/h</span></div>`}).join("");
+  $("#rainBody").innerHTML=`
+   <div class="rain-head">${headline}</div>
+   <div class="rain-tiles">${tile(6)}${tile(12)}${tile(24)}${tile(48)}</div>
+   <div class="rain-chart">${bars}</div>
+   <div class="rain-agree">${strip}</div>
+   <div class="rain-axis"><span>Now</span><span>+12h</span><span>+24h</span><span>+36h</span><span>+48h</span></div>
+   <div class="rain-legend">
+     <span><span class="dot" style="background:#5ec8d8"></span>${L("Light","ލުއި")} <span class="num" dir="ltr">&lt;1 mm/h</span></span>
+     <span><span class="dot" style="background:#38bdf8"></span>${L("Moderate","މެދުމިން")} <span class="num" dir="ltr">1–4</span></span>
+     <span><span class="dot" style="background:#2563eb"></span>${L("Heavy","ބާރު")} <span class="num" dir="ltr">4+</span></span>
+     <span>${L("Bar glow = model agreement","ބާރުގެ އަލި = މޮޑެލް އެއްބަސްވުން")}</span>
+   </div>
+   ${heavyX&&heavyX.mm>0?`<div class="rain-win">${t("rainHeaviest")}: ${fmtDayTime(heavyX.t)} — ${L("about","ގާތްގަނޑަކަށް")} <span class="num nw" dir="ltr">${f2(heavyX.mm)} mm (${Math.round(heavyX.prob)}% ${L("chance","")})</span></div>`:""}
+   ${winLines||`<div class="rain-win">${t("rainNoWindow")}</div>`}
+   <div class="rnote">${t("rainChances")}</div>`;
   renderHours();
 }
+function wxIcon(c){if(c===0)return"☀️";if(c===1||c===2)return"🌤️";if(c===3)return"☁️";if(c===45||c===48)return"🌫️";if(c>=95)return"⛈️";if(c>=80)return"🌦️";if(c>=61)return"🌧️";if(c>=51)return"🌦️";return"☁️"}
 function renderHours(){
-  if(!wx)return;const h=wx.h;const ci=h.time.findIndex(x=>new Date(x)>=new Date(Date.now()-3600e3));const start=ci<0?0:ci;
-  let html="";for(let i=start;i<Math.min(start+48,h.time.length);i++){const con=consensusHour(i);
-    let main,sub;
-    if(tab==="temp"){main=temp(con.temp??h.temp[i]);sub=`${t("feels")} <span class="num" dir="ltr">${h.feels[i]!=null?temp(h.feels[i]):"—"}</span>`}
-    else if(tab==="rain"){main=f2(con.rain||0)+" mm";sub=`<span class="num" dir="ltr">${f2(h.prob?.[i]??0)} %</span> ${t("chanceLbl")}`}
-    else{main=wind(h.wind[i]);sub=`${t("gust")} <span class="num" dir="ltr">${wind(h.gust[i])}</span> · ${dir(h.wdir[i])}`}
-    html+=`<div class="hcard ${i===start?"sel":""}"><div class="t">${i===start?t("nowLbl"):fmtTime(h.time[i])}</div><div class="d" style="font-size:11px;color:var(--muted)">${fmtDayHtml(h.time[i])}</div><div class="v num">${main}</div><div class="s">${sub}</div></div>`}
-  $("#hours").innerHTML=html;$("#hourlySub").innerHTML="· "+fmtDayHtml(h.time[start])+" – "+fmtDayHtml(h.time[Math.min(start+47,h.time.length-1)]);
+  if(!wx)return;const h=wx.h;const ci0=h.time.findIndex(x=>new Date(x)>=new Date(Date.now()-3600e3));const start=ci0<0?0:ci0;
+  const count=Math.min(hourRange,h.time.length-start);
+  if(selHour<start||selHour>=start+count)selHour=start;
+  const L=(en,dv)=>lang==="dv"?dv:en;
+  const idx=[];for(let k=0;k<count;k++)idx.push(start+k);
+  const val=i=>tab==="temp"?(h.temp[i]??0):tab==="rain"?(consensusHour(i).rain||0):(h.wind[i]??0);
+  const val2=i=>tab==="temp"?(h.feels[i]??h.temp[i]??0):tab==="rain"?(h.prob&&h.prob[i]!=null?h.prob[i]:0):(h.gust[i]??0);
+  const unit=tab==="temp"?(unitT==="F"?"°F":"°C"):tab==="rain"?"mm":(unitW==="mph"?"mph":"km/h");
+  const conv=v=>tab==="temp"&&unitT==="F"?v*9/5+32:tab==="wind"&&unitW==="mph"?v*0.621371:v;
+  // Graph (SVG): selected metric only — temp line + dashed feels-like,
+  // rain bars + dashed chance, wind line + dashed gust.
+  const W=960,H=250,PL=52,PR=14,PT=34,PB=30;
+  const all=idx.flatMap(i=>[conv(val(i)),conv(val2(i))]).filter(v=>v!=null&&isFinite(v));
+  let lo=Math.min(...all,0),hi=Math.max(...all,1);
+  if(tab==="temp"){lo=Math.floor(lo-1);hi=Math.ceil(hi+1)}else{lo=0;hi=Math.max(hi*1.15,tab==="rain"?1:10)}
+  if(hi-lo<1)hi=lo+1;
+  const X=k=>PL+(W-PL-PR)*(count<=1?0:k/(count-1)), Y=v=>PT+(H-PT-PB)*(1-(v-lo)/(hi-lo));
+  const line=(fn)=>idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+Y(conv(fn(i))).toFixed(1)).join(" ");
+  const mainCol=tab==="temp"?"#f5a623":tab==="rain"?"#38bdf8":"#5ec8d8";
+  let g=`<svg id="hourGraph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tab}">`;
+  for(let tI=0;tI<=3;tI++){const v=lo+(hi-lo)*tI/3,y=Y(v);
+    g+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="rgba(255,255,255,.14)"/><text x="${PL-8}" y="${y+4}" fill="#cbd5e1" font-size="14" text-anchor="end">${tab==="rain"?f2(v):Math.round(v)}°</text>`}
+  if(tab==="rain"){const bw=Math.max(2,(W-PL-PR)/count-2);
+    idx.forEach((i,k)=>{const y=Y(conv(val(i)));g+=`<rect x="${(X(k)-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(Y(0)-y).toFixed(1)}" rx="2" fill="#38bdf8" opacity="0.85"/>`});
+    const probLine=idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+(PT+(H-PT-PB)*(1-Math.min(100,val2(i))/100)).toFixed(1)).join(" ");
+    g+=`<path d="${probLine}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity="0.85"/>`;
+  }else{
+    g+=`<path d="${line(val)} L${X(count-1)} ${Y(lo)} L${X(0)} ${Y(lo)} Z" fill="${mainCol}" opacity="0.28"/>`;
+    g+=`<path d="${line(val2)}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>`;
+    g+=`<path d="${line(val)}" fill="none" stroke="${mainCol}" stroke-width="3"/>`;
+  }
+  const selK=selHour-start,sx=X(selK);
+  const selLab=(selHour===start?L("Now","މިހާރު")+" · ":"")+fmtDay(h.time[selHour])+", "+fmtTime(h.time[selHour]);
+  const labW=Math.max(150,selLab.length*8.4),labX=Math.min(Math.max(sx-labW/2,PL),W-PR-labW);
+  g+=`<line x1="${sx}" y1="${PT-8}" x2="${sx}" y2="${H-PB}" stroke="#fff" stroke-width="2.5"/>`;
+  g+=`<circle cx="${sx}" cy="${Y(conv(val(selHour)))}" r="6" fill="${mainCol}" stroke="#fff" stroke-width="2.5"/>`;
+  g+=`<rect x="${labX}" y="2" width="${labW}" height="26" rx="13" fill="#fff"/><text x="${labX+labW/2}" y="20" fill="#122" font-size="15" font-weight="700" text-anchor="middle">${selLab}</text>`;
+  const step=count>48?12:6;
+  idx.forEach((i,k)=>{if(k%step===0||k===count-1)g+=`<text x="${X(k)}" y="${H-8}" fill="#cbd5e1" font-size="13.5" text-anchor="${k===0?"start":k===count-1?"end":"middle"}">${k===0?fmtDay(h.time[i])+", "+fmtTime(h.time[i]):fmtTime(h.time[i])}</text>`});
+  g+="</svg>";
+  $("#hourGraphWrap").innerHTML=g;
+  $("#hourlyHead").textContent=L(`Next ${hourRange} hours`,`އަންނަ ${hourRange} ގަޑިއިރު`);
+  $("#graphNote").textContent=tab==="temp"
+    ?L("Dashed line = feels-like. White line = selected hour. Tap any hour below for its full detail.","ޑޭޝް ލައިން = އިހުސާސްވާ ފިނިހޫނުމިން. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.")
+    :tab==="rain"
+    ?L("Bars = rain mm. Dashed line = chance. White line = selected hour. Tap any hour below for its full detail.","ބާރު = ވާރޭ mm. ޑޭޝް ލައިން = ޗާންސް. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.")
+    :L("Dashed line = gust. White line = selected hour. Tap any hour below for its full detail.","ޑޭޝް ލައިން = ގަސްޓް. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.");
+  const agreeCol=a=>a>=0.75?"#4ade80":a>=0.5?"#facc15":a>=0.25?"#fb923c":"#f87171";
+  let html="";for(const i of idx){const con=consensusHour(i);
+    let pill,sub;
+    if(tab==="temp"){pill=`${L("Temp","ފިނިހޫނުމިން")}<b class="num" dir="ltr">${f2(conv(h.temp[i]??0))}°</b>`;sub=`${t("feels")}<br><span class="num" dir="ltr">${h.feels[i]!=null?f2(conv(h.feels[i]))+"°":"—"}</span>`}
+    else if(tab==="rain"){pill=`${t("rain")}<b class="num" dir="ltr">${f2(con.rain||0)} mm</b>`;sub=`<span class="num" dir="ltr">${Math.round(h.prob?.[i]??0)}%</span> ${t("chanceLbl")}`}
+    else{pill=`${t("wind")}<b class="num" dir="ltr">${f2(conv(h.wind[i]??0))}</b>`;sub=`${t("gust")} <span class="num" dir="ltr">${f2(conv(h.gust[i]??0))}</span><br>${dir(h.wdir[i])}`}
+    const agree=con.models?con.agree/con.models:0;
+    html+=`<div class="hcard ${i===selHour?"sel":""}" data-hour="${i}" role="button" tabindex="0"><div class="t">${i===start?t("nowLbl"):fmtTime(h.time[i])}</div><div class="d" style="font-size:11px;color:var(--muted)">${fmtDayHtml(h.time[i])}</div><div class="ic">${wxIcon(h.code?h.code[i]:2)}</div><div class="pill">${pill}</div><div class="s">${sub}</div><div class="agree" style="background:${agreeCol(agree)}"></div></div>`}
+  $("#hours").innerHTML=html;
+  $$("#hours .hcard").forEach(c=>{const pick=()=>{selHour=+c.dataset.hour;renderHours()};c.onclick=pick;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}}});
+  // Detail: selected tab's facts only.
+  const i=selHour,con=consensusHour(i);
+  const head=`<b>${i===start?L("Now","މިހާރު")+" · ":""}${fmtDayTime(h.time[i])} · ${codeText(h.code?h.code[i]:2)}</b>`;
+  let facts;
+  if(tab==="temp")facts=`${L("Temp","ފިނިހޫނުމިން")} <span class="num" dir="ltr">${temp(h.temp[i]??0)}</span> &nbsp; ${t("feels")} <span class="num" dir="ltr">${h.feels[i]!=null?temp(h.feels[i]):"—"}</span> &nbsp; ${t("humidity")} <span class="num" dir="ltr">${h.hum&&h.hum[i]!=null?f2(h.hum[i])+" %":"—"}</span>`;
+  else if(tab==="rain")facts=`${t("rain")} <span class="num" dir="ltr">${f2(con.rain||0)} mm</span> &nbsp; ${t("chanceLbl")} <span class="num" dir="ltr">${Math.round(h.prob?.[i]??0)}%</span> &nbsp; ${L("Models agreeing","އެއްބަސްވާ މޮޑެލް")} <span class="num" dir="ltr">${con.agree}/${con.models}</span>`;
+  else facts=`${t("wind")} <span class="num" dir="ltr">${wind(h.wind[i]??0)}</span> &nbsp; ${t("gust")} <span class="num" dir="ltr">${wind(h.gust[i]??0)}</span> &nbsp; ${dir(h.wdir[i])}`;
+  $("#hourDetail").innerHTML=`<div class="hour-detail"><div>${head}</div><div>${facts}</div></div>`;
+  $("#agreeNote").textContent=L("Coloured line under each hour = how strongly the models agree (green high, red low).","ކޮންމެ ގަޑިއެއްގެ ތިރީގައި ކުލަ ލައިން = މޮޑެލްތައް އެއްބަސްވާ މިންވަރު (ފެހި = ބޮޑު، ރަތް = ކުދި).");
+  $("#hourlySub").innerHTML="";
 }
 async function pickPlace(lat,lon,name){
   place={lat:+lat.toFixed(4),lon:+lon.toFixed(4),name:name||await reverseName(lat,lon)||`${f2(lat)}, ${f2(lon)}`};
@@ -2291,6 +2517,286 @@ async function loadGov(){
 }
 
 $("#btnRefresh") && ($("#btnRefresh").onclick=()=>{loadGov();statusKind="refreshed";paintStatus();});
+
+
+/* =====================================================================
+   v1.4.31 Fishing card (web only) — live sea conditions for the current
+   place, after Current conditions and before Rain; Windy map untouched.
+   Data: Open-Meteo forecast + marine, fetched in the browser for the
+   same place as the rest of the page. Place/language/units are read by
+   polling the existing in-script globals (place, lang, unitT, unitW)
+   once a second — pickPlace() writes `place` and localStorage
+   "kw-place", the language buttons write `lang` — so a search, GPS fix
+   or language tap repaints/refetches this card with no changes to the
+   existing handlers. Until a real place is set, the card shows the
+   Hulhumalé-area sea (4.21, 73.53) and says so plainly ("regional"),
+   never silently pretending it is the user's exact sea.
+   Verdict score /100 comes only from wind + gust + wave height.
+   Dhivehi: heading, the four verdict phrases, current (އޮއިވަރު) and
+   tide words (ބޮޑު ދިޔަ / ހިކި ދިޔަ) are kodi's exact wording; the
+   other Dhivehi labels are a draft for kodi to correct, like the rest
+   of the page. Numbers/units/times are LTR isolates, one fact per line.
+   ===================================================================== */
+const FISH={data:null,key:"",renderKey:"",loading:false,at:0,lastTry:0,error:""};
+const fishDv=()=>lang==="dv";
+const fishL=(en,dv)=>fishDv()?dv:en;
+const fishN=v=>`<span class="num nw" dir="ltr">${v}</span>`;
+const fishF1=v=>v==null||!isFinite(v)?"—":(Math.round(v*10)/10).toFixed(1);
+const fishClamp=v=>Math.max(0,Math.min(100,Math.round(v)));
+/* Clock straight from the API's local ISO string, so the place's own
+   time shows even when the browser is in another timezone. */
+function fishClock(iso){if(!iso)return"—";let h=+String(iso).slice(11,13),m=String(iso).slice(14,16);const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+m+" "+ap}
+function fishHourOf(iso){return iso?+String(iso).slice(11,13)+(+String(iso).slice(14,16))/60:12}
+function fishScore(windKmh,gustKmh,waveM){
+  let s=100;
+  if(windKmh!=null)s-=Math.min(45,Math.max(0,windKmh-10)*1.6);
+  if(gustKmh!=null)s-=Math.min(30,Math.max(0,gustKmh-18)*1.1);
+  if(waveM!=null)s-=Math.min(45,Math.max(0,waveM-0.5)*28);
+  return fishClamp(s);
+}
+function fishGrade(score){return score>=75?"Good":score>=55?"Fair":score>=35?"Rough":"Bad"}
+const FISH_GRADE_DV={Good:"ރަނގަޅު",Fair:"މެދުމިން",Rough:"ގަދަ",Bad:"ދަތި"};
+const FISH_PHRASE={
+  Good:{en:"Calm sea, light wind — a good day to fish.",dv:"ކަނޑު މަޑު، ވައި މަޑު، ރަނގަޅު ދުވަހެއް"},
+  Fair:{en:"Some wind and small waves — still fishable.",dv:"ކޮންމެ ވަރަކަށް ވައި ޖެހޭ، ކުދި ރާޅު، އެކަމަވެސް މަސް ބޭނުންވޭ"},
+  Rough:{en:"Rough sea — boat fishing is the better call.",dv:"ކަނޑު ގަދަ، އޭގަމުން މަސްވެރިކަން އެންމެ ރަނގަޅު"},
+  Bad:{en:"Very rough sea — a hard day for fishing.",dv:"ކަނޑު ވަރަށް ގަދަ، މަސްވެރިކަން ދަތި ދުވަހެއް"}
+};
+function fishGradeBadge(grade){
+  const label=fishDv()?FISH_GRADE_DV[grade]+" · "+grade:grade;
+  return `<span class="fish-grade g-${grade.toLowerCase()}">${label}</span>`;
+}
+function fishPlace(){
+  if(place&&isFinite(place.lat)&&isFinite(place.lon))return{lat:place.lat,lon:place.lon,name:place.name||"",regional:false};
+  return{lat:4.21,lon:73.53,name:"Hulhumalé",regional:true};
+}
+async function fishFetch(p){
+  const fc=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,weather_code,precipitation&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,weather_code,precipitation_probability,precipitation&daily=sunrise,sunset,wind_speed_10m_max,wind_gusts_10m_max,weather_code&forecast_days=8&timezone=auto`;
+  const mc=`https://marine-api.open-meteo.com/v1/marine?latitude=${p.lat}&longitude=${p.lon}&current=wave_height,wave_direction,wave_period,wind_wave_height,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl&hourly=wave_height,wave_direction,wave_period,wind_wave_height,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl&forecast_days=8&timezone=auto`;
+  const [f,m]=await Promise.allSettled([jget(fc,20000),jget(mc,20000)]);
+  if(f.status!=="fulfilled")throw f.reason;
+  FISH.data={fc:f.value,mc:m.status==="fulfilled"?m.value:null,place:p};
+  FISH.at=Date.now();FISH.error="";
+}
+function fishTick(){
+  const p=fishPlace(),key=p.lat.toFixed(3)+","+p.lon.toFixed(3);
+  const renderKey=key+"|"+lang+"|"+unitT+"|"+unitW;
+  const stale=Date.now()-FISH.at>15*60*1000;
+  if(!FISH.loading&&(key!==FISH.key||stale)&&Date.now()-FISH.lastTry>60*1000){
+    FISH.loading=true;FISH.lastTry=Date.now();
+    fishFetch(p).then(()=>{FISH.key=key;FISH.renderKey="";renderFish()})
+      .catch(e=>{FISH.error=e&&e.message?e.message:String(e);FISH.renderKey="";renderFish()})
+      .finally(()=>{FISH.loading=false});
+  }
+  if(renderKey!==FISH.renderKey){FISH.renderKey=renderKey;renderFish()}
+}
+function renderFish(){
+  const head=$("#fishHead"),body=$("#fishBody");
+  if(!head||!body)return;
+  head.textContent=fishL("Fishing · live sea conditions","މިހާރު މަސްވެރިކަމުގެ ހާލަތު");
+  if(!FISH.data){
+    body.innerHTML=`<p class="fish-line">${FISH.error
+      ?fishL("Sea conditions could not load right now. Trying again shortly.","ކަނޑުގެ ހާލަތު މިހާރު ލޯޑްނުވި. އަލުން ޓްރައިކުރާނެ.")
+      :fishL("Loading live sea conditions…","ކަނޑުގެ ހާލަތު ލޯޑްކުރަނީ…")}</p>`;
+    return;
+  }
+  const d=FISH.data,fc=d.fc,mc=d.mc,p=d.place;
+  const cur=fc.current||{},sea=(mc&&mc.current)||{};
+  const fh=fc.hourly||{},mh=(mc&&mc.hourly)||{};
+  const waveAt={};(mh.time||[]).forEach((t,i)=>{waveAt[t]=mh.wave_height?mh.wave_height[i]:null});
+  let ci=(fh.time||[]).findIndex(t=>t>cur.time);ci=ci<=0?0:ci-1;
+  const windNow=cur.wind_speed_10m,gustNow=cur.wind_gusts_10m,waveNow=sea.wave_height;
+  const score=fishScore(windNow,gustNow,waveNow),grade=fishGrade(score);
+  const penW=Math.min(45,Math.max(0,(windNow||0)-10)*1.6);
+  const penG=Math.min(30,Math.max(0,(gustNow||0)-18)*1.1);
+  const penV=waveNow==null?0:Math.min(45,Math.max(0,waveNow-0.5)*28);
+  const shoreScore=fishClamp(100-penW*1.15-penG*0.7-penV*0.45);
+  const boatScore=fishClamp(100-penW*0.8-penG*1.0-penV*1.25);
+  /* Best 3-hour window in the next 24 hours (hourly wind/gust/wave). */
+  let best=null;
+  for(let i=ci;i+2<Math.min(ci+24,(fh.time||[]).length);i++){
+    const s=[0,1,2].map(k=>fishScore(fh.wind_speed_10m[i+k],fh.wind_gusts_10m[i+k],waveAt[fh.time[i+k]]));
+    const avg=Math.round((s[0]+s[1]+s[2])/3);
+    if(!best||avg>best.avg)best={i,avg};
+  }
+  const bestEnd=best?fh.time[best.i+2].slice(0,11)+String((+fh.time[best.i+2].slice(11,13)+1)%24).padStart(2,"0")+":00":null;
+  /* Tide from modelled sea level: next high (ބޮޑު ދިޔަ) and low (ހިކި ދިޔަ). */
+  const seaLvl=mh.sea_level_height_msl||[],seaTimes=mh.time||[];
+  let mi=seaTimes.findIndex(t=>t>cur.time);mi=mi<=0?0:mi-1;
+  let hiTide=null,loTide=null;
+  for(let i=Math.max(1,mi+1);i<Math.min(mi+25,seaLvl.length-1)&&( !hiTide||!loTide);i++){
+    if(seaLvl[i]==null||seaLvl[i-1]==null||seaLvl[i+1]==null)continue;
+    if(!hiTide&&seaLvl[i]>=seaLvl[i-1]&&seaLvl[i]>seaLvl[i+1])hiTide=seaTimes[i];
+    if(!loTide&&seaLvl[i]<=seaLvl[i-1]&&seaLvl[i]<seaLvl[i+1])loTide=seaTimes[i];
+  }
+  const tideRising=seaLvl[mi]!=null&&seaLvl[mi+1]!=null?seaLvl[mi+1]>=seaLvl[mi]:null;
+  /* Moon age / illumination from the known new moon of 6 Jan 2000. */
+  const moonAge=((Date.now()-Date.UTC(2000,0,6,18,14))/86400000)%29.53058867;
+  const moonIllum=Math.round((1-Math.cos(2*Math.PI*moonAge/29.53058867))/2*100);
+  const moonName=moonIllum<3?"New moon":moonIllum>97?"Full moon":moonAge<7.4?"Waxing crescent":moonAge<14.8?"First quarter / waxing":moonAge<22.1?"Waning gibbous":"Last quarter / waning";
+  const sunrise=fc.daily&&fc.daily.sunrise?fc.daily.sunrise[0]:null;
+  const sunset=fc.daily&&fc.daily.sunset?fc.daily.sunset[0]:null;
+  const hourNow=fishHourOf(cur.time);
+  const nearSun=Math.min(Math.abs(hourNow-fishHourOf(sunrise)),Math.abs(hourNow-fishHourOf(sunset)));
+  const dawnDuskBoost=nearSun<=2?12:nearSun<=4?6:0;
+  const nightBoost=(hourNow>=18||hourNow<5)?10:0;
+  const currentNow=sea.ocean_current_velocity;
+  const currentGood=currentNow!=null&&currentNow>=0.3&&currentNow<=1.6?10:currentNow!=null&&currentNow>2.5?-12:0;
+  const seaTempNow=sea.sea_surface_temperature;
+  const tempGood=seaTempNow!=null&&seaTempNow>=27&&seaTempNow<=30.5?8:0;
+  const calmWave=waveNow!=null&&waveNow<=0.8?10:waveNow!=null&&waveNow>=1.6?-14:0;
+  /* Safety & Return inputs. */
+  const pressNow=cur.pressure_msl;
+  const press3h=fh.pressure_msl?fh.pressure_msl[Math.min(ci+3,fh.pressure_msl.length-1)]:null;
+  const pressDelta=pressNow!=null&&press3h!=null?Math.round((press3h-pressNow)*10)/10:null;
+  let lightningAt=null;
+  if([95,96,99].includes(cur.weather_code))lightningAt=cur.time;
+  else for(let i=ci;i<Math.min(ci+6,(fh.time||[]).length);i++){if([95,96,99].includes(fh.weather_code[i])){lightningAt=fh.time[i];break}}
+  let returnBy=null;
+  for(let i=ci;i<Math.min(ci+12,(fh.time||[]).length);i++){
+    const wv=waveAt[fh.time[i]];
+    if((fh.wind_gusts_10m[i]||0)>=55||(wv!=null&&wv>=2)||fishScore(fh.wind_speed_10m[i],fh.wind_gusts_10m[i],wv)<30){returnBy=fh.time[i];break}
+  }
+  const gustMph=gustNow!=null?Math.round(gustNow*0.621371):null;
+  const placeLine=p.regional
+    ?fishL("Regional sea · Hulhumalé area — search or use your location for your exact sea.","ސަރަހައްދުގެ ކަނޑު · ހުޅުމާލެ ސަރަހައްދު — ތިބާގެ ތަނުގެ ކަނޑަށް މަތީގައި ހޯދާ.")
+    :escHtml(placeDv(p.name));
+  const tile=(lab,val,subs)=>`<div class="fish-tile"><div class="lab">${lab}</div><div class="val">${val}</div>${subs.map(s=>`<div class="sub">${s}</div>`).join("")}</div>`;
+  const tiles=[
+    tile(fishL("🌊 Waves","🌊 ރާޅު"),waveNow!=null?fishN(fishF1(waveNow)+" m"):"—",
+      [sea.wave_direction!=null?dir(sea.wave_direction):"—",sea.wave_period!=null?fishN(fishF1(sea.wave_period)+" s"):"—"]),
+    tile(fishL("Swell","ސްވެލް ރާޅު"),sea.swell_wave_height!=null?fishN(fishF1(sea.swell_wave_height)+" m"):"—",
+      [sea.swell_wave_direction!=null?dir(sea.swell_wave_direction):"—",sea.swell_wave_period!=null?fishN(fishF1(sea.swell_wave_period)+" s"):"—"]),
+    tile(fishL("Sea temperature","ކަނޑުގެ ފިނިހޫނުމިން"),seaTempNow!=null?fishN(temp(seaTempNow)):"—",
+      [fishL("Sea surface","ކަނޑުގެ މަތި")]),
+    tile(fishL("Current","އޮއިވަރު"),currentNow!=null?fishN(wind(currentNow)):"—",
+      [sea.ocean_current_direction!=null?fishL("Towards ","")+dir(sea.ocean_current_direction):"—"]),
+    tile(fishL("💨 Wind","💨 ވައި"),windNow!=null?fishN(wind(windNow)):"—",
+      [fishL("Gust ","ގަސްޓް ")+(gustNow!=null?fishN(wind(gustNow)):"—"),cur.wind_direction_10m!=null?dir(cur.wind_direction_10m):"—"]),
+    tile(fishL("Tide","ދިޔަ"),sea.sea_level_height_msl!=null?fishN(fishF1(sea.sea_level_height_msl)+" m"):"—",
+      [tideRising==null?"—":tideRising?fishL("Rising","ދިޔަ އަރަނީ"):fishL("Falling","ދިޔަ ދަށްވަނީ"),
+       "ބޮޑު ދިޔަ "+(hiTide?fishN(fishClock(hiTide)):"—"),
+       "ހިކި ދިޔަ "+(loTide?fishN(fishClock(loTide)):"—")]),
+    tile(fishL("Dawn & dusk","އިރު އަރަނީ އަދި އޮއްސެނީ"),sunrise?fishN(fishClock(sunrise)):"—",
+      [fishL("Sunrise","އިރު އަރަނީ"),fishL("Sunset ","އިރު އޮއްސެނީ ")+(sunset?fishN(fishClock(sunset)):"—")]),
+    tile(fishL("🌙 Moon","🌙 ހަނދު"),fishN(moonIllum+" %"),
+      [fishL(moonName,"ހަނދުގެ އަލި"),fishL("Age ","އުމުރު ")+fishN(fishF1(moonAge)+" "+fishL("days","ދުވަސް"))])
+  ].join("");
+  const species=[
+    {img:"fish-gt.webp",name:"GT · މުޑަ ހަނދި",alt:"Giant trevally (GT)",
+     score:fishClamp(boatScore+dawnDuskBoost+currentGood),
+     why:fishL("Reef edge and channel mouths · best at dawn and dusk","ރީފުގެ އައްސޭރި އަދި ކަނޑުމަތި · އިރު އަރާ/އޮއްސޭ ވަގުތު އެންމެ ރަނގަޅު")},
+    {img:"fish-trevally.webp",name:"Trevally · ހަނދި",alt:"Trevally",
+     score:fishClamp(shoreScore+dawnDuskBoost+Math.round(currentGood/2)),
+     why:fishL("Harbour edge and reef flat · dawn and dusk","ބަނދަރު އައްސޭރި އަދި ރީފު · އިރު އަރާ/އޮއްސޭ ވަގުތު")},
+    {img:"fish-barracuda.webp",name:"Barracuda · ފަރުތޮޅި",alt:"Barracuda",
+     score:fishClamp(shoreScore+dawnDuskBoost+calmWave),
+     why:fishL("Clear, calmer water · fast lure near the surface","ސާފު، މަޑު ފެން · މަތީގައި އަވަސް ލޫރު")},
+    {img:"fish-tuna.webp",name:"Tuna · ކަނޑު މަސް",alt:"Tuna (skipjack)",
+     score:fishClamp(boatScore+tempGood+currentGood),
+     why:fishL("Offshore boat water · follow birds and current lines","ބޯޓުން ބޭރު ކަނޑު · ދޫނި އަދި އޮއިވަރު ބަލާ")},
+    {img:"fish-yellowfin.webp",name:"Yellowfin tuna · ކަންނެލި",alt:"Yellowfin tuna",
+     score:fishClamp(boatScore+tempGood+currentGood),
+     why:fishL("Deep offshore water · current lines and bait schools","ބޭރު ކަނޑު · އޮއިވަރު އަދި މަސް ރޫޅި ބަލާ")},
+    {img:"fish-snapper.webp",name:"Snapper · ރައިމަސް",alt:"Snapper",
+     score:fishClamp(boatScore+nightBoost+Math.round(currentGood/2)),
+     why:fishL("Reef slope and drop-off · best towards night","ރީފުގެ ދަށްވާ ތަން · ރޭގަނޑު އެންމެ ރަނގަޅު")},
+    {img:"fish-grouper.webp",name:"Grouper · ފާނަ",alt:"Grouper",
+     score:fishClamp(boatScore+calmWave+(currentNow!=null&&currentNow<=1?6:-6)),
+     why:fishL("Reef bottom and holes · slow jig or bait","ރީފުގެ ތިރި އަދި ވަޅުތައް · މަޑު ޖިގު ނުވަތަ އެތުމު")}
+  ];
+  const fishRows=species.map(s=>`<div class="fish-row">
+      <div class="fish-pic"><img src="${s.img}" alt="${s.alt}" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><div class="fish-name">${s.name}${fishGradeBadge(fishGrade(s.score))}</div>
+      ${s.note?`<div class="fish-why">${s.note}</div>`:""}
+      <div class="fish-why">${s.why}</div>
+      <div class="fish-why">${fishL("Score ","ސްކޯރު ")}${fishN(s.score+" / 100")}</div></div>
+    </div>`).join("");
+  const methods=[
+    {name:"🎣 Casting",score:shoreScore,
+     why:fishL("Shore casting into the wind is harder as wind rises.","ވައި ގަދަވާވަރަށް އައްސޭރިން ކާސްޓްކުރުން ދަތިވޭ.")},
+    {name:"🚤 Trolling",score:boatScore,
+     why:fishL("Boat trolling depends most on wave height and gusts.","ޓްރޯލިންގ އެންމެ ބޮޑަށް ރާޅާއި ގަސްޓަށް ބަރޯސާވޭ.")},
+    {name:"⬇️ Jigging",score:fishClamp(boatScore+calmWave+(currentNow!=null&&currentNow>2?-12:4)),
+     why:fishL("Strong current and rough sea make jigging drift too fast.","އޮއިވަރު ގަދަ ނަމަ ޖިގު އަވަހަށް ދާނެ.")}
+  ];
+  const methodRows=methods.map(m=>`<div class="fish-box">
+      <div class="fish-line"><b>${m.name}</b> ${fishGradeBadge(fishGrade(m.score))}</div>
+      <div class="fish-line">${fishL("Score ","ސްކޯރު ")}${fishN(m.score+" / 100")}</div>
+      <div class="fish-line">${m.why}</div>
+    </div>`).join("");
+  let dayChips="";
+  const daily=fc.daily||{};
+  for(let dI=1;dI<=7&&daily.time&&daily.time[dI];dI++){
+    const date=daily.time[dI];
+    let waveMax=null;
+    (mh.time||[]).forEach((t,i)=>{if(t.startsWith(date)&&mh.wave_height&&mh.wave_height[i]!=null)waveMax=Math.max(waveMax==null?0:waveMax,mh.wave_height[i])});
+    const ds=fishScore(daily.wind_speed_10m_max[dI],daily.wind_gusts_10m_max[dI],waveMax);
+    const dg=ds>=65?"Good":ds>=40?"Fair":"Bad";
+    dayChips+=`<div class="fish-day">
+      <div class="fish-line">${fmtDayHtml(date+"T12:00:00")}</div>
+      <div class="fish-line">${fishGradeBadge(dg)}</div>
+      <div class="fish-line">${fishL("Score ","ސްކޯރު ")}${fishN(ds+" / 100")}</div>
+      <div class="fish-line">${fishL("Wind ","ވައި ")}${daily.wind_speed_10m_max[dI]!=null?fishN(wind(daily.wind_speed_10m_max[dI])):"—"}</div>
+      <div class="fish-line">${fishL("Waves ","ރާޅު ")}${waveMax!=null?fishN(fishF1(waveMax)+" m"):"—"}</div>
+    </div>`;
+  }
+  body.innerHTML=`
+   <div class="fish-place">
+     <div class="fish-line">${placeLine}</div>
+     <div class="fish-line">${fishN(f2(p.lat)+", "+f2(p.lon))} · ${fishL("updated ","އަޕްޑޭޓް ")}${fishN(fishClock(cur.time))}</div>
+   </div>
+   <div class="fish-verdict">
+     <div class="fish-score num" dir="ltr">${score}<small> / 100</small></div>
+     <div>${fishGradeBadge(grade)}</div>
+     <div class="fish-phrase">${fishDv()?FISH_PHRASE[grade].dv:FISH_PHRASE[grade].en}</div>
+   </div>
+   <div class="fish-line">${fishL("Score from wind, gust and wave height.","ސްކޯރު: ވައި، ގަސްޓް އަދި ރާޅުގެ އުސްމިނުން.")}</div>
+   ${waveNow==null?`<div class="fish-line">${fishL("No sea data for this place — score uses wind and gust only.","މި ތަނަށް ކަނޑުގެ ޑޭޓާ ނެތް — ސްކޯރު ވައި އަދި ގަސްޓުން.")}</div>`:""}
+   <div class="fish-duo">
+     <div class="fish-box">
+       <div class="fish-line"><b>${fishL("🏖 Shore","🏖 ރަށުން މަސްވެރިކަން")}</b> ${fishGradeBadge(fishGrade(shoreScore))}</div>
+       <div class="fish-line">${fishL("Score ","ސްކޯރު ")}${fishN(shoreScore+" / 100")}</div>
+       <div class="fish-line">${windNow!=null&&windNow>=20?fishL("Strong wind makes casting hard.","ވައި ގަދަ، ކާސްޓްކުރުން ދަތި."):fishL("Casting from shore is workable in this wind.","މި ވައިގައި އައްސޭރިން ކާސްޓްކުރެވޭ.")}</div>
+     </div>
+     <div class="fish-box">
+       <div class="fish-line"><b>${fishL("🚤 Boat","🚤 ބޯޓުން މަސްވެރިކަން")}</b> ${fishGradeBadge(fishGrade(boatScore))}</div>
+       <div class="fish-line">${fishL("Score ","ސްކޯރު ")}${fishN(boatScore+" / 100")}</div>
+       <div class="fish-line">${waveNow!=null&&waveNow>=1.5?fishL("Waves are big for a small boat.","ކުދި ބޯޓަކަށް ރާޅު ބޮޑު."):waveNow!=null&&waveNow>=1?fishL("Choppy for a small boat — take care.","ކުދި ބޯޓަކަށް ރާޅު ޖެހޭ — ސަމާލުވޭ."):fishL("Sea is manageable for a boat with care.","ބޯޓަކަށް ކަނޑު ހުށަހެޅޭވަރު، ސަމާލުވޭ.")}</div>
+     </div>
+   </div>
+   <h3 class="fish-subhead">${fishL("⏰ Best 3 hours · next ","⏰ އެންމެ ރަނގަޅު ވަގުތު · އަންނަ ")+fishN("24")+fishL(" hours"," ގަޑިއިރު")}</h3>
+   ${best?`<div class="fish-line">${fmtDayHtml(fh.time[best.i])}</div>
+   <div class="fish-line">${fishN(fishClock(fh.time[best.i]))} – ${fishN(fishClock(bestEnd))}</div>
+   <div class="fish-line">${fishGradeBadge(fishGrade(best.avg))} ${fishL("Score ","ސްކޯރު ")}${fishN(best.avg+" / 100")}</div>`:`<div class="fish-line">—</div>`}
+   <div class="fish-tiles">${tiles}</div>
+   <div class="fish-safety${lightningAt||grade==="Bad"?" danger":""}">
+     <h3 class="fish-subhead" style="margin-top:0">${fishL("⚠️ Safety & Return","⚠️ ސަލާމަތާއި އެނބުރި އައުން")}</h3>
+     <div class="fish-line"><b>${fishL("Boat return:","ބޯޓު އެނބުރި އައުން:")}</b> ${returnBy
+       ?fishL("head back before ","")+fishN(fishClock(returnBy))+fishL(" — wind, gust or waves turn bad."," އަށް ކުރިން އެނބުރި އަންނާށެވެ — ވައި/ރާޅު ގަދަވާނެ.")
+       :fishL("no sharp worsening in the next ","އަންނަ ")+fishN("12")+fishL(" hours — still watch the sky."," ގަޑިއިރު ވައި/ރާޅު އަވަހަށް ގަދަނުވާނެ — އުޑަށް ސަމާލުވޭ.")}</div>
+     <div class="fish-line"><b>${fishL("Lightning:","ގުގުރުން:")}</b> ${lightningAt
+       ?fishL("thunderstorm forecast around ","")+fishN(fishClock(lightningAt))+fishL(" — get off the water."," — ކަނޑުން ނިކުމެ ރަށަށް އަންނާށެވެ.")
+       :fishL("no thunderstorm in the next ","އަންނަ ")+fishN("6")+fishL(" hours."," ގަޑިއިރު ގުގުރުން ނެތް.")}</div>
+     <div class="fish-line"><b>${fishL("Bridge & harbour:","ބްރިޖް އަދި ބަނދަރު:")}</b> ${gustMph!=null
+       ?fishL("Sinamalé Bridge limit ","ސިނަމާލެ ބްރިޖް ލިމިޓް ")+fishN("40 mph")+fishL(", gust now ","، މިހާރު ގަސްޓް ")+fishN(gustMph+" mph")+(gustMph>=40?fishL(" — at/over the limit."," — ލިމިޓަށް ވުރެ ބޮޑު."):fishL(" — below the limit."," — ލިމިޓަށް ވުރެ ދަށް."))
+       :"—"}</div>
+     <div class="fish-line">${waveNow!=null&&waveNow>=1.5?fishL("Harbour entry: rough — take great care.","ބަނދަރަށް ވަދުން ދަތި — ވަރަށް ސަމާލުވޭ."):waveNow!=null&&waveNow>=1?fishL("Harbour entry: choppy — take care.","ބަނދަރަށް ވަދުން ރާޅު ޖެހޭ — ސަމާލުވޭ."):fishL("Harbour entry: normal care.","ބަނދަރަށް ވަދުން: އާދައިގެ ސަމާލުކަން.")}</div>
+     <div class="fish-line"><b>${fishL("Pressure:","ޕްރެޝަރު:")}</b> ${pressNow!=null?fishN(fishF1(pressNow)+" hPa"):"—"}${pressDelta!=null?" · "+(pressDelta<=-2?fishL("falling fast — weather may worsen.","އަވަހަށް ދަށްވަނީ — މޫސުން ގަދަވެދާނެ."):pressDelta<0?fishL("falling slowly.","މަޑުމަޑުން ދަށްވަނީ."):pressDelta>0?fishL("rising.","މަތިވަނީ."):fishL("steady.","އެއްވަރެއްގައި.")):""}</div>
+     <div class="fish-line">${fishL("Never trust a forecast over an official warning. Follow MMS and NDMA.","އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. MMS އަދި NDMA އަށް ތަބާވޭ.")}</div>
+   </div>
+   <h3 class="fish-subhead">${fishL("🐟 Fish conditions","🐟 މަސްތަކުގެ ހާލަތު")}</h3>
+   ${fishRows}
+   <h3 class="fish-subhead">${fishL("🎣 Casting · Trolling · Jigging","🎣 ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ")}</h3>
+   <div class="fish-duo">${methodRows}</div>
+   <h3 class="fish-subhead">${fishL("📅 Next ","📅 އަންނަ ")+fishN("7")+fishL(" days"," ދުވަސް")}</h3>
+   <div class="fish-days">${dayChips}</div>
+   <div class="fish-note">${fishL("Live Open-Meteo forecast + marine model for this place. Tide is modelled sea level, not an official tide table. Fish scores are a guide from wind, gust, wave, current and time of day — not a guarantee of catch.","މި ތަނަށް Open-Meteo ފޯރްކާސްޓް + ކަނޑުގެ މޮޑެލް. ދިޔަ އަކީ މޮޑެލް ސީ ލެވެލް — އޮފިޝަލް ދިޔަ ޓޭބަލެއް ނޫން. މަސް ސްކޯރު އަކީ ގައިޑެއް — މަސް ލިބުން ޔަގީން ނޫން.")}</div>`;
+}
+setInterval(fishTick,1000);
+fishTick();
+const fishRefreshBtn=$("#btnRefresh");
+if(fishRefreshBtn)fishRefreshBtn.addEventListener("click",()=>{FISH.at=0;FISH.lastTry=0;fishTick()});
 
 applyLang();setUnits();initSky();initSeaGL();loadGov();initCams();
 /* Gov alerts refresh live while the page
