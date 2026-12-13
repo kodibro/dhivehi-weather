@@ -596,7 +596,7 @@ body.dv,body.dv *{font-style:normal}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.50 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.51 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -605,7 +605,7 @@ body.dv,body.dv *{font-style:normal}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
-/* v1.4.50 accuracy audit (kodi: accuracy important, why do models disagree):
+/* v1.4.51 accuracy audit (kodi: accuracy important, why do models disagree):
    Models disagree because tropical island rain is convective — small showers
    a few km wide, each model places them differently, at different grid sizes
    (9-25 km) and update times. We cannot make them agree, and hiding the
@@ -925,7 +925,7 @@ function renderHours(){
   const modelKey=tab==="temp"?"temperature_2m":tab==="rain"?"precipitation":"wind_speed_10m";
   const modelVals=i=>wx.live.map(m=>wx.d.hourly[modelKey+"_"+m.key]?.[i]).filter(v=>v!=null&&isFinite(v));
   /* Band = middle spread (15th-85th percentile), not min-to-max: one
-     outlier model must not paint total disagreement (v1.4.50). */
+     outlier model must not paint total disagreement (v1.4.51). */
   const bandLo=idx.map(i=>{const v=modelVals(i).sort((a,b)=>a-b);return v.length?pctile(v,0.15):val(i)});
   const bandHi=idx.map(i=>{const v=modelVals(i).sort((a,b)=>a-b);return v.length?pctile(v,0.85):val(i)});
   // Rain chance (%) is a separate 0-100 scale: never let it set the mm axis.
@@ -2938,7 +2938,7 @@ function renderFish(){
      why:fishL("Harbour edge and reef flat · dawn and dusk","ބަނދަރު އައްސޭރި އަދި ރީފު · އިރު އަރާ/އޮއްސޭ ވަގުތު")},
     {img:"fish-barracuda.webp",name:"ފަރުތޮޅި · Barracuda",alt:"Barracuda",
      score:fishClamp(shoreScore+dawnDuskBoost+calmWave),
-     why:fishL("Clear, calmer water · fast lure near the surface","ސާފު، މަޑު ފެން · މަތީގައި އަވަސް ލޫރު")},
+     why:fishL("Clear, calmer water · fast lure near the surface","ސާފު، މަޑު ފެން · މަސްބުޅި މަތީގައި އަވަހަށް ދަމާލާ")},
     {img:"fish-tuna.webp",name:"ކަނޑު މަސް · Tuna",alt:"Tuna (skipjack)",
      score:fishClamp(boatScore+tempGood+currentGood),
      why:fishL("Offshore boat water · follow birds and current lines","ބޯޓުން ބޭރު ކަނޑު · ދޫނި އަދި އޮއިވަރު ބަލާ")},
