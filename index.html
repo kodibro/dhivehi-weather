@@ -34,7 +34,7 @@ body{font-synthesis:none}
 body.dv{line-height:1.7;text-shadow:0 1px 2px rgba(4,18,38,.35)}
 body.dv h1,body.dv h2,body.dv h3{line-height:1.6;font-weight:400}
 body.dv button,body.dv .badge,body.dv .lab,body.dv .rlab{line-height:1.6}
-body.dv .hcard .t,body.dv .hcard .d{direction:rtl;unicode-bidi:plaintext}
+body.dv .hcard .d{direction:rtl;unicode-bidi:plaintext}
 body.dv .hcard .d{font-size:12px}
 @media (max-width:560px){body.dv .hcard .d{font-size:11px!important}}
 #alertStrip .txt{line-height:1.6;padding:2px 0}
@@ -456,6 +456,17 @@ body.dv,body.dv *{font-style:normal}
 /* v1.4.41 (kodi): methods stretched full width, stacked vertically inside tile */
 #fishMethodsBody .fish-duo{grid-template-columns:minmax(0,1fr)}
 #fishMethodsBody .fish-box{width:100%;box-sizing:border-box}
+/* v1.4.43 full-check: pack fishing tiles (masonry) so short tiles do not
+   stretch to the tallest column leaving empty voids; same for rain/hourly. */
+#fishGroup{background:rgba(10,40,60,.35);border:1px solid rgba(212,160,23,.45);border-radius:16px;padding:12px;margin:10px 0}
+.fish-mini-grid{display:block;columns:3;column-gap:10px}
+.fish-mini{display:inline-block;width:100%;height:auto;margin:0 0 10px!important;break-inside:avoid;-webkit-column-break-inside:avoid;vertical-align:top}
+#fishSpeciesBody{display:block}#fishSpeciesBody .fish-row{height:auto;margin:0 0 8px}
+.fish-days,.fish-duo{grid-auto-rows:auto}.fish-day,.fish-box{height:auto}
+.fish-mini .fish-tile{height:auto}
+#topRow{align-items:start}
+@media(max-width:1100px){.fish-mini-grid{columns:2}}
+@media(max-width:640px){.fish-mini-grid{columns:1}}
 </style>
 </head>
 <body>
@@ -527,7 +538,7 @@ body.dv,body.dv *{font-style:normal}
 <div id="fishGroup" aria-label="Fishing">
   <div class="fish-group-head">
     <h2 id="fishHead">މިހާރު މަސްވެރިކަމުގެ ހާލަތު</h2>
-    <a class="fish-map-link" id="fishMapLink" href="fishing-map.html">🗺 މަސްވެރިންގެ ޗާޓް · Fishing chart ↗</a>
+    <a class="fish-map-link" id="fishMapLink" href="fishing-map.html">🗺 މަސްވެރިންގެ ޗާޓް · ތަންތަން އަދި ބޯއި ↗</a>
     <button type="button" class="collapse-btn" data-collapse="fishGroup" aria-expanded="true" title="ކުޑަކުރޭ">−</button>
   </div>
   <div class="fish-mini-grid">
@@ -539,10 +550,6 @@ body.dv,body.dv *{font-style:normal}
     <section class="card fish-mini" id="fishDaysCard"><h3>📅 <span class="fish-mini-title" data-en="Next 7 days" data-dv="އަންނަ 7 ދުވަސް">އަންނަ 7 ދުވަސް</span></h3><div id="fishDaysBody"></div></section>
   </div>
 </div>
-
-
-</div>
-
 
 <section class="card" id="mapFull">
   <h2><span data-i="map">Forecast map</span> <small data-i="mapsub">Maldives &middot; southern India &middot; Sri Lanka</small></h2>
@@ -583,7 +590,7 @@ body.dv,body.dv *{font-style:normal}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.42 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.43 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -600,11 +607,11 @@ areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"br
 rainTotal:"Total rain",rainHeaviest:"Heaviest hour",rainWindow:"Rain window",rainNext48:"in the next 48 hours",rainNoWindow:"No rain window in the next 48h.",rainChances:"Chances, not certainty — a single weak model signal is only “possible showers”.",rainingNow:"Raining now",possibleShowers:"Possible showers — chance, not confirmed rain",noRain:"No rain",nowLbl:"Now",chanceLbl:"chance",waveLbl:"Wave",seaWave:"Wave height",seaDir:"direction",seaPeriod:"period",seaTemp:"Sea surface",island5day:"5-day max gust & rain",fc3h:"3-hourly forecast",outlook:"Multi-day outlook",tapAtoll:"tap an atoll",tapNumber:"tap a number to call",xHead:"Official X",camIntro:"Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",newsPh:"Search headlines (English or Dhivehi)…",
 refresh:"↻ Refresh",mapBy:"Map by",mapSmaller:"Smaller",mapBigger:"Bigger",mapFull:"Open full-screen map",ndmaTitle:"NDMA emergency",refreshTitle:"Refresh live data",windyTitle:"Forecast map — Windy",legWave:"Wave (m)",legRain:"Rain (mm/h)",legFlood:"Flooding chance",legLow:"Low",legMod:"Moderate",legHigh:"High",legVHigh:"Very high",wavesTgl:"🌊 Waves",rainTgl:"🌧 Rain",windTgl:"💨 Wind",riskTgl:"⚠️ Atoll risk",islandsPick:"Islands & atolls…",lowDataOff:"📶 Low data: off",lowDataOn:"📶 Low data: ON",newsHead:"News — Maldives",allTab:"All",officialLbl:"Official",atollTapNote:"Tap an atoll above for its alert level, worst hour, peak gust, rain and sea.",atollDisclaimer:"Alert levels are official MMS (CAP feed). Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures.",fc3hNote:"MMS publishes no structured 3-hourly feed — these are Open-Meteo model forecasts.",sourcesNote:"If a feed goes dark it says so plainly — old footage is never looped."},
 dv:{app1:"ދިވެހި",app:"މޫސުން",wxGroup:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",radar:"ރޭޑަރު",waves:"ރާޅު",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"މެޕްގައި ރާޅުގެ ކުލަތަކާއި ވައިގެ ތީރުތަކާއި އަތޮޅުތަކުގެ ނުރައްކާ ފެންނާނެ — ތިރީގައިވާ ގަޑީގެ ހާލަތު. ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",mapHome:"⌂ ސަރަހައްދު",mapDrag:"✋ މެޕް ދަމާ",mapDragOn:"✓ މެޕް ދަމަނީ",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",dlWinHead:"ވިންޑޯސް އެޕް",dlWinNote:"ކޮމްޕިއުޓަރުގައި ދިވެހި މޫސުން ހޯދާ — ލައިވް ކެމެރާ، ފޯރްކާސްޓް މެޕް އަދި ސަރުކާރުގެ އެލާޓްތައް.",dlWinBtn:"ވިންޑޯސްއަށް ޑައުންލޯޑްކުރާ",
-windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު",
+windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ވިލާގަނޑު",visibility:"ފެންނަ މިންވަރު",
 govAlerts:"ސަރުކާރުގެ އެލާޓްތައް",dispatches:"ރަސްމީ ބަޔާންތައް",notices:"ސަރުކާރުގެ ނޯޓިސްތައް",atollMap:"އަތޮޅުތަކުގެ އެލާޓް މެޕް",islands:"ރަށްރަށުގެ ހާލަތު",hotlines:"އެމަޖެންސީ ހޮޓްލައިންތައް",volunteer:"ވޮލަންޓިއަރ އަދި އެހީތެރިކަން",
-areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",bridgeOpen:"ހުޅުވާފައި",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ގަސްޓް",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް",
-rainTotal:"ޖުމްލަ ވާރޭ",rainHeaviest:"އެންމެ ބޮޑު ވާރޭ ގަޑި",rainWindow:"ވާރޭ ވެހޭ ވަގުތު",rainNext48:"އަންނަ 48 ގަޑިއިރު",rainNoWindow:"އަންނަ 48 ގަޑިއިރު ވާރޭ ވެހޭ ވަގުތެއް ނެތް.",rainChances:"މިއީ އަންދާޒާ، ޔަގީން ކަމެއް ނޫން.",rainingNow:"މިހާރު ވާރޭ ވެހޭ",possibleShowers:"ވާރޭ ވެދާނެ — ޗާންސެކެވެ، ޔަގީން ނޫން",noRain:"ވާރޭ ނެތް",nowLbl:"މިހާރު",chanceLbl:"ޗާންސް",waveLbl:"ރާޅު",seaWave:"ރާޅުގެ އުސްމިން",seaDir:"ދިމާ",seaPeriod:"ވަގުތު",seaTemp:"ކަނޑުގެ ފިނިހޫނުމިން",island5day:"5 ދުވަހުގެ އެންމެ ބާރު ގަސްޓް އަދި ވާރޭ",fc3h:"3 ގަޑިއަކަށް ފޯރްކާސްޓް",outlook:"އަންނަ ދުވަސްތަކުގެ ފޯރްކާސްޓް",tapAtoll:"އަތޮޅެއް ޖަހާ",tapNumber:"ނަންބަރެއް ޖަހައިގެން ގުޅާ",xHead:"އޮފިޝަލް X",camIntro:"ލައިވް ވީޑިއޯ މި ޕޭޖުގައި — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި 5 ސިކުންތަކުން ފޮޓޯއެއް ފެންނާނެ.",newsPh:"ހެޑްލައިން ހޯދާ (އިނގިރޭސި ނުވަތަ ދިވެހި)…",
-refresh:"↻ އަލުން ލޯޑްކުރާ",mapBy:"މެޕް:",mapSmaller:"ކުޑަކުރޭ",mapBigger:"ބޮޑުކުރޭ",mapFull:"ފުލް ސްކްރީން މެޕް ހުޅުވާ",ndmaTitle:"NDMA އެމަޖެންސީ",refreshTitle:"ލައިވް މަޢުލޫމާތު އަލުން ލޯޑްކުރާ",windyTitle:"ފޯރްކާސްޓް މެޕް — Windy",legWave:"ރާޅު (m)",legRain:"ވާރޭ (mm/h)",legFlood:"ފެން ބޮޑުވުމުގެ ޗާންސް",legLow:"ދަށް",legMod:"މެދުމިން",legHigh:"ބޮޑު",legVHigh:"ވަރަށް ބޮޑު",wavesTgl:"🌊 ރާޅު",rainTgl:"🌧 ވާރޭ",windTgl:"💨 ވައި",riskTgl:"⚠️ އަތޮޅުގެ ނުރައްކާ",islandsPick:"ރަށްތަކާއި އަތޮޅުތައް…",lowDataOff:"📶 ލޯ ޑޭޓާ: ނިއްވާފައި",lowDataOn:"📶 ލޯ ޑޭޓާ: ހުޅުވާފައި",newsHead:"ނިއުސް — ދިވެހިރާއްޖެ",allTab:"ހުރިހާ",officialLbl:"ރަސްމީ",atollTapNote:"އަތޮޅެއްގެ އެލާޓް ލެވެލް، އެންމެ ގަދަ ގަޑި، އެންމެ ބާރު ގަސްޓް، ވާރޭ އަދި ކަނޑު ބެލުމަށް މަތީގައި އަތޮޅެއް ޖަހާ.",atollDisclaimer:"އެލާޓް ލެވެލްތައް ރަސްމީ MMS (CAP feed). އެންމެ ގަދަ ގަޑި / އެންމެ ބާރު ގަސްޓް / ވާރޭ އަކީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް — ރަސްމީ MMS ފިގަރެއް ނޫން.",fc3hNote:"MMS އިން 3 ގަޑިއަކަށް ފީޑެއް ނުލިބޭ — މިއީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް.",sourcesNote:"ފީޑެއް ބަންދުވެއްޖެނަމަ އެކަން ފެންނާނެ — ދާދި ވީޑިއޯ ނުދައްކާ."}};
+areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",bridgeOpen:"ހުޅުވާފައި",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ވިލާގަނޑު",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް",
+rainTotal:"ޖުމްލަ ވާރޭ",rainHeaviest:"އެންމެ ބޮޑު ވާރޭ ގަޑި",rainWindow:"ވާރޭ ވެހޭ ވަގުތު",rainNext48:"އަންނަ 48 ގަޑިއިރު",rainNoWindow:"އަންނަ 48 ގަޑިއިރު ވާރޭ ވެހޭ ވަގުތެއް ނެތް.",rainChances:"މިއީ އަންދާޒާ، ޔަގީން ކަމެއް ނޫން.",rainingNow:"މިހާރު ވާރޭ ވެހޭ",possibleShowers:"ވާރޭ ވެދާނެ — ޗާންސެކެވެ، ޔަގީން ނޫން",noRain:"ވާރޭ ނެތް",nowLbl:"މިހާރު",chanceLbl:"ޗާންސް",waveLbl:"ރާޅު",seaWave:"ރާޅުގެ އުސްމިން",seaDir:"ދިމާ",seaPeriod:"ވަގުތު",seaTemp:"ކަނޑުގެ ފިނިހޫނުމިން",island5day:"5 ދުވަހުގެ އެންމެ ބާރު ވިލާގަނޑު އަދި ވާރޭ",fc3h:"3 ގަޑިއަކަށް ފޯރްކާސްޓް",outlook:"އަންނަ ދުވަސްތަކުގެ ފޯރްކާސްޓް",tapAtoll:"އަތޮޅެއް ޖަހާ",tapNumber:"ނަންބަރެއް ޖަހައިގެން ގުޅާ",xHead:"އޮފިޝަލް X",camIntro:"ލައިވް ވީޑިއޯ މި ޕޭޖުގައި — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި 5 ސިކުންތަކުން ފޮޓޯއެއް ފެންނާނެ.",newsPh:"ހެޑްލައިން ހޯދާ (އިނގިރޭސި ނުވަތަ ދިވެހި)…",
+refresh:"↻ އަލުން ލޯޑްކުރާ",mapBy:"މެޕް:",mapSmaller:"ކުޑަކުރޭ",mapBigger:"ބޮޑުކުރޭ",mapFull:"ފުލް ސްކްރީން މެޕް ހުޅުވާ",ndmaTitle:"NDMA އެމަޖެންސީ",refreshTitle:"ލައިވް މަޢުލޫމާތު އަލުން ލޯޑްކުރާ",windyTitle:"ފޯރްކާސްޓް މެޕް — Windy",legWave:"ރާޅު (m)",legRain:"ވާރޭ (mm/h)",legFlood:"ފެން ބޮޑުވުމުގެ ޗާންސް",legLow:"ދަށް",legMod:"މެދުމިން",legHigh:"ބޮޑު",legVHigh:"ވަރަށް ބޮޑު",wavesTgl:"🌊 ރާޅު",rainTgl:"🌧 ވާރޭ",windTgl:"💨 ވައި",riskTgl:"⚠️ އަތޮޅުގެ ނުރައްކާ",islandsPick:"ރަށްތަކާއި އަތޮޅުތައް…",lowDataOff:"📶 ލޯ ޑޭޓާ: ނިއްވާފައި",lowDataOn:"📶 ލޯ ޑޭޓާ: ހުޅުވާފައި",newsHead:"ނިއުސް — ދިވެހިރާއްޖެ",allTab:"ހުރިހާ",officialLbl:"ރަސްމީ",atollTapNote:"އަތޮޅެއްގެ އެލާޓް ލެވެލް، އެންމެ ގަދަ ގަޑި، އެންމެ ބާރު ވިލާގަނޑު، ވާރޭ އަދި ކަނޑު ބެލުމަށް މަތީގައި އަތޮޅެއް ޖަހާ.",atollDisclaimer:"އެލާޓް ލެވެލްތައް ރަސްމީ MMS (CAP feed). އެންމެ ގަދަ ގަޑި / އެންމެ ބާރު ވިލާގަނޑު / ވާރޭ އަކީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް — ރަސްމީ MMS ފިގަރެއް ނޫން.",fc3hNote:"MMS އިން 3 ގަޑިއަކަށް ފީޑެއް ނުލިބޭ — މިއީ Open-Meteo މޮޑެލް ފޯރްކާސްޓް.",sourcesNote:"ފީޑެއް ބަންދުވެއްޖެނަމަ އެކަން ފެންނާނެ — ދާދި ވީޑިއޯ ނުދައްކާ."}};
 let lang=localStorage.getItem("kw-lang2")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 let place=null, wx=null, tab="temp", statusKind="loading", statusArg="", hourRange=48, selHour=-1;
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
@@ -613,6 +620,7 @@ const temp=v=>unitT==="F"?f2(v*9/5+32)+" °F":f2(v)+" °C";
 const wind=v=>unitW==="mph"?f2(v*0.621371)+" mph":f2(v)+" km/h";
 const dir=d=>{const p=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d/22.5)%16];if(lang!=="dv")return p;return{N:"އުތުރު",NNE:"އުތުރު",NE:"އިރުއުތުރު",ENE:"އިރުމަތި",E:"އިރުމަތި",ESE:"އިރުމަތި",SE:"އިރުދެކުނު",SSE:"ދެކުނު",S:"ދެކުނު",SSW:"ދެކުނު",SW:"ހުޅަނގުދެކުނު",WSW:"ހުޅަނގު",W:"ހުޅަނގު",WNW:"ހުޅަނގު",NW:"ހުޅަނގުއުތުރު",NNW:"އުތުރު"}[p]||p};
 function fmtTime(iso){const d=new Date(iso);let h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap}
+function fmtClock(d){let h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap}
 function fmtDay(iso){const d=new Date(iso);if(lang==="dv")return["އާދީއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި","ހުކުރު","ހޮނިހިރު"][d.getDay()]+" "+d.getDate()+" "+["ޖެނުއަރީ","ފެބުރުއަރީ","މާރިޗު","އެޕްރިލް","މޭ","ޖޫން","ޖުލައި","އޮގަސްޓު","ސެޕްޓެމްބަރު","އޮކްޓޫބަރު","ނޮވެމްބަރު","ޑިސެމްބަރު"][d.getMonth()];return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
 /* Bidi-safe date+time as HTML (v1.4.22, kodi screenshot 13 Dec): never put
    Dhivehi weekday/month inside a dir=ltr span — the bidi algorithm flips
@@ -709,7 +717,7 @@ function locFailMsg(){return lang==="dv"?"ތިބާގެ ލޮކޭޝަން ނުފެ
    toggle repaints the same message in the new language instead of
    leaving the old language on screen. */
 function paintStatus(){const el=$("#status");if(!el)return;const dv=lang==="dv";
-  if(statusKind==="live"&&place)el.textContent=dv?("ލައިވް · އަޕްޑޭޓް "+new Date().toLocaleTimeString("en-GB")+" · "+placeDv(place.name)):("Live · updated "+new Date().toLocaleTimeString("en-GB")+" · "+place.name);
+  if(statusKind==="live"&&place)el.textContent=dv?("ލައިވް · އަޕްޑޭޓް \u2066"+fmtClock(new Date())+"\u2069"+" · "+placeDv(place.name)):("Live · updated "+fmtClock(new Date())+" · "+place.name);
   else if(statusKind==="loadingPlace"&&place)el.textContent=dv?placeDv(place.name)+" ގެ ލައިވް މޫސުން ލޯޑްކުރަނީ…":"Loading live weather for "+place.name+"…";
   else if(statusKind==="wxError")el.textContent=dv?("މޫސުން މިހާރު ލޯޑްނުވި ("+statusArg+"). އަލުން ޓްރައިކުރާ — Open-Meteo ގެ ދުވަހުގެ ލިމިޓް ފުރިފައި ވެދާނެ."):("Could not load weather right now ("+statusArg+"). Try again — Open-Meteo may be at its daily limit.");
   else if(statusKind==="searching")el.textContent=dv?"ހޯދަނީ…":"Searching…";
@@ -717,7 +725,7 @@ function paintStatus(){const el=$("#status");if(!el)return;const dv=lang==="dv";
   else if(statusKind==="gpsNone")el.textContent=dv?"މި ބްރައުޒަރުގައި GPS ނުލިބޭ. މަތީގައި ތަނެއް ހޯދާ.":"GPS is not available in this browser. Search for your place above.";
   else if(statusKind==="gpsGetting")el.textContent=dv?"GPS ލޮކޭޝަން ހޯދަނީ…":"Getting your GPS location…";
   else if(statusKind==="ipLoc")el.textContent=dv?("GPS ނުލިބޭ — IP ލޮކޭޝަން ބޭނުންކުރަނީ: "+statusArg+". ސީދާ ތަން ހޯދުމަށް މަތީގައި ހޯދާ."):("GPS unavailable — using approximate IP location: "+statusArg+". Search above for a precise place.");
-  else if(statusKind==="refreshed")el.textContent=dv?("އަޕްޑޭޓް · "+new Date().toLocaleTimeString("en-GB")):("Refreshed · "+new Date().toLocaleTimeString("en-GB"));
+  else if(statusKind==="refreshed")el.textContent=dv?("އަޕްޑޭޓް · \u2066"+fmtClock(new Date())+"\u2069"):("Refreshed · "+fmtClock(new Date()));
   else if(statusKind==="locFail")el.textContent=locFailMsg();
   else el.textContent=dv?"ލޯޑްކުރަނީ…":"Loading…";}
 async function jget(url,ms=15000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(to)}}
@@ -769,7 +777,7 @@ function renderAll(){
   $("#curBody").innerHTML=`
    <div class="bigtemp num">${temp(con.temp??c.temperature_2m)}</div>
    <div class="cond">${codeText(code)} · <span class="badge ${rc.cls}">${rc.txt}</span></div>
-   <div style="font-size:13px;color:var(--muted)">${lang==="dv"?("އަޕްޑޭޓް "+'<span class="num nw" dir="ltr">'+wx.fetchedAt.toLocaleTimeString("en-GB")+"</span>"+" · "+'<span class="num nw" dir="ltr">'+wx.live.length+"</span>"+" މޮޑެލް ލައިވް"):("Updated "+wx.fetchedAt.toLocaleTimeString("en-GB")+" · "+wx.live.length+"-model live consensus")}</div>
+   <div style="font-size:13px;color:var(--muted)">${lang==="dv"?("އަޕްޑޭޓް "+'<span class="num nw" dir="ltr">'+fmtClock(wx.fetchedAt)+"</span>"+" · "+'<span class="num nw" dir="ltr">'+wx.live.length+"</span>"+" މޮޑެލް ލައިވް"):("Updated "+fmtClock(wx.fetchedAt)+" · "+wx.live.length+"-model live consensus")}</div>
    <div class="grid2">
     <div class="stat"><div class="lab">${t("feels")}</div><div class="val num">${h.feels[ci]!=null?temp(h.feels[ci]):"—"}</div></div>
     <div class="stat"><div class="lab">${t("windSpeed")}</div><div class="val num">${wind(c.wind_speed_10m)}</div><div class="sub">${t("gust")}: <span class="num">${wind(c.wind_gusts_10m)}</span> · ${dir(c.wind_direction_10m)}</div></div>
@@ -778,7 +786,7 @@ function renderAll(){
     <div class="stat"><div class="lab">${t("pressure")}</div><div class="val num">${f2(c.pressure_msl)} hPa</div></div>
     <div class="stat"><div class="lab">${t("sunrise")}</div><div class="val num">${wx.sun.rise?fmtTime(wx.sun.rise):"—"}</div></div>
     <div class="stat"><div class="lab">${t("sunset")}</div><div class="val num">${wx.sun.set?fmtTime(wx.sun.set):"—"}</div></div>
-    <div class="stat"><div class="lab">🌊 ${t("waveLbl")}</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div class="sub">${wx.marine?((lang==="dv"?"ކަނޑު ":"Sea ")+f2(wx.marine.sea_surface_temperature)+" °C"):""}</div></div>
+    <div class="stat"><div class="lab">🌊 ${t("waveLbl")}</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div class="sub">${wx.marine?((lang==="dv"?"ކަނޑު ":"Sea ")+'<span class="num nw" dir="ltr">'+f2(wx.marine.sea_surface_temperature)+" °C</span>"):""}</div></div>
    </div>`;
   // Rain 48h — rich panel ported from the space app (v1.4.32): headline,
   // 6/12/24/48h tiles, 48-bar chance chart (colour = mm/h, glow + strip =
@@ -809,7 +817,7 @@ function renderAll(){
   const peakLab={};for(let b=0;b<N48;b+=6){let best=b;for(let k=b;k<Math.min(b+6,N48);k++)if(hrs[k].prob>hrs[best].prob)best=k;if(hrs[best].prob>=10)peakLab[best]=Math.round(hrs[best].prob)}
   const bars=hrs.map((x,k)=>{const cls=x.mm>=4?"heavy":x.mm>=1?"mod":"";
     const glow=(0.15+x.agree*0.55).toFixed(2);
-    return `<div class="rain-bar ${cls}" title="${fmtDay(x.t)} ${fmtTime(x.t)} · ${f2(x.mm)} mm · ${Math.round(x.prob)}%"><div class="blab num">${peakLab[k]||""}</div><i style="height:${Math.max(2,x.prob)}%;box-shadow:0 0 7px rgba(94,200,216,${glow})"></i></div>`}).join("");
+    return `<div class="rain-bar ${cls}" title="${fmtDay(x.t)} \u2066${fmtTime(x.t)}\u2069 · ${f2(x.mm)} mm · ${Math.round(x.prob)}%"><div class="blab num">${peakLab[k]||""}</div><i style="height:${Math.max(2,x.prob)}%;box-shadow:0 0 7px rgba(94,200,216,${glow})"></i></div>`}).join("");
   const agreeCol=a=>a>=0.75?"#4ade80":a>=0.5?"#facc15":a>=0.25?"#fb923c":"#f87171";
   const strip=hrs.map(x=>`<i style="background:${agreeCol(x.agree)}"></i>`).join("");
   const heavyX=hrs.reduce((a,x)=>x.mm>(a?a.mm:-1)?x:a,null);
@@ -822,7 +830,7 @@ function renderAll(){
    <div class="rain-tiles">${tile(6)}${tile(12)}${tile(24)}${tile(48)}</div>
    <div class="rain-chart">${bars}</div>
    <div class="rain-agree">${strip}</div>
-   <div class="rain-axis"><span>Now</span><span>+12h</span><span>+24h</span><span>+36h</span><span>+48h</span></div>
+   <div class="rain-axis"><span>${L("Now","މިހާރު")}</span><span dir="ltr">+12h</span><span dir="ltr">+24h</span><span dir="ltr">+36h</span><span dir="ltr">+48h</span></div>
    <div class="rain-legend">
      <span><span class="dot" style="background:#5ec8d8"></span>${L("Light","ލުއި")} <span class="num" dir="ltr">&lt;1 mm/h</span></span>
      <span><span class="dot" style="background:#38bdf8"></span>${L("Moderate","މެދުމިން")} <span class="num" dir="ltr">1–4</span></span>
@@ -849,7 +857,7 @@ function renderHours(){
   // rain bars + dashed chance, wind line + dashed gust.
   const W=960,H=250,PL=52,PR=14,PT=34,PB=30;
   const all=idx.flatMap(i=>[conv(val(i)),conv(val2(i))]).filter(v=>v!=null&&isFinite(v));
-  let lo=Math.min(...all,0),hi=Math.max(...all,1);
+  let lo=tab==="temp"?Math.min(...all):0,hi=Math.max(...all,1);
   if(tab==="temp"){lo=Math.floor(lo-1);hi=Math.ceil(hi+1)}else{lo=0;hi=Math.max(hi*1.15,tab==="rain"?1:10)}
   if(hi-lo<1)hi=lo+1;
   const X=k=>PL+(W-PL-PR)*(count<=1?0:k/(count-1)), Y=v=>PT+(H-PT-PB)*(1-(v-lo)/(hi-lo));
@@ -857,7 +865,7 @@ function renderHours(){
   const mainCol=tab==="temp"?"#f5a623":tab==="rain"?"#38bdf8":"#5ec8d8";
   let g=`<svg id="hourGraph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tab}">`;
   for(let tI=0;tI<=3;tI++){const v=lo+(hi-lo)*tI/3,y=Y(v);
-    g+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="rgba(255,255,255,.14)"/><text x="${PL-8}" y="${y+4}" fill="#cbd5e1" font-size="14" text-anchor="end">${tab==="rain"?f2(v):Math.round(v)}°</text>`}
+    g+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="rgba(255,255,255,.14)"/><text x="${PL-8}" y="${y+4}" fill="#cbd5e1" font-size="14" text-anchor="end">${tab==="rain"?f2(v):Math.round(v)}${tab==="temp"?"°":""}</text>`}
   if(tab==="rain"){const bw=Math.max(2,(W-PL-PR)/count-2);
     idx.forEach((i,k)=>{const y=Y(conv(val(i)));g+=`<rect x="${(X(k)-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(Y(0)-y).toFixed(1)}" rx="2" fill="#38bdf8" opacity="0.85"/>`});
     const probLine=idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+(PT+(H-PT-PB)*(1-Math.min(100,val2(i))/100)).toFixed(1)).join(" ");
@@ -868,27 +876,29 @@ function renderHours(){
     g+=`<path d="${line(val)}" fill="none" stroke="${mainCol}" stroke-width="3"/>`;
   }
   const selK=selHour-start,sx=X(selK);
-  const selLab=(selHour===start?L("Now","މިހާރު")+" · ":"")+fmtDay(h.time[selHour])+", "+fmtTime(h.time[selHour]);
+  const selD=new Date(h.time[selHour]);
+  const selLab=lang==="dv"?(selHour===start?"މިހާރު · ":"")+fmtDay(h.time[selHour]).replace(/ (\d+) /," \u2066$1\u2069 ")+" · \u2066"+fmtTime(h.time[selHour])+"\u2069"
+    :(selHour===start?"Now · ":"")+fmtDay(h.time[selHour])+", "+fmtTime(h.time[selHour]);
   const labW=Math.max(150,selLab.length*8.4),labX=Math.min(Math.max(sx-labW/2,PL),W-PR-labW);
   g+=`<line x1="${sx}" y1="${PT-8}" x2="${sx}" y2="${H-PB}" stroke="#fff" stroke-width="2.5"/>`;
   g+=`<circle cx="${sx}" cy="${Y(conv(val(selHour)))}" r="6" fill="${mainCol}" stroke="#fff" stroke-width="2.5"/>`;
-  g+=`<rect x="${labX}" y="2" width="${labW}" height="26" rx="13" fill="#fff"/><text x="${labX+labW/2}" y="20" fill="#122" font-size="15" font-weight="700" text-anchor="middle">${selLab}</text>`;
+  g+=`<rect x="${labX}" y="2" width="${labW}" height="26" rx="13" fill="#fff"/><text x="${labX+labW/2}" y="20" fill="#122" font-size="15" font-weight="700" text-anchor="middle" direction="${lang==="dv"?"rtl":"ltr"}" unicode-bidi="isolate">${selLab}</text>`;
   const step=count>48?12:6;
-  idx.forEach((i,k)=>{if(k%step===0||k===count-1)g+=`<text x="${X(k)}" y="${H-8}" fill="#cbd5e1" font-size="13.5" text-anchor="${k===0?"start":k===count-1?"end":"middle"}">${k===0?fmtDay(h.time[i])+", "+fmtTime(h.time[i]):fmtTime(h.time[i])}</text>`});
+  idx.forEach((i,k)=>{if(k%step===0||k===count-1)g+=`<text x="${X(k)}" y="${H-8}" fill="#cbd5e1" font-size="13.5" text-anchor="${k===0?"start":k===count-1?"end":"middle"}">${k===0?(new Date(h.time[i]).getDate()+"/"+(new Date(h.time[i]).getMonth()+1)+" · "+fmtTime(h.time[i])):fmtTime(h.time[i])}</text>`});
   g+="</svg>";
   $("#hourGraphWrap").innerHTML=g;
-  $("#hourlyHead").textContent=L(`Next ${hourRange} hours`,`އަންނަ ${hourRange} ގަޑިއިރު`);
+  $("#hourlyHead").textContent=lang==="dv"?`އަންނަ \u2066${hourRange}\u2069 ގަޑިއިރު`:`Next ${hourRange} hours`;
   $("#graphNote").textContent=tab==="temp"
     ?L("Dashed line = feels-like. White line = selected hour. Tap any hour below for its full detail.","ޑޭޝް ލައިން = އިހުސާސްވާ ފިނިހޫނުމިން. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.")
     :tab==="rain"
     ?L("Bars = rain mm. Dashed line = chance. White line = selected hour. Tap any hour below for its full detail.","ބާރު = ވާރޭ mm. ޑޭޝް ލައިން = ޗާންސް. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.")
-    :L("Dashed line = gust. White line = selected hour. Tap any hour below for its full detail.","ޑޭޝް ލައިން = ގަސްޓް. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.");
+    :L("Dashed line = gust. White line = selected hour. Tap any hour below for its full detail.","ޑޭޝް ލައިން = ވިލާގަނޑު. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.");
   const agreeCol=a=>a>=0.75?"#4ade80":a>=0.5?"#facc15":a>=0.25?"#fb923c":"#f87171";
   let html="";for(const i of idx){const con=consensusHour(i);
     let pill,sub;
-    if(tab==="temp"){pill=`${L("Temp","ފިނިހޫނުމިން")}<b class="num" dir="ltr">${f2(conv(h.temp[i]??0))}°</b>`;sub=`${t("feels")}<br><span class="num" dir="ltr">${h.feels[i]!=null?f2(conv(h.feels[i]))+"°":"—"}</span>`}
+    if(tab==="temp"){pill=`${L("Temp","ފިނިހޫނުމިން")}<b class="num" dir="ltr">${f2(conv(h.temp[i]??0))} ${unit}</b>`;sub=`${t("feels")}<br><span class="num" dir="ltr">${h.feels[i]!=null?f2(conv(h.feels[i]))+" "+unit:"—"}</span>`}
     else if(tab==="rain"){pill=`${t("rain")}<b class="num" dir="ltr">${f2(con.rain||0)} mm</b>`;sub=`<span class="num" dir="ltr">${Math.round(h.prob?.[i]??0)}%</span> ${t("chanceLbl")}`}
-    else{pill=`${t("wind")}<b class="num" dir="ltr">${f2(conv(h.wind[i]??0))}</b>`;sub=`${t("gust")} <span class="num" dir="ltr">${f2(conv(h.gust[i]??0))}</span><br>${dir(h.wdir[i])}`}
+    else{pill=`${t("wind")}<b class="num" dir="ltr">${f2(conv(h.wind[i]??0))} ${unit}</b>`;sub=`${t("gust")} <span class="num" dir="ltr">${f2(conv(h.gust[i]??0))} ${unit}</span><br>${dir(h.wdir[i])}`}
     const agree=con.models?con.agree/con.models:0;
     html+=`<div class="hcard ${i===selHour?"sel":""}" data-hour="${i}" role="button" tabindex="0"><div class="t">${i===start?t("nowLbl"):fmtTime(h.time[i])}</div><div class="d" style="font-size:11px;color:var(--muted)">${fmtDayHtml(h.time[i])}</div><div class="ic">${wxIcon(h.code?h.code[i]:2)}</div><div class="pill">${pill}</div><div class="s">${sub}</div><div class="agree" style="background:${agreeCol(agree)}"></div></div>`}
   $("#hours").innerHTML=html;
@@ -2199,7 +2209,7 @@ function camWxLine(c){
   const w=camWx&&camWx[c.wx];
   if(!w)return lang==="dv"?"މޫސުން މިހާރު ނުލިބޭ.":"Weather unavailable right now — will retry";
   const when=new Date(camWxAt);
-  return `🌡 ${temp(w.temperature_2m)} · 💨 ${wind(w.wind_speed_10m)} ${dir(w.wind_direction_10m)} · ${t("gust")} ${wind(w.wind_gusts_10m)} · 🌧 ${f2(w.precipitation)} mm · ${codeText(w.weather_code)} · ${when.toLocaleTimeString("en-GB")}`;
+  return `🌡 ${temp(w.temperature_2m)} · 💨 ${wind(w.wind_speed_10m)} ${dir(w.wind_direction_10m)} · ${t("gust")} ${wind(w.wind_gusts_10m)} · 🌧 ${f2(w.precipitation)} mm · ${codeText(w.weather_code)} · ${fmtClock(when)}`;
 }
 function renderCamWx(){
   $$(".cam").forEach(el=>{const c=CAMS.find(x=>x.id===el.dataset.cam);if(!c)return;
@@ -2207,7 +2217,7 @@ function renderCamWx(){
     const nm=el.querySelector(".ov-top b");if(nm)nm.textContent=camName(c);
     const sm=el.querySelector(".ov-top small");if(sm)sm.textContent=atollDv(c.atoll)+" · "+f2(c.lat)+", "+f2(c.lon);});
   const n=$("#camWxNote");
-  if(n)n.textContent=camWx?(lang==="dv"?("ކެމެރާގެ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް "+new Date(camWxAt).toLocaleTimeString("en-GB")):("Camera weather live from Open-Meteo · updated "+new Date(camWxAt).toLocaleTimeString("en-GB"))):(lang==="dv"?"ކެމެރާގެ މޫސުން ފެޗްނުވި — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.":"Camera weather could not be fetched — values will appear when Open-Meteo answers.");
+  if(n)n.textContent=camWx?(lang==="dv"?("ކެމެރާގެ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް \u2066"+fmtClock(new Date(camWxAt))+"\u2069"):("Camera weather live from Open-Meteo · updated "+fmtClock(new Date(camWxAt)))):(lang==="dv"?"ކެމެރާގެ މޫސުން ފެޗްނުވި — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.":"Camera weather could not be fetched — values will appear when Open-Meteo answers.");
 }
 function setCamStatus(tile,st){
   tile._kwStatus=st;
@@ -2564,7 +2574,7 @@ function dvSummary(a){
     const nm=(d.match(/(?:cyclonic storm|tropical storm|deep depression|depression)\s+["'“]([^"'”]+)["'”]/i)||[])[1];
     const strength=severe?"ބާރު ގަދަ ސައިކްލޯނީ ތޫފާން":dep?"ފުން ޑިޕްރެޝަން":"ސައިކްލޯނީ ތޫފާން";
     let s=strength+(nm?" '"+nm+"'":"")+" މާލޭގެ "+(DIR_DV[m[2].toLowerCase()]||m[2])+" "+N(m[1])+" ކިލޯމީޓަރު ދުރުގައި އޮތީ.";
-    if(w)s+=" ވައިގެ އަވަސްމިން "+N(w[1]+"–"+w[2])+" މޭލު، ގަސްޓް "+(g?N(g[1])+" މޭލަށް.":"—");
+    if(w)s+=" ވައިގެ އަވަސްމިން "+N(w[1]+"–"+w[2])+" މޭލު، ވިލާގަނޑު "+(g?N(g[1])+" މޭލަށް.":"—");
     if(/move west-southwestwards/i.test(d))s+=" ތޫފާން ހުޅަނގު ދިމާލަށް ދާނެ ކަމަށް ބެލެވޭ.";
     if(/intensify further/i.test(d))s+=" އިތުރަށް ބާރުގަދަވެދާނެ.";
     if(/make landfall over the Maldives within the next 24 hours/i.test(d))s+=" އަންނަ "+N("24")+" ގަޑިއިރު ތެރޭގައި ރާއްޖެއަށް އަރާނެ ކަމަށް ބެލެވޭ.";
@@ -2572,12 +2582,12 @@ function dvSummary(a){
   }
   // Pattern C: "Torrential rain with possible flooding, thunderstorms and strong winds of W1-W2 mph, gusting to G mph with very rough seas and possible wave surge expected."
   m=d.match(/torrential rain with possible flooding, thunderstorms and strong winds of\s+(\d+)\s*[-–]\s*(\d+)\s*mph,?\s*gusting to\s+(\d+)\s*mph/i);
-  if(m)return "ބާރު ވާރޭ އަދި ފެން ބޮޑުވުން، ގުގުރުން އަދި "+N(m[1]+"–"+m[2])+" މޭލުގެ ބާރު ވައި، ގަސްޓް "+N(m[3])+" މޭލަށް، ގަދަ ކަނޑު އަދި ރާޅު އަރާނެ ކަމަށް ބެލެވޭ.";
+  if(m)return "ބާރު ވާރޭ އަދި ފެން ބޮޑުވުން، ގުގުރުން އަދި "+N(m[1]+"–"+m[2])+" މޭލުގެ ބާރު ވައި، ވިލާގަނޑު "+N(m[3])+" މޭލަށް، ގަދަ ކަނޑު އަދި ރާޅު އަރާނެ ކަމަށް ބެލެވޭ.";
   m=d.match(/torrential rain with possible flooding/i);
   if(m)return "ބާރު ވާރޭ އަދި ފެން ބޮޑުވުން އެކަށީގެންވޭ.";
   // Pattern B: "Heavy rain, thunderstorms and strong winds of W1-W2 mph with gusts of G mph and rough seas expected."
   m=d.match(/heavy rain, thunderstorms and strong winds of\s+(\d+)\s*-\s*(\d+)\s*mph with gusts of\s+(\d+)\s*mph and rough seas expected/i);
-  if(m)return "ބާރު ވާރޭ، ގުގުރުން އަދި "+N(m[1]+"–"+m[2])+" މޭލުގެ ބާރު ވައި، ގަސްޓް "+N(m[3])+" މޭލަށް، އަދި ގަދަ ކަނޑު އެކަށީގެންވޭ.";
+  if(m)return "ބާރު ވާރޭ، ގުގުރުން އަދި "+N(m[1]+"–"+m[2])+" މޭލުގެ ބާރު ވައި، ވިލާގަނޑު "+N(m[3])+" މޭލަށް، އަދި ގަދަ ކަނޑު އެކަށީގެންވޭ.";
   // Pattern D: "Alert Green (normal weather) is declared..." — system weakened, no significant impact.
   if(/alert green \(normal weather\)/i.test(d))return "އާދަޔާ މޫސުން — ރާއްޖެއަށް ބޮޑު އަސަރެއް ނުކުރާނެ ކަމަށް ބެލެވޭ.";
   return null;
@@ -2616,7 +2626,7 @@ function currentAlerts(g){
 function stripWindDv(a){
   const d=(a.description||"").replace(/\s+/g," ");
   const m=d.match(/strong winds of\s+(\d+)\s*[–-]\s*(\d+)\s*mph with gusts of\s+(\d+)\s*mph/i);
-  if(m)return "ބާރު ވައި "+N(m[1]+"–"+m[2])+" މޭލު، ގަސްޓް "+N(m[3])+" މޭލަށް، ގަދަ ކަނޑު އެކަށީގެންވޭ.";
+  if(m)return "ބާރު ވައި "+N(m[1]+"–"+m[2])+" މޭލު، ވިލާގަނޑު "+N(m[3])+" މޭލަށް، ގަދަ ކަނޑު އެކަށީގެންވޭ.";
   return null;
 }
 function renderAlertStrip(al){
@@ -2719,7 +2729,7 @@ const FISH_PHRASE={
   Bad:{en:"Very rough sea — a hard day for fishing.",dv:"ކަނޑު ވަރަށް ގަދަ، މަސްވެރިކަން ދަތި ދުވަހެއް"}
 };
 function fishGradeBadge(grade){
-  const label=fishDv()?FISH_GRADE_DV[grade]+" · "+grade:grade;
+  const label=fishDv()?FISH_GRADE_DV[grade]:grade;
   return `<span class="fish-grade g-${grade.toLowerCase()}">${label}</span>`;
 }
 function fishPlace(){
@@ -2830,7 +2840,7 @@ function renderFish(){
     tile(fishL("Current","އޮއިވަރު"),currentNow!=null?fishN(wind(currentNow)):"—",
       [sea.ocean_current_direction!=null?fishL("Towards ","")+dir(sea.ocean_current_direction):"—"]),
     tile(fishL("💨 Wind","💨 ވައި"),windNow!=null?fishN(wind(windNow)):"—",
-      [fishL("Gust ","ގަސްޓް ")+(gustNow!=null?fishN(wind(gustNow)):"—"),cur.wind_direction_10m!=null?dir(cur.wind_direction_10m):"—"]),
+      [fishL("Gust ","ވިލާގަނޑު ")+(gustNow!=null?fishN(wind(gustNow)):"—"),cur.wind_direction_10m!=null?dir(cur.wind_direction_10m):"—"]),
     tile(fishL("Tide","ދިޔަ"),sea.sea_level_height_msl!=null?fishN(fishF1(sea.sea_level_height_msl)+" m"):"—",
       [tideRising==null?"—":tideRising?fishL("Rising","ދިޔަ އަރަނީ"):fishL("Falling","ދިޔަ ދަށްވަނީ"),
        "ބޮޑު ދިޔަ "+(hiTide?fishN(fishClock(hiTide)):"—"),
@@ -2841,25 +2851,25 @@ function renderFish(){
       [fishL(moonName,"ހަނދުގެ އަލި"),fishL("Age ","އުމުރު ")+fishN(fishF1(moonAge)+" "+fishL("days","ދުވަސް"))])
   ].join("");
   const species=[
-    {img:"fish-gt.webp",name:"GT · މުޑަ ހަނދި",alt:"Giant trevally (GT)",
+    {img:"fish-gt.webp",name:"މުޑަ ހަނދި · GT",alt:"Giant trevally (GT)",
      score:fishClamp(boatScore+dawnDuskBoost+currentGood),
      why:fishL("Reef edge and channel mouths · best at dawn and dusk","ރީފުގެ އައްސޭރި އަދި ކަނޑުމަތި · އިރު އަރާ/އޮއްސޭ ވަގުތު އެންމެ ރަނގަޅު")},
-    {img:"fish-trevally.webp",name:"Trevally · ހަނދި",alt:"Trevally",
+    {img:"fish-trevally.webp",name:"ހަނދި · Trevally",alt:"Trevally",
      score:fishClamp(shoreScore+dawnDuskBoost+Math.round(currentGood/2)),
      why:fishL("Harbour edge and reef flat · dawn and dusk","ބަނދަރު އައްސޭރި އަދި ރީފު · އިރު އަރާ/އޮއްސޭ ވަގުތު")},
-    {img:"fish-barracuda.webp",name:"Barracuda · ފަރުތޮޅި",alt:"Barracuda",
+    {img:"fish-barracuda.webp",name:"ފަރުތޮޅި · Barracuda",alt:"Barracuda",
      score:fishClamp(shoreScore+dawnDuskBoost+calmWave),
      why:fishL("Clear, calmer water · fast lure near the surface","ސާފު، މަޑު ފެން · މަތީގައި އަވަސް ލޫރު")},
-    {img:"fish-tuna.webp",name:"Tuna · ކަނޑު މަސް",alt:"Tuna (skipjack)",
+    {img:"fish-tuna.webp",name:"ކަނޑު މަސް · Tuna",alt:"Tuna (skipjack)",
      score:fishClamp(boatScore+tempGood+currentGood),
      why:fishL("Offshore boat water · follow birds and current lines","ބޯޓުން ބޭރު ކަނޑު · ދޫނި އަދި އޮއިވަރު ބަލާ")},
-    {img:"fish-yellowfin.webp",name:"Yellowfin tuna · ކަންނެލި",alt:"Yellowfin tuna",
+    {img:"fish-yellowfin.webp",name:"ކަންނެލި · Yellowfin",alt:"Yellowfin tuna",
      score:fishClamp(boatScore+tempGood+currentGood),
      why:fishL("Deep offshore water · current lines and bait schools","ބޭރު ކަނޑު · އޮއިވަރު އަދި މަސް ރޫޅި ބަލާ")},
-    {img:"fish-snapper.webp",name:"Snapper · ރައިމަސް",alt:"Snapper",
+    {img:"fish-snapper.webp",name:"ރައިމަސް · Snapper",alt:"Snapper",
      score:fishClamp(boatScore+nightBoost+Math.round(currentGood/2)),
      why:fishL("Reef slope and drop-off · best towards night","ރީފުގެ ދަށްވާ ތަން · ރޭގަނޑު އެންމެ ރަނގަޅު")},
-    {img:"fish-grouper.webp",name:"Grouper · ފާނަ",alt:"Grouper",
+    {img:"fish-grouper.webp",name:"ފާނަ · Grouper",alt:"Grouper",
      score:fishClamp(boatScore+calmWave+(currentNow!=null&&currentNow<=1?6:-6)),
      why:fishL("Reef bottom and holes · slow jig or bait","ރީފުގެ ތިރި އަދި ވަޅުތައް · މަޑު ޖިގު ނުވަތަ އެތުމު")}
   ];
@@ -2871,11 +2881,11 @@ function renderFish(){
       <div class="fish-why">${fishL("Score ","ސްކޯރު ")}${fishN(s.score+" / 100")}</div></div>
     </div>`).join("");
   const methods=[
-    {name:"🎣 Casting",score:shoreScore,
+    {name:fishL("🎣 Casting","🎣 ކާސްޓިންގ"),score:shoreScore,
      why:fishL("Shore casting into the wind is harder as wind rises.","ވައި ގަދަވާވަރަށް އައްސޭރިން ކާސްޓްކުރުން ދަތިވޭ.")},
-    {name:"🚤 Trolling",score:boatScore,
+    {name:fishL("🚤 Trolling","🚤 ޓްރޯލިންގ"),score:boatScore,
      why:fishL("Boat trolling depends most on wave height and gusts.","ޓްރޯލިންގ އެންމެ ބޮޑަށް ރާޅާއި ގަސްޓަށް ބަރޯސާވޭ.")},
-    {name:"⬇️ Jigging",score:fishClamp(boatScore+calmWave+(currentNow!=null&&currentNow>2?-12:4)),
+    {name:fishL("⬇️ Jigging","⬇️ ޖިގިންގ"),score:fishClamp(boatScore+calmWave+(currentNow!=null&&currentNow>2?-12:4)),
      why:fishL("Strong current and rough sea make jigging drift too fast.","އޮއިވަރު ގަދަ ނަމަ ޖިގު އަވަހަށް ދާނެ.")}
   ];
   const methodRows=methods.map(m=>`<div class="fish-box">
@@ -2909,7 +2919,7 @@ function renderFish(){
      <div>${fishGradeBadge(grade)}</div>
      <div class="fish-phrase">${fishDv()?FISH_PHRASE[grade].dv:FISH_PHRASE[grade].en}</div>
    </div>
-   <div class="fish-line">${fishL("Score from wind, gust and wave height.","ސްކޯރު: ވައި، ގަސްޓް އަދި ރާޅުގެ އުސްމިނުން.")}</div>
+   <div class="fish-line">${fishL("Score from wind, gust and wave height.","ސްކޯރު: ވައި، ވިލާގަނޑު އަދި ރާޅުގެ އުސްމިނުން.")}</div>
    ${waveNow==null?`<div class="fish-line">${fishL("No sea data for this place — score uses wind and gust only.","މި ތަނަށް ކަނޑުގެ ޑޭޓާ ނެތް — ސްކޯރު ވައި އަދި ގަސްޓުން.")}</div>`:""}
    <div class="fish-duo">
      <div class="fish-box">
@@ -2933,16 +2943,16 @@ function renderFish(){
    <div class="fish-safety${lightningAt||grade==="Bad"?" danger":""}">
      
      <div class="fish-line"><b>${fishL("Boat return:","ބޯޓު އެނބުރި އައުން:")}</b> ${returnBy
-       ?fishL("head back before ","")+fishN(fishClock(returnBy))+fishL(" — wind, gust or waves turn bad."," އަށް ކުރިން އެނބުރި އަންނާށެވެ — ވައި/ރާޅު ގަދަވާނެ.")
-       :fishL("no sharp worsening in the next ","އަންނަ ")+fishN("12")+fishL(" hours — still watch the sky."," ގަޑިއިރު ވައި/ރާޅު އަވަހަށް ގަދަނުވާނެ — އުޑަށް ސަމާލުވޭ.")}</div>
+       ?fishL("head back before ","")+fishN(fishClock(returnBy))+fishL(" — wind, gust or waves turn bad."," އަށް ކުރިން އެނބުރި އަންނަން. ވައި އަދި ރާޅު ގަދަވާނެ.")
+       :fishL("no sharp worsening in the next ","އަންނަ ")+fishN("12")+fishL(" hours — still watch the sky."," ގަޑިއިރު ވައި އަދި ރާޅު އަވަހަށް ގަދަނުވާނެ. އުޑަށް ބަލާ.")}</div>
      <div class="fish-line"><b>${fishL("Lightning:","ގުގުރުން:")}</b> ${lightningAt
-       ?fishL("thunderstorm forecast around ","")+fishN(fishClock(lightningAt))+fishL(" — get off the water."," — ކަނޑުން ނިކުމެ ރަށަށް އަންނާށެވެ.")
+       ?fishL("thunderstorm forecast around ","")+fishN(fishClock(lightningAt))+fishL(" — get off the water."," — ކަނޑުން ނިކުމެ ރަށަށް އަންނަން.")
        :fishL("no thunderstorm in the next ","އަންނަ ")+fishN("6")+fishL(" hours."," ގަޑިއިރު ގުގުރުން ނެތް.")}</div>
      <div class="fish-line"><b>${fishL("Bridge & harbour:","ބްރިޖް އަދި ބަނދަރު:")}</b> ${gustMph!=null
-       ?fishL("Sinamalé Bridge limit ","ސިނަމާލެ ބްރިޖް ލިމިޓް ")+fishN("40 mph")+fishL(", gust now ","، މިހާރު ގަސްޓް ")+fishN(gustMph+" mph")+(gustMph>=40?fishL(" — at/over the limit."," — ލިމިޓަށް ވުރެ ބޮޑު."):fishL(" — below the limit."," — ލިމިޓަށް ވުރެ ދަށް."))
+       ?fishL("Sinamalé Bridge limit ","ސިނަމާލެ ބްރިޖް ލިމިޓް ")+fishN("40 mph")+fishL(", gust now ","، މިހާރު ވިލާގަނޑު ")+fishN(gustMph+" mph")+(gustMph>=40?fishL(" — at/over the limit."," — ލިމިޓަށް ވުރެ ބޮޑު."):fishL(" — below the limit."," — ލިމިޓަށް ވުރެ ދަށް."))
        :"—"}</div>
-     <div class="fish-line">${waveNow!=null&&waveNow>=1.5?fishL("Harbour entry: rough — take great care.","ބަނދަރަށް ވަދުން ދަތި — ވަރަށް ސަމާލުވޭ."):waveNow!=null&&waveNow>=1?fishL("Harbour entry: choppy — take care.","ބަނދަރަށް ވަދުން ރާޅު ޖެހޭ — ސަމާލުވޭ."):fishL("Harbour entry: normal care.","ބަނދަރަށް ވަދުން: އާދައިގެ ސަމާލުކަން.")}</div>
-     <div class="fish-line"><b>${fishL("Pressure:","ޕްރެޝަރު:")}</b> ${pressNow!=null?fishN(fishF1(pressNow)+" hPa"):"—"}${pressDelta!=null?" · "+(pressDelta<=-2?fishL("falling fast — weather may worsen.","އަވަހަށް ދަށްވަނީ — މޫސުން ގަދަވެދާނެ."):pressDelta<0?fishL("falling slowly.","މަޑުމަޑުން ދަށްވަނީ."):pressDelta>0?fishL("rising.","މަތިވަނީ."):fishL("steady.","އެއްވަރެއްގައި.")):""}</div>
+     <div class="fish-line">${waveNow!=null&&waveNow>=1.5?fishL("Harbour entry: rough — take great care.","ބަނދަރަށް ވަދުން ދަތި. ވަރަށް ސަމާލުވޭ."):waveNow!=null&&waveNow>=1?fishL("Harbour entry: choppy — take care.","ބަނދަރަށް ވަދުން ރާޅު ޖެހޭ. ސަމާލުވޭ."):fishL("Harbour entry: normal care.","ބަނދަރަށް ވަދުން: އާދައިގެ ސަމާލުކަން.")}</div>
+     <div class="fish-line"><b>${fishL("Pressure:","ޕްރެޝަރު:")}</b> ${pressNow!=null?fishN(fishF1(pressNow)+" hPa"):"—"}${pressDelta!=null?" · "+(pressDelta<=-2?fishL("falling fast — weather may worsen.","އަވަހަށް ދަށްވަނީ. މޫސުން ގަދަވެދާނެ."):pressDelta<0?fishL("falling slowly.","މަޑުމަޑުން ދަށްވަނީ."):pressDelta>0?fishL("rising.","މަތިވަނީ."):fishL("steady.","އެއްވަރެއްގައި.")):""}</div>
      <div class="fish-line">${fishL("Never trust a forecast over an official warning. Follow MMS and NDMA.","އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. MMS އަދި NDMA އަށް ތަބާވޭ.")}</div>
    </div>
 `;
