@@ -442,6 +442,15 @@ body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
 #tiles{display:flex;flex-direction:column;gap:10px}
 #tiles>.card,#tiles>#fishGroup{margin:0;width:100%}
 body.dv,body.dv *{font-style:normal}
+/* v1.4.39 (kodi: people don't know where the fishing map is — make it big
+   and visible so people click it): the header map link is now a big gold
+   full-width button on its own row under the fishing heading. */
+.fish-group-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.fish-group-head h2{grid-column:1;grid-row:1}
+.fish-group-head .collapse-btn{grid-column:2;grid-row:1}
+#fishMapLink{grid-column:1/-1;grid-row:2;margin:0;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:16px 20px;border-radius:14px;background:linear-gradient(180deg,#f2c94c,#d4a017);color:#122;font-size:22px;font-weight:800;line-height:1.5;text-align:center;text-decoration:none;box-shadow:0 4px 18px rgba(212,160,23,.45);border:2px solid #ffe08a}
+#fishMapLink:hover,#fishMapLink:focus-visible{background:linear-gradient(180deg,#ffd95e,#e0ac1a);outline:3px solid rgba(255,224,138,.8);outline-offset:2px}
+@media(max-width:560px){#fishMapLink{font-size:19px;min-height:60px;padding:14px 12px}}
 </style>
 </head>
 <body>
@@ -573,7 +582,7 @@ body.dv,body.dv *{font-style:normal}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.38 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.39 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
