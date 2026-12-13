@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T07:52:20.834298Z",
-  "generatedAt": "2026-12-13T07:52:20.834298Z",
+  "checkedAt": "2026-12-13T07:56:44.474503Z",
+  "generatedAt": "2026-12-13T07:56:44.474503Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ސައިކަލުތަކުގެ ސަބަބުން މާލޭގައި އެމްބިއުލަންސް ތަކަށްވެސް ނުދުއްވޭ، ހައްލަކީ ކޮބާ؟",
+      "url": "https://voice.mv/story/13-12-2026-1253-saikaluthakuge-sababun-male-gai-ambulance-thakah-ves-nudhuhvey-hallakee-kobaa",
+      "publishedAt": "2026-12-13T07:53:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Hikimas etherekurun 2030 ga huttaalan Lanka in amaazu hifaifi",
@@ -157,12 +163,6 @@
       "title": "ލީޑްސް އާ އެއްވަރުވެ، ލިވަޕޫލްގެ މޮޅުނުވުމުގެ ސިލްސިލާ ކުރިއަށް",
       "url": "https://voice.mv/story/13-12-2026-0833-leeds-aa-ehvvaruve-liverpool-molhunuvumuge-silsilaa-kuriah",
       "publishedAt": "2026-12-13T03:33:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މިދިޔަ ހަފްތާގައިވެސް އެމްއެންޑީއެފަށް އެންމެ ގިނައިން ރިޕޯޓްކުރީ އަލިފާނުގެ ހާދިސާތައް",
-      "url": "https://voice.mv/story/13-12-2026-0714-midhiya-hafthaagaives-mndf-ah-enme-ginain-report-kuree-alifaanuge-haadhisaa-tah",
-      "publishedAt": "2026-12-13T02:14:00Z"
     }
   ],
   "x": {
