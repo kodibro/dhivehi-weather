@@ -596,7 +596,7 @@ body.dv,body.dv *{font-style:normal}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.47 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.48 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -795,7 +795,7 @@ function renderAll(){
     <div class="stat"><div class="lab">🌊 ${t("waveLbl")}</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div class="sub">${wx.marine?((lang==="dv"?"ކަނޑު ":"Sea ")+'<span class="num nw" dir="ltr">'+f2(wx.marine.sea_surface_temperature)+" °C</span>"):""}</div></div>
    </div>`;
 
-  // v1.4.47 summary sentence tile (kodi): one public-speaking sentence
+  // v1.4.48 summary sentence tile (kodi): one public-speaking sentence
   // for the next 24h — rainy/scattered/thunder/calm/windy/rough — not details.
   (function(){
     const idx24=[];for(let k=0;k<Math.min(24,h.time.length-ci);k++)idx24.push(ci+k);
@@ -873,23 +873,28 @@ function renderHours(){
   const conv=v=>tab==="temp"&&unitT==="F"?v*9/5+32:tab==="wind"&&unitW==="mph"?v*0.621371:v;
   // Graph (SVG): selected metric only — temp line + dashed feels-like,
   // rain bars + dashed chance, wind line + dashed gust.
-  const W=960,H=250,PL=52,PR=14,PT=34,PB=30;
+  const W=960,H=250,PL=52,PR=tab==="rain"?54:14,PT=34,PB=30;
   const modelKey=tab==="temp"?"temperature_2m":tab==="rain"?"precipitation":"wind_speed_10m";
   const modelVals=i=>wx.live.map(m=>wx.d.hourly[modelKey+"_"+m.key]?.[i]).filter(v=>v!=null&&isFinite(v));
   const bandLo=idx.map(i=>{const v=modelVals(i);return v.length?Math.min(...v):val(i)});
   const bandHi=idx.map(i=>{const v=modelVals(i);return v.length?Math.max(...v):val(i)});
-  const all=idx.flatMap((i,k)=>[conv(val(i)),conv(val2(i)),conv(bandLo[k]),conv(bandHi[k])]).filter(v=>v!=null&&isFinite(v));
-  let lo=tab==="temp"?Math.min(...all):0,hi=Math.max(...all,1);
-  if(tab==="temp"){lo=Math.floor(lo-1);hi=Math.ceil(hi+1)}else{lo=0;hi=Math.max(hi*1.15,tab==="rain"?1:10)}
+  // Rain chance (%) is a separate 0-100 scale: never let it set the mm axis.
+  const all=idx.flatMap((i,k)=>tab==="rain"?[val(i),bandLo[k],bandHi[k]]:[conv(val(i)),conv(val2(i)),conv(bandLo[k]),conv(bandHi[k])]).filter(v=>v!=null&&isFinite(v));
+  let lo=tab==="temp"?Math.min(...all):0,hi=Math.max(...all,0);
+  if(tab==="temp"){lo=Math.floor(lo-1);hi=Math.ceil(hi+1)}
+  else if(tab==="rain"){lo=0;hi=Math.max(hi*1.2,0.5)}
+  else{lo=0;hi=Math.max(hi*1.15,10)}
   if(hi-lo<1)hi=lo+1;
   const X=k=>PL+(W-PL-PR)*(count<=1?0:k/(count-1)), Y=v=>PT+(H-PT-PB)*(1-(v-lo)/(hi-lo));
   const line=(fn)=>idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+Y(conv(fn(i))).toFixed(1)).join(" ");
   const mainCol=tab==="temp"?"#f5a623":tab==="rain"?"#38bdf8":"#5ec8d8";
   let g=`<svg id="hourGraph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tab}">`;
   for(let tI=0;tI<=3;tI++){const v=lo+(hi-lo)*tI/3,y=Y(v);
-    g+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="rgba(255,255,255,.14)"/><text x="${PL-8}" y="${y+4}" fill="#cbd5e1" font-size="14" text-anchor="end">${tab==="rain"?f2(v):Math.round(v)}${tab==="temp"?"°":""}</text>`}
+    g+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="rgba(255,255,255,.14)"/><text x="${PL-8}" y="${y+4}" fill="#cbd5e1" font-size="14" text-anchor="end">${tab==="rain"?f2(v):Math.round(v)}${tab==="temp"?"°":""}</text>`;
+    if(tab==="rain")g+=`<text x="${W-PR+8}" y="${y+4}" fill="#e2e8f0" font-size="13">${Math.round(tI*100/3)}%</text>`}
+  if(tab==="rain")g+=`<text x="${PL-8}" y="${PT-12}" fill="#7dd3fc" font-size="13" text-anchor="end">mm</text><text x="${W-PR+8}" y="${PT-12}" fill="#e2e8f0" font-size="13">${L("chance","ޗާންސް")}</text>`;
   const bandPath=idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+Y(conv(bandHi[k])).toFixed(1)).join(" ")+" "+idx.slice().reverse().map((i,r)=>{const k=count-1-r;return "L"+X(k).toFixed(1)+" "+Y(conv(bandLo[k])).toFixed(1)}).join(" ")+" Z";
-  g+=`<path d="${bandPath}" fill="${mainCol}" opacity="0.18"><title>${L("Model spread — narrow band = models agree, wide band = models disagree","މޮޑެލް ފެތުރުން — ކުޑަ ބޭންޑް = އެއްބަސްވުން، ބޮޑު ބޭންޑް = އެއްބަސްނުވުން")}</title></path>`;
+  g+=`<path d="${bandPath}" fill="${mainCol}" opacity="${tab==="rain"?0.32:0.18}"><title>${L("Model spread — narrow band = models agree, wide band = models disagree","މޮޑެލް ފެތުރުން — ކުޑަ ބޭންޑް = އެއްބަސްވުން، ބޮޑު ބޭންޑް = އެއްބަސްނުވުން")}</title></path>`;
   if(tab==="rain"){const bw=Math.max(2,(W-PL-PR)/count-2);
     idx.forEach((i,k)=>{const y=Y(conv(val(i)));g+=`<rect x="${(X(k)-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(Y(0)-y).toFixed(1)}" rx="2" fill="#38bdf8" opacity="0.85"/>`});
     const probLine=idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+(PT+(H-PT-PB)*(1-Math.min(100,val2(i))/100)).toFixed(1)).join(" ");
