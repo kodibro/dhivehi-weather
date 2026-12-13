@@ -44,6 +44,14 @@ body.dv .intro{font-size:16px;color:var(--ink)}
 .cam{background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cam .media{position:relative;aspect-ratio:16/9;background:#04121a}
 .cam video,.cam iframe,.cam img.snap{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+/* v1.4.27 web-only camera fixes (kodi 13 Dec): Kudahuvadhoo feed is stuck in
+   IR false-colour (pink trees, purple sky) — R/G channel swap via SVG matrix
+   + hue/saturate/contrast tuned on his screenshot makes sky blue, trees green.
+   First filter line is the no-SVG-filter fallback. Velidhoo uses the clean
+   embed player, scaled up a touch so its page borders/label crop off and the
+   video fills the tile edge to edge like the other cameras. */
+.cam[data-cam="kudahuvadhoo"] iframe,.cam[data-cam="kudahuvadhoo"] .ytposter img{filter:hue-rotate(-40deg) saturate(.85) contrast(1.05);filter:url(#kudFix) hue-rotate(-30deg) saturate(1.25) contrast(1.06)}
+.cam[data-cam="velidhoo"] iframe{transform:scale(1.18);transform-origin:center}
 .cam .ytposter{position:absolute;inset:0;cursor:pointer}
 .cam .ytposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cam .ytposter button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);border-color:#fff;font-size:15px}
@@ -91,6 +99,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="kudFix" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 1 0 0 0  1 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></defs></svg>
 <div class="wrap">
 <header>
   <img class="logo" src="logo.webp" alt="Dhivehi Weather logo" onerror="this.style.display='none'">
@@ -130,7 +139,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </div>
 <script>
 "use strict";
-/* Dhivehi Weather — live video page (static, no server). v1.4.26: Cloudflare Web Analytics added (GoatCounter kept). v1.4.25: all camera sources hidden + stream URLs obfuscated (Kodi). v1.4.23: Dhiraagu cameras removed, new local cameras added — 12 cameras. v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
+/* Dhivehi Weather — live video page (static, no server). v1.4.27: web-only camera fixes — Kudahuvadhoo IR colours corrected; Velidhoo clean embed player, borderless crop, tap-to-play. v1.4.26: Cloudflare Web Analytics added (GoatCounter kept). v1.4.25: all camera sources hidden + stream URLs obfuscated (Kodi). v1.4.23: Dhiraagu cameras removed, new local cameras added — 12 cameras. v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
    wall — one big 📺 CCTV button opens all 14 cameras at once in a
    fullscreen monitor grid; ✕ Exit / CCTV again / Escape closes it.
    Camera list, stream URLs, weather points and player logic are copied
@@ -172,7 +181,7 @@ async function jget(url,ms=15000){const c=new AbortController();const to=setTime
 const CAMS=[
  {id:"sinamale-bridge",name:"Sinamalé Bridge",dv:"ސިނަމާލެ ބްރިޖު",atoll:"Kaafu Atoll",lat:4.19,lon:73.52,kind:"hls",u:"ZWBvUloKGBEmLT53A0YADAf95/P704nWzMbsqbC17smEmp9ncT56LVAU",snap:null,wx:0},
  {id:"male-westpark",name:"Malé — West Park",dv:"މާލެ — ވެސްޓް ޕާކް",atoll:"Kaafu Atoll",lat:4.17,lon:73.50,kind:"hls",u:"ZWBvUloKGBEmLT53AEYADAf95/P704nWzMbsqbC17cmEmp9ncT56LVAU",snap:null,wx:1},
- {id:"velidhoo",name:"N. Velidhoo — Harbour",dv:"ވެލިދޫ — ބަނދަރު",atoll:"Noonu Atoll",lat:5.664,lon:73.267,kind:"frame",u:"ZWBvUloKGBEkODw2DQsOG1Pn5P+2w8bDmt70+LLgu4OJ2c9mPyc6KhIYUBcgfHZkcFZcSxzkvu+hrMCZ0A==",wx:2},
+ {id:"velidhoo",name:"N. Velidhoo — Harbour",dv:"ވެލިދޫ — ބަނދަރު",atoll:"Noonu Atoll",lat:5.664,lon:73.267,kind:"frame",u:"ZWBvUloKGBEkODw2DQsOG1Pn5P+2xcrM0NjsqbC18ITaxpg6bXVzMxFIBQ1sfHhiPkkKRkCyqryipcbOiNmL9q7nug==",wx:2},
  {id:"kudahuvadhoo",name:"Dh. Kudahuvadhoo",dv:"ކުޑަހުވަދޫ",atoll:"Dhaalu Atoll",lat:2.67,lon:72.90,kind:"yt",u:"WVtEUnl/Z2gaKAY=",wx:3},
  {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"aV4oTkpfWmE9J2s=",wx:4},
  {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"RVl2dHxkYHoLfyA=",wx:4},
@@ -461,7 +470,7 @@ function buildCams(){
   $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();ytPlayerDestroy(tile);camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
   g.innerHTML=CAMS.map(c=>{
     const media=c.kind==="frame"
-      ?`<iframe title="${camName(c)}${lang==="dv"?" ލައިވް":" live"}" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`
+      ?`<iframe title="${camName(c)}${lang==="dv"?" ލައިވް":" live"}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`
       :c.kind==="hls"
       ?`<video muted playsinline autoplay preload="auto"></video><img class="snap hidden" alt=""><button type="button" class="tapplay hidden">${t("tapPlay")}</button>`
       :`<div class="ytposter"><img src="${ytThumb(c)}" alt="" onerror="this.onerror=null;this.src='${ytThumb(c,"hqdefault")}'"><button type="button">${t("playLive")}</button></div><iframe title="${camName(c)}${lang==="dv"?" ލައިވް":" live"}" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
