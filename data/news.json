@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T15:15:53.011465Z",
-  "generatedAt": "2026-12-13T15:15:53.011465Z",
+  "checkedAt": "2026-12-13T15:20:19.204528Z",
+  "generatedAt": "2026-12-13T15:20:19.204528Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -100,6 +100,12 @@
     },
     {
       "source": "VOICE",
+      "title": "ބަންގްލަދޭޝްގެ އެކްޓިން ފޮރިން މިނިސްޓަރު، ރައީސްގެ އަރިހަށް އިޙްތިރާމުގެ ޒިޔާރަތެއް ކުރައްވައިފި",
+      "url": "https://voice.mv/story/13-12-2026-1624-bangladesh-ge-acting-foreign-minister-raees-ge-arihah-ihuthiraamge-ziyaaratheh",
+      "publishedAt": "2026-12-13T11:24:51Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ރައީސްގެ ދެކަނބަލުން ބަންގްލަދޭޝްއަށް ވަޑައިގެންފި، ރަސްމީ މަޝްވަރާތަކާއި ގުޅުން ބަދަހިކުރުމުގެ އެއްބަސްވުންތައް ގާއިމުކުރައްވާނެ",
       "url": "https://voice.mv/story/13-12-2026-1605-raees-ge-dhekanbalun-bangladesh-ah-vadaigenfi",
       "publishedAt": "2026-12-13T11:05:51Z"
@@ -133,12 +139,6 @@
       "title": "ކުޑަކުދިންނާއި ބެހުނު މައްސަލައިގައި ފަރީދާއި އަންހެނުންގެ މައްޗަށް 66 ދައުވާ އުފުލައިފި",
       "url": "https://dhuvas.mv/story/13-12-2026-1457-kudakudhinnaai-behunu-massalaiga-fareed-aai-anhenunge-mahchah-66-dhauvaa",
       "publishedAt": "2026-12-13T09:57:11Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޖެހިޖެހިގެން 7 ވަނަ ފަހަރަށް ދުނިޔޭގެ އެންމެ މަޤުބޫލު މަންޒިލުގެ ޝަރަފު ރާއްޖެއިން ހޯދައި ތާރީޚީ ރިކޯޑެއް ހަދައިފި",
-      "url": "https://voice.mv/story/13-12-2026-1457-jehijehigen-7-vana-faharah-dhuniyeyge-enme-magbool-manziluge-sharafu-raajje-in",
-      "publishedAt": "2026-12-13T09:57:00Z"
     },
     {
       "source": "Dhauru",
