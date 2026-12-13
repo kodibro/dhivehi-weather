@@ -2,10 +2,32 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-12T15:52:32Z",
-  "generatedAt": "2026-12-12T15:52:32Z",
+  "checkedAt": "2026-12-13T02:03:15.446034Z",
+  "generatedAt": "2026-12-13T02:03:15.446034Z",
   "error": null,
   "source": "IMD RSMC New Delhi bulletin + JTWC warning + GDACS RSS + GDACS geometry API",
-  "cyclones": [],
-  "note": "Cleared 12 Dec 2026: Kaani dissipated 11 Dec; stale entries removed. Feed scripts now gate dead storms by advisory age + strength."
+  "cyclones": [
+    {
+      "id": "1001353",
+      "name": "Bertrand",
+      "named": true,
+      "category": "Intense Tropical Cyclone",
+      "peakWindKmh": 222.0,
+      "alertLevel": "Green",
+      "lat": -13.84,
+      "lon": 69.55,
+      "positionSource": "gdacs-centroid",
+      "advisoryTime": "2026-12-12T18:00:00Z",
+      "updatedAt": "2026-12-13T01:21:56Z",
+      "episodeId": "43",
+      "reportUrl": "http://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001353",
+      "track": [],
+      "cone": [],
+      "travelSpeedKmh": null,
+      "travelSpeedSource": "gdacs-centroid",
+      "distanceKmToHulhumale": 2054.5,
+      "closestApproachKm": null,
+      "closestApproachTime": null
+    }
+  ]
 }
