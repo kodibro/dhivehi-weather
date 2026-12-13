@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="dv" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhivehi Weather — Fishing Map · ފިޝިންގ މެޕް</title>
+<meta name="description" content="Maldives fishing spots, sports-fishing buoys and tuna FAD buoys. Not for navigation.">
+<link rel="preload" href="NotoSansThaana-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<style>
+@font-face{font-family:'Noto Sans Thaana';src:url('NotoSansThaana-Regular.ttf') format('truetype');font-weight:400;font-display:swap;unicode-range:U+0780-07BF}
+@font-face{font-family:'Noto Sans Thaana';src:url('NotoSansThaana-Bold.ttf') format('truetype');font-weight:700;font-display:swap;unicode-range:U+0780-07BF}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Thaana',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#0b2a44;color:#eaf6f5}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:linear-gradient(180deg,#123c5e,#0b2a44);border-bottom:3px double #d4a017}
+header h1{font-size:clamp(20px,3.4vw,30px);margin:0;line-height:1.5}
+header .sub{color:#b8d6d2;font-size:15px;line-height:1.6}
+header a.back{margin-inline-start:auto;background:#d4a017;color:#122;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:99px}
+header button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:8px 16px;font:inherit;cursor:pointer}
+header button.active{background:#fff;color:#122}
+.warn{background:#7f1d1d;color:#fff;text-align:center;font-weight:700;padding:9px 14px;line-height:1.7;font-size:16px}
+.layout{display:grid;grid-template-columns:320px 1fr;min-height:calc(100vh - 150px)}
+aside{padding:14px;background:#0e3352;border-inline-end:1px solid rgba(255,255,255,.15);overflow:auto;max-height:calc(100vh - 150px)}
+aside h2{font-size:18px;margin:14px 0 8px;line-height:1.6}
+aside label{display:flex;gap:9px;align-items:center;padding:8px 10px;border:1px solid rgba(255,255,255,.16);border-radius:12px;margin:7px 0;cursor:pointer;line-height:1.6;background:rgba(255,255,255,.05)}
+.sym{flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center;font-size:17px}
+.legend-note,.src{font-size:13.5px;color:#c7dedb;line-height:1.75}
+.src a{color:#facc15}
+#list{list-style:none;margin:0;padding:0}
+#list li{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer;line-height:1.6}
+#list li:hover{background:rgba(255,255,255,.08)}
+#list .coord{direction:ltr;unicode-bidi:isolate;color:#b8d6d2;font-size:13px}
+.chart-wrap{padding:12px;background:repeating-linear-gradient(0deg,#0b2a44 0 24px,#0c2f4b 24px 25px)}
+.chart-frame{border:3px double #d4a017;outline:1px solid rgba(255,255,255,.35);outline-offset:5px;border-radius:4px;overflow:hidden;background:#dcebf2}
+#map{height:calc(100vh - 190px);min-height:520px;width:100%;background:#dcebf2}
+.leaflet-container{font-family:'Noto Sans Thaana',system-ui,sans-serif}
+.buoy-icon{background:transparent;border:0}
+.buoy{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #102a43;box-shadow:0 1px 5px rgba(0,0,0,.45);font-size:16px;line-height:1}
+.buoy.tuna{background:#f97316;color:#fff;border-radius:6px;transform:rotate(45deg)}
+.buoy.tuna span{transform:rotate(-45deg)}
+.buoy.sport{background:#facc15;color:#422006}
+.buoy.shore{background:#14b8a6;color:#042f2e}
+.buoy.boat{background:#38bdf8;color:#082f49}
+.grat-label{background:rgba(255,255,255,.82);border:1px solid #7aa7bd;color:#123c5e;font-size:11px;padding:1px 5px;border-radius:3px;direction:ltr;white-space:nowrap}
+.depth-label{background:transparent;border:0;color:#2f6f8f;font-style:italic;font-size:12px;text-shadow:0 1px 0 #fff;direction:ltr;white-space:nowrap}
+.compass{background:rgba(255,255,255,.88);border:2px solid #123c5e;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.chart-title{background:rgba(255,255,255,.9);border:2px double #123c5e;color:#123c5e;padding:8px 12px;text-align:center;line-height:1.5;max-width:280px}
+.chart-title b{font-size:17px;letter-spacing:.04em}
+.chart-title small{display:block;font-size:11.5px}
+.leaflet-control-scale-line{background:rgba(255,255,255,.85);color:#123c5e;border-color:#123c5e;font-weight:700}
+.leaflet-popup-content{font-size:15px;line-height:1.7;min-width:190px}
+.leaflet-popup-content .coord{direction:ltr;unicode-bidi:isolate}
+footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top:1px solid rgba(255,255,255,.15)}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{max-height:none;order:2}#map{height:68vh;min-height:460px}.chart-wrap{order:1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">🗺 ފިޝިންގ މެޕް · Fishing Map</h1>
+    <div class="sub" id="subtitle">ދިވެހިރާއްޖެ — ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި، ކަނޑު މަސް ކަނޑުފަތި</div>
+  </div>
+  <button id="btnDV" class="active" type="button">ދިވެހި</button>
+  <button id="btnEN" type="button">English</button>
+  <a class="back" href="index.html" id="backLink">← ދިވެހި މޫސުން</a>
+</header>
+<div class="warn" id="warn">⚠️ މި މެޕް ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ — NOT FOR NAVIGATION. ތަންތަން ބައެއް އަޕްރޮކްސިމޭޓް.</div>
+
+<div class="layout">
+<aside>
+  <h2 id="layersHead">ލޭޔަރތައް · Layers</h2>
+  <label><input type="checkbox" data-layer="tuna" checked><span class="sym">◆</span><span data-t="tuna">ކަނޑު މަސް ކަނޑުފަތި · Tuna FAD buoys</span></label>
+  <label><input type="checkbox" data-layer="sport" checked><span class="sym">🟡</span><span data-t="sport">ސްޕޯޓްސް ބޯއި · Sports-fishing buoys</span></label>
+  <label><input type="checkbox" data-layer="shore" checked><span class="sym">🎣</span><span data-t="shore">ރަށުން މަސްވެރިކަން · Shore spots (general)</span></label>
+  <label><input type="checkbox" data-layer="boat" checked><span class="sym">🚤</span><span data-t="boat">ބޯޓުން މަސްވެރިކަން · Boat / reef-edge spots (general)</span></label>
+  <label><input type="checkbox" data-layer="sea" checked><span class="sym">⚓</span><span data-t="sea">ސީ މާކްސް · Sea marks (OpenSeaMap)</span></label>
+  <label><input type="checkbox" data-layer="depth" checked><span class="sym">〰</span><span data-t="depth">ޑެޕްތް ކޮންޓޫރ (ސްކީމެޓިކް) · Depth contours (schematic)</span></label>
+
+  <h2 id="legendHead">ލެޖެންޑް · Legend</h2>
+  <p class="legend-note" id="legendNote">
+    ◆ <span data-t="legTuna">Orange diamond = tuna FAD (Dhoshi Kandhufathi)</span><br>
+    🟡 <span data-t="legSport">Yellow buoy = sports FAD (Vadhu Kandhufathi)</span><br>
+    🎣 <span data-t="legShore">Teal = general shore area</span><br>
+    🚤 <span data-t="legBoat">Blue = general boat / reef-edge area</span><br>
+    <span data-t="legApprox">“approx.” = position worked out from reported distance/bearing, or a general area — not exact, not a guarantee of fish.</span>
+  </p>
+
+  <h2 id="listHead">ތަންތަން · Places</h2>
+  <ul id="list"></ul>
+
+  <h2 id="srcHead">ސޯސް · Sources</h2>
+  <p class="src">
+    Tuna FAD coordinates: Ministry of Fisheries FAD list (existing/lost, updated 25 Oct 2020) via
+    <a href="https://Docslib.Org/download/7190654/fish-aggregating-devices-fads" target="_blank" rel="noopener">DocsLib copy</a>;
+    current lists: <a href="https://www.fisheries.gov.mv/fad" target="_blank" rel="noopener">fisheries.gov.mv/fad</a>
+    (Tuna + Sport lists, 29 Nov 2026). Buoys break loose and are replaced — check the ministry list before a trip.<br>
+    Sports buoys: ministry deployment reports (PSM / MMTV / Atoll Times) giving distance + bearing from an island; coordinates here are approx. from those reports.<br>
+    Shore/boat spots: general atoll areas only, approx.<br>
+    Base chart: Esri Ocean. Sea marks: OpenSeaMap. Depth contours: schematic rings around atolls, not surveyed depths.
+  </p>
+</aside>
+
+<div class="chart-wrap">
+  <div class="chart-frame"><div id="map" aria-label="Maldives fishing chart"></div></div>
+</div>
+</div>
+
+<footer id="foot">ދިވެހި މޫސުން · Dhivehi Weather — fishing map. Not for navigation. Follow MMS / NDMA warnings and official charts.</footer>
+
+<script src="leaflet/leaflet.js"></script>
+<script>
+"use strict";
+/* Tuna FADs: exact lat/lon from Ministry list 25 Oct 2020 (DMS converted).
+   Newer tuna/sport points marked approx: from reported distance+bearing. */
+const TUNA=[
+["FAD 430 · Ihavandhoo (16.5 mi NW Thuraakunu)",7.3067,72.7111,""],
+["FAD 444 · Filladhoo (14.5 mi E)",6.9056,73.4947,""],
+["FAD 517 · Huvarafushi (20 mi W Hathifushi)",7.0167,72.5042,""],
+["FAD 512 · Dhidhdhoo (17 mi N Kelaa)",7.2389,73.2117,""],
+["FAD 467 · Makunudhoo (20 mi W)",6.3833,72.3833,""],
+["FAD 508 · Kulhudhufushi (15.5 mi SE)",6.5733,73.3111,""],
+["FAD 484 · Bodunaagoshi (16 mi W)",6.6881,72.6244,""],
+["FAD 523 · Funadhoo (11.5 mi NE)",6.2089,73.4750,""],
+["Komandoo (23 mi SW)",6.0042,72.6942,""],
+["Maafaru (8.5 mi E)",5.8311,73.6256,""],
+["FAD 469 · Kandholhudhoo (16.8 mi W)",5.7111,72.5747,""],
+["FAD 390 · Thulhaadhoo (12.6 mi NW)",5.1344,72.6703,""],
+["FAD 465 · Fulhadhoo (19 mi W)",4.8167,72.5333,""],
+["FAD 500 · Olhuvelifushi (12 mi SE)",5.2297,73.8036,""],
+["FAD 489 · Faadhoo (10.25 mi NE)",5.5006,73.7897,""],
+["FAD 524 · Dhiffushi (13 mi E)",4.4247,73.9278,""],
+["FAD 525 · Gaafaru (17 mi E)",4.8050,73.7792,""],
+["FAD 503 · Maafushi (12.6 mi SE)",3.8669,73.6881,""],
+["FAD 481 · Huraa (17 mi SE)",4.1333,73.8000,""],
+["FAD 519 · Ukulhas (15 mi NW Mathiveri)",4.2731,72.5350,""],
+["FAD 478 · Maalhos (15 mi SW)",3.9025,72.4844,""],
+["Fenfushi / Maamigili (16 mi SW Fenfushi)",3.4186,72.5178,""],
+["FAD 461 · Keyodhoo (17 mi NE)",3.5847,73.8069,""],
+["FAD 510 · Mulah (13 mi SE Mulaku)",2.8442,73.7964,""],
+["Kimbidhoo (9 mi SW Omadhoo)",2.0328,73.0158,""],
+["Villigili, Gaafu Alifu (13 mi E Maamuta)",0.9486,73.5950,""],
+["Fuvahmulah (1.5 mi SE, 2020 list)",-0.5119,73.4653,""],
+["FAD 464 · Gan, Seenu (13 mi SW)",-0.9086,73.1475,""],
+["FAD 426 · Hithadhoo (13 mi NW)",-0.5881,72.8789,""],
+["Maradhoo (16.6 mi E Villigili)",-0.7422,73.4642,""],
+["FAD 506 · Feydhoo (17 mi SW Gan Kandu)",-0.8289,72.9331,""],
+["Mathiveri (15 mi N, 2026 report)",4.4400,72.7500,"approx"],
+["Dhaandhoo (16 mi E, report)",0.7000,73.3800,"approx"],
+["Gadhdhoo (14 mi S, report)",0.0600,73.1800,"approx"],
+["Villingili, Seenu (15 mi E, report)",-0.6800,73.5000,"approx"],
+["Vilufushi renewed (E, report)",2.2500,73.4500,"approx"]
+];
+const SPORT=[
+["Gaafaru sport FAD (4.5 mi E Gaafaru)",4.7400,73.5450],
+["Kaashidhoo sport FAD (4.5 mi N Kaashidhoo)",5.0250,73.4700],
+["Hulhumalé sport FAD (5 mi E Hulhumalé)",4.2100,73.6300],
+["Ungoofaaru sport FAD (6 mi E Ungoofaaru)",5.6700,73.1000],
+["Nalandhoo sport FAD (4 nm SE Nalandhoo)",6.2400,73.2000],
+["Dhigelaabadhoo sport FAD (5 nm SW)",0.2200,72.8800],
+["Dhiggaru sport FAD (6 nm NE Dhiggaru)",2.9400,73.6300],
+["Veyvah sport FAD (near Veyvah)",2.8300,73.5200],
+["Kolhufushi sport FAD (7 mi SE Dhiththundi)",2.6800,73.4500],
+["K08V02 · Maadheli sport FAD (6 nm W Maadheli)",2.8300,72.8500],
+["K09V02 · Meedhoo sport FAD (5.5 nm E Meedhoo, Dhaalu)",2.9200,72.9600],
+["I10V02 · Hulhidhoo sport FAD (5 nm NE Hulhidhoo)",3.6400,73.4800],
+["Thoddoo sport/trolling FAD (5 nm NW Thoddoo)",4.4900,72.9000],
+["Fuvahmulah sport FAD (10 mi E Fuvahmulah)",-0.3000,73.3500]
+];
+const ATOLLS=[
+["Haa Alifu",6.95,72.95],["Haa Dhaalu",6.58,73.05],["Shaviyani",6.25,73.20],["Noonu",5.85,73.30],
+["Raa",5.60,72.95],["Baa",5.15,73.00],["Lhaviyani",5.35,73.60],["Kaafu · Malé / Hulhumalé",4.25,73.53],
+["Alifu Alifu",4.10,72.80],["Alifu Dhaalu",3.70,72.90],["Vaavu",3.50,73.50],["Meemu",3.00,73.60],
+["Faafu",3.20,73.00],["Dhaalu",2.80,73.00],["Thaa",2.30,73.20],["Laamu",1.90,73.35],
+["Gaafu Alifu",0.70,73.40],["Gaafu Dhaalu",0.30,73.20],["Gnaviyani · Fuvahmulah",-0.30,73.18],["Seenu · Addu",-0.60,73.10]
+];
+const map=L.map("map",{zoomControl:true,attributionControl:true}).setView([3.2,73.3],7);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
+ {attribution:"Esri Ocean · OpenSeaMap seamarks · FAD data: Ministry of Fisheries (see Sources)",maxZoom:13}).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:13,opacity:.85}).addTo(map);
+const seaLayer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{maxZoom:18,opacity:.9}).addTo(map);
+
+/* Coordinate graticule every 1 degree with edge labels */
+const grat=L.layerGroup().addTo(map);
+for(let lat=-2;lat<=8;lat++){
+  L.polyline([[lat,71.5],[lat,75]],{color:"#2f6f8f",weight:1,dashArray:"4 5",opacity:.55}).addTo(grat);
+  L.marker([lat,71.62],{interactive:false,icon:L.divIcon({className:"",html:'<span class="grat-label">'+Math.abs(lat)+"°"+(lat<0?"S":lat>0?"N":"")+"</span>",iconSize:[44,16]})}).addTo(grat);
+}
+for(let lon=72;lon<=75;lon++){
+  L.polyline([[-2,lon],[8,lon]],{color:"#2f6f8f",weight:1,dashArray:"4 5",opacity:.55}).addTo(grat);
+  L.marker([7.82,lon],{interactive:false,icon:L.divIcon({className:"",html:'<span class="grat-label">'+lon+"°E</span>",iconSize:[44,16]})}).addTo(grat);
+}
+/* Schematic depth contours around atolls (not surveyed) */
+const depthLayer=L.layerGroup().addTo(map);
+ATOLLS.forEach(a=>{
+  [[42000,"200 m"],[80000,"1000 m"],[125000,"2000 m"]].forEach((r,i)=>{
+    L.circle([a[1],a[2]],{radius:r[0],color:i?"#7fb3cc":"#3d84a8",weight:i?1:1.6,dashArray:i?"2 6":null,fill:false,opacity:.75}).addTo(depthLayer);
+  });
+  L.marker([a[1]+0.72,a[2]+0.35],{interactive:false,icon:L.divIcon({className:"",html:'<span class="depth-label">1000 m</span>',iconSize:[52,16]})}).addTo(depthLayer);
+});
+L.control.scale({imperial:true,metric:true,position:"bottomleft"}).addTo(map);
+
+/* Compass rose + chart title block */
+const Compass=L.Control.extend({options:{position:"topright"},onAdd(){
+  const d=L.DomUtil.create("div","compass");
+  d.innerHTML='<svg width="84" height="84" viewBox="0 0 100 100" aria-label="Compass, north up">'
+   +'<circle cx="50" cy="50" r="46" fill="none" stroke="#123c5e" stroke-width="1.5"/>'
+   +'<circle cx="50" cy="50" r="34" fill="none" stroke="#7aa7bd"/>'
+   +'<polygon points="50,4 56,50 44,50" fill="#b91c1c"/><polygon points="50,96 56,50 44,50" fill="#123c5e"/>'
+   +'<polygon points="4,50 50,44 50,56" fill="#7aa7bd"/><polygon points="96,50 50,44 50,56" fill="#7aa7bd"/>'
+   +'<text x="50" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">N</text>'
+   +'<text x="50" y="90" text-anchor="middle" font-size="11" fill="#123c5e">S</text>'
+   +'<text x="86" y="54" text-anchor="middle" font-size="11" fill="#123c5e">E</text>'
+   +'<text x="14" y="54" text-anchor="middle" font-size="11" fill="#123c5e">W</text></svg>';
+  return d;}});
+map.addControl(new Compass());
+const TitleBlock=L.Control.extend({options:{position:"bottomright"},onAdd(){
+  const d=L.DomUtil.create("div","chart-title");
+  d.innerHTML="<b>MALDIVES FISHING CHART</b><small>ދިވެހިރާއްޖެ · WGS 84 · Depths in metres (schematic)</small><small><b>NOT FOR NAVIGATION</b></small>";
+  return d;}});
+map.addControl(new TitleBlock());
+
+function icon(kind,glyph){
+  return L.divIcon({className:"buoy-icon",html:'<div class="buoy '+kind+'"><span>'+glyph+"</span></div>",iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]});
+}
+const layers={tuna:L.layerGroup().addTo(map),sport:L.layerGroup().addTo(map),
+              shore:L.layerGroup().addTo(map),boat:L.layerGroup().addTo(map)};
+const all=[];
+function add(kind,name,lat,lon,note){
+  const m=L.marker([lat,lon],{icon:icon(kind,kind==="tuna"?"⚓":kind==="sport"?"🟡":kind==="shore"?"🎣":"🚤")})
+    .bindPopup("<b>"+name+"</b><br><span class='coord'>"+lat.toFixed(4)+", "+lon.toFixed(4)+"</span><br>"+note);
+  m.addTo(layers[kind]);all.push({kind,name,lat,lon,marker:m});return m;
+}
+TUNA.forEach(t=>add("tuna",t[0],t[1],t[2],
+  (t[3]==="approx"?"approx. position from deployment report. ":"Ministry FAD list position (2020). ")
+  +"Tuna FAD buoy (Dhoshi Kandhufathi) — pole-and-line area; check current ministry list, buoys break loose."));
+SPORT.forEach(t=>add("sport",t[0],t[1],t[2],
+  "approx. position from reported distance/bearing. Sports-fishing buoy (Vadhu Kandhufathi, yellow)."));
+ATOLLS.forEach(a=>{
+  add("shore",a[0]+" — shore (general area)",a[1],a[2],"approx. general shore / harbour-edge area. Not a guaranteed spot.");
+  add("boat",a[0]+" — boat / reef edge (general area)",a[1]+0.16,a[2]+0.22,"approx. general reef-edge / channel area for boats. Not a guaranteed spot.");
+});
+document.querySelectorAll("[data-layer]").forEach(cb=>{
+  cb.addEventListener("change",()=>{
+    const k=cb.dataset.layer;
+    const layer=k==="sea"?seaLayer:k==="depth"?depthLayer:layers[k];
+    if(cb.checked)layer.addTo(map);else map.removeLayer(layer);
+  });
+});
+const list=document.getElementById("list");
+all.forEach(p=>{
+  const li=document.createElement("li");
+  li.innerHTML=(p.kind==="tuna"?"◆ ":p.kind==="sport"?"🟡 ":p.kind==="shore"?"🎣 ":"🚤 ")
+    +p.name+'<br><span class="coord">'+p.lat.toFixed(4)+", "+p.lon.toFixed(4)+"</span>";
+  li.onclick=()=>{map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),9));p.marker.openPopup();};
+  list.appendChild(li);
+});
+/* Language toggle: headings/labels only, place names stay as published */
+const STR={
+ dv:{title:"🗺 ފިޝިންގ މެޕް · Fishing Map",sub:"ދިވެހިރާއްޖެ — ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި، ކަނޑު މަސް ކަނޑުފަތި",
+     warn:"⚠️ މި މެޕް ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ — NOT FOR NAVIGATION. ތަންތަން ބައެއް އަޕްރޮކްސިމޭޓް.",back:"← ދިވެހި މޫސުން",dir:"rtl"},
+ en:{title:"🗺 Fishing Map · ފިޝިންގ މެޕް",sub:"Maldives — fishing spots, sports-fishing buoys, tuna FAD buoys",
+     warn:"⚠️ NOT FOR NAVIGATION. Some positions are approximate — check the current Ministry FAD list and official charts.",back:"← Dhivehi Weather",dir:"ltr"}
+};
+function setLang(l){
+  document.documentElement.lang=l;document.documentElement.dir=STR[l].dir;
+  document.getElementById("title").textContent=STR[l].title;
+  document.getElementById("subtitle").textContent=STR[l].sub;
+  document.getElementById("warn").textContent=STR[l].warn;
+  document.getElementById("backLink").textContent=STR[l].back;
+  document.getElementById("btnDV").classList.toggle("active",l==="dv");
+  document.getElementById("btnEN").classList.toggle("active",l==="en");
+  setTimeout(()=>map.invalidateSize(),60);
+}
+document.getElementById("btnDV").onclick=()=>setLang("dv");
+document.getElementById("btnEN").onclick=()=>setLang("en");
+setLang(localStorage.getItem("kw-lang2")==="en"?"en":"dv");
+</script>
+</body>
+</html>
