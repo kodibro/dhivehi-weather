@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T13:29:16.928260Z",
-  "generatedAt": "2026-12-13T13:29:16.928260Z",
+  "checkedAt": "2026-12-13T13:33:44.901239Z",
+  "generatedAt": "2026-12-13T13:33:44.901239Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކާރިސާގެ ހާލަތުގައިވެސް އެއްވެސް ދަތިކަމެއް ނެތި ފެން ފޯރުކޮށްދެވުނު: ފަހުމީ",
+      "url": "https://voice.mv/story/13-12-2026-1832-kaarisaage-haalathugaives-evves-dhathikameh-nethi-fen-foarukohdhevunu-fahumy",
+      "publishedAt": "2026-12-13T13:32:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ސްޕޯޓްސް ކޮމިޝަނަރުގެ މަޤާމަށް ކުރީގެ ފުޓްބޯޅަ ތަރި ނިޔާ",
@@ -115,12 +121,6 @@
       "title": "ސްރީލަންކާއިން 2030 ވަނަ އަހަރުގެ ނިޔަލަށް ހިކިމަސް އެތެރެކުރުން އެއްކޮށް ހުއްޓާލަނީ",
       "url": "https://voice.mv/story/13-12-2026-1435-srilanka-in-hikimas-etherekurun-2030-vana-aharuge-niyalah-ekkoh-huttaalanee",
       "publishedAt": "2026-12-13T09:35:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކުޑަކުދިންތަކަކަށް ޖިންސީ ގޯނާކުރި ކަމުގެ ތުހުމަތުގައި ފަރީދުގެ ދެމަފިރިން 788 އަހަރުގެ ޖަލުހުކުމަކާ ދިމާލަށް",
-      "url": "https://voice.mv/story/13-12-2026-1411-kudakudhinnah-jinsee-goanaakuri-kamuge-thuhumathugai-fareedhuge-dhemafirin-788",
-      "publishedAt": "2026-12-13T09:11:00Z"
     },
     {
       "source": "Dhuvas",
