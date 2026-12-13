@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T13:33:44.901239Z",
-  "generatedAt": "2026-12-13T13:33:44.901239Z",
+  "checkedAt": "2026-12-13T13:38:09.659954Z",
+  "generatedAt": "2026-12-13T13:38:09.659954Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ލަންކާގެ ކުރީގެ ސްޓޭޓް މިނިސްޓަރު ޖަޔަސޭކަރަ ޤައުމުން ފުރި ގޮތް ތަޙުޤީޤު ކުރަން ފަށައިފި",
+      "url": "https://voice.mv/story/13-12-2026-1836-lankage-kureege-state-minister-gaumun-furigoh-thahugeegu-kuran-fashaafi",
+      "publishedAt": "2026-12-13T13:36:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ކާރިސާގެ ހާލަތުގައިވެސް އެއްވެސް ދަތިކަމެއް ނެތި ފެން ފޯރުކޮށްދެވުނު: ފަހުމީ",
@@ -115,12 +121,6 @@
       "title": "ޖެހިޖެހިގެން 7 ވަނަ ފަހަރަށް ދުނިޔޭގެ އެންމެ މަޤުބޫލު މަންޒިލުގެ ޝަރަފު ރާއްޖެއިން ހޯދައި ތާރީޚީ ރިކޯޑެއް ހަދައިފި",
       "url": "https://voice.mv/story/13-12-2026-1457-jehijehigen-7-vana-faharah-dhuniyeyge-enme-magbool-manziluge-sharafu-raajje-in",
       "publishedAt": "2026-12-13T09:57:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސްރީލަންކާއިން 2030 ވަނަ އަހަރުގެ ނިޔަލަށް ހިކިމަސް އެތެރެކުރުން އެއްކޮށް ހުއްޓާލަނީ",
-      "url": "https://voice.mv/story/13-12-2026-1435-srilanka-in-hikimas-etherekurun-2030-vana-aharuge-niyalah-ekkoh-huttaalanee",
-      "publishedAt": "2026-12-13T09:35:00Z"
     },
     {
       "source": "Dhuvas",
