@@ -435,9 +435,11 @@ body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
    in the weather group, Rain + Hourly below it — explicit order/rows so
    no saved tile order or grid auto-placement can drop Current to bottom. */
 #topRow>#curCard{order:1;grid-row:1}
-#topRow>#rainCard{order:2}
-#topRow>#hourlyCard{order:3}
-@media(min-width:861px){#topRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#topRow>#curCard{grid-column:1/-1;grid-row:1}#topRow>#rainCard,#topRow>#hourlyCard{grid-row:2}#curCard .grid2{grid-template-columns:repeat(8,1fr)}}
+#topRow>#summaryCard{order:2}
+#topRow>#rainCard{order:3}
+#topRow>#hourlyCard{order:4}
+#summaryCard .summary-sentence{font-size:clamp(20px,2.4vw,30px);line-height:1.65;font-weight:650;margin:6px 0 2px}
+@media(min-width:861px){#topRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#topRow>#curCard{grid-column:1/-1;grid-row:1}#topRow>#summaryCard{grid-column:1/-1;grid-row:2}#topRow>#rainCard,#topRow>#hourlyCard{grid-row:3}#curCard .grid2{grid-template-columns:repeat(8,1fr)}}
 @media(min-width:861px) and (max-width:1200px){#curCard .grid2{grid-template-columns:repeat(4,1fr)}}
 #tiles{display:flex;flex-direction:column;gap:10px}
 #tiles>.card,#tiles>#fishGroup{margin:0;width:100%}
@@ -504,6 +506,10 @@ body.dv,body.dv *{font-style:normal}
 <section class="card" id="curCard">
   <h2><span data-i="now">Current conditions</span> <small id="placeName">—</small></h2>
   <div id="curBody"><p data-i="pick">Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.</p></div>
+</section>
+<section class="card" id="summaryCard">
+  <h2><span data-i="summary24">Next 24 hours</span></h2>
+  <div id="summaryBody"><p>—</p></div>
 </section>
 <section class="card" id="rainCard">
   <h2><span data-i="rain48">Rain · next 48 hours</span> <span class="rain-note" id="rainNote">chance shown, never a promise</span> <button type="button" class="collapse-btn" data-collapse="rainCard" aria-expanded="true" title="ކުޑަކުރޭ">−</button></h2>
@@ -590,7 +596,7 @@ body.dv,body.dv *{font-style:normal}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.46 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.47 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -600,13 +606,13 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
 const I18N={
-en:{app1:"Dhivehi",app:"Weather",wxGroup:"Weather",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",radar:"Radar",waves:"Waves",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Wave colours, wind arrows and atoll risk dots show the live sea at the hour below. Tap the map for a place name. Full rain and wind details are in the sections below. Zoom out stops at this region.",mapHome:"⌂ Region",mapDrag:"✋ Drag map",mapDragOn:"✓ Dragging map",satellite:"Satellite",cloudL:"Cloud",playL:"Play",pauseL:"Pause",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras",foot:"Weather fetched live in your browser from Open-Meteo. MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",dlWinHead:"Windows app",dlWinNote:"Get Dhivehi Weather on your computer — live cameras, forecast map and government alerts.",dlWinBtn:"Download for Windows",
+en:{app1:"Dhivehi",app:"Weather",wxGroup:"Weather",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",summary24:"Next 24 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",radar:"Radar",waves:"Waves",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Wave colours, wind arrows and atoll risk dots show the live sea at the hour below. Tap the map for a place name. Full rain and wind details are in the sections below. Zoom out stops at this region.",mapHome:"⌂ Region",mapDrag:"✋ Drag map",mapDragOn:"✓ Dragging map",satellite:"Satellite",cloudL:"Cloud",playL:"Play",pauseL:"Pause",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras",foot:"Weather fetched live in your browser from Open-Meteo. MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",dlWinHead:"Windows app",dlWinNote:"Get Dhivehi Weather on your computer — live cameras, forecast map and government alerts.",dlWinBtn:"Download for Windows",
 windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunrise:"Sunrise",sunset:"Sunset",feels:"Feels",gust:"Gust",visibility:"Visibility",
 govAlerts:"Government alerts",dispatches:"Official dispatches",notices:"Government notices & advisories",atollMap:"Atoll alert map",islands:"Island conditions",hotlines:"Emergency hotlines",volunteer:"Volunteer & relief",
 areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"bridge closes at",belowLimit:"below the limit",closedNow:"CLOSED NOW",bridgeOpen:"OPEN",sourceL:"Source",officialAlert:"Official alert",officialBulletin:"Official bulletin",noAlerts:"No active MMS alerts right now.",worstHour:"Worst hour",peakGust:"Peak gust",rain48h:"Rain 48h",inEnglish:"In English",detailsEn:"Details in English below",bridgeNote:"Sinamalé Bridge & highway",liveVideo:"Live video",liveWind:"Live wind",videoPage:"Live video page",
 rainTotal:"Total rain",rainHeaviest:"Heaviest hour",rainWindow:"Rain window",rainNext48:"in the next 48 hours",rainNoWindow:"No rain window in the next 48h.",rainChances:"Chances, not certainty — a single weak model signal is only “possible showers”.",rainingNow:"Raining now",possibleShowers:"Possible showers — chance, not confirmed rain",noRain:"No rain",nowLbl:"Now",chanceLbl:"chance",waveLbl:"Wave",seaWave:"Wave height",seaDir:"direction",seaPeriod:"period",seaTemp:"Sea surface",island5day:"5-day max gust & rain",fc3h:"3-hourly forecast",outlook:"Multi-day outlook",tapAtoll:"tap an atoll",tapNumber:"tap a number to call",xHead:"Official X",camIntro:"Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",newsPh:"Search headlines (English or Dhivehi)…",
 refresh:"↻ Refresh",mapBy:"Map by",mapSmaller:"Smaller",mapBigger:"Bigger",mapFull:"Open full-screen map",ndmaTitle:"NDMA emergency",refreshTitle:"Refresh live data",windyTitle:"Forecast map — Windy",legWave:"Wave (m)",legRain:"Rain (mm/h)",legFlood:"Flooding chance",legLow:"Low",legMod:"Moderate",legHigh:"High",legVHigh:"Very high",wavesTgl:"🌊 Waves",rainTgl:"🌧 Rain",windTgl:"💨 Wind",riskTgl:"⚠️ Atoll risk",islandsPick:"Islands & atolls…",lowDataOff:"📶 Low data: off",lowDataOn:"📶 Low data: ON",newsHead:"News — Maldives",allTab:"All",officialLbl:"Official",atollTapNote:"Tap an atoll above for its alert level, worst hour, peak gust, rain and sea.",atollDisclaimer:"Alert levels are official MMS (CAP feed). Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures.",fc3hNote:"MMS publishes no structured 3-hourly feed — these are Open-Meteo model forecasts.",sourcesNote:"If a feed goes dark it says so plainly — old footage is never looped."},
-dv:{app1:"ދިވެހި",app:"މޫސުން",wxGroup:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · ކުރިޔަށް އޮތް 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",radar:"ރޭޑަރު",waves:"ރާޅު",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"މެޕްގައި ރާޅުގެ ކުލަތަކާއި ވައިގެ ތީރުތަކާއި އަތޮޅުތަކުގެ ނުރައްކާ ފެންނާނެ — ތިރީގައިވާ ގަޑީގެ ހާލަތު. ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",mapHome:"⌂ ސަރަހައްދު",mapDrag:"✋ މެޕް ދަމާ",mapDragOn:"✓ މެޕް ދަމަނީ",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"ފޯރްކާސްޓަށްވުރެ އޮފިޝަލް ވޯނިންގަށް އިތުބާރު ކުރައްވާ. MMS އަދި NDMA ގެ އިރުޝާދަށް ތަބާވެ ވަޑައިގަންނަވާ.",dlWinHead:"ވިންޑޯސް އެޕް",dlWinNote:"ކޮމްޕިއުޓަރުގައި ދިވެހި މޫސުން ހޯދާ — ލައިވް ކެމެރާ، ފޯރްކާސްޓް މެޕް އަދި ސަރުކާރުގެ އެލާޓްތައް.",dlWinBtn:"ވިންޑޯސްއަށް ޑައުންލޯޑްކުރާ",
+dv:{app1:"ދިވެހި",app:"މޫސުން",wxGroup:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · ކުރިޔަށް އޮތް 48 ގަޑިއިރު",summary24:"ކުރިޔަށް އޮތް 24 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",radar:"ރޭޑަރު",waves:"ރާޅު",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"މެޕްގައި ރާޅުގެ ކުލަތަކާއި ވައިގެ ތީރުތަކާއި އަތޮޅުތަކުގެ ނުރައްކާ ފެންނާނެ — ތިރީގައިވާ ގަޑީގެ ހާލަތު. ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",mapHome:"⌂ ސަރަހައްދު",mapDrag:"✋ މެޕް ދަމާ",mapDragOn:"✓ މެޕް ދަމަނީ",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"ފޯރްކާސްޓަށްވުރެ އޮފިޝަލް ވޯނިންގަށް އިތުބާރު ކުރައްވާ. MMS އަދި NDMA ގެ އިރުޝާދަށް ތަބާވެ ވަޑައިގަންނަވާ.",dlWinHead:"ވިންޑޯސް އެޕް",dlWinNote:"ކޮމްޕިއުޓަރުގައި ދިވެހި މޫސުން ހޯދާ — ލައިވް ކެމެރާ، ފޯރްކާސްޓް މެޕް އަދި ސަރުކާރުގެ އެލާޓްތައް.",dlWinBtn:"ވިންޑޯސްއަށް ޑައުންލޯޑްކުރާ",
 windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ވިލާގަނޑު",visibility:"ފެންނަ މިންވަރު",
 govAlerts:"ސަރުކާރުގެ އެލާޓްތައް",dispatches:"ރަސްމީ ބަޔާންތައް",notices:"ސަރުކާރުގެ ނޯޓިސްތައް",atollMap:"އަތޮޅުތަކުގެ އެލާޓް މެޕް",islands:"ރަށްރަށުގެ ހާލަތު",hotlines:"އެމަޖެންސީ ހޮޓްލައިންތައް",volunteer:"ވޮލަންޓިއަރ އަދި އެހީތެރިކަން",
 areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",bridgeOpen:"ހުޅުވާފައި",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ވިލާގަނޑު",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް",
@@ -691,7 +697,7 @@ paintCollapse();
 (function(){const status=document.getElementById("status");if(!status)return;
 const tiles=document.createElement("div");tiles.id="tiles";
 const wxGroup=document.getElementById("wxGroup");if(wxGroup)wxGroup.after(tiles);else status.after(tiles);
-const topIds=["curCard","rainCard","hourlyCard"];
+const topIds=["curCard","summaryCard","rainCard","hourlyCard"];
 const cards=$$(".card:not(.fish-mini), #fishGroup").filter(c=>!c.classList.contains("dlwin")&&!topIds.includes(c.id));cards.forEach((c,i)=>{if(!c.id)c.id="sec-"+i;tiles.appendChild(c)});
 try{JSON.parse(localStorage.getItem("kw-tile-order")||"[]").forEach(id=>{const c=document.getElementById(id);if(c&&c.parentNode===tiles)tiles.appendChild(c)})}catch(e){}
 let drag=null;
@@ -788,6 +794,33 @@ function renderAll(){
     <div class="stat"><div class="lab">${t("sunset")}</div><div class="val num">${wx.sun.set?fmtTime(wx.sun.set):"—"}</div></div>
     <div class="stat"><div class="lab">🌊 ${t("waveLbl")}</div><div class="val num">${wx.marine?f2(wx.marine.wave_height)+" m":"—"}</div><div class="sub">${wx.marine?((lang==="dv"?"ކަނޑު ":"Sea ")+'<span class="num nw" dir="ltr">'+f2(wx.marine.sea_surface_temperature)+" °C</span>"):""}</div></div>
    </div>`;
+
+  // v1.4.47 summary sentence tile (kodi): one public-speaking sentence
+  // for the next 24h — rainy/scattered/thunder/calm/windy/rough — not details.
+  (function(){
+    const idx24=[];for(let k=0;k<Math.min(24,h.time.length-ci);k++)idx24.push(ci+k);
+    const rainTot=idx24.reduce((a,i)=>a+(h.rain[i]||0),0);
+    const probMax=idx24.length?Math.max(...idx24.map(i=>h.prob?.[i]??0)):0;
+    const wetH=idx24.filter(i=>(h.rain[i]||0)>=0.1).length;
+    const thunder=idx24.some(i=>(h.code?.[i]??0)>=95);
+    const windMax=idx24.length?Math.max(...idx24.map(i=>h.wind[i]||0)):0;
+    const gustMax=idx24.length?Math.max(...idx24.map(i=>h.gust[i]||0)):0;
+    let waveMax=wx.marine?wx.marine.wave_height:null;
+    if(wx.marineHourly&&wx.marineHourly.time.length){const mi=wx.marineHourly.time.indexOf(h.time[ci]);if(mi>=0){const wv=wx.marineHourly.wave.slice(mi,mi+24).filter(v=>v!=null);if(wv.length)waveMax=Math.max(...wv)}}
+    const windy=windMax>=35||gustMax>=50, rough=waveMax!=null&&waveMax>=1.5;
+    const rainy=rainTot>=5||wetH>=8, scattered=!rainy&&(rainTot>=0.5||probMax>=40||wetH>=2);
+    let en,dv;
+    const enSea=windy&&rough?", with strong winds and rough seas":windy?", with strong winds":rough?", with rough seas":"";
+    const dvSea=windy&&rough?"، ވައި ގަދަވެ ކަނޑު ގަދަވާނެ":windy?"، ވައި ގަދަވާނެ":rough?"، ކަނޑު ގަދަވާނެ":"";
+    const enCare=(windy||rough||thunder)?", so please travel carefully":"";
+    const dvCare=(windy||rough||thunder)?"؛ ދަތުރުކުރާއިރު ސަމާލުކަން ދެއްވާ":"";
+    if(thunder){en=`Over the next 24 hours, expect thunderstorms and rain${enSea}${enCare}.`;dv=`ކުރިޔަށް އޮތް 24 ގަޑިއިރު ގުގުރުމާއެކު ވާރޭ ވެދާނެ${dvSea}${dvCare}.`}
+    else if(rainy){en=`Over the next 24 hours, expect rainy weather${enSea}${enCare}.`;dv=`ކުރިޔަށް އޮތް 24 ގަޑިއިރު ވާރޭ ވެހޭނެ${dvSea}${dvCare}.`}
+    else if(scattered){en=`Over the next 24 hours, expect scattered showers${enSea}${enCare}.`;dv=`ކުރިޔަށް އޮތް 24 ގަޑިއިރު ތަންތަން ކޮޅަށް ވާރޭ ވެދާނެ${dvSea}${dvCare}.`}
+    else if(windy||rough){en=`Over the next 24 hours, expect little rain${enSea}${enCare}.`;dv=`ކުރިޔަށް އޮތް 24 ގަޑިއިރު ވާރޭގެ ފުރުސަތު ކުޑަ${dvSea}${dvCare}.`}
+    else{en=`Over the next 24 hours, expect calm and mostly dry weather.`;dv=`ކުރިޔަށް އޮތް 24 ގަޑިއިރު މޫސުން މަޑުވެ، ވާރޭގެ ފުރުސަތު ކުޑަވާނެ.`}
+    const el=$("#summaryBody");if(el)el.innerHTML=`<p class="summary-sentence">${lang==="dv"?dv:en}</p>`;
+  })();
   // Rain 48h — rich panel ported from the space app (v1.4.32): headline,
   // 6/12/24/48h tiles, 48-bar chance chart (colour = mm/h, glow + strip =
   // model agreement), heaviest hour, rain windows. Dhivehi: one fact per
@@ -814,12 +847,6 @@ function renderAll(){
     headline=L(`Rain likely from ${fmtDay(h.time[ci+wins[0].s])}, ${fmtTime(h.time[ci+wins[0].s])}`,
                `ވާރޭ ވެދާނެ — ފެށޭ ${fmtDayTime(h.time[ci+wins[0].s])}`);
   else headline=L("No rain expected in the next 48 hours","ކުރިޔަށް އޮތް 48 ގަޑިއިރު ވާރޭ ނުވެހޭނެ");
-  const peakLab={};for(let b=0;b<N48;b+=6){let best=b;for(let k=b;k<Math.min(b+6,N48);k++)if(hrs[k].prob>hrs[best].prob)best=k;if(hrs[best].prob>=10)peakLab[best]=Math.round(hrs[best].prob)}
-  const bars=hrs.map((x,k)=>{const cls=x.mm>=4?"heavy":x.mm>=1?"mod":"";
-    const glow=(0.15+x.agree*0.55).toFixed(2);
-    return `<div class="rain-bar ${cls}" title="${fmtDay(x.t)} \u2066${fmtTime(x.t)}\u2069 · ${f2(x.mm)} mm · ${Math.round(x.prob)}%"><div class="blab num">${peakLab[k]||""}</div><i style="height:${Math.max(2,x.prob)}%;box-shadow:0 0 7px rgba(94,200,216,${glow})"></i></div>`}).join("");
-  const agreeCol=a=>a>=0.75?"#4ade80":a>=0.5?"#facc15":a>=0.25?"#fb923c":"#f87171";
-  const strip=hrs.map(x=>`<i style="background:${agreeCol(x.agree)}"></i>`).join("");
   const heavyX=hrs.reduce((a,x)=>x.mm>(a?a.mm:-1)?x:a,null);
   const winLines=wins.slice(0,3).map(w=>{
     const sT=h.time[ci+w.s],eT=h.time[Math.min(ci+w.e+1,h.time.length-1)],dur=w.e-w.s+1;
@@ -828,15 +855,6 @@ function renderAll(){
   $("#rainBody").innerHTML=`
    <div class="rain-head">${headline}</div>
    <div class="rain-tiles">${tile(6)}${tile(12)}${tile(24)}${tile(48)}</div>
-   <div class="rain-chart">${bars}</div>
-   <div class="rain-agree">${strip}</div>
-   <div class="rain-axis"><span>${L("Now","މިހާރު")}</span><span dir="ltr">+12h</span><span dir="ltr">+24h</span><span dir="ltr">+36h</span><span dir="ltr">+48h</span></div>
-   <div class="rain-legend">
-     <span><span class="dot" style="background:#5ec8d8"></span>${L("Light","ލުއި")} <span class="num" dir="ltr">&lt;1 mm/h</span></span>
-     <span><span class="dot" style="background:#38bdf8"></span>${L("Moderate","މެދުމިން")} <span class="num" dir="ltr">1–4</span></span>
-     <span><span class="dot" style="background:#2563eb"></span>${L("Heavy","ބާރު")} <span class="num" dir="ltr">4+</span></span>
-     <span>${L("Bar glow = model agreement","ބާރުގެ އަލި = މޮޑެލް އެއްބަސްވުން")}</span>
-   </div>
    ${heavyX&&heavyX.mm>0?`<div class="rain-win">${t("rainHeaviest")}: ${fmtDayTime(heavyX.t)} — ${L("about","ގާތްގަނޑަކަށް")} <span class="num nw" dir="ltr">${f2(heavyX.mm)} mm (${Math.round(heavyX.prob)}% ${L("chance","")})</span></div>`:""}
    ${winLines||`<div class="rain-win">${t("rainNoWindow")}</div>`}
    <div class="rnote">${t("rainChances")}</div>`;
@@ -856,7 +874,11 @@ function renderHours(){
   // Graph (SVG): selected metric only — temp line + dashed feels-like,
   // rain bars + dashed chance, wind line + dashed gust.
   const W=960,H=250,PL=52,PR=14,PT=34,PB=30;
-  const all=idx.flatMap(i=>[conv(val(i)),conv(val2(i))]).filter(v=>v!=null&&isFinite(v));
+  const modelKey=tab==="temp"?"temperature_2m":tab==="rain"?"precipitation":"wind_speed_10m";
+  const modelVals=i=>wx.live.map(m=>wx.d.hourly[modelKey+"_"+m.key]?.[i]).filter(v=>v!=null&&isFinite(v));
+  const bandLo=idx.map(i=>{const v=modelVals(i);return v.length?Math.min(...v):val(i)});
+  const bandHi=idx.map(i=>{const v=modelVals(i);return v.length?Math.max(...v):val(i)});
+  const all=idx.flatMap((i,k)=>[conv(val(i)),conv(val2(i)),conv(bandLo[k]),conv(bandHi[k])]).filter(v=>v!=null&&isFinite(v));
   let lo=tab==="temp"?Math.min(...all):0,hi=Math.max(...all,1);
   if(tab==="temp"){lo=Math.floor(lo-1);hi=Math.ceil(hi+1)}else{lo=0;hi=Math.max(hi*1.15,tab==="rain"?1:10)}
   if(hi-lo<1)hi=lo+1;
@@ -866,6 +888,8 @@ function renderHours(){
   let g=`<svg id="hourGraph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tab}">`;
   for(let tI=0;tI<=3;tI++){const v=lo+(hi-lo)*tI/3,y=Y(v);
     g+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="rgba(255,255,255,.14)"/><text x="${PL-8}" y="${y+4}" fill="#cbd5e1" font-size="14" text-anchor="end">${tab==="rain"?f2(v):Math.round(v)}${tab==="temp"?"°":""}</text>`}
+  const bandPath=idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+Y(conv(bandHi[k])).toFixed(1)).join(" ")+" "+idx.slice().reverse().map((i,r)=>{const k=count-1-r;return "L"+X(k).toFixed(1)+" "+Y(conv(bandLo[k])).toFixed(1)}).join(" ")+" Z";
+  g+=`<path d="${bandPath}" fill="${mainCol}" opacity="0.18"><title>${L("Model spread — narrow band = models agree, wide band = models disagree","މޮޑެލް ފެތުރުން — ކުޑަ ބޭންޑް = އެއްބަސްވުން، ބޮޑު ބޭންޑް = އެއްބަސްނުވުން")}</title></path>`;
   if(tab==="rain"){const bw=Math.max(2,(W-PL-PR)/count-2);
     idx.forEach((i,k)=>{const y=Y(conv(val(i)));g+=`<rect x="${(X(k)-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(Y(0)-y).toFixed(1)}" rx="2" fill="#38bdf8" opacity="0.85"/>`});
     const probLine=idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+(PT+(H-PT-PB)*(1-Math.min(100,val2(i))/100)).toFixed(1)).join(" ");
@@ -889,10 +913,10 @@ function renderHours(){
   $("#hourGraphWrap").innerHTML=g;
   $("#hourlyHead").textContent=lang==="dv"?`ކުރިޔަށް އޮތް \u2066${hourRange}\u2069 ގަޑިއިރު`:`Next ${hourRange} hours`;
   $("#graphNote").textContent=tab==="temp"
-    ?L("Dashed line = feels-like. White line = selected hour. Tap any hour below for its full detail.","ޑޭޝް ލައިން = އިހުސާސްވާ ފިނިހޫނުމިން. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.")
+    ?L("Shaded band = model spread (narrow = agree, wide = disagree). Dashed line = feels-like. White line = selected hour. Tap any hour below for its full detail.","ޝޭޑް ބޭންޑް = މޮޑެލް ފެތުރުން (ކުޑަ = އެއްބަސްވުން، ބޮޑު = އެއްބަސްނުވުން). ޑޭޝް ލައިން = އިހުސާސްވާ ފިނިހޫނުމިން. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.")
     :tab==="rain"
-    ?L("Bars = rain mm. Dashed line = chance. White line = selected hour. Tap any hour below for its full detail.","ބާރު = ވާރޭ mm. ޑޭޝް ލައިން = ޗާންސް. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.")
-    :L("Dashed line = gust. White line = selected hour. Tap any hour below for its full detail.","ޑޭޝް ލައިން = ވިލާގަނޑު. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.");
+    ?L("Bars = rain mm. Shaded band = model spread (narrow = agree, wide = disagree). Dashed line = chance. White line = selected hour. Tap any hour below for its full detail.","ބާރު = ވާރޭ mm. ޝޭޑް ބޭންޑް = މޮޑެލް ފެތުރުން (ކުޑަ = އެއްބަސްވުން، ބޮޑު = އެއްބަސްނުވުން). ޑޭޝް ލައިން = ޗާންސް. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.")
+    :L("Shaded band = model spread (narrow = agree, wide = disagree). Dashed line = gust. White line = selected hour. Tap any hour below for its full detail.","ޝޭޑް ބޭންޑް = މޮޑެލް ފެތުރުން (ކުޑަ = އެއްބަސްވުން، ބޮޑު = އެއްބަސްނުވުން). ޑޭޝް ލައިން = ވިލާގަނޑު. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއެއް ޖަހާ.");
   const agreeCol=a=>a>=0.75?"#4ade80":a>=0.5?"#facc15":a>=0.25?"#fb923c":"#f87171";
   let html="";for(const i of idx){const con=consensusHour(i);
     let pill,sub;
