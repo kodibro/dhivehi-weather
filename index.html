@@ -537,10 +537,6 @@ body.dv,body.dv *{font-style:normal}
     <section class="card fish-mini" id="fishSpeciesCard"><h3>🐟 <span class="fish-mini-title" data-en="Fish conditions" data-dv="މަސްތަކުގެ ހާލަތު">މަސްތަކުގެ ހާލަތު</span></h3><div id="fishSpeciesBody"></div></section>
     <section class="card fish-mini" id="fishMethodsCard"><h3>🎣 <span class="fish-mini-title" data-en="Casting · trolling · jigging" data-dv="ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ">ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ</span></h3><div id="fishMethodsBody"></div></section>
     <section class="card fish-mini" id="fishDaysCard"><h3>📅 <span class="fish-mini-title" data-en="Next 7 days" data-dv="އަންނަ 7 ދުވަސް">އަންނަ 7 ދުވަސް</span></h3><div id="fishDaysBody"></div></section>
-    <section class="card fish-mini" id="fishMapCard"><h3>🗺 <span class="fish-mini-title" data-en="Fishing map · spots &amp; buoys" data-dv="މަސްވެރިންގެ ޗާޓް">މަސްވެރިންގެ ޗާޓް</span></h3>
-      <p class="fish-line" id="fishMapNote">ރަށްރަށުގެ ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި އަދި ކަނޑު މަސް ކަނޑުފަތި — ހުރިހާ ދިވެހިރާއްޖެ.</p>
-      <p class="fish-line"><a class="fish-map-link" href="fishing-map.html">🗺 <span id="fishMapOpen">މަސްވެރިންގެ ޗާޓް ހުޅުވާ ↗</span></a></p>
-    </section>
   </div>
 </div>
 
@@ -587,7 +583,7 @@ body.dv,body.dv *{font-style:normal}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.41 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.42 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -2756,8 +2752,6 @@ function renderFish(){
   head.textContent=fishL("Fishing · live sea conditions","މިހާރު މަސްވެރިކަމުގެ ހާލަތު");
   $$(".fish-mini-title").forEach(t=>t.textContent=fishDv()?t.dataset.dv:t.dataset.en);
   const fml=$("#fishMapLink");if(fml)fml.textContent=fishL("🗺 Fishing map · spots & buoys ↗","🗺 މަސްވެރިންގެ ޗާޓް · ތަންތަން އަދި ބޯއި ↗");
-  const fmn=$("#fishMapNote");if(fmn)fmn.textContent=fishL("Fishing spots, sports-fishing buoys (Vadhu Kandhufathi) and tuna FAD buoys (Dhoshi Kandhufathi) — all over the Maldives.","ރަށްރަށުގެ ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި އަދި ކަނޑު މަސް ކަނޑުފަތި — ހުރިހާ ދިވެހިރާއްޖެ.");
-  const fmo=$("#fishMapOpen");if(fmo)fmo.textContent=fishL("Open fishing map ↗","މަސްވެރިންގެ ޗާޓް ހުޅުވާ ↗");
   if(!FISH.data){
     body.innerHTML=`<p class="fish-line">${FISH.error
       ?fishL("Sea conditions could not load right now. Trying again shortly.","ކަނޑުގެ ހާލަތު މިހާރު ލޯޑްނުވި. އަލުން ޓްރައިކުރާނެ.")
