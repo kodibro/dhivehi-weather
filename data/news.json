@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T04:19:24.017948Z",
-  "generatedAt": "2026-12-13T04:19:24.017948Z",
+  "checkedAt": "2026-12-13T04:23:46.058584Z",
+  "generatedAt": "2026-12-13T04:23:46.058584Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ރެމިޓެންސްގެ ގޮތުގައި ސްރީލަންކާއަށް  8 ބިލިއަނަށްވުރެ ގިނަ ޑޮލަރު",
+      "url": "https://voice.mv/story/13-12-2026-0920-srilanka-ah-remitance-ge-gothugai-8bn-ah-vure-gina-dollaru",
+      "publishedAt": "2026-12-13T04:20:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ލީޑްސް އާ އެއްވަރުވެ، ލިވަޕޫލްގެ މޮޅުނުވުމުގެ ސިލްސިލާ ކުރިއަށް",
       "url": "https://voice.mv/story/13-12-2026-0833-leeds-aa-ehvvaruve-liverpool-molhunuvumuge-silsilaa-kuriah",
       "publishedAt": "2026-12-13T03:33:00Z"
@@ -97,12 +103,6 @@
       "title": "ތޫފާން \"ކާނި\" އުފެދުނު ސަރަހައްދުގައި އިތުރު ތޫފާނެއް އުފެދޭ ކަމަށް ބުނާ ވާހަކައިގެ ހަގީގަތް",
       "url": "https://voice.mv/story/12-12-2026-2235-kaani-ufedhunu-sarahahduga-ithuru-thoofaaneh-ufedhey-kamah-bunaa-vaahakaige",
       "publishedAt": "2026-12-12T17:35:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސައިބަރ ކުށްތައް ހުއްޓުވަން މެސެޖިންގ އެޕްތަކަށް އިންޑިއާއިން \"ސިމް-ބައިންޑިންގ\" މަޖުބޫރުކޮށްފި",
-      "url": "https://voice.mv/story/12-12-2026-2232-ciber-kuthah-huhtuvan-messeging-appthakah-india-in-sim-bainding-majubooru-kohfi",
-      "publishedAt": "2026-12-12T17:32:00Z"
     },
     {
       "source": "Dhauru",
