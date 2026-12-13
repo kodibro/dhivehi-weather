@@ -2,22 +2,40 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="MV_Faseyha.otf" as="font" type="font/otf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dhivehi Weather</title>
 <meta name="description" content="Dhivehi Weather — live weather from Open-Meteo, multi-model consensus, rain, wind and map.">
 <style>
-@font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf') format('opentype');font-display:swap}
+@font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf') format('opentype');font-display:swap;unicode-range:U+0780-07BF}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(13,33,56,.55);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
 html,body{min-height:100%}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
-body.dv{font-family:'MV Faseyha',system-ui,sans-serif;font-size:17px}
+body{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
+body.dv{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
 body.dv h1{font-size:clamp(24px,4.5vw,34px)}
 body.dv .card h2{font-size:20px}
 body.dv .stat .val{font-size:19px}
 body.dv .bigtemp{font-size:60px}
-body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+/* v1.4.30 Dhivehi rendering fix (kodi: odd ones throughout web): MV Faseyha is
+   Regular-only calligraphic Thaana. Odd glyphs came from (1) Thaana falling
+   back to system fonts in English mode / .num / camera overlays, (2) synthetic
+   bold smearing vowel marks, (3) tight line-height clipping marks above/below,
+   (4) heavy text-shadow. Fix: unicode-range @font-face + Faseyha first in every
+   stack so ALL Thaana uses it, Latin/digits stay system; no synthetic bold/italic;
+   no letter-spacing/text-transform on Dhivehi; roomier line-height. */
+body{font-synthesis:none}
+:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
+body.dv{line-height:1.7;text-shadow:0 1px 2px rgba(4,18,38,.35)}
+body.dv h1,body.dv h2,body.dv h3{line-height:1.6;font-weight:400}
+body.dv button,body.dv .badge,body.dv .lab,body.dv .rlab{line-height:1.6}
+body.dv .hcard .t,body.dv .hcard .d{direction:rtl;unicode-bidi:plaintext}
+body.dv .hcard .d{font-size:12px}
+@media (max-width:560px){body.dv .hcard .d{font-size:11px!important}}
+#alertStrip .txt{line-height:1.6;padding:2px 0}
+
 /* RTL: Dhivehi flows right-to-left, but every number, unit and time stays LTR, unit after the number, never flipped. */
 .num{direction:ltr;unicode-bidi:isolate}
 .nw{white-space:nowrap}
@@ -161,7 +179,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 .cam{background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cam .media{position:relative;aspect-ratio:16/9;background:#04121a}
 .cam video,.cam iframe,.cam img.snap{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-/* v1.4.29: removed all offline/unverified cameras web-only (kodi 13 Dec) — 6 verified-live cameras remain. v1.4.28 web-only camera fixes (kodi 13 Dec): Kudahuvadhoo feed is stuck in
+/* v1.4.30: Dhivehi rendering fix — MV Faseyha forced for all Thaana (unicode-range), no synthetic bold, roomier line-height, font preload. v1.4.29: removed all offline/unverified cameras web-only (kodi 13 Dec) — 6 verified-live cameras remain. v1.4.28 web-only camera fixes (kodi 13 Dec): Kudahuvadhoo feed is stuck in
    IR false-colour (pink trees, purple sky) — R/G channel swap via SVG matrix
    + hue/saturate/contrast tuned on his screenshot makes sky blue, trees green.
    First filter line is the no-SVG-filter fallback. Velidhoo uses the clean
@@ -304,7 +322,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;lin
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.29 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.30 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
