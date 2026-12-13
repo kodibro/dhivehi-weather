@@ -9,18 +9,18 @@
 <title>Dhivehi Weather</title>
 <meta name="description" content="Dhivehi Weather — live weather from Open-Meteo, multi-model consensus, rain, wind and map.">
 <style>
-@font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf') format('opentype');font-display:swap;unicode-range:U+0780-07BF}
+/* upright Thaana: Noto Sans Thaana via Google Fonts in <head>; no slanted fallback */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(13,33,56,.55);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
 html,body{min-height:100%}
 html{scroll-behavior:smooth}
-body{font-family:'Noto Sans Thaana','MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
-body.dv{font-family:'Noto Sans Thaana','MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
+body{font-family:'Noto Sans Thaana',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
+body.dv{font-family:'Noto Sans Thaana',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
 body.dv h1{font-size:clamp(24px,4.5vw,34px)}
 body.dv .card h2{font-size:20px}
 body.dv .stat .val{font-size:19px}
 body.dv .bigtemp{font-size:60px}
-body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'Noto Sans Thaana','MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'Noto Sans Thaana',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 /* v1.4.30 Dhivehi rendering fix (kodi: odd ones throughout web): MV Faseyha is
    Regular-only calligraphic Thaana. Odd glyphs came from (1) Thaana falling
    back to system fonts in English mode / .num / camera overlays, (2) synthetic
@@ -29,7 +29,7 @@ body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'Noto Sans 
    stack so ALL Thaana uses it, Latin/digits stay system; no synthetic bold/italic;
    no letter-spacing/text-transform on Dhivehi; roomier line-height. */
 body{font-synthesis:none}
-:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'Noto Sans Thaana','MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
+:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'Noto Sans Thaana',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
 body.dv{line-height:1.7;text-shadow:0 1px 2px rgba(4,18,38,.35)}
 body.dv h1,body.dv h2,body.dv h3{line-height:1.6;font-weight:400}
 body.dv button,body.dv .badge,body.dv .lab,body.dv .rlab{line-height:1.6}
@@ -343,6 +343,48 @@ body.dv .hour-detail{font-size:18px;line-height:1.9}
   .hcard{flex:0 0 78px;min-width:78px}
   .rain-note{display:block;float:none;margin-top:2px}
 }
+
+/* v1.4.33 stackable/collapsible tiles, no gaps (kodi: ugly, too many gaps, font gone) */
+.wrap{padding:10px 10px 24px}
+.card{margin:10px 0;padding:14px}
+.card h2{margin-bottom:8px}
+body.dv{line-height:1.55}
+body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
+.pairrow{display:block;margin:0}
+.pairrow>.card{margin:10px 0}
+.paircol{display:block}
+.paircol>.card{margin:10px 0}
+@media(min-width:861px){
+  .wrap{padding:12px 14px 32px}
+  .pairrow{columns:2;column-gap:10px}
+  .pairrow>.card,.pairrow>.paircol{break-inside:avoid;-webkit-column-break-inside:avoid;width:100%;margin:0 0 10px}
+  .paircol>.card{margin:0}
+}
+.card.collapsed{padding:10px 14px}
+.card.collapsed h2{margin:0}
+.fish-verdict{padding:12px;margin:8px 0}
+.fish-subhead{margin:12px 0 6px}
+.fish-tiles,.fish-duo,.fish-days{gap:8px;margin:8px 0}
+.fish-row{margin:6px 0;padding:8px 10px}
+.fish-safety{margin:10px 0;padding:11px 13px}
+.rain-head{margin:4px 0 8px}
+.rain-tiles{gap:8px;margin:8px 0}
+.rain-chart{height:90px;margin-top:10px}
+.rain-legend{margin:8px 0 2px}
+.hour-detail{padding:11px 13px;margin-top:8px}
+.grid2{gap:8px;margin-top:10px}
+
+/* v1.4.33 responsive movable tiles */
+#tiles{columns:1;column-gap:10px;margin-top:10px}
+#tiles>.card{break-inside:avoid;-webkit-column-break-inside:avoid;width:100%;margin:0 0 10px}
+@media(min-width:861px){#tiles{columns:2}}
+@media(min-width:1500px){#tiles{columns:3}}
+.pairrow,.paircol{display:contents}
+.drag-handle{float:inline-end;padding:2px 10px;margin-inline-start:6px;font-size:16px;line-height:1.4;cursor:grab;touch-action:none}
+.card.dragging{opacity:.45;outline:2px dashed var(--gold)}
+#tiles .camgrid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+#tiles .mapframe{height:420px}
+@media(max-width:560px){#tiles .mapframe{height:360px}}
 </style>
 </head>
 <body>
@@ -452,7 +494,7 @@ body.dv .hour-detail{font-size:18px;line-height:1.9}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.32 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.33 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -543,9 +585,24 @@ $$(".htab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$(".htab").forEach(x=>x
 $$(".hrange button").forEach(b=>b.onclick=()=>{hourRange=+b.dataset.range;$$(".hrange button").forEach(x=>x.classList.toggle("active",x===b));renderHours();});
 /* Collapsible added sections (fishing / rain / hourly), like the exe tiles:
    − minimises to the heading, + expands; choice remembered per section. */
+/* v1.4.33: every section is a collapsible tile */
+$$(".card").forEach((card,i)=>{if(card.querySelector(".collapse-btn"))return;const h=card.querySelector("h2");if(!h)return;if(!card.id)card.id="sec-"+i;const b=document.createElement("button");b.type="button";b.className="collapse-btn";b.dataset.collapse=card.id;b.setAttribute("aria-expanded","true");b.textContent="−";h.appendChild(document.createTextNode(" "));h.appendChild(b)});
 function paintCollapse(){$$(".collapse-btn").forEach(b=>{const card=document.getElementById(b.dataset.collapse);if(!card)return;const c=card.classList.contains("collapsed");b.textContent=c?"+":"−";b.setAttribute("aria-expanded",String(!c));b.title=c?(lang==="dv"?"ހުޅުވާ":"Expand"):(lang==="dv"?"ކުޑަކުރޭ":"Minimise")})}
 $$(".collapse-btn").forEach(b=>{const card=document.getElementById(b.dataset.collapse);if(card&&localStorage.getItem("kw-collapse-"+b.dataset.collapse)==="1")card.classList.add("collapsed");b.onclick=()=>{if(!card)return;card.classList.toggle("collapsed");localStorage.setItem("kw-collapse-"+b.dataset.collapse,card.classList.contains("collapsed")?"1":"0");paintCollapse()}});
 paintCollapse();
+/* v1.4.33 movable tile order, remembered */
+(function(){const status=document.getElementById("status");if(!status)return;
+const tiles=document.createElement("div");tiles.id="tiles";status.after(tiles);
+const cards=$$(".card");cards.forEach((c,i)=>{if(!c.id)c.id="sec-"+i;tiles.appendChild(c)});
+try{JSON.parse(localStorage.getItem("kw-tile-order")||"[]").forEach(id=>{const c=document.getElementById(id);if(c&&c.parentNode===tiles)tiles.appendChild(c)})}catch(e){}
+let drag=null;
+cards.forEach(card=>{const h=card.querySelector("h2");if(!h)return;const hd=document.createElement("button");hd.type="button";hd.className="drag-handle";hd.textContent="⠿";hd.title=lang==="dv"?"ދަމައިގެން ބަދަލުކުރޭ":"Drag to move";h.appendChild(document.createTextNode(" "));h.appendChild(hd);
+hd.addEventListener("pointerdown",()=>{card.draggable=true});
+card.addEventListener("dragstart",e=>{drag=card;card.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",card.id)}catch(_){}});
+card.addEventListener("dragend",()=>{card.classList.remove("dragging");card.draggable=false;localStorage.setItem("kw-tile-order",JSON.stringify([...tiles.children].map(c=>c.id)))});
+card.addEventListener("dragover",e=>{if(!drag||drag===card)return;e.preventDefault();const r=card.getBoundingClientRect(),after=(e.clientY-r.top)>r.height/2;tiles.insertBefore(drag,after?card.nextSibling:card)});
+card.addEventListener("drop",e=>e.preventDefault());});})();
+
 /* Windy map modes (v1.4.12): Satellite / Radar / Wind / Rain / Clouds / Temperature / Waves — tapping a button swaps the embed's overlay+product in its URL and reloads the iframe; Satellite is the default. */
 $$(".maptab").forEach(b=>b.onclick=()=>{const f=$("#windyFrame");if(!f)return;try{const u=new URL(f.src);u.searchParams.set("overlay",b.dataset.overlay);u.searchParams.set("product",b.dataset.product);f.src=u.toString();}catch(e){} $$(".maptab").forEach(x=>x.classList.toggle("active",x===b));});
 function locFailMsg(){return lang==="dv"?"ތިބާގެ ލޮކޭޝަން ނުފެނުނު. މަތީގައި ތަނެއް ހޯދާ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.":"We couldn't find your location. Search for your place above — never Hulhumalé by default."}
