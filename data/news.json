@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T09:31:39.528602Z",
-  "generatedAt": "2026-12-13T09:31:39.528602Z",
+  "checkedAt": "2026-12-13T09:36:05.664083Z",
+  "generatedAt": "2026-12-13T09:36:05.664083Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -36,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ސްރީލަންކާއިން 2030 ވަނަ އަހަރުގެ ނިޔަލަށް ހިކިމަސް އެތެރެކުރުން އެއްކޮށް ހުއްޓާލަނީ",
+      "url": "https://voice.mv/story/13-12-2026-1435-srilanka-in-hikimas-etherekurun-2030-vana-aharuge-niyalah-ekkoh-huttaalanee",
+      "publishedAt": "2026-12-13T09:35:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ކުޑަކުދިންތަކަކަށް ޖިންސީ ގޯނާކުރި ކަމުގެ ތުހުމަތުގައި ފަރީދުގެ ދެމަފިރިން 788 އަހަރުގެ ޖަލުހުކުމަކާ ދިމާލަށް",
@@ -151,12 +157,6 @@
       "title": "Raees miadhu Bangladesh ah vadaigannavanee",
       "url": "https://dhauru.com/post/news/47360",
       "publishedAt": "2026-12-13T05:44:19Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތޫފާން ކާންޏާ ގުޅިގެން ލިބުނު ގެއްލުންތަކަށް ރާއްޖެއަށް އެހީވުމުގައި ދެމިއޮންނާނަން: ލަންކާ",
-      "url": "https://voice.mv/story/13-12-2026-1043-thoofaan-kaannaa-gulhigen-raajje-ah-libunu-gellun-thakah-eheevumah-dhemionnaanan",
-      "publishedAt": "2026-12-13T05:43:00Z"
     },
     {
       "source": "Dhuvas",
