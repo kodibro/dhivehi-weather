@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T16:40:55.146652Z",
-  "generatedAt": "2026-12-12T16:40:55.146652Z",
+  "checkedAt": "2026-12-13T02:23:21.283652Z",
+  "generatedAt": "2026-12-13T02:23:21.283652Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,66 @@
   ],
   "items": [
     {
+      "source": "VOICE",
+      "title": "މިދިޔަ ހަފްތާގައިވެސް އެމްއެންޑީއެފަށް އެންމެ ގިނައިން ރިޕޯޓްކުރީ އަލިފާނުގެ ހާދިސާތައް",
+      "url": "https://voice.mv/story/13-12-2026-0714-midhiya-hafthaagaives-mndf-ah-enme-ginain-report-kuree-alifaanuge-haadhisaa-tah",
+      "publishedAt": "2026-12-13T02:14:00Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "މެންޗެސްޓަރ ސިޓީ އާއި ޗެލްސީގެ ކުރިމަތިލުން އެއްވަރު",
+      "url": "https://voice.mv/story/13-12-2026-0622-manchester-city-aai-chelsea-ge-kurimathilun-evvaru",
+      "publishedAt": "2026-12-13T01:22:14Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ދިވެހި ޒުވާން އަންހެނަކު ބްރިޖު މަތީން ފުންމާލައިފި",
+      "url": "https://voice.mv/story/13-12-2026-0002-sina-male-bridge-mathin-anhenaku-funmaalaifi",
+      "publishedAt": "2026-12-12T19:02:28Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ސިނަމާލެ ބުރިޖުން މޫދަށް ފުންމާލި އަންހެނަކު ސަލާމަތްކޮށްފި",
+      "url": "https://dhuvas.mv/story/12-12-2026-2347-sinamale-bridge-in-moodhah-fummaali-anhenaku-salaamaiy-koffi",
+      "publishedAt": "2026-12-12T18:47:00Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Kaarisaathakah naazuku rahthah dhenegannan assessment eh hadhanee",
+      "url": "https://dhauru.com/post/news/47358",
+      "publishedAt": "2026-12-12T18:20:56Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ތޫފާން \"ކާނި\" އުފެދުނު ސަރަހައްދުގައި އިތުރު ތޫފާނެއް އުފެދޭ ކަމަށް ބުނާ ވާހަކައިގެ ހަގީގަތް",
+      "url": "https://voice.mv/story/12-12-2026-2235-kaani-ufedhunu-sarahahduga-ithuru-thoofaaneh-ufedhey-kamah-bunaa-vaahakaige",
+      "publishedAt": "2026-12-12T17:35:00Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ސައިބަރ ކުށްތައް ހުއްޓުވަން މެސެޖިންގ އެޕްތަކަށް އިންޑިއާއިން \"ސިމް-ބައިންޑިންގ\" މަޖުބޫރުކޮށްފި",
+      "url": "https://voice.mv/story/12-12-2026-2232-ciber-kuthah-huhtuvan-messeging-appthakah-india-in-sim-bainding-majubooru-kohfi",
+      "publishedAt": "2026-12-12T17:32:00Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Thoofaan kaani 5 atholhu ge sarahadhdhee kaarisaa akah dhahkohfi",
+      "url": "https://dhauru.com/post/news/47357",
+      "publishedAt": "2026-12-12T17:05:49Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ކާނި ތޫފާނަށްފަހު އުނގޫފާރު ގޮނޑުދޮށަށް ގިނަ އަދަދެއްގެ ބަރުގަސް މުޑުވައް ލައްގައިފި",
+      "url": "https://dhuvas.mv/story/12-12-2026-2200-kaani-thoofaanaffahu-ungoofaaru-gondudhoshah-gina-adhadhehge-barugas-muduvah",
+      "publishedAt": "2026-12-12T17:00:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ތޫފާން ކާނިއާ: ގައުމީ ކާރިސީ ހާލަތު ސަރަހައްދީ ފެންވަރަށް ދަށްކޮށްފި",
+      "url": "https://dhuvas.mv/story/12-12-2026-2150-thoofaan-kaaniaa-gaumee-kaarisee-haalathu-sarahadhdhee-fenvarah-dhakkoffi",
+      "publishedAt": "2026-12-12T16:50:00Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Thoofaanu ge thayyaaree ai ehee aa gulhey gothun 2 vazeerakaa suvaalu kuravvanee",
       "url": "https://dhauru.com/post/news/47356",
@@ -69,46 +129,16 @@
       "publishedAt": "2026-12-12T15:53:32Z"
     },
     {
-      "source": "VOICE",
-      "title": "ހަަލާކުވި ފުޓްސަލްދަނޑުގެ ބަދަލުގައި ގާދިއްފުއްޓަށް އާ ދަނޑެއް",
-      "url": "https://voice.mv/story/12-12-2026-2029-halaakuvi-futsal-dhanduge-badhalugai-gaadhiffuttah-aa-dhandeh",
-      "publishedAt": "2026-12-12T15:29:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އަންނަ އަހަރުގެ އަމާޒަކީ %70 މަޝްރޫޢު އެއްކޮށް ނިންމުން: ރައީސް",
-      "url": "https://voice.mv/story/12-12-2026-2027-anna-aharuge-amaazakee-70-mashroou-ehkoh-ninmun-raees",
-      "publishedAt": "2026-12-12T15:27:55Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Thoofaanu ge gellun thakun araigathumah ehee foarukohdheyn US ai UK ves thayyaaru",
       "url": "https://dhauru.com/post/news/47355",
       "publishedAt": "2026-12-12T14:44:22Z"
     },
     {
-      "source": "VOICE",
-      "title": "ޤުނޫތު ނާޒިލާ ދުޢާ މިވަގުތައް ހުއްޓާލިޔަސް އެންމެ ރަނގަޅު: ވަޒީރު",
-      "url": "https://voice.mv/story/12-12-2026-1942-qunoothu-naazilaa-dua-mivaguthah-huttaaliyas-emme-rangalhu",
-      "publishedAt": "2026-12-12T14:42:27Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސަރުކާރުގެ ވިސްނުމަކީ ކޮންމެ ރަށެއްގައި ރަނގަޅު ފެންވަރުގެ ސޭފްހައުސްތައް ޤާއިމްކުރުން: ރައީސް",
-      "url": "https://voice.mv/story/12-12-2026-1941-sarukaaruge-visnumakee-konme-raseh-gai-rangalhu-fenvaruge-safehouse-tah",
-      "publishedAt": "2026-12-12T14:41:56Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Taskforce ge iss meehun 5 atholhu ge hurihaa rashakah fonuvanee",
       "url": "https://dhauru.com/post/news/47354",
       "publishedAt": "2026-12-12T13:53:49Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ދަރަވަންދޫ ކައުންސިލަށް ލިބެންޖެހޭ ފައިސާ ހޯދުމަށް ފިޔަވަޅު އެޅުމުގައި ފަރުވާކުޑަ: އޮޑިޓް",
-      "url": "https://voice.mv/story/12-12-2026-1732-dharavandhoo-council-ah-libenjehey-faisaa-hoadhumah-fiyavalhu-elhumugai",
-      "publishedAt": "2026-12-12T12:32:00Z"
     },
     {
       "source": "Dhuvas",
@@ -129,40 +159,10 @@
       "publishedAt": "2026-12-12T10:05:04Z"
     },
     {
-      "source": "Dhauru",
-      "title": "Thoofaanuga resort akah bodu gellumeh nulibey; fathuruverikan aanmu haalathuga: ministry",
-      "url": "https://dhauru.com/post/business/47353",
-      "publishedAt": "2026-12-12T09:58:14Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Interior ge furihama halluthaka eku GAWIN360 hulhuvaifi",
-      "url": "https://dhauru.com/post/business/47351",
-      "publishedAt": "2026-12-12T07:15:19Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ކާރިސާތަކަށް ތައްޔާރުވުމުގެ ނިޒާމު ހަރުދަނާކޮށް 187 ރަށަށް ވަސީލަތްތައް ފޯރުކޮށްދެނީ",
       "url": "https://dhuvas.mv/story/12-12-2026-1155-kaarisaathakah-thayyaaruvumuge-nizaamu-harudhanaakoh-187-rashah-vaseelaiythah",
       "publishedAt": "2026-12-12T06:55:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކަނޑޫދޫ ދަނޑުވެރިންނަށް ލިބުނު ގެއްލުން ފޫބެއްދުމަށް ސަރުކާރުން މާލީ އެހީ ދޭން ނިންމާފައިވާކަން ރައީސް ހާމަކުރައްވައިފި",
-      "url": "https://dhuvas.mv/story/12-12-2026-1133-kandoodhoo-dhanduverinnah-libunu-gellun-foobehdhumah-sarukaarun-maalee-ehee",
-      "publishedAt": "2026-12-12T06:33:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރައްޔިތުންނާއި ރަށްރަށުގެ ހާލު ބެެއްލެވުމަށް ރައީސް ތ. އަތޮޅަށް، ފުރަތަމަ ވިލުފުއްޓަށް",
-      "url": "https://dhuvas.mv/story/12-12-2026-0924-rayyithunnaai-rahrashuge-haalu-bellevumah-raees-th-atholhah-furathama-vilufuttah",
-      "publishedAt": "2026-12-12T04:24:49Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކާނި އުފެދުނު ސަރަހައްދުގައި އިތުރު ކޮޅިގަނޑެއް އުފެދުމުގެ މެދު މިންވަރެއްގެ ފުރުސަތެއް",
-      "url": "https://dhuvas.mv/story/12-12-2026-0512-kaani-ufedhunu-sarahahdhugai-ithuru-kolhigandeh-ufedhumuge-medhu-minvarehge",
-      "publishedAt": "2026-12-12T00:12:19Z"
     }
   ],
   "x": {
