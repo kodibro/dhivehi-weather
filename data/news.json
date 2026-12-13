@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T05:40:29.078186Z",
-  "generatedAt": "2026-12-13T05:40:29.078186Z",
+  "checkedAt": "2026-12-13T05:44:56.458525Z",
+  "generatedAt": "2026-12-13T05:44:56.458525Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Raees miadhu Bangladesh ah vadaigannavanee",
+      "url": "https://dhauru.com/post/news/47360",
+      "publishedAt": "2026-12-13T05:44:19Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ތޫފާން ކާންޏާ ގުޅިގެން ލިބުނު ގެއްލުންތަކަށް ރާއްޖެއަށް އެހީވުމުގައި ދެމިއޮންނާނަން: ލަންކާ",
+      "url": "https://voice.mv/story/13-12-2026-1043-thoofaan-kaannaa-gulhigen-raajje-ah-libunu-gellun-thakah-eheevumah-dhemionnaanan",
+      "publishedAt": "2026-12-13T05:43:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ދުނިޔޭގެ އެންމެ ދުވަސްވީ މީހާ މިހާރު ހުރީ އެމެރިކާގައި",
@@ -135,12 +147,6 @@
       "publishedAt": "2026-12-12T18:20:56Z"
     },
     {
-      "source": "VOICE",
-      "title": "ތޫފާން \"ކާނި\" އުފެދުނު ސަރަހައްދުގައި އިތުރު ތޫފާނެއް އުފެދޭ ކަމަށް ބުނާ ވާހަކައިގެ ހަގީގަތް",
-      "url": "https://voice.mv/story/12-12-2026-2235-kaani-ufedhunu-sarahahduga-ithuru-thoofaaneh-ufedhey-kamah-bunaa-vaahakaige",
-      "publishedAt": "2026-12-12T17:35:00Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Thoofaan kaani 5 atholhu ge sarahadhdhee kaarisaa akah dhahkohfi",
       "url": "https://dhauru.com/post/news/47357",
@@ -157,12 +163,6 @@
       "title": "Thoofaanu ge gellun thakun araigathumah ehee foarukohdheyn US ai UK ves thayyaaru",
       "url": "https://dhauru.com/post/news/47355",
       "publishedAt": "2026-12-12T14:44:22Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Taskforce ge iss meehun 5 atholhu ge hurihaa rashakah fonuvanee",
-      "url": "https://dhauru.com/post/news/47354",
-      "publishedAt": "2026-12-12T13:53:49Z"
     }
   ],
   "x": {
