@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T09:09:29.889098Z",
-  "generatedAt": "2026-12-13T09:09:29.889098Z",
+  "checkedAt": "2026-12-13T09:13:55.872494Z",
+  "generatedAt": "2026-12-13T09:13:55.872494Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކުޑަކުދިންތަކަކަށް ޖިންސީ ގޯނާކުރި ކަމުގެ ތުހުމަތުގައި ފަރީދުގެ ދެމަފިރިން 788 އަހަރުގެ ޖަލުހުކުމަކާ ދިމާލަށް",
+      "url": "https://voice.mv/story/13-12-2026-1411-kudakudhinnah-jinsee-goanaakuri-kamuge-thuhumathugai-fareedhuge-dhemafirin-788",
+      "publishedAt": "2026-12-13T09:11:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ޑަޔާނާގެ މަޝްހޫރު \"ރިވެންޖް ޑްރެސް\" 5.8 މިލިއަން ޑޮލަރަށް ވިކިއްޖެ",
@@ -157,12 +163,6 @@
       "title": "އިޒްރޭލުގެ ވައިގެ ހަމަލާއެއްގަ ޝަހީދުވި ގައްޒާ އަންހެނެއްގެ ބަނޑުގަ އޮތް ދަރިފުޅު ދިރިހުއްޓަ ސަލާމަތްކޮށްފި",
       "url": "https://dhuvas.mv/story/13-12-2026-1035-israel-ge-vaige-hamalaa-eggai-shaheedvi-gaza-anhenegge-bandugai-oiy-dharifulhu",
       "publishedAt": "2026-12-13T05:35:42Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރެމިޓެންސްގެ ގޮތުގައި ސްރީލަންކާއަށް  8 ބިލިއަނަށްވުރެ ގިނަ ޑޮލަރު",
-      "url": "https://voice.mv/story/13-12-2026-0920-srilanka-ah-remitance-ge-gothugai-8bn-ah-vure-gina-dollaru",
-      "publishedAt": "2026-12-13T04:20:00Z"
     }
   ],
   "x": {
