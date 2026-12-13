@@ -130,7 +130,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </div>
 <script>
 "use strict";
-/* Dhivehi Weather — live video page (static, no server). v1.4.25: all camera sources hidden + stream URLs obfuscated (Kodi). v1.4.23: Dhiraagu cameras removed, new local cameras added — 12 cameras. v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
+/* Dhivehi Weather — live video page (static, no server). v1.4.26: Cloudflare Web Analytics added (GoatCounter kept). v1.4.25: all camera sources hidden + stream URLs obfuscated (Kodi). v1.4.23: Dhiraagu cameras removed, new local cameras added — 12 cameras. v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
    wall — one big 📺 CCTV button opens all 14 cameras at once in a
    fullscreen monitor grid; ✕ Exit / CCTV again / Escape closes it.
    Camera list, stream URLs, weather points and player logic are copied
@@ -552,5 +552,7 @@ async function floatWind(force){
 applyLang();setUnits();initCams();floatWind(true);setInterval(()=>floatWind(true),5*60*1000);
 </script>
 <script data-goatcounter="https://dhivehiweather.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"de542a1e3af94f639d4e215e1b4393cd"}'></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c53c5802-0816-4f92-808a-ef405c8ebc79"></script>
 </body>
 </html>
