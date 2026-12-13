@@ -118,7 +118,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
   <p class="intro" data-i="intro">ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).</p>
   <div class="camgrid" id="camGrid"></div>
   <div class="camlink">🏖 <b>SkylineWebcams — Maldives resort cams</b> <span data-i="skyline">އެމްބެޑް ނުކުރެވޭ — އެމީހުންގެ ސައިޓުގައި ހުޅުވޭނެ (Meeru Beach, Veligandu Sunset Beach އަދި އެހެން ރިސޯޓްތައް):</span> <a href="https://www.skylinewebcams.com/en/webcam/maldives.html" target="_blank" rel="noopener">skylinewebcams.com — Live Cams in Maldives ↗</a></div>
-  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="sources">މަސްދަރުތައް:</span> <a href="https://kaani.io/" target="_blank" rel="noopener">kaani.io by Dhiraagu</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a> · <a href="https://kaani.milandhoo.net/" target="_blank" rel="noopener">Milandhoo School</a>. <span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="sources">މަސްދަރުތައް:</span> Storm Watch · <a href="https://atollcam.com/" target="_blank" rel="noopener">Atoll Cam</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> (Fuvahmulah City Council) · <a href="https://www.hoandedhdhoo.gov.mv/" target="_blank" rel="noopener">SAR Link / Hoandedhdhoo Council</a> · <a href="https://kaani.milandhoo.net/" target="_blank" rel="noopener">Milandhoo School</a>. <span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
 </section>
 
 <footer>
@@ -133,7 +133,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </div>
 <script>
 "use strict";
-/* Dhivehi Weather — live video page (static, no server). v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
+/* Dhivehi Weather — live video page (static, no server). v1.4.23: Dhiraagu cameras removed, Storm Watch/Atoll Cam/Kudahuvadhoo added — 12 cameras. v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
    wall — one big 📺 CCTV button opens all 14 cameras at once in a
    fullscreen monitor grid; ✕ Exit / CCTV again / Escape closes it.
    Camera list, stream URLs, weather points and player logic are copied
@@ -173,22 +173,20 @@ async function jget(url,ms=15000){const c=new AbortController();const to=setTime
    live for its own exact island coordinates — nothing is invented, and if the
    fetch fails the overlay says so instead of showing stale numbers. */
 const CAMS=[
- {id:"hulhumale",name:"Hulhumalé",dv:"ހުޅުމާލެ",atoll:"Kaafu Atoll",lat:4.21,lon:73.55,kind:"hls",hls:"https://kaani.io/live/c7c283cbe058b_sd/index.m3u8",snap:"https://kaani.io/snap/c7c283cbe058b.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:0},
- {id:"male",name:"Male' City",dv:"މާލެ",atoll:"Kaafu Atoll",lat:4.17,lon:73.51,kind:"hls",hls:"https://kaani.io/live/cef0613c3796f_sd/index.m3u8",snap:"https://kaani.io/snap/cef0613c3796f.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:1},
- {id:"eydhafushi",name:"B. Eydhafushi",dv:"އޭދަފުށި",atoll:"Baa Atoll",lat:5.10,lon:73.07,kind:"hls",hls:"https://kaani.io/live/c1749cde3d7cd_sd/index.m3u8",snap:"https://kaani.io/snap/c1749cde3d7cd.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:2},
- {id:"gan",name:"L. Gan",dv:"ގަން",atoll:"Laamu Atoll",lat:1.85,lon:73.54,kind:"hls",hls:"https://kaani.io/live/c3332a0422285_sd/index.m3u8",snap:"https://kaani.io/snap/c3332a0422285.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:3},
- {id:"dhangethi",name:"Adh. Dhangethi",dv:"ދަނގެތި",atoll:"Alifu Dhaalu Atoll",lat:3.61,lon:72.96,kind:"hls",hls:"https://kaani.io/live/c09580a7e124c_sd/index.m3u8",snap:"https://kaani.io/snap/c09580a7e124c.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:4},
- {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"dJ3lcom_xk8",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=dJ3lcom_xk8",wx:5},
- {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"HMmVUTWDN3s",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=HMmVUTWDN3s",wx:5},
- {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"GW5qgbT80oA",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=GW5qgbT80oA",wx:5},
- {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",hls:"https://jettycam.sarlink.net/hls/stream.m3u8",snap:null,src:"SAR Link",link:"https://kaani.aslu.fyi/#services",wx:6},
- {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_03/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
- {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_04/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
- {id:"hoa05",name:"GDh. Hoandedhdhoo — Jetty Cam 05",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 05",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_05/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:7},
- {id:"kulhudhufushi",name:"HDh. Kulhudhufushi City",dv:"ކުޅުދުއްފުށި",atoll:"Haa Dhaalu Atoll",lat:6.62,lon:73.07,kind:"hls",hls:"https://kaani.io/live/c959e581100ec_sd/index.m3u8",snap:"https://kaani.io/snap/c959e581100ec.jpg",src:"kaani.io by Dhiraagu",link:"https://kaani.io/",wx:8},
- {id:"milandhoo",name:"Sh. Milandhoo — School",dv:"މިލަންދޫ — ސްކޫލް",atoll:"Shaviyani Atoll",lat:6.28,lon:73.25,kind:"hls",hls:"https://kaani.milandhoo.net/hls/sd.m3u8",snap:null,src:"Milandhoo School",link:"https://kaani.milandhoo.net/",wx:9},
+ {id:"sinamale-bridge",name:"Sinamalé Bridge",dv:"ސިނަމާލެ ބްރިޖު",atoll:"Kaafu Atoll",lat:4.19,lon:73.52,kind:"hls",hls:"https://cam-b.ozzylabs.xyz/cam1/index.m3u8",snap:null,src:"Storm Watch",link:"https://cam-b.ozzylabs.xyz/cam1/index.m3u8",wx:0},
+ {id:"male-westpark",name:"Malé — West Park",dv:"މާލެ — ވެސްޓް ޕާކް",atoll:"Kaafu Atoll",lat:4.17,lon:73.50,kind:"hls",hls:"https://cam-a.ozzylabs.xyz/cam2/index.m3u8",snap:null,src:"Storm Watch",link:"https://cam-a.ozzylabs.xyz/cam2/index.m3u8",wx:1},
+ {id:"velidhoo",name:"N. Velidhoo — Harbour",dv:"ވެލިދޫ — ބަނދަރު",atoll:"Noonu Atoll",lat:5.664,lon:73.267,kind:"frame",frame:"https://atollcam.com/cam/b72c8ded-4d67-474c-a492-279ed9a40c3a",src:"Atoll Cam",link:"https://atollcam.com/cam/b72c8ded-4d67-474c-a492-279ed9a40c3a",wx:2},
+ {id:"kudahuvadhoo",name:"Dh. Kudahuvadhoo",dv:"ކުޑަހުވަދޫ",atoll:"Dhaalu Atoll",lat:2.67,lon:72.90,kind:"yt",yt:"TO_pPOPV_dU",src:"YouTube",link:"https://www.youtube.com/watch?v=TO_pPOPV_dU",wx:3},
+ {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"dJ3lcom_xk8",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=dJ3lcom_xk8",wx:4},
+ {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"HMmVUTWDN3s",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=HMmVUTWDN3s",wx:4},
+ {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",yt:"GW5qgbT80oA",src:"Fuvahmulah City Council",link:"https://www.youtube.com/watch?v=GW5qgbT80oA",wx:4},
+ {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",hls:"https://jettycam.sarlink.net/hls/stream.m3u8",snap:null,src:"SAR Link",link:"https://kaani.aslu.fyi/#services",wx:5},
+ {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_03/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:6},
+ {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_04/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:6},
+ {id:"hoa05",name:"GDh. Hoandedhdhoo — Jetty Cam 05",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 05",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",hls:"https://hoandehdhoo.sarlink.net/hls/jetty_cam_05/stream.m3u8",snap:null,src:"Hoandedhdhoo Council",link:"https://www.hoandedhdhoo.gov.mv/",wx:6},
+ {id:"milandhoo",name:"Sh. Milandhoo — School",dv:"މިލަންދޫ — ސްކޫލް",atoll:"Shaviyani Atoll",lat:6.28,lon:73.25,kind:"hls",hls:"https://kaani.milandhoo.net/hls/sd.m3u8",snap:null,src:"Milandhoo School",link:"https://kaani.milandhoo.net/",wx:7},
 ];
-const CAM_WX_POINTS=[[4.21,73.55],[4.17,73.51],[5.10,73.07],[1.85,73.54],[3.61,72.96],[-0.30,73.43],[3.06,72.93],[0.45,73.00],[6.62,73.07],[6.28,73.25]];
+const CAM_WX_POINTS=[[4.19,73.52],[4.17,73.50],[5.664,73.267],[2.67,72.90],[-0.30,73.43],[3.06,72.93],[0.45,73.00],[6.28,73.25]];
 let camWx=null,camWxAt=0,lowData=localStorage.getItem("kw-lowdata")==="1",hlsJsPromise=null;
 function camName(c){return lang==="dv"?(c.dv||c.name):c.name}
 const ATOLL_DV={"Kaafu Atoll":"ކާފު އަތޮޅު","Baa Atoll":"ބާ އަތޮޅު","Laamu Atoll":"ލާމު އަތޮޅު","Alifu Dhaalu Atoll":"އަލިފު ދާލު އަތޮޅު","Gnaviyani Atoll":"ގްނަވިޔަނި އަތޮޅު","Faafu Atoll":"ފާފު އަތޮޅު","Gaafu Dhaalu Atoll":"ގާފު ދާލު އަތޮޅު","Haa Dhaalu Atoll":"ހާ ދާލު އަތޮޅު","Shaviyani Atoll":"ށަވިޔަނި އަތޮޅު"};
@@ -458,12 +456,15 @@ if(!window._cctvBound){window._cctvBound=true;
   /* Escape in the fixed-overlay fallback (no fullscreen element to exit). */
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cctvOpen&&!camFsEl())exitCctv()});
 }
+function startFrame(tile,c){tile._frameStarted=true;const fr=tile.querySelector("iframe");if(!fr)return;fr.onload=()=>setCamStatus(tile,"live");fr.src=c.frame+(c.frame.includes("?")?"&":"?")+"t="+Date.now()}
 function buildCams(){
   if(cctvOpen)exitCctv(); /* rebuild destroys tiles — never rebuild inside the wall */
   const g=$("#camGrid");if(!g)return;
   $$(".cam").forEach(tile=>{if(tile._hls)tile._hls.destroy();ytPlayerDestroy(tile);camSnapStop(tile);if(camIO)camIO.unobserve(tile)});
   g.innerHTML=CAMS.map(c=>{
-    const media=c.kind==="hls"
+    const media=c.kind==="frame"
+      ?`<iframe title="${camName(c)}${lang==="dv"?" ލައިވް":" live"}" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`
+      :c.kind==="hls"
       ?`<video muted playsinline autoplay preload="auto"></video><img class="snap hidden" alt=""><button type="button" class="tapplay hidden">${t("tapPlay")}</button>`
       :`<div class="ytposter"><img src="${ytThumb(c)}" alt="" onerror="this.onerror=null;this.src='${ytThumb(c,"hqdefault")}'"><button type="button">${t("playLive")}</button></div><iframe title="${camName(c)}${lang==="dv"?" ލައިވް":" live"}" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     return `<div class="cam" data-cam="${c.id}">
@@ -484,7 +485,7 @@ function buildCams(){
     tile.querySelector(".fs").onclick=()=>toggleCamFs(tile);
     tile.querySelector(".fs-exit").onclick=()=>exitCamFs();
     tile.querySelector(".media").addEventListener("click",e=>{if(camFsEl()&&e.target===tile.querySelector(".media"))exitCamFs()});
-    tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile._hlsTries=0;if(tile._hlsTimer){clearTimeout(tile._hlsTimer);tile._hlsTimer=null}hideTapPlay(tile);tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else startYt(tile,c)};
+    tile.querySelector(".retry").onclick=()=>{tile._started=false;tile._ytStarted=false;tile._hlsTries=0;if(tile._hlsTimer){clearTimeout(tile._hlsTimer);tile._hlsTimer=null}hideTapPlay(tile);tile.querySelector(".unavail").classList.add("hidden");const v=tile.querySelector("video");if(v)v.classList.remove("hidden");if(c.kind==="hls")startHls(tile,c);else if(c.kind==="frame")startFrame(tile,c);else startYt(tile,c)};
     const poster=tile.querySelector(".ytposter");
     if(poster)poster.onclick=()=>startYt(tile,c);
     if(c.dead){tile._ytLive=false;camFail(tile)}
@@ -494,7 +495,8 @@ function buildCams(){
   renderCamWx();
 }
 function applyLowDataTile(tile,c){
-  if(c.kind==="hls"){
+  if(c.kind==="frame"){setCamStatus(tile,"photo");const u=tile.querySelector(".unavail");u.classList.remove("hidden");u.querySelector("div").innerHTML=(typeof t==="function"&&t("lowDataMode")!=="lowDataMode")?"<b>"+t("lowDataMode")+"</b><br>"+t("noPhoto"):(lang==="dv"?"<b>ލޯ ޑޭޓާ</b><br>މި ކެމެރާއަށް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ކުޅުމަށް އަލުން ބަލާ ޖަހާ.":"<b>Low data mode</b><br>No still photo exists for this camera — tap Retry to play the live video instead.")}
+  else if(c.kind==="hls"){
     if(c.snap){tile.querySelector("video").classList.add("hidden");camSnapStart(tile,c,5000);setCamStatus(tile,"photo")}
     else{setCamStatus(tile,"photo");const u=tile.querySelector(".unavail");u.classList.remove("hidden");u.querySelector("div").innerHTML="<b>"+t("lowDataMode")+"</b><br>"+t("noPhoto")}
   }else{
@@ -520,6 +522,7 @@ function initCams(){
     if(en.isIntersecting){
       if(lowData)return;
       if(c.kind==="hls"){if(!tile._started){tile._started=true;startHls(tile,c)}else if(v&&v.paused&&!v.classList.contains("hidden")){if(v.error||v.readyState===0)startHls(tile,c);else{const pr=v.play();if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==="NotAllowedError")showTapPlay(tile)})}}}
+      else if(c.kind==="frame"){if(!tile._frameStarted)startFrame(tile,c)}
       else if(!tile._ytStarted&&tile._ytLive!==false){tile._ytStarted=true;startYt(tile,c)}
     }else if(v&&!v.paused)v.pause();
   })},{rootMargin:"200px"});
