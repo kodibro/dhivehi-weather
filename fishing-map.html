@@ -43,7 +43,9 @@ aside label{display:flex;gap:9px;align-items:center;padding:8px 10px;border:1px 
 .buoy.sport{background:#facc15;color:#422006}
 .buoy.shore{background:#14b8a6;color:#042f2e}
 .buoy.boat{background:#38bdf8;color:#082f49}
-.buoy.harbour{background:#123c5e;color:#facc15;border-color:#facc15}
+.buoy.harbour{background:#123c5e;color:#facc15;border-color:#facc15;width:24px;height:24px;font-size:13px}
+.hcluster{display:grid;place-items:center;border-radius:50%;background:rgba(18,60,94,.92);color:#facc15;border:2px solid #facc15;font-weight:700;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+#harbourFilter{width:100%;padding:9px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:inherit;margin:4px 0}
 #startHarbour{width:100%;padding:10px;border-radius:12px;border:2px solid #d4a017;background:#123c5e;color:#fff;font:inherit;font-size:16px;margin:4px 0}
 .travel .sel{background:#fef3c7;border:1px solid #d4a017;border-radius:10px;padding:7px 9px}
 .setstart{margin-top:8px;background:#d4a017;color:#122;border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
@@ -76,8 +78,9 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
 <div class="layout">
 <aside>
   <h2 id="startHead">⚓ ފެށޭ ބަނދަރު · Start harbour</h2>
+  <input id="harbourFilter" type="search" placeholder="🔎 Search island / harbour…" aria-label="Search harbour">
   <select id="startHarbour" aria-label="Start harbour"></select>
-  <p class="legend-note" id="startNote">Pick your harbour (or click a ⚓ harbour on the map), then click any spot/buoy — popup shows hours from your harbour, any distance, plus nearest harbours.</p>
+  <p class="legend-note" id="startNote">All 189 inhabited islands are harbours here. Search/pick your island (or tap a ⚓ cluster/harbour on the map), then click any spot/buoy — popup shows hours from your harbour, any distance, plus nearest harbours.</p>
 
   <h2 id="layersHead">ލޭޔަރތައް · Layers</h2>
   <label><input type="checkbox" data-layer="tuna" checked><span class="sym">🐟</span><span data-t="tuna">ކަނޑު މަސް ކަނޑުފަތި · Tuna FAD buoys</span></label>
@@ -85,7 +88,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
   <label><input type="checkbox" data-layer="shore" checked><span class="sym">🌴</span><span data-t="shore">ރަށުން މަސްވެރިކަން · Shore spots (general)</span></label>
   <label><input type="checkbox" data-layer="boat" checked><span class="sym">🚤</span><span data-t="boat">ބޯޓުން މަސްވެރިކަން · Boat / reef-edge spots (general)</span></label>
   <label><input type="checkbox" data-layer="sea" checked><span class="sym">⚓</span><span data-t="sea">ސީ މާކްސް · Sea marks (OpenSeaMap)</span></label>
-  <label><input type="checkbox" data-layer="harbour" checked><span class="sym">⚓</span><span data-t="harbour">ބަނދަރުތައް · Harbours (atoll capitals)</span></label>
+  <label><input type="checkbox" data-layer="harbour" checked><span class="sym">⚓</span><span data-t="harbour">ބަނދަރުތައް · Harbours (all inhabited islands)</span></label>
 
   <h2 id="legendHead">ލެޖެންޑް · Legend</h2>
   <p class="legend-note" id="legendNote">
@@ -93,7 +96,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
     🎣 <span data-t="legSport">Yellow + fishing rod = sports FAD (Vadhu Kandhufathi)</span><br>
     🌴 <span data-t="legShore">Teal palm = general shore area</span><br>
     🚤 <span data-t="legBoat">Blue = general boat / reef-edge area</span><br>
-    ⚓ <span data-t="legHarbour">Navy anchor = harbour (atoll capital, approx. position) — pick a start harbour above or click a harbour, then click a spot for hours from your harbour + nearest harbours</span><br>
+    ⚓ <span data-t="legHarbour">Navy anchor = inhabited-island harbour (189 islands + Gan, island-centre approx.) — clusters show counts, tap to zoom in. Pick a start harbour above (search + list by atoll) or click a harbour, then click a spot for hours from your harbour + nearest harbours</span><br>
     <span data-t="legApprox">“approx.” = position worked out from reported distance/bearing, or a general area — not exact, not a guarantee of fish.</span>
   </p>
 
@@ -116,7 +119,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
     (Tuna + Sport lists, 29 Nov 2026). Buoys break loose and are replaced — check the ministry list before a trip.<br>
     Sports buoys: ministry deployment reports (PSM / MMTV / Atoll Times) giving distance + bearing from an island; coordinates here are approx. from those reports.<br>
     Shore/boat spots: general atoll areas only, approx.<br>
-    Harbours: atoll-capital harbours, approx. positions. Travel hours: straight-line distance at the editable speeds above (slow boat / fishing dhoni / speedboat), approx only.<br>
+    Harbours: all 189 inhabited islands (+ Gan airport-island port), island-centre coordinates approx. from the <a href="https://mv-islands.vercel.app/downloads" target="_blank" rel="noopener">Maldives Island Registry</a> (consolidated OneMap/census sources, snapshot 2026-06-11) — centre of island, not the harbour entrance. Travel hours: straight-line distance at the editable speeds above (slow boat / fishing dhoni / speedboat), approx only.<br>
     Base chart: Esri Ocean. Sea marks: OpenSeaMap.
   </p>
 </aside>
@@ -235,19 +238,74 @@ map.addControl(new TitleBlock());
 function icon(kind,glyph){
   return L.divIcon({className:"buoy-icon",html:'<div class="buoy '+kind+'"><span>'+glyph+"</span></div>",iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]});
 }
-/* Known harbours: atoll capitals (+ Malé/Hulhumalé, Gan). Positions approx. */
+/* All inhabited islands as ports/harbours (189) + Gan airport-island port.
+   Island-centre coords approx: Maldives Island Registry (mv-islands.vercel.app),
+   consolidated from OneMap/census sources, snapshot 2026-06-11. [name, atoll, lat, lng] */
 const HARBOURS=[
-["Dhidhdhoo harbour · Haa Alifu",6.891,73.107],["Kulhudhufushi harbour · Haa Dhaalu",6.622,73.070],
-["Funadhoo harbour · Shaviyani",6.163,73.287],["Manadhoo harbour · Noonu",5.667,73.288],
-["Ungoofaaru harbour · Raa",5.666,72.991],["Eydhafushi harbour · Baa",5.103,73.073],
-["Naifaru harbour · Lhaviyani",5.444,73.367],["Malé harbour · Kaafu",4.178,73.509],
-["Hulhumalé harbour · Kaafu",4.211,73.540],["Rasdhoo harbour · Alifu Alifu",4.263,72.991],
-["Mahibadhoo harbour · Alifu Dhaalu",3.756,72.970],["Felidhoo harbour · Vaavu",3.472,73.517],
-["Muli harbour · Meemu",3.117,73.573],["Nilandhoo harbour · Faafu",3.058,72.969],
-["Kudahuvadhoo harbour · Dhaalu",2.674,72.894],["Veymandoo harbour · Thaa",2.183,73.099],
-["Fonadhoo harbour · Laamu",1.826,73.524],["Villingili harbour · Gaafu Alifu",0.688,73.432],
-["Thinadhoo harbour · Gaafu Dhaalu",0.532,72.995],["Fuvahmulah harbour · Gnaviyani",-0.282,73.413],
-["Hithadhoo harbour · Seenu",-0.600,73.100],["Gan harbour · Seenu",-0.693,73.155]
+["Baarah", "Haa Alifu", 6.8167, 73.2084],["Dhidhdhoo", "Haa Alifu", 6.8881, 73.1109],["Filladhoo", "Haa Alifu", 6.8931, 73.2291],
+["Hoarafushi", "Haa Alifu", 6.9827, 72.8941],["Ihavandhoo", "Haa Alifu", 6.9529, 72.9262],["Kelaa", "Haa Alifu", 6.9533, 73.2158],
+["Maarandhoo", "Haa Alifu", 6.8524, 72.9843],["Molhadhoo", "Haa Alifu", 7.0139, 72.9974],["Muraidhoo", "Haa Alifu", 6.8379, 73.1673],
+["Thakandhoo", "Haa Alifu", 6.8442, 72.9956],["Thuraakunu", "Haa Alifu", 7.1042, 72.8991],["Uligan", "Haa Alifu", 7.0829, 72.9264],
+["Utheemu", "Haa Alifu", 6.8347, 73.1126],["Vashafaru", "Haa Alifu", 6.8976, 73.1598],["Finey", "Haa Dhaalu", 6.7459, 73.0534],
+["Hanimaadhoo", "Haa Dhaalu", 6.7539, 73.1697],["Hirimaradhoo", "Haa Dhaalu", 6.7248, 73.0242],["Kulhudhuffushi", "Haa Dhaalu", 6.6232, 73.0689],
+["Kumundhoo", "Haa Dhaalu", 6.5716, 73.052],["Kurin'bi", "Haa Dhaalu", 6.6656, 72.9966],["Makunudhoo", "Haa Dhaalu", 6.4094, 72.7051],
+["Naivaadhoo", "Haa Dhaalu", 6.747, 72.9349],["Nellaidhoo", "Haa Dhaalu", 6.7149, 72.947],["Neykurendhoo", "Haa Dhaalu", 6.543, 72.9798],
+["Nolhivaran", "Haa Dhaalu", 6.6624, 73.0824],["Nolhivaranfaru", "Haa Dhaalu", 6.6953, 73.1185],["Vaikaradhoo", "Haa Dhaalu", 6.5498, 72.9531],
+["Bileiyfahi", "Shaviyani", 6.3378, 72.974],["Feevah", "Shaviyani", 6.3489, 73.2094],["Feydhoo", "Shaviyani", 6.3606, 73.0488],
+["Foakaidhoo", "Shaviyani", 6.3267, 73.1493],["Funadhoo", "Shaviyani", 6.1533, 73.2899],["Goidhoo", "Shaviyani", 6.4301, 72.9297],
+["Kan'ditheemu", "Shaviyani", 6.4405, 72.9161],["Komandoo", "Shaviyani", 6.0542, 73.0543],["Lhaimagu", "Shaviyani", 6.164, 73.2515],
+["Maaun'goodhoo", "Shaviyani", 6.0367, 73.2838],["Maroshi", "Shaviyani", 6.2097, 73.0614],["Milandhoo", "Shaviyani", 6.2865, 73.2445],
+["Narudhoo", "Shaviyani", 6.2643, 73.2182],["Noomaraa", "Shaviyani", 6.4342, 73.0691],["Fodhdhoo", "Noonu", 5.7438, 73.216],
+["Hen'badhoo", "Noonu", 5.9675, 73.3929],["Holhudhoo", "Noonu", 5.7531, 73.2555],["Ken'dhikulhudhoo", "Noonu", 5.9525, 73.4155],
+["Kudafari", "Noonu", 5.8828, 73.4004],["Landhoo", "Noonu", 5.8818, 73.4662],["Lhohi", "Noonu", 5.816, 73.3776],
+["Maafaru", "Noonu", 5.8246, 73.4715],["Maalhendhoo", "Noonu", 5.9024, 73.4561],["Magoodhoo", "Noonu", 5.7764, 73.3625],
+["Manadhoo", "Noonu", 5.766, 73.4109],["Miladhoo", "Noonu", 5.7905, 73.3626],["Velidhoo", "Noonu", 5.6644, 73.2734],
+["Alifushi", "Raa", 5.9673, 72.9532],["An'golhitheemu", "Raa", 5.7929, 73.0066],["Dhuvaafaru", "Raa", 5.6292, 73.0414],
+["Fainu", "Raa", 5.4635, 73.0346],["Hulhudhuffaaru", "Raa", 5.7655, 73.0121],["In'guraidhoo", "Raa", 5.477, 73.0367],
+["Innamaadhoo", "Raa", 5.5494, 73.0442],["Kinolhas", "Raa", 5.4484, 73.0301],["Maakurathu", "Raa", 5.6062, 73.0437],
+["Maduvvari", "Raa", 5.4863, 72.896],["Meedhoo", "Raa", 5.4581, 72.9553],["Rasgetheemu", "Raa", 5.8077, 73.003],
+["Rasmaadhoo", "Raa", 5.5631, 73.0437],["Un'goofaaru", "Raa", 5.6683, 73.0297],["Vaadhoo", "Raa", 5.8562, 72.9911],
+["Dharavandhoo", "Baa", 5.157, 73.1307],["Dhonfan", "Baa", 5.188, 73.1229],["Eydhafushi", "Baa", 5.1027, 73.0708],
+["Fehendhoo", "Baa", 4.8818, 72.9688],["Fulhadhoo", "Baa", 4.8847, 72.9325],["Goidhoo", "Baa", 4.8721, 72.9996],
+["Hithaadhoo", "Baa", 5.0074, 72.9229],["Kamadhoo", "Baa", 5.282, 73.137],["Kendhoo", "Baa", 5.2754, 73.01],
+["Kihaadhoo", "Baa", 5.2152, 73.1251],["Kudarikilu", "Baa", 5.3004, 73.0708],["Maalhos", "Baa", 5.1347, 73.1082],
+["Thulhaadhoo", "Baa", 5.0219, 72.8411],["Hinnavaru", "Lhaviyani", 5.4925, 73.4114],["Kurendhoo", "Lhaviyani", 5.334, 73.4635],
+["Naifaru", "Lhaviyani", 5.4448, 73.3653],["Olhuvelifushi", "Lhaviyani", 5.2785, 73.6068],["Dhiffushi", "Kaafu", 4.4419, 73.7143],
+["Gaafaru", "Kaafu", 4.7362, 73.4996],["Gulhi", "Kaafu", 3.9909, 73.5089],["Guraidhoo", "Kaafu", 3.9007, 73.4681],
+["Hinmafushi", "Kaafu", 4.3083, 73.5711],["Huraa", "Kaafu", 4.3336, 73.6015],["Kaashidhoo", "Kaafu", 4.9564, 73.4604],
+["Maafushi", "Kaafu", 3.9411, 73.4896],["Thulusdhoo", "Kaafu", 4.3731, 73.6477],["Hulhumalé", "Malé City", 4.2221, 73.5425],
+["Malé", "Malé City", 4.1744, 73.5097],["Vilin'gili", "Malé City", 4.1734, 73.4853],["Bodufolhudhoo", "Alifu Alifu", 4.1857, 72.7735],
+["Feridhoo", "Alifu Alifu", 4.0511, 72.7256],["Himandhoo", "Alifu Alifu", 3.9211, 72.7442],["Maalhos", "Alifu Alifu", 3.9864, 72.7192],
+["Mathiveri", "Alifu Alifu", 4.192, 72.7461],["Rasdhoo", "Alifu Alifu", 4.2631, 72.9917],["Thoddoo", "Alifu Alifu", 4.4371, 72.9594],
+["Ukulhas", "Alifu Alifu", 4.2149, 72.8641],["Dhan'gethi", "Alifu Dhaalu", 3.6076, 72.956],["Dhidhdhoo", "Alifu Dhaalu", 3.4846, 72.8786],
+["Dhigurah", "Alifu Dhaalu", 3.5279, 72.9239],["Fenfushi", "Alifu Dhaalu", 3.4892, 72.783],["Hangnaameedhoo", "Alifu Dhaalu", 3.8493, 72.9553],
+["Kun'burudhoo", "Alifu Dhaalu", 3.7755, 72.9247],["Maamigili", "Alifu Dhaalu", 3.4748, 72.8331],["Mahibadhoo", "Alifu Dhaalu", 3.7572, 72.9689],
+["Mandhoo", "Alifu Dhaalu", 3.6979, 72.7098],["Omadhoo", "Alifu Dhaalu", 3.7916, 72.9621],["Felidhoo", "Vaavu", 3.472, 73.5471],
+["Fulidhoo", "Vaavu", 3.6804, 73.4157],["Keyodhoo", "Vaavu", 3.4621, 73.5501],["Rakeedhoo", "Vaavu", 3.3149, 73.4697],
+["Thinadhoo", "Vaavu", 3.4877, 73.5383],["Dhiggaru", "Meemu", 3.1119, 73.5652],["Kolhufushi", "Meemu", 2.777, 73.4243],
+["Maduvvari", "Meemu", 3.1049, 73.5731],["Mulah", "Meemu", 2.9466, 73.5844],["Muli", "Meemu", 2.918, 73.5811],
+["Naalaafushi", "Meemu", 2.8954, 73.5774],["Raiymandhoo", "Meemu", 3.0894, 73.6391],["Veyvah", "Meemu", 2.9563, 73.5999],
+["Bileiydhoo", "Faafu", 3.1184, 72.984],["Dharan'boodhoo", "Faafu", 3.063, 72.9257],["Feeali", "Faafu", 3.27, 73.0017],
+["Magoodhoo", "Faafu", 3.0792, 72.9637],["Nilandhoo", "Faafu", 3.0571, 72.8888],["Ban'didhoo", "Dhaalu", 2.9367, 72.9902],
+["Hulhudheli", "Dhaalu", 2.8584, 72.8465],["Kudahuvadhoo", "Dhaalu", 2.6701, 72.8889],["Maaen'boodhoo", "Dhaalu", 2.6958, 72.9634],
+["Meedhoo", "Dhaalu", 2.998, 73.0073],["Rin'budhoo", "Dhaalu", 2.9245, 72.8954],["Buruni", "Thaa", 2.5588, 73.1065],
+["Dhiyamigili", "Thaa", 2.3399, 73.3368],["Gaadhiffushi", "Thaa", 2.2527, 73.2125],["Guraidhoo", "Thaa", 2.3226, 73.3176],
+["Hirilandhoo", "Thaa", 2.2704, 72.9321],["Kan'doodhoo", "Thaa", 2.3213, 72.9167],["Kin'bidhoo", "Thaa", 2.1683, 73.0661],
+["Madifushi", "Thaa", 2.3568, 73.3547],["Omadhoo", "Thaa", 2.1676, 73.0236],["Thimarafushi", "Thaa", 2.2093, 73.1485],
+["Vandhoo", "Thaa", 2.2917, 72.9419],["Veymandoo", "Thaa", 2.1872, 73.095],["Vilufushi", "Thaa", 2.5032, 73.3082],
+["Dhan'bidhoo", "Laamu", 2.0942, 73.5447],["Fonadhoo", "Laamu", 1.8343, 73.5001],["Gan", "Laamu", 1.9143, 73.5409],
+["Hithadhoo", "Laamu", 1.7968, 73.3883],["Isdhoo", "Laamu", 2.1243, 73.577],["Kalaidhoo", "Laamu", 2.1142, 73.5605],
+["Kunahandhoo", "Laamu", 1.7834, 73.3682],["Maabaidhoo", "Laamu", 2.0293, 73.5326],["Maamendhoo", "Laamu", 1.8179, 73.3897],
+["Maavah", "Laamu", 1.8855, 73.2432],["Mundoo", "Laamu", 2.0118, 73.5339],["Dhaandhoo", "Gaafu Alifu", 0.6208, 73.4611],
+["Dhevvadhoo", "Gaafu Alifu", 0.5569, 73.2421],["Gemanafushi", "Gaafu Alifu", 0.4424, 73.5683],["Kan'duhulhudhoo", "Gaafu Alifu", 0.3513, 73.5397],
+["Kolamaafushi", "Gaafu Alifu", 0.8375, 73.1847],["Kon'dey", "Gaafu Alifu", 0.4993, 73.5488],["Maamendhoo", "Gaafu Alifu", 0.7138, 73.4389],
+["Nilandhoo", "Gaafu Alifu", 0.6364, 73.4463],["Vilin'gili", "Gaafu Alifu", 0.7563, 73.4349],["Faresmaathodaa", "Gaafu Dhaalu", 0.1995, 73.1872],
+["Fiyoaree", "Gaafu Dhaalu", 0.2214, 73.1366],["Gadhdhoo", "Gaafu Dhaalu", 0.2902, 73.458],["Hoan'dehdhoo", "Gaafu Dhaalu", 0.4445, 73.0043],
+["Madaveli", "Gaafu Dhaalu", 0.4588, 72.9989],["Nadellaa", "Gaafu Dhaalu", 0.2935, 73.0408],["Rathafandhoo", "Gaafu Dhaalu", 0.2527, 73.1047],
+["Thinadhoo", "Gaafu Dhaalu", 0.5324, 72.9984],["Vaadhoo", "Gaafu Dhaalu", 0.2273, 73.2737],["Fuvahmulah", "Gnaviyani", -0.2951, 73.4251],
+["Addu Hulhudhoo", "Seenu", -0.5974, 73.2279],["Addu Meedhoo", "Seenu", -0.5846, 73.2301],["Feydhoo", "Seenu", -0.6827, 73.1349],
+["Hithadhoo", "Seenu", -0.6121, 73.0918],["Maradhoo", "Seenu", -0.6652, 73.1189],["Maradhoofeydhoo", "Seenu", -0.6735, 73.1258],
+["Gan (airport island)", "Seenu", -0.693, 73.155]
 ];
 function distNm(lat1,lon1,lat2,lon2){
   const R=3440.065,dLa=(lat2-lat1)*Math.PI/180,dLo=(lon2-lon1)*Math.PI/180;
@@ -260,9 +318,9 @@ function fmtHours(h){
   const H=Math.floor(h),M=Math.round((h-H)*60);
   return "~"+H+" h"+(M?" "+M+" min":"");
 }
-let startIdx=8; /* Hulhumalé default */
-try{const v=parseInt(localStorage.getItem("kw-start-harbour"),10);
-  if(isFinite(v)&&v>=0&&v<HARBOURS.length)startIdx=v;}catch(e){}
+let startIdx=Math.max(0,HARBOURS.findIndex(h=>h[0]==="Hulhumalé")); /* Hulhumalé default */
+try{const v=localStorage.getItem("kw-start-harbour-name");
+  const i=HARBOURS.findIndex(h=>h[0]+"|"+h[1]===v);if(i>=0)startIdx=i;}catch(e){}
 function harbourRow(h,slow,dhoni,speed,cls){
   return '<div class="row '+cls+'"><b>'+h.name+'</b><br><span class="coord">'
     +h.nm.toFixed(1)+' nm ('+(h.nm*1.852).toFixed(1)+' km)</span><br><span class="times">'
@@ -272,7 +330,7 @@ function harbourRow(h,slow,dhoni,speed,cls){
 }
 function travelHtml(lat,lon){
   const slow=speedKn("spSlow",5),dhoni=speedKn("spDhoni",8),speed=speedKn("spSpeed",25);
-  const allH=HARBOURS.map((h,i)=>({i,name:h[0],nm:distNm(lat,lon,h[1],h[2])}));
+  const allH=HARBOURS.map((h,i)=>({i,name:h[0]+" · "+h[1],nm:distNm(lat,lon,h[2],h[3])}));
   const sel=allH[startIdx];
   const near=allH.slice().sort((a,b)=>a.nm-b.nm).slice(0,3);
   return '<div class="travel"><b>⚓ From your start harbour (approx)</b>'
@@ -285,9 +343,9 @@ function setStartHarbour(i,announce){
   if(!(i>=0&&i<HARBOURS.length))return;
   startIdx=i;
   const sel=document.getElementById("startHarbour");if(sel)sel.value=String(i);
-  try{localStorage.setItem("kw-start-harbour",String(i));}catch(e){}
+  try{localStorage.setItem("kw-start-harbour-name",HARBOURS[i][0]+"|"+HARBOURS[i][1]);}catch(e){}
   const note=document.getElementById("startNote");
-  if(note)note.textContent="Start harbour: "+HARBOURS[i][0]+" — now click any spot/buoy for hours from here (any distance), plus nearest harbours.";
+  if(note)note.textContent="Start harbour: "+HARBOURS[i][0]+" · "+HARBOURS[i][1]+" — now click any spot/buoy for hours from here (any distance), plus nearest harbours.";
   if(announce)map.closePopup();
 }
 const layers={tuna:L.layerGroup().addTo(map),sport:L.layerGroup().addTo(map),
@@ -310,13 +368,51 @@ ATOLLS.forEach(a=>{
   add("shore",a[0]+" — shore (general area)",a[1],a[2],"approx. general shore / harbour-edge area. Not a guaranteed spot.");
   add("boat",a[0]+" — boat / reef edge (general area)",a[1]+0.16,a[2]+0.22,"approx. general reef-edge / channel area for boats. Not a guaranteed spot.");
 });
-HARBOURS.forEach((h,i)=>add("harbour",h[0],h[1],h[2],
-  "Harbour (approx. position). Set it as your start harbour, then click any spot/buoy — even far away — for distance + hours from here.",i));
+/* Harbour markers clustered by zoom (190 anchors would bury the chart):
+   grid-cluster in projected pixels; cluster tap zooms in, single ⚓ opens popup. */
+function renderHarbours(){
+  layers.harbour.clearLayers();
+  const cell=54,groups={};
+  HARBOURS.forEach((h,i)=>{
+    const p=map.project([h[2],h[3]],map.getZoom());
+    const k=Math.floor(p.x/cell)+":"+Math.floor(p.y/cell);
+    (groups[k]=groups[k]||[]).push(i);
+  });
+  Object.values(groups).forEach(idx=>{
+    if(idx.length===1){
+      const i=idx[0],h=HARBOURS[i];
+      L.marker([h[2],h[3]],{icon:L.divIcon({className:"buoy-icon",html:'<div class="buoy harbour"><span>⚓</span></div>',iconSize:[24,24],iconAnchor:[12,12],popupAnchor:[0,-13]})})
+        .bindPopup("<b>⚓ "+h[0]+" · "+h[1]+"</b><br><span class='coord'>"+h[2].toFixed(4)+", "+h[3].toFixed(4)+"</span><br>"
+          +"Inhabited-island harbour (island centre, approx.). Set it as your start harbour, then click any spot/buoy — even far away — for distance + hours from here."
+          +'<br><button type="button" class="setstart" onclick="setStartHarbour('+i+',true)">⚓ Set as my start harbour</button>')
+        .addTo(layers.harbour);
+    }else{
+      const lat=idx.reduce((s,i)=>s+HARBOURS[i][2],0)/idx.length;
+      const lng=idx.reduce((s,i)=>s+HARBOURS[i][3],0)/idx.length;
+      const size=idx.length>=20?46:idx.length>=8?40:34;
+      L.marker([lat,lng],{icon:L.divIcon({className:"buoy-icon",html:'<div class="hcluster" style="width:'+size+'px;height:'+size+'px">⚓'+idx.length+"</div>",iconSize:[size,size],iconAnchor:[size/2,size/2]})})
+        .on("click",()=>map.setView([lat,lng],Math.min(13,map.getZoom()+2)))
+        .addTo(layers.harbour);
+    }
+  });
+}
+renderHarbours();
+map.on("zoomend",renderHarbours);
 /* Start-harbour dropdown */
 (function(){
   const sel=document.getElementById("startHarbour");
-  HARBOURS.forEach((h,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent="⚓ "+h[0];sel.appendChild(o);});
-  sel.value=String(startIdx);
+  function buildOptions(q){
+    sel.innerHTML="";let group=null,groupName=null,shown=0;
+    HARBOURS.forEach((h,i)=>{
+      if(q&&!(h[0]+" "+h[1]).toLowerCase().includes(q))return;
+      if(h[1]!==groupName){groupName=h[1];group=document.createElement("optgroup");group.label=h[1];sel.appendChild(group);}
+      const o=document.createElement("option");o.value=String(i);o.textContent="⚓ "+h[0]+" · "+h[1];group.appendChild(o);shown++;
+    });
+    if(!shown){const o=document.createElement("option");o.value=String(startIdx);o.textContent="No island matches — clear search";sel.appendChild(o);}
+    sel.value=String(startIdx);
+  }
+  buildOptions("");
+  document.getElementById("harbourFilter").addEventListener("input",e=>buildOptions(e.target.value.trim().toLowerCase()));
   sel.addEventListener("change",()=>setStartHarbour(parseInt(sel.value,10),false));
   setStartHarbour(startIdx,false);
 })();
