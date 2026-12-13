@@ -44,7 +44,7 @@ body.dv .intro{font-size:16px;color:var(--ink)}
 .cam{background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cam .media{position:relative;aspect-ratio:16/9;background:#04121a}
 .cam video,.cam iframe,.cam img.snap{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-/* v1.4.28 web-only camera fixes (kodi 13 Dec): Kudahuvadhoo feed is stuck in
+/* v1.4.29: removed all offline/unverified cameras web-only (kodi 13 Dec) — 6 verified-live cameras remain. v1.4.28 web-only camera fixes (kodi 13 Dec): Kudahuvadhoo feed is stuck in
    IR false-colour (pink trees, purple sky) — R/G channel swap via SVG matrix
    + hue/saturate/contrast tuned on his screenshot makes sky blue, trees green.
    First filter line is the no-SVG-filter fallback. Velidhoo uses the clean
@@ -138,7 +138,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 4px;line
 </div>
 <script>
 "use strict";
-/* Dhivehi Weather — live video page (static, no server). v1.4.28: web-only camera fixes — Kudahuvadhoo IR colours corrected; Velidhoo clean embed player, borderless crop, tap-to-play. v1.4.26: Cloudflare Web Analytics added (GoatCounter kept). v1.4.25: all camera sources hidden + stream URLs obfuscated (Kodi). v1.4.23: Dhiraagu cameras removed, new local cameras added — 12 cameras. v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
+/* Dhivehi Weather — live video page (static, no server). v1.4.29: removed all offline/unverified cameras web-only (kodi 13 Dec) — 6 verified-live cameras remain. v1.4.28: web-only camera fixes — Kudahuvadhoo IR colours corrected; Velidhoo clean embed player, borderless crop, tap-to-play. v1.4.26: Cloudflare Web Analytics added (GoatCounter kept). v1.4.25: all camera sources hidden + stream URLs obfuscated (Kodi). v1.4.23: Dhiraagu cameras removed, new local cameras added — 12 cameras. v1.4.20: language sweep — Dhivehi camera badges/source/atoll/compass/condition text (ported from the exe copy), wind-bar gust/unavailable/place/title follow the language, camera text repaints on toggle, back link no longer mixes English in Dhivehi mode. v1.4.16: Kodi "update live also" — minimise Dhivehi word corrected to ކުޑަކުރޭ (Kodi confirmed); Manhattan Grand Hotel camera removed (offline more than a day) — 14 cameras, CCTV count is dynamic (CAMS.length). v1.4.3: renamed Kodi's Weather App → Dhivehi Weather. v1.3.25: CCTV
    wall — one big 📺 CCTV button opens all 14 cameras at once in a
    fullscreen monitor grid; ✕ Exit / CCTV again / Escape closes it.
    Camera list, stream URLs, weather points and player logic are copied
@@ -181,17 +181,12 @@ const CAMS=[
  {id:"sinamale-bridge",name:"Sinamalé Bridge",dv:"ސިނަމާލެ ބްރިޖު",atoll:"Kaafu Atoll",lat:4.19,lon:73.52,kind:"hls",u:"ZWBvUloKGBEmLT53A0YADAf95/P704nWzMbsqbC17smEmp9ncT56LVAU",snap:null,wx:0},
  {id:"male-westpark",name:"Malé — West Park",dv:"މާލެ — ވެސްޓް ޕާކް",atoll:"Kaafu Atoll",lat:4.17,lon:73.50,kind:"hls",u:"ZWBvUloKGBEmLT53AEYADAf95/P704nWzMbsqbC17cmEmp9ncT56LVAU",snap:null,wx:1},
  {id:"velidhoo",name:"N. Velidhoo — Harbour",dv:"ވެލިދޫ — ބަނދަރު",atoll:"Noonu Atoll",lat:5.664,lon:73.267,kind:"frame",u:"ZWBvUloKGBEkODw2DQsOG1Pn5P+2xcrM0NjsqbC18ITaxpg6bXVzMxFIBQ1sfHhiPkkKRkCyqryipcbOiNmL9q7nug==",wx:2},
- {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"aV4oTkpfWmE9J2s=",wx:4},
- {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"RVl2dHxkYHoLfyA=",wx:4},
- {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"SkMuU05SYwZ1IxI=",wx:4},
- {id:"dharanboodhoo",name:"F. Dharanboodhoo — Jetty",dv:"ދަރަނބޫދޫ — ޖެޓީ",atoll:"Faafu Atoll",lat:3.06,lon:72.93,kind:"hls",u:"ZWBvUloKGBEvKScuGAsOG1P36uD1ycnFm9Kmvv6ws5XCh49wbHF6MEgfRgI=",snap:null,wx:5},
- {id:"hoa03",name:"GDh. Hoandedhdhoo — Jetty Cam 03",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 03",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",u:"ZWBvUloKGBEtIzI0BQ0HEhXr5LzqwdXC3NKo5L+9q8mFmIgtY3VjalxzUFssF39lchcfABzh6qD4r9aS",snap:null,wx:6},
- {id:"hoa04",name:"GDh. Hoandedhdhoo — Jetty Cam 04",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 04",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",u:"ZWBvUloKGBEtIzI0BQ0HEhXr5LzqwdXC3NKo5L+9q8mFmIgtY3VjalxzUFssF39ichcfABzh6qD4r9aS",snap:null,wx:6},
- {id:"hoa05",name:"GDh. Hoandedhdhoo — Jetty Cam 05",dv:"ހޯނޑެއްދޫ — ޖެޓީ ކެމެރާ 05",atoll:"Gaafu Dhaalu Atoll",lat:0.45,lon:73.00,kind:"hls",u:"ZWBvUloKGBEtIzI0BQ0HEhXr5LzqwdXC3NKo5L+9q8mFmIgtY3VjalxzUFssF39jchcfABzh6qD4r9aS",snap:null,wx:6},
- {id:"milandhoo",name:"Sh. Milandhoo — School",dv:"މިލަންދޫ — ސްކޫލް",atoll:"Shaviyani Atoll",lat:6.28,lon:73.25,kind:"hls",u:"ZWBvUloKGBEuLTI0CEYCHxHl5fbxz8iA29m35bm0rMmekNVvOmUv",snap:null,wx:7},
+ {id:"fuv-magu",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"aV4oTkpfWmE9J2s=",wx:3},
+ {id:"fuv-fanno",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"RVl2dHxkYHoLfyA=",wx:3},
+ {id:"fuv-fish",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",atoll:"Gnaviyani Atoll",lat:-0.30,lon:73.43,kind:"yt",u:"SkMuU05SYwZ1IxI=",wx:3},
 ];
 const _d=s=>{const b=atob(s);let o="";for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^((i*7+13)&255));return o};CAMS.forEach(c=>{const v=_d(c.u);if(c.kind==="yt")c.yt=v;else if(c.kind==="frame")c.frame=v;else c.hls=v;delete c.u});
-const CAM_WX_POINTS=[[4.19,73.52],[4.17,73.50],[5.664,73.267],[2.67,72.90],[-0.30,73.43],[3.06,72.93],[0.45,73.00],[6.28,73.25]];
+const CAM_WX_POINTS=[[4.19,73.52],[4.17,73.50],[5.664,73.267],[-0.30,73.43]];
 let camWx=null,camWxAt=0,lowData=localStorage.getItem("kw-lowdata")==="1",hlsJsPromise=null;
 function camName(c){return lang==="dv"?(c.dv||c.name):c.name}
 const ATOLL_DV={"Kaafu Atoll":"ކާފު އަތޮޅު","Baa Atoll":"ބާ އަތޮޅު","Laamu Atoll":"ލާމު އަތޮޅު","Alifu Dhaalu Atoll":"އަލިފު ދާލު އަތޮޅު","Gnaviyani Atoll":"ގްނަވިޔަނި އަތޮޅު","Faafu Atoll":"ފާފު އަތޮޅު","Gaafu Dhaalu Atoll":"ގާފު ދާލު އަތޮޅު","Haa Dhaalu Atoll":"ހާ ދާލު އަތޮޅު","Shaviyani Atoll":"ށަވިޔަނި އަތޮޅު"};
