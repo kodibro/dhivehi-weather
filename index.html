@@ -453,6 +453,9 @@ body.dv,body.dv *{font-style:normal}
 #fishMapLink{grid-column:1/-1;grid-row:2;margin:0;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;min-height:92px;padding:22px 24px;border-radius:16px;background:linear-gradient(180deg,#f2c94c,#d4a017);color:#122;font-size:30px;font-weight:800;line-height:1.5;text-align:center;text-decoration:none;box-shadow:0 4px 18px rgba(212,160,23,.45);border:2px solid #ffe08a}
 #fishMapLink:hover,#fishMapLink:focus-visible,.fish-map-link:hover,.fish-map-link:focus-visible{background:linear-gradient(180deg,#ffd95e,#e0ac1a);outline:3px solid rgba(255,224,138,.8);outline-offset:2px}
 @media(max-width:560px){#fishMapLink{font-size:24px;min-height:84px;padding:18px 14px}}
+/* v1.4.41 (kodi): methods stretched full width, stacked vertically inside tile */
+#fishMethodsBody .fish-duo{grid-template-columns:minmax(0,1fr)}
+#fishMethodsBody .fish-box{width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -524,7 +527,7 @@ body.dv,body.dv *{font-style:normal}
 <div id="fishGroup" aria-label="Fishing">
   <div class="fish-group-head">
     <h2 id="fishHead">މިހާރު މަސްވެރިކަމުގެ ހާލަތު</h2>
-    <a class="fish-map-link" id="fishMapLink" href="fishing-map.html">🗺 ފިޝިންގ މެޕް · Fishing map ↗</a>
+    <a class="fish-map-link" id="fishMapLink" href="fishing-map.html">🗺 މަސްވެރިންގެ ޗާޓް · Fishing chart ↗</a>
     <button type="button" class="collapse-btn" data-collapse="fishGroup" aria-expanded="true" title="ކުޑަކުރޭ">−</button>
   </div>
   <div class="fish-mini-grid">
@@ -534,9 +537,9 @@ body.dv,body.dv *{font-style:normal}
     <section class="card fish-mini" id="fishSpeciesCard"><h3>🐟 <span class="fish-mini-title" data-en="Fish conditions" data-dv="މަސްތަކުގެ ހާލަތު">މަސްތަކުގެ ހާލަތު</span></h3><div id="fishSpeciesBody"></div></section>
     <section class="card fish-mini" id="fishMethodsCard"><h3>🎣 <span class="fish-mini-title" data-en="Casting · trolling · jigging" data-dv="ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ">ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ</span></h3><div id="fishMethodsBody"></div></section>
     <section class="card fish-mini" id="fishDaysCard"><h3>📅 <span class="fish-mini-title" data-en="Next 7 days" data-dv="އަންނަ 7 ދުވަސް">އަންނަ 7 ދުވަސް</span></h3><div id="fishDaysBody"></div></section>
-    <section class="card fish-mini" id="fishMapCard"><h3>🗺 <span class="fish-mini-title" data-en="Fishing map · spots &amp; buoys" data-dv="ފިޝިންގ މެޕް">ފިޝިންގ މެޕް</span></h3>
+    <section class="card fish-mini" id="fishMapCard"><h3>🗺 <span class="fish-mini-title" data-en="Fishing map · spots &amp; buoys" data-dv="މަސްވެރިންގެ ޗާޓް">މަސްވެރިންގެ ޗާޓް</span></h3>
       <p class="fish-line" id="fishMapNote">ރަށްރަށުގެ ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި އަދި ކަނޑު މަސް ކަނޑުފަތި — ހުރިހާ ދިވެހިރާއްޖެ.</p>
-      <p class="fish-line"><a class="fish-map-link" href="fishing-map.html">🗺 <span id="fishMapOpen">ފިޝިންގ މެޕް ހުޅުވާ ↗</span></a></p>
+      <p class="fish-line"><a class="fish-map-link" href="fishing-map.html">🗺 <span id="fishMapOpen">މަސްވެރިންގެ ޗާޓް ހުޅުވާ ↗</span></a></p>
     </section>
   </div>
 </div>
@@ -584,7 +587,7 @@ body.dv,body.dv *{font-style:normal}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.40 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.41 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -2752,9 +2755,9 @@ function renderFish(){
   if(!head||!body)return;
   head.textContent=fishL("Fishing · live sea conditions","މިހާރު މަސްވެރިކަމުގެ ހާލަތު");
   $$(".fish-mini-title").forEach(t=>t.textContent=fishDv()?t.dataset.dv:t.dataset.en);
-  const fml=$("#fishMapLink");if(fml)fml.textContent=fishL("🗺 Fishing map · spots & buoys ↗","🗺 ފިޝިންގ މެޕް · ތަންތަން އަދި ބޯއި ↗");
+  const fml=$("#fishMapLink");if(fml)fml.textContent=fishL("🗺 Fishing map · spots & buoys ↗","🗺 މަސްވެރިންގެ ޗާޓް · ތަންތަން އަދި ބޯއި ↗");
   const fmn=$("#fishMapNote");if(fmn)fmn.textContent=fishL("Fishing spots, sports-fishing buoys (Vadhu Kandhufathi) and tuna FAD buoys (Dhoshi Kandhufathi) — all over the Maldives.","ރަށްރަށުގެ ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި އަދި ކަނޑު މަސް ކަނޑުފަތި — ހުރިހާ ދިވެހިރާއްޖެ.");
-  const fmo=$("#fishMapOpen");if(fmo)fmo.textContent=fishL("Open fishing map ↗","ފިޝިންގ މެޕް ހުޅުވާ ↗");
+  const fmo=$("#fishMapOpen");if(fmo)fmo.textContent=fishL("Open fishing map ↗","މަސްވެރިންގެ ޗާޓް ހުޅުވާ ↗");
   if(!FISH.data){
     body.innerHTML=`<p class="fish-line">${FISH.error
       ?fishL("Sea conditions could not load right now. Trying again shortly.","ކަނޑުގެ ހާލަތު މިހާރު ލޯޑްނުވި. އަލުން ޓްރައިކުރާނެ.")
