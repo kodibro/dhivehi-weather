@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-13T11:00:58.013180Z",
-  "generatedAt": "2026-12-13T11:00:58.013180Z",
+  "checkedAt": "2026-12-13T11:05:19.521389Z",
+  "generatedAt": "2026-12-13T11:05:19.521389Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ތޫފާން ކާނި: ގެއްލުންތައް ބަލަން މިނިސްޓްރީގެ ޓީމުތައް ތިން އަތޮޅަށް",
+      "url": "https://voice.mv/story/13-12-2026-1601-thoofaan-kaani-gehlunthah-balan-ministry-ge-teamthah-3-atholhah",
+      "publishedAt": "2026-12-13T11:01:50Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ޑިސެންބަރު މަހު 9،000 ވުރެ ގިނަ ދިވެހީން އުމްރާއަށް",
       "url": "https://voice.mv/story/13-12-2026-1524-december-mahu-9-000-vure-gina-dhivehin-umrah-ah",
       "publishedAt": "2026-12-13T10:24:41Z"
@@ -109,12 +115,6 @@
       "title": "Kudhin thakakaa behunu massala eh gai dhemafiri akah dhauvaakohfi",
       "url": "https://dhauru.com/post/news/47365",
       "publishedAt": "2026-12-13T08:12:15Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސައިކަލުތަކުގެ ސަބަބުން މާލޭގައި އެމްބިއުލަންސް ތަކަށްވެސް ނުދުއްވޭ، ހައްލަކީ ކޮބާ؟",
-      "url": "https://voice.mv/story/13-12-2026-1253-saikaluthakuge-sababun-male-gai-ambulance-thakah-ves-nudhuhvey-hallakee-kobaa",
-      "publishedAt": "2026-12-13T07:53:00Z"
     },
     {
       "source": "Dhauru",
