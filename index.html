@@ -2,15 +2,15 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
-<link rel="preload" href="NotoSansThaana-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="NotoSansThaana-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="NotoSansThaana-Regular.ttf?v=136" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="NotoSansThaana-Bold.ttf?v=136" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dhivehi Weather</title>
 <meta name="description" content="Dhivehi Weather — live weather from Open-Meteo, multi-model consensus, rain, wind and map.">
 <style>
-/* upright Thaana embedded locally (v1.4.35): Noto Sans Thaana TTF in repo, no Google dependency, no slanted fallback */
-@font-face{font-family:'Noto Sans Thaana';src:url('NotoSansThaana-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0780-07BF}
-@font-face{font-family:'Noto Sans Thaana';src:url('NotoSansThaana-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0780-07BF}
+/* upright Thaana embedded locally (v1.4.36 cache-busted): Noto Sans Thaana TTF in repo, no Google dependency, no slanted fallback */
+@font-face{font-family:'Noto Sans Thaana';src:url('NotoSansThaana-Regular.ttf?v=136') format('truetype');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0780-07BF}
+@font-face{font-family:'Noto Sans Thaana';src:url('NotoSansThaana-Bold.ttf?v=136') format('truetype');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0780-07BF}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(13,33,56,.55);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
 html,body{min-height:100%}
@@ -419,6 +419,23 @@ body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
 .fish-duo{grid-auto-rows:1fr}.fish-box{height:100%}
 @media(max-width:1100px){.fish-mini-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.fish-mini-grid{grid-template-columns:1fr}}
+
+/* v1.4.36 (kodi: first tile stretched, bring rain+hourly up with 1st tile, no gaps):
+   Current stretched full width on top; Rain + Hourly side by side directly
+   under it in the first row block; remaining tiles stack full width below
+   (flex column, so no masonry column voids beside tall tiles). */
+#wxGroup{background:rgba(10,40,60,.35);border:1px solid rgba(45,212,191,.45);border-radius:16px;padding:12px;margin-top:10px}
+.wx-group-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.wx-group-head h2{margin:0;font-size:22px}
+.wx-group-head .collapse-btn{margin-inline-start:auto}
+#wxGroup.collapsed #topRow{display:none}
+#topRow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
+#topRow>.card{margin:0;min-width:0}
+@media(min-width:861px){#topRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#topRow>#curCard{grid-column:1/-1}#curCard .grid2{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:861px) and (max-width:1200px){#curCard .grid2{grid-template-columns:repeat(4,1fr)}}
+#tiles{display:flex;flex-direction:column;gap:10px}
+#tiles>.card,#tiles>#fishGroup{margin:0;width:100%}
+body.dv,body.dv *{font-style:normal}
 </style>
 </head>
 <body>
@@ -446,41 +463,21 @@ body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
 <div id="results"></div>
 <div id="status">ލޯޑްކުރަނީ…</div>
 
-<div class="pairrow">
+
+<div id="wxGroup" aria-label="Weather">
+  <div class="wx-group-head">
+    <h2>🌦 <span data-i="wxGroup">މޫސުން</span></h2>
+    <button type="button" class="collapse-btn" data-collapse="wxGroup" aria-expanded="true" title="ކުޑަކުރޭ">−</button>
+  </div>
+  <div id="topRow">
 <section class="card" id="curCard">
   <h2><span data-i="now">Current conditions</span> <small id="placeName">—</small></h2>
   <div id="curBody"><p data-i="pick">Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.</p></div>
 </section>
-
-<div id="fishGroup" aria-label="Fishing">
-  <div class="fish-group-head">
-    <h2 id="fishHead">މިހާރު މަސްވެރިކަމުގެ ހާލަތު</h2>
-    <a class="fish-map-link" id="fishMapLink" href="fishing-map.html">🗺 ފިޝިންގ މެޕް · Fishing map ↗</a>
-    <button type="button" class="collapse-btn" data-collapse="fishGroup" aria-expanded="true" title="ކުޑަކުރޭ">−</button>
-  </div>
-  <div class="fish-mini-grid">
-    <section class="card fish-mini" id="fishVerdictCard"><h3>🎣 <span class="fish-mini-title" data-en="Verdict · shore / boat · best time" data-dv="ނަތީޖާ · ރަށުން / ބޯޓުން">ނަތީޖާ · ރަށުން / ބޯޓުން</span></h3><div id="fishVerdictBody"><p class="fish-line">ކަނޑުގެ ހާލަތު ލޯޑްކުރަނީ…</p></div></section>
-    <section class="card fish-mini" id="fishSeaCard"><h3>🌊 <span class="fish-mini-title" data-en="Sea · wind · tide · moon" data-dv="ކަނޑު · ވައި · ދިޔަ · ހަނދު">ކަނޑު · ވައި · ދިޔަ · ހަނދު</span></h3><div id="fishSeaBody"></div></section>
-    <section class="card fish-mini" id="fishSafetyCard"><h3>⚠️ <span class="fish-mini-title" data-en="Safety &amp; return" data-dv="ސަލާމަތާއި އެނބުރި އައުން">ސަލާމަތާއި އެނބުރި އައުން</span></h3><div id="fishSafetyBody"></div></section>
-    <section class="card fish-mini" id="fishSpeciesCard"><h3>🐟 <span class="fish-mini-title" data-en="Fish conditions" data-dv="މަސްތަކުގެ ހާލަތު">މަސްތަކުގެ ހާލަތު</span></h3><div id="fishSpeciesBody"></div></section>
-    <section class="card fish-mini" id="fishMethodsCard"><h3>🎣 <span class="fish-mini-title" data-en="Casting · trolling · jigging" data-dv="ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ">ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ</span></h3><div id="fishMethodsBody"></div></section>
-    <section class="card fish-mini" id="fishDaysCard"><h3>📅 <span class="fish-mini-title" data-en="Next 7 days" data-dv="އަންނަ 7 ދުވަސް">އަންނަ 7 ދުވަސް</span></h3><div id="fishDaysBody"></div></section>
-    <section class="card fish-mini" id="fishMapCard"><h3>🗺 <span class="fish-mini-title" data-en="Fishing map · spots &amp; buoys" data-dv="ފިޝިންގ މެޕް">ފިޝިންގ މެޕް</span></h3>
-      <p class="fish-line" id="fishMapNote">ރަށްރަށުގެ ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި އަދި ކަނޑު މަސް ކަނޑުފަތި — ހުރިހާ ދިވެހިރާއްޖެ.</p>
-      <p class="fish-line"><a class="fish-map-link" style="margin:0;display:inline-block" href="fishing-map.html">🗺 <span id="fishMapOpen">ފިޝިންގ މެޕް ހުޅުވާ ↗</span></a></p>
-    </section>
-  </div>
-</div>
-
-<div class="paircol">
 <section class="card" id="rainCard">
   <h2><span data-i="rain48">Rain · next 48 hours</span> <span class="rain-note" id="rainNote">chance shown, never a promise</span> <button type="button" class="collapse-btn" data-collapse="rainCard" aria-expanded="true" title="ކުޑަކުރޭ">−</button></h2>
   <div id="rainBody"><p>—</p></div>
 </section>
-</div>
-
-</div>
-
 <section class="card hourly-card" id="hourlyCard">
   <div class="hourly-head">
     <h2 style="margin:0"><span id="hourlyHead">Next 48 hours</span> <small id="hourlySub"></small></h2>
@@ -504,6 +501,32 @@ body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
   <div class="graph-note" id="agreeNote"></div>
   </div>
 </section>
+  </div>
+</div>
+
+<div id="fishGroup" aria-label="Fishing">
+  <div class="fish-group-head">
+    <h2 id="fishHead">މިހާރު މަސްވެރިކަމުގެ ހާލަތު</h2>
+    <a class="fish-map-link" id="fishMapLink" href="fishing-map.html">🗺 ފިޝިންގ މެޕް · Fishing map ↗</a>
+    <button type="button" class="collapse-btn" data-collapse="fishGroup" aria-expanded="true" title="ކުޑަކުރޭ">−</button>
+  </div>
+  <div class="fish-mini-grid">
+    <section class="card fish-mini" id="fishVerdictCard"><h3>🎣 <span class="fish-mini-title" data-en="Verdict · shore / boat · best time" data-dv="ނަތީޖާ · ރަށުން / ބޯޓުން">ނަތީޖާ · ރަށުން / ބޯޓުން</span></h3><div id="fishVerdictBody"><p class="fish-line">ކަނޑުގެ ހާލަތު ލޯޑްކުރަނީ…</p></div></section>
+    <section class="card fish-mini" id="fishSeaCard"><h3>🌊 <span class="fish-mini-title" data-en="Sea · wind · tide · moon" data-dv="ކަނޑު · ވައި · ދިޔަ · ހަނދު">ކަނޑު · ވައި · ދިޔަ · ހަނދު</span></h3><div id="fishSeaBody"></div></section>
+    <section class="card fish-mini" id="fishSafetyCard"><h3>⚠️ <span class="fish-mini-title" data-en="Safety &amp; return" data-dv="ސަލާމަތާއި އެނބުރި އައުން">ސަލާމަތާއި އެނބުރި އައުން</span></h3><div id="fishSafetyBody"></div></section>
+    <section class="card fish-mini" id="fishSpeciesCard"><h3>🐟 <span class="fish-mini-title" data-en="Fish conditions" data-dv="މަސްތަކުގެ ހާލަތު">މަސްތަކުގެ ހާލަތު</span></h3><div id="fishSpeciesBody"></div></section>
+    <section class="card fish-mini" id="fishMethodsCard"><h3>🎣 <span class="fish-mini-title" data-en="Casting · trolling · jigging" data-dv="ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ">ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ</span></h3><div id="fishMethodsBody"></div></section>
+    <section class="card fish-mini" id="fishDaysCard"><h3>📅 <span class="fish-mini-title" data-en="Next 7 days" data-dv="އަންނަ 7 ދުވަސް">އަންނަ 7 ދުވަސް</span></h3><div id="fishDaysBody"></div></section>
+    <section class="card fish-mini" id="fishMapCard"><h3>🗺 <span class="fish-mini-title" data-en="Fishing map · spots &amp; buoys" data-dv="ފިޝިންގ މެޕް">ފިޝިންގ މެޕް</span></h3>
+      <p class="fish-line" id="fishMapNote">ރަށްރަށުގެ ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި އަދި ކަނޑު މަސް ކަނޑުފަތި — ހުރިހާ ދިވެހިރާއްޖެ.</p>
+      <p class="fish-line"><a class="fish-map-link" style="margin:0;display:inline-block" href="fishing-map.html">🗺 <span id="fishMapOpen">ފިޝިންގ މެޕް ހުޅުވާ ↗</span></a></p>
+    </section>
+  </div>
+</div>
+
+
+</div>
+
 
 <section class="card" id="mapFull">
   <h2><span data-i="map">Forecast map</span> <small data-i="mapsub">Maldives &middot; southern India &middot; Sri Lanka</small></h2>
@@ -544,7 +567,7 @@ body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.35 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.36 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>
@@ -554,13 +577,13 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MODELS=[["best_match","Best Match"],["ecmwf_ifs","ECMWF IFS"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"],["cma_grapes_global","CMA GRAPES"],["gem_seamless","GEM"],["ukmo_seamless","UKMO"],["metno_seamless","MET Norway"]];
 const MODEL_PARAM=MODELS.map(m=>m[0]).join(",");
 const I18N={
-en:{app1:"Dhivehi",app:"Weather",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",radar:"Radar",waves:"Waves",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Wave colours, wind arrows and atoll risk dots show the live sea at the hour below. Tap the map for a place name. Full rain and wind details are in the sections below. Zoom out stops at this region.",mapHome:"⌂ Region",mapDrag:"✋ Drag map",mapDragOn:"✓ Dragging map",satellite:"Satellite",cloudL:"Cloud",playL:"Play",pauseL:"Pause",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras",foot:"Weather fetched live in your browser from Open-Meteo. MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",dlWinHead:"Windows app",dlWinNote:"Get Dhivehi Weather on your computer — live cameras, forecast map and government alerts.",dlWinBtn:"Download for Windows",
+en:{app1:"Dhivehi",app:"Weather",wxGroup:"Weather",free:"free static version",search:"Search",myloc:"📍 Use my location",now:"Current conditions",pick:"Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.",rain48:"Rain · next 48 hours",hourly:"Hourly",temp:"Temperature",rain:"Rain",wind:"Wind",radar:"Radar",waves:"Waves",map:"Forecast map",mapsub:"Maldives · southern India · Sri Lanka",mapnote:"Wave colours, wind arrows and atoll risk dots show the live sea at the hour below. Tap the map for a place name. Full rain and wind details are in the sections below. Zoom out stops at this region.",mapHome:"⌂ Region",mapDrag:"✋ Drag map",mapDragOn:"✓ Dragging map",satellite:"Satellite",cloudL:"Cloud",playL:"Play",pauseL:"Pause",sea:"Sea & tide",days:"10-day outlook",cams:"Live cameras",watch:"Watch live cameras",foot:"Weather fetched live in your browser from Open-Meteo. MMS alerts, notices and news every 5 minutes. No server, no background refresh while closed, no account. X posts cannot be read by the feed — shown plainly, never invented.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",dlWinHead:"Windows app",dlWinNote:"Get Dhivehi Weather on your computer — live cameras, forecast map and government alerts.",dlWinBtn:"Download for Windows",
 windSpeed:"Wind Speed",humidity:"Humidity",rainL:"Rain",pressure:"Pressure",sunrise:"Sunrise",sunset:"Sunset",feels:"Feels",gust:"Gust",visibility:"Visibility",
 govAlerts:"Government alerts",dispatches:"Official dispatches",notices:"Government notices & advisories",atollMap:"Atoll alert map",islands:"Island conditions",hotlines:"Emergency hotlines",volunteer:"Volunteer & relief",
 areaL:"Area",validL:"Valid",issuedL:"Issued",windNow:"Wind now",bridgeCloses:"bridge closes at",belowLimit:"below the limit",closedNow:"CLOSED NOW",bridgeOpen:"OPEN",sourceL:"Source",officialAlert:"Official alert",officialBulletin:"Official bulletin",noAlerts:"No active MMS alerts right now.",worstHour:"Worst hour",peakGust:"Peak gust",rain48h:"Rain 48h",inEnglish:"In English",detailsEn:"Details in English below",bridgeNote:"Sinamalé Bridge & highway",liveVideo:"Live video",liveWind:"Live wind",videoPage:"Live video page",
 rainTotal:"Total rain",rainHeaviest:"Heaviest hour",rainWindow:"Rain window",rainNext48:"in the next 48 hours",rainNoWindow:"No rain window in the next 48h.",rainChances:"Chances, not certainty — a single weak model signal is only “possible showers”.",rainingNow:"Raining now",possibleShowers:"Possible showers — chance, not confirmed rain",noRain:"No rain",nowLbl:"Now",chanceLbl:"chance",waveLbl:"Wave",seaWave:"Wave height",seaDir:"direction",seaPeriod:"period",seaTemp:"Sea surface",island5day:"5-day max gust & rain",fc3h:"3-hourly forecast",outlook:"Multi-day outlook",tapAtoll:"tap an atoll",tapNumber:"tap a number to call",xHead:"Official X",camIntro:"Live video in the page — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",newsPh:"Search headlines (English or Dhivehi)…",
 refresh:"↻ Refresh",mapBy:"Map by",mapSmaller:"Smaller",mapBigger:"Bigger",mapFull:"Open full-screen map",ndmaTitle:"NDMA emergency",refreshTitle:"Refresh live data",windyTitle:"Forecast map — Windy",legWave:"Wave (m)",legRain:"Rain (mm/h)",legFlood:"Flooding chance",legLow:"Low",legMod:"Moderate",legHigh:"High",legVHigh:"Very high",wavesTgl:"🌊 Waves",rainTgl:"🌧 Rain",windTgl:"💨 Wind",riskTgl:"⚠️ Atoll risk",islandsPick:"Islands & atolls…",lowDataOff:"📶 Low data: off",lowDataOn:"📶 Low data: ON",newsHead:"News — Maldives",allTab:"All",officialLbl:"Official",atollTapNote:"Tap an atoll above for its alert level, worst hour, peak gust, rain and sea.",atollDisclaimer:"Alert levels are official MMS (CAP feed). Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures.",fc3hNote:"MMS publishes no structured 3-hourly feed — these are Open-Meteo model forecasts.",sourcesNote:"If a feed goes dark it says so plainly — old footage is never looped."},
-dv:{app1:"ދިވެހި",app:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",radar:"ރޭޑަރު",waves:"ރާޅު",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"މެޕްގައި ރާޅުގެ ކުލަތަކާއި ވައިގެ ތީރުތަކާއި އަތޮޅުތަކުގެ ނުރައްކާ ފެންނާނެ — ތިރީގައިވާ ގަޑީގެ ހާލަތު. ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",mapHome:"⌂ ސަރަހައްދު",mapDrag:"✋ މެޕް ދަމާ",mapDragOn:"✓ މެޕް ދަމަނީ",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",dlWinHead:"ވިންޑޯސް އެޕް",dlWinNote:"ކޮމްޕިއުޓަރުގައި ދިވެހި މޫސުން ހޯދާ — ލައިވް ކެމެރާ، ފޯރްކާސްޓް މެޕް އަދި ސަރުކާރުގެ އެލާޓްތައް.",dlWinBtn:"ވިންޑޯސްއަށް ޑައުންލޯޑްކުރާ",
+dv:{app1:"ދިވެހި",app:"މޫސުން",wxGroup:"މޫސުން",free:"ހިލޭ ސްޓެޓިކް ވަރޝަން",search:"ހޯދާ",myloc:"📍 މަގޭ ލޮކޭޝަން",now:"މިހާރުގެ ހާލަތު",pick:"މަތީގައި ތަނެއް ހޮވާ، ނުވަތަ މަގޭ ލޮކޭޝަން ބޭނުންކުރޭ. ތިބާގެ ހަގީގީ ލޮކޭޝަން ފުރަތަމަ ބޭނުންކުރެވޭ — ހުޅުމާލެ ޑިފޯލްޓެއް ނޫން.",rain48:"ވާރޭ · އަންނަ 48 ގަޑިއިރު",hourly:"ގަޑިއަކަށް",temp:"ފިނިހޫނުމިން",rain:"ވާރޭ",wind:"ވައި",radar:"ރޭޑަރު",waves:"ރާޅު",map:"ފޯރްކާސްޓް މެޕް",mapsub:"ދިވެހިރާއްޖެ · ދެކުނު އިންޑިޔާ · ސްރީލަންކާ",mapnote:"މެޕްގައި ރާޅުގެ ކުލަތަކާއި ވައިގެ ތީރުތަކާއި އަތޮޅުތަކުގެ ނުރައްކާ ފެންނާނެ — ތިރީގައިވާ ގަޑީގެ ހާލަތު. ތަނެއްގެ ނަން ބެލުމަށް މެޕްގައި ޖަހާ. ޒޫމް އައުޓް ހުއްޓެނީ މި ސަރަހައްދުގައި.",mapHome:"⌂ ސަރަހައްދު",mapDrag:"✋ މެޕް ދަމާ",mapDragOn:"✓ މެޕް ދަމަނީ",satellite:"ސެޓެލައިޓް",cloudL:"ވިލާގަނޑު",playL:"ކުޅޭ",pauseL:"ހުއްޓާ",sea:"ކަނޑު އަދި ދިޔަ",days:"10 ދުވަހުގެ ފޯރްކާސްޓް",cams:"ލައިވް ކެމެރާ",watch:"ލައިވް ކެމެރާ ބަލާ",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، X ޕޯސްޓެއް ނެތް، ބެކްގްރައުންޑް ރިފްރެޝެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",dlWinHead:"ވިންޑޯސް އެޕް",dlWinNote:"ކޮމްޕިއުޓަރުގައި ދިވެހި މޫސުން ހޯދާ — ލައިވް ކެމެރާ، ފޯރްކާސްޓް މެޕް އަދި ސަރުކާރުގެ އެލާޓްތައް.",dlWinBtn:"ވިންޑޯސްއަށް ޑައުންލޯޑްކުރާ",
 windSpeed:"ވައިގެ އަވަސްމިން",humidity:"ތެތްކަން",rainL:"ވާރޭ",pressure:"ޕްރެޝަރު",sunrise:"އިރު އަރަނީ",sunset:"އިރު އޮއްސެނީ",feels:"އިހުސާސްވަނީ",gust:"ގަސްޓް",visibility:"ފެންނަ މިންވަރު",
 govAlerts:"ސަރުކާރުގެ އެލާޓްތައް",dispatches:"ރަސްމީ ބަޔާންތައް",notices:"ސަރުކާރުގެ ނޯޓިސްތައް",atollMap:"އަތޮޅުތަކުގެ އެލާޓް މެޕް",islands:"ރަށްރަށުގެ ހާލަތު",hotlines:"އެމަޖެންސީ ހޮޓްލައިންތައް",volunteer:"ވޮލަންޓިއަރ އަދި އެހީތެރިކަން",
 areaL:"ސަރަހައްދު",validL:"މުއްދަތު",issuedL:"އިއުލާންކުރީ",windNow:"މިހާރު ވައި",bridgeCloses:"ބްރިޖް ބަންދުވާނީ",belowLimit:"ލިމިޓަށް ވުރެ ދަށް",closedNow:"މިހާރު ބަންދު",bridgeOpen:"ހުޅުވާފައި",sourceL:"މަސްދަރު",officialAlert:"ރަސްމީ އެލާޓް",officialBulletin:"ރަސްމީ ބަޔާން",noAlerts:"މިހާރު އަމަލުކުރާ MMS އެލާޓެއް ނެތް.",worstHour:"އެންމެ ގަދަ ގަޑި",peakGust:"އެންމެ ބާރު ގަދަ ގަސްޓް",rain48h:"48 ގަޑިއިރު ވާރޭ",inEnglish:"އިނގިރޭސި ބަހުން",detailsEn:"ތަފްސީލު އިނގިރޭސި ބަހުން ތިރީގައި",bridgeNote:"ސިނަމާލެ ބްރިޖް އަދި ހައިވޭ",liveVideo:"ލައިވް ވީޑިއޯ",liveWind:"ލައިވް ވައި",videoPage:"ލައިވް ވީޑިއޯ ޕޭޖް",
@@ -642,8 +665,10 @@ $$(".collapse-btn").forEach(b=>{const card=document.getElementById(b.dataset.col
 paintCollapse();
 /* v1.4.33 movable tile order, remembered */
 (function(){const status=document.getElementById("status");if(!status)return;
-const tiles=document.createElement("div");tiles.id="tiles";status.after(tiles);
-const cards=$$(".card:not(.fish-mini), #fishGroup").filter(c=>!c.classList.contains("dlwin"));cards.forEach((c,i)=>{if(!c.id)c.id="sec-"+i;tiles.appendChild(c)});
+const tiles=document.createElement("div");tiles.id="tiles";
+const wxGroup=document.getElementById("wxGroup");if(wxGroup)wxGroup.after(tiles);else status.after(tiles);
+const topIds=["curCard","rainCard","hourlyCard"];
+const cards=$$(".card:not(.fish-mini), #fishGroup").filter(c=>!c.classList.contains("dlwin")&&!topIds.includes(c.id));cards.forEach((c,i)=>{if(!c.id)c.id="sec-"+i;tiles.appendChild(c)});
 try{JSON.parse(localStorage.getItem("kw-tile-order")||"[]").forEach(id=>{const c=document.getElementById(id);if(c&&c.parentNode===tiles)tiles.appendChild(c)})}catch(e){}
 let drag=null;
 cards.forEach(card=>{if(card.id==="mapFull")return;const h=card.querySelector("h2");if(!h)return;const hd=document.createElement("button");hd.type="button";hd.className="drag-handle";hd.textContent="⠿";hd.title=lang==="dv"?"ދަމައިގެން ބަދަލުކުރޭ":"Drag to move";h.appendChild(document.createTextNode(" "));h.appendChild(hd);
