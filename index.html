@@ -2,29 +2,26 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
-<link rel="preload" href="Bolhu-Regular.woff2?v=137" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="Bolhu-Bold.woff2?v=137" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="MV_Faseyha.otf?v=138" as="font" type="font/otf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dhivehi Weather</title>
 <meta name="description" content="Dhivehi Weather — live weather from Open-Meteo, multi-model consensus, rain, wind and map.">
 <style>
-/* UPRIGHT Thaana: Bolhu (italicAngle 0, geometric upright). Noto Sans Thaana + MV Faseyha glyphs are slanted by design - removed. */
-@font-face{font-family:'Bolhu';src:url('Bolhu-Regular.woff2?v=137') format('woff2');font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
-@font-face{font-family:'Bolhu';src:url('Bolhu-Bold.woff2?v=137') format('woff2');font-weight:700 900;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
+/* v1.4.38: revert to kodi-provided MV Faseyha, as fixed in v1.4.30. Regular-only: unicode-range forces Thaana to Faseyha, Latin/digits stay system, no synthetic bold/italic. Layout unchanged. */
+@font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf?v=138') format('opentype');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
 *{font-synthesis:none!important}
 body.dv,body.dv *,[lang=dv],[lang=dv] *{font-style:normal!important}
-/* upright Thaana embedded locally (v1.4.37 cache-busted): Noto Sans Thaana TTF in repo, no Google dependency, no slanted fallback */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(13,33,56,.55);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
 html,body{min-height:100%}
 html{scroll-behavior:smooth}
-body{font-family:'Bolhu',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
-body.dv{font-family:'Bolhu',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
+body{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
+body.dv{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
 body.dv h1{font-size:clamp(24px,4.5vw,34px)}
 body.dv .card h2{font-size:20px}
 body.dv .stat .val{font-size:19px}
 body.dv .bigtemp{font-size:60px}
-body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'Bolhu',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 /* v1.4.30 Dhivehi rendering fix (kodi: odd ones throughout web): MV Faseyha is
    Regular-only calligraphic Thaana. Odd glyphs came from (1) Thaana falling
    back to system fonts in English mode / .num / camera overlays, (2) synthetic
@@ -33,7 +30,7 @@ body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'Bolhu',sys
    stack so ALL Thaana uses it, Latin/digits stay system; no synthetic bold/italic;
    no letter-spacing/text-transform on Dhivehi; roomier line-height. */
 body{font-synthesis:none}
-:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'Bolhu',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
+:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
 body.dv{line-height:1.7;text-shadow:0 1px 2px rgba(4,18,38,.35)}
 body.dv h1,body.dv h2,body.dv h3{line-height:1.6;font-weight:400}
 body.dv button,body.dv .badge,body.dv .lab,body.dv .rlab{line-height:1.6}
@@ -434,7 +431,13 @@ body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
 #wxGroup.collapsed #topRow{display:none}
 #topRow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
 #topRow>.card{margin:0;min-width:0}
-@media(min-width:861px){#topRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#topRow>#curCard{grid-column:1/-1}#curCard .grid2{grid-template-columns:repeat(8,1fr)}}
+/* v1.4.38 (kodi: keep the bottom one on top): Current tile pinned first
+   in the weather group, Rain + Hourly below it — explicit order/rows so
+   no saved tile order or grid auto-placement can drop Current to bottom. */
+#topRow>#curCard{order:1;grid-row:1}
+#topRow>#rainCard{order:2}
+#topRow>#hourlyCard{order:3}
+@media(min-width:861px){#topRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#topRow>#curCard{grid-column:1/-1;grid-row:1}#topRow>#rainCard,#topRow>#hourlyCard{grid-row:2}#curCard .grid2{grid-template-columns:repeat(8,1fr)}}
 @media(min-width:861px) and (max-width:1200px){#curCard .grid2{grid-template-columns:repeat(4,1fr)}}
 #tiles{display:flex;flex-direction:column;gap:10px}
 #tiles>.card,#tiles>#fishGroup{margin:0;width:100%}
@@ -570,7 +573,7 @@ body.dv,body.dv *{font-style:normal}
 </section>
 
 <footer>
-  Dhivehi Weather v1.4.37 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  Dhivehi Weather v1.4.38 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
 <script>

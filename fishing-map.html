@@ -2,20 +2,18 @@
 <html lang="dv" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="preload" href="MV_Faseyha.otf?v=138" as="font" type="font/otf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dhivehi Weather — Fishing Map · ފިޝިންގ މެޕް</title>
 <meta name="description" content="Maldives fishing spots, sports-fishing buoys and tuna FAD buoys. Not for navigation.">
-<link rel="preload" href="Bolhu-Regular.woff2?v=137" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="Bolhu-Bold.woff2?v=137" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <style>
-/* UPRIGHT Thaana: Bolhu (italicAngle 0, geometric upright). Noto Sans Thaana + MV Faseyha glyphs are slanted by design - removed. */
-@font-face{font-family:'Bolhu';src:url('Bolhu-Regular.woff2?v=137') format('woff2');font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
-@font-face{font-family:'Bolhu';src:url('Bolhu-Bold.woff2?v=137') format('woff2');font-weight:700 900;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
+/* v1.4.38: revert to kodi-provided MV Faseyha, as fixed in v1.4.30. Regular-only: unicode-range forces Thaana to Faseyha, Latin/digits stay system, no synthetic bold/italic. Layout unchanged. */
+@font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf?v=138') format('opentype');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
 *{font-synthesis:none!important}
 body.dv,body.dv *,[lang=dv],[lang=dv] *{font-style:normal!important}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Bolhu',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#0b2a44;color:#eaf6f5}
+body{margin:0;font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#0b2a44;color:#eaf6f5}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:linear-gradient(180deg,#123c5e,#0b2a44);border-bottom:3px double #d4a017}
 header h1{font-size:clamp(20px,3.4vw,30px);margin:0;line-height:1.5}
 header .sub{color:#b8d6d2;font-size:15px;line-height:1.6}
@@ -37,7 +35,7 @@ aside label{display:flex;gap:9px;align-items:center;padding:8px 10px;border:1px 
 .chart-wrap{padding:12px;background:repeating-linear-gradient(0deg,#0b2a44 0 24px,#0c2f4b 24px 25px)}
 .chart-frame{border:3px double #d4a017;outline:1px solid rgba(255,255,255,.35);outline-offset:5px;border-radius:4px;overflow:hidden;background:#dcebf2}
 #map{height:calc(100vh - 190px);min-height:520px;width:100%;background:#dcebf2}
-.leaflet-container{font-family:'Bolhu',system-ui,sans-serif}
+.leaflet-container{font-family:'MV Faseyha',system-ui,sans-serif}
 .buoy-icon{background:transparent;border:0}
 .buoy{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #102a43;box-shadow:0 1px 5px rgba(0,0,0,.45);font-size:16px;line-height:1}
 .buoy.tuna{background:#f97316;color:#fff;border-radius:6px;transform:rotate(45deg)}
