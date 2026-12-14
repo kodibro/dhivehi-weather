@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T09:57:26.699312Z",
-  "generatedAt": "2026-12-14T09:57:26.699312Z",
+  "checkedAt": "2026-12-14T10:01:51.120952Z",
+  "generatedAt": "2026-12-14T10:01:51.120952Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ތޫފާން ކާނީގައި ގެއްލުންވި ސިއްޙީ މަރުކަޒުތަކަށް އުރީދޫން ހެލްތު ކިޓް ހަދިޔާކޮށްފި",
+      "url": "https://dhuvas.mv/story/14-12-2026-1456-thoofaan-kaani-gai-gellunvi-sihhee-marukazuthakah-ooredoo-in-health-kit-hadhiyaa",
+      "publishedAt": "2026-12-14T09:56:31Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ގާފަރުގައި ގެނބިގެން މަރުވި ބަންގްލަދޭޝް މީހާގެ ހަށިގަނޑު ޤައުމަށް ފޮނުވަނީ",
@@ -157,12 +163,6 @@
       "title": "ޓޫރިޒަމް ދެމެހެއްޓެނިވި ގޮތުގައި ކުރިއެރުވުމުގައި ސަރުކާރު ދެމި އޮންނާނެ: ރައީސް",
       "url": "https://dhuvas.mv/story/14-12-2026-1059-tourism-dhemehettenivi-gothugai-kurieruvumugai-sarukaaru-dhemi-onnaane-raees",
       "publishedAt": "2026-12-14T05:59:28Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ޗައިނާގެ ހުޅަނގު އުތުރަށް އައި ބިންހެލުމެއްގައި 39 މީހުން މަރުވެއްޖެ",
-      "url": "https://dhuvas.mv/story/14-12-2026-1017-china-ge-hulhangu-uthurah-ai-binhelumeggai-39-meehun-maruvejje",
-      "publishedAt": "2026-12-14T05:17:28Z"
     }
   ],
   "x": {
