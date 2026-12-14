@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T05:21:42.270987Z",
-  "generatedAt": "2026-12-14T05:21:42.270987Z",
+  "checkedAt": "2026-12-14T05:26:12.194566Z",
+  "generatedAt": "2026-12-14T05:26:12.194566Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރައީސްގެ ދެކަނބަލުން ޑާކާގެ ތާރީޚީ ދެ ބިނާއަކަށް ޒިޔާރަތްކުރައްވައިފި",
+      "url": "https://voice.mv/story/14-12-2026-1018-raees-ge-dhekambalun-dhaka-ge-thaareehee-2-binaa-akah-ziyaarath-kuravvaifi",
+      "publishedAt": "2026-12-14T05:18:59Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މެޓާގެ ހުރިހާ ޕްލެޓްފޯމަކަށް ބޮޑު އައުޓޭޖެއް - ވަޓްސް އެޕް އަދި ފޭސްބުކްވެސް ރަނގަޅަށް ފަންކްޝަން ނުކުރޭ",
@@ -115,12 +121,6 @@
       "title": "ސައުދީން ޔަމަން، ޣައްޒާ އަދި ޗާޑަށް އެހީތެރިކަން ފޯރުކޮށްދިނުން ކުރިއަށް ގެންދަނީ",
       "url": "https://voice.mv/story/14-12-2026-1405-saudi-yaman-gaza-adhi-chadah-ehytherikan-forukohdinun-kuriah-gendhanee",
       "publishedAt": "2026-12-14T01:05:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހަތްވަނަ ފަހަރަށް ދުނިޔޭގެ އެންމެ މަގުބޫލު މަންޒިލްގެ އެވޯޑް ރާއްޖެއަށް؛ ރައީސް ވިދާޅުވީ މިއީ ހުރިހާ ދިވެހިން ފަޚުރުވެރިވާފަދަ ކާމިޔާބީއެއް ކަމަށް",
-      "url": "https://voice.mv/story/14-12-2026-0204-raajje-ah-bodu-sharafeh-raees-vidhaulhuve-mee-hurihaa-dhivehin-fakhuruveriyaa",
-      "publishedAt": "2026-12-13T21:04:26Z"
     },
     {
       "source": "Dhuvas",
