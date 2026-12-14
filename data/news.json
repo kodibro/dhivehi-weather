@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T04:13:31.922609Z",
-  "generatedAt": "2026-12-14T04:13:31.922609Z",
+  "checkedAt": "2026-12-14T04:18:10.063748Z",
+  "generatedAt": "2026-12-14T04:18:10.063748Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -13,7 +13,7 @@
     {
       "name": "Mihaaru",
       "status": "unavailable",
-      "error": "The read operation timed out",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
