@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T13:42:42.629364Z",
-  "generatedAt": "2026-12-14T13:42:42.629364Z",
+  "checkedAt": "2026-12-14T13:51:22.858909Z",
+  "generatedAt": "2026-12-14T13:51:22.858909Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޑޮލަރު މާރުނުކުރާ ރިސޯޓުތަކުގެ ނަން އާންމު ކުރާގޮތަށް، ގަވާއިދު ހަރުކަށިކޮށްފި",
+      "url": "https://voice.mv/story/14-12-2026-1804-dollaru-maarunukuraa-resort-thakuge-nan-aannmu-kuraa-gotah-gavaidhu-harukashi",
+      "publishedAt": "2026-12-14T13:47:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Court thah minivan nukoh maruge adhab thanfeez koggen nuvaane; Bill anburaa gendhey: MDP",
@@ -157,12 +163,6 @@
       "title": "ތޫފާން \"ކާނި\" އާ ގުޅިގެން އެމްޓީސީސީ މުވައްޒަފުން ކުރި މަސައްކަތުގެ އަގު ވަޒަންކޮށްފި",
       "url": "https://voice.mv/story/14-12-2026-1431-thoofaan-kaani-aa-gulhigen-mtcc-muvazzafun-kuri-masahkathuge-agu-vazan-koffi",
       "publishedAt": "2026-12-14T09:31:31Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ދިރާސާކުރުމާއި ފޮތް ލިޔުމަށް އެހީތެރިވުމުގެ ގޮތުން އެމްއެންޔޫއިން 1.6 މިލިއަނަށްވުރެ ގިނަ ރުފިޔާ ދޫކޮށްފި",
-      "url": "https://voice.mv/story/14-12-2026-1426-dhiraasaa-kurumaai-foiy-liyumah-eheetheri-vumuge-gothun-mnu-in-1-6-million-ah",
-      "publishedAt": "2026-12-14T09:26:32Z"
     }
   ],
   "x": {
