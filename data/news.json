@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T15:05:28.627424Z",
-  "generatedAt": "2026-12-14T15:05:28.627424Z",
+  "checkedAt": "2026-12-14T15:10:23.765828Z",
+  "generatedAt": "2026-12-14T15:10:23.765828Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ރާއްޖޭގައި ގާމަންޓް ފެކްޓަރީއެއް ހަދަން ބަންގްލަދޭޝްއަށް ރައީސް ދައުވަތު ދެއްވައިފި",
+      "url": "https://dhuvas.mv/story/14-12-2026-2000-raajjeygai-garment-factory-eh-alhan-bangladesh-ah-raees-dhauvathu-dhevvaifi",
+      "publishedAt": "2026-12-14T15:00:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ރާއްޖޭގައި ގާމެންޓް ފެކްޓަރީއެއް އެޅުމަށް ބަންގްލަދޭޝްއަށް ރައީސް ދަޢުވަތު ދެއްވައިފި",
@@ -145,12 +151,6 @@
       "title": "ދުޅަހެޔޮކަމާ ގުޅޭ ޤައުމީ ސާވޭއަށް ދުވާލަކު 500 ރުފިޔާގެ އުޖޫރައަށް 150 ފީލްޑް ވޯކަރުން ހޯދަނީ",
       "url": "https://dhuvas.mv/story/14-12-2026-1632-dhulha-heyokamaai-behey-gaumy-survey-ah-dhuvaalaku-500-rufiyaage-ujoora-ah-field",
       "publishedAt": "2026-12-14T11:32:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ވައިގެ މަގުން ރާއްޖެއަށް ތިން ކިލޯގެ ޑްރަގް އެތެރެ ކުރި ޗައިނާ މީހަކު ހައްޔަރުކޮށްފި",
-      "url": "https://dhuvas.mv/story/14-12-2026-1620-vaige-magun-raajje-ah-3-kilo-ge-srug-ethere-kuri-china-meehaku-hayyaru-koffi",
-      "publishedAt": "2026-12-14T11:20:00Z"
     },
     {
       "source": "Dhauru",
