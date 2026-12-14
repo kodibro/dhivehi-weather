@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T06:55:40.143858Z",
-  "generatedAt": "2026-12-14T06:55:40.143858Z",
+  "checkedAt": "2026-12-14T07:00:08.524126Z",
+  "generatedAt": "2026-12-14T07:00:08.524126Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މައިކްރޯސޮފްޓް އެޒުއަރގެ ހިދުމަތް މެދުކެނޑި އިންޑިގޯ ދަތުރުތަކަށް ބުރޫ އަރައިފި",
+      "url": "https://voice.mv/story/14-12-2026-1200-microsoft-azure-ge-khidhumayy-medhukendi-indigo-dhathuruthakah-buroo-araifi",
+      "publishedAt": "2026-12-14T07:00:00Z"
+    },
     {
       "source": "VOICE",
       "title": "މެޓާގެ ޕްލެޓްފޯމްތައް ބޭނުންކުރުމުގައި ދުނިޔޭގެ އެކި ކަންކޮޅުތަކުގައި ބުރޫ އަރައިފި",
@@ -151,12 +157,6 @@
       "title": "އޮޑެގާޑްގެ ލަނޑުތަކާއެކު ބޯންމައުތު ބަލިކޮށް ތާވަލްގެ ކުރީގައި އާސެނަލް ހަމަޖެހިލައިފި",
       "url": "https://voice.mv/story/14-12-2026-0850-odegard-ge-landuthakaaeku-bournemouth-balikoh-arsenal-hamajehi-laifi",
       "publishedAt": "2026-12-14T03:50:12Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކްރިސްޓަލް ޕެލަސް އަތުން ބަލިވެ، މެންޗެސްޓާ ޔުނައިޓެޑް ތާވަލްގެ ފުލަށް",
-      "url": "https://voice.mv/story/14-12-2026-0839-cristal-palas-athun-balive-manchester-united-table-ge-fulah",
-      "publishedAt": "2026-12-14T03:39:40Z"
     },
     {
       "source": "Dhuvas",
