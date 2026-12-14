@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-14T11:35:56.101059Z",
-  "generatedAt": "2026-12-14T11:35:56.101059Z",
-  "error": "island Laamu Gan failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-14T11:40:54.804590Z",
+  "generatedAt": "2026-12-14T11:40:54.804590Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "Green",
@@ -532,8 +532,43 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": null,
-      "table5day": []
+      "windKmh": 5.1,
+      "gustKmh": 9.7,
+      "directionDeg": 174,
+      "pressureHpa": 1008.5,
+      "tempC": 28.6,
+      "table5day": [
+        {
+          "date": "2026-12-14",
+          "maxGustKmh": 9.2,
+          "rainMm": 0.0
+        },
+        {
+          "date": "2026-12-15",
+          "maxGustKmh": 17.9,
+          "rainMm": 13.7
+        },
+        {
+          "date": "2026-12-16",
+          "maxGustKmh": 11.3,
+          "rainMm": 10.5
+        },
+        {
+          "date": "2026-12-17",
+          "maxGustKmh": 15.2,
+          "rainMm": 9.6
+        },
+        {
+          "date": "2026-12-18",
+          "maxGustKmh": 13.0,
+          "rainMm": 6.3
+        },
+        {
+          "date": "2026-12-19",
+          "maxGustKmh": 20.5,
+          "rainMm": 5.1
+        }
+      ]
     },
     {
       "name": "Thinadhoo",
