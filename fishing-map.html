@@ -113,11 +113,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
 
   <h2 id="srcHead">ސޯސް · Sources</h2>
   <p class="src">
-    Tuna FAD coordinates: Ministry of Fisheries FAD list (existing/lost, updated 25 Oct 2020) via
-    <a href="https://Docslib.Org/download/7190654/fish-aggregating-devices-fads" target="_blank" rel="noopener">DocsLib copy</a>;
-    current lists: <a href="https://www.fisheries.gov.mv/fad" target="_blank" rel="noopener">fisheries.gov.mv/fad</a>
-    (Tuna + Sport lists, 29 Nov 2026). Buoys break loose and are replaced — check the ministry list before a trip.<br>
-    Sports buoys: ministry deployment reports (PSM / MMTV / Atoll Times) giving distance + bearing from an island; coordinates here are approx. from those reports.<br>
+    FAD coordinates: Ministry-style FAD lists dated 4 Nov 2026 (tuna “maskadhu” + sport “vadhukadhu”, supplied 14 Dec 2026) — 62 tuna + 40 sport FADs plotted at the printed coordinates; blue-highlighted lost/cable-cut FADs (4 tuna + 19 sport) are excluded. Current lists: <a href="https://www.fisheries.gov.mv/fad" target="_blank" rel="noopener">fisheries.gov.mv/fad</a>. Buoys break loose and are replaced — check the ministry list before a trip.<br>
     Night fishing/boat spots: general atoll areas only, approx.<br>
     Harbours: all 189 inhabited islands (+ Gan airport-island port), island-centre coordinates approx. from the <a href="https://mv-islands.vercel.app/downloads" target="_blank" rel="noopener">Maldives Island Registry</a> (consolidated OneMap/census sources, snapshot 2026-06-11) — centre of island, not the harbour entrance. Travel hours: straight-line distance at the editable speeds above (slow boat / fishing dhoni / speedboat), approx only.<br>
     Base chart: Esri Ocean. Sea marks: OpenSeaMap.
@@ -129,66 +125,128 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
 </div>
 </div>
 
+
+<div class="fadpdf" style="clear:both;text-align:center;padding:14px 10px">
+  <b>📄 Original FAD lists (PDF, 4 Nov 2026)</b><br>
+  <a href="maskadhu-fad-4nov2026.pdf" download style="display:inline-block;margin:8px 6px 0;padding:10px 16px;border-radius:10px;background:#f97316;color:#fff;font-weight:bold;text-decoration:none">⬇ Tuna FAD list — maskadhu (PDF)</a>
+  <a href="vadhukadhu-fad-4nov2026.pdf" download style="display:inline-block;margin:8px 6px 0;padding:10px 16px;border-radius:10px;background:#eab308;color:#111;font-weight:bold;text-decoration:none">⬇ Sport FAD list — vadhukadhu (PDF)</a>
+  <div style="font-size:13px;margin-top:6px">Blue-highlighted rows in the PDFs are lost/cable-cut and are not plotted on this chart.</div>
+</div>
 <footer id="foot">ދިވެހި މޫސުން · Dhivehi Weather — fishing map. Not for navigation. Follow MMS / NDMA warnings and official charts.</footer>
 
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
-/* Tuna FADs: exact lat/lon from Ministry list 25 Oct 2020 (DMS converted).
-   Newer tuna/sport points marked approx: from reported distance+bearing. */
+/* FADs rebuilt 14 Dec 2026 from Ministry-style PDF lists dated 4 Nov 2026
+   (maskadhu tuna / vadhukadhu sport, files supplied by kodi): non-blue only,
+   62 tuna + 40 sport. Blue-highlighted = lost/cable-cut, excluded (4 tuna + 19 sport).
+   Coordinates converted from printed DMS / decimal-minutes; label = FAD code +
+   nearest inhabited island (computed); 4th field = date printed in the list. */
 const TUNA=[
-["FAD 430 · Ihavandhoo (16.5 mi NW Thuraakunu)",7.3067,72.7111,""],
-["FAD 444 · Filladhoo (14.5 mi E)",6.9056,73.4947,""],
-["FAD 517 · Huvarafushi (20 mi W Hathifushi)",7.0167,72.5042,""],
-["FAD 512 · Dhidhdhoo (17 mi N Kelaa)",7.2389,73.2117,""],
-["FAD 467 · Makunudhoo (20 mi W)",6.3833,72.3833,""],
-["FAD 508 · Kulhudhufushi (15.5 mi SE)",6.5733,73.3111,""],
-["FAD 484 · Bodunaagoshi (16 mi W)",6.6881,72.6244,""],
-["FAD 523 · Funadhoo (11.5 mi NE)",6.2089,73.4750,""],
-["Komandoo (23 mi SW)",6.0042,72.6942,""],
-["Maafaru (8.5 mi E)",5.8311,73.6256,""],
-["FAD 469 · Kandholhudhoo (16.8 mi W)",5.7111,72.5747,""],
-["FAD 390 · Thulhaadhoo (12.6 mi NW)",5.1344,72.6703,""],
-["FAD 465 · Fulhadhoo (19 mi W)",4.8167,72.5333,""],
-["FAD 500 · Olhuvelifushi (12 mi SE)",5.2297,73.8036,""],
-["FAD 489 · Faadhoo (10.25 mi NE)",5.5006,73.7897,""],
-["FAD 524 · Dhiffushi (13 mi E)",4.4247,73.9278,""],
-["FAD 525 · Gaafaru (17 mi E)",4.8050,73.7792,""],
-["FAD 503 · Maafushi (12.6 mi SE)",3.8669,73.6881,""],
-["FAD 481 · Huraa (17 mi SE)",4.1333,73.8000,""],
-["FAD 519 · Ukulhas (15 mi NW Mathiveri)",4.2731,72.5350,""],
-["FAD 478 · Maalhos (15 mi SW)",3.9025,72.4844,""],
-["Fenfushi / Maamigili (16 mi SW Fenfushi)",3.4186,72.5178,""],
-["FAD 461 · Keyodhoo (17 mi NE)",3.5847,73.8069,""],
-["FAD 510 · Mulah (13 mi SE Mulaku)",2.8442,73.7964,""],
-["Kimbidhoo (9 mi SW Omadhoo)",2.0328,73.0158,""],
-["Villigili, Gaafu Alifu (13 mi E Maamuta)",0.9486,73.5950,""],
-["Fuvahmulah (1.5 mi SE, 2020 list)",-0.5119,73.4653,""],
-["FAD 464 · Gan, Seenu (13 mi SW)",-0.9086,73.1475,""],
-["FAD 426 · Hithadhoo (13 mi NW)",-0.5881,72.8789,""],
-["Maradhoo (16.6 mi E Villigili)",-0.7422,73.4642,""],
-["FAD 506 · Feydhoo (17 mi SW Gan Kandu)",-0.8289,72.9331,""],
-["Mathiveri (15 mi N, 2026 report)",4.4400,72.7500,"approx"],
-["Dhaandhoo (16 mi E, report)",0.6208,73.6924,"approx"],
-["Gadhdhoo (14 mi S, report)",0.0878,73.4580,"approx"],
-["Villingili, Seenu (15 mi E, report)",-0.6800,73.5000,"approx"],
-["Vilufushi renewed (E, report)",2.2500,73.4500,"approx"]
+["B08D01-01 · nearest Thuraakunu, Haa Alifu",7.305278,72.709722,"24/07/2023"],
+["C09D01-01 · nearest Filladhoo, Haa Alifu",6.905000,73.495000,"09/05/2026"],
+["B08D02 · nearest Hoarafushi, Haa Alifu",7.016667,72.504167,"28/01/2026"],
+["B09D01-03 · nearest Kelaa, Haa Alifu",7.239083,73.208583,"06/05/2026"],
+["D07D01-01 · nearest Makunudhoo, Haa Dhaalu",6.439722,72.438333,"22/10/2023"],
+["C09D02 · nearest Nolhivaranfaru, Haa Dhaalu",6.573333,73.310000,"13/04/2025"],
+["C08D01 · nearest Makunudhoo, Haa Dhaalu",6.686667,72.623333,"01/12/2024"],
+["D09D01 · nearest Funadhoo, Shaviyani",6.208333,73.475000,"05/05/2026"],
+["D08D01-01 · nearest Alifushi, Raa",6.138333,72.833333,"12/11/2022"],
+["E08D01 · nearest Alifushi, Raa",6.004167,72.694167,"24/07/2022"],
+["E10D01-03 · nearest Maafaru, Noonu",5.830000,73.646667,"30/09/2025"],
+["F08D02 · nearest Maduvvari, Raa",5.423333,72.588333,"26/03/2026"],
+["E08D02 · nearest Maduvvari, Raa",5.710000,72.573333,"29/11/2024"],
+["E07D01 · nearest Maduvvari, Raa",5.572233,72.201967,"18/03/2023"],
+["F08D03 · nearest Thulhaadhoo, Baa",5.133333,72.670000,"27/11/2024"],
+["G08D01-01 · nearest Thulhaadhoo, Baa",4.996667,72.676667,"01/11/2026"],
+["G08D02 · nearest Thulhaadhoo, Baa",4.833333,72.616667,"03/11/2025"],
+["F08D01 · nearest Maduvvari, Raa",5.292778,72.746111,"21/07/2023"],
+["500 · nearest Olhuvelifushi, Lhaviyani",5.229722,73.803611,"02/08/2018"],
+["F10D01-03 · nearest Olhuvelifushi, Lhaviyani",5.498611,73.790000,"05/07/2024"],
+["F11D01-02 · nearest Olhuvelifushi, Lhaviyani",5.426667,74.138333,"30/10/2026"],
+["E10D02 · nearest Maafaru, Noonu",5.663333,73.718333,"28/03/2026"],
+["H10D01-01 · nearest Dhiffushi, Kaafu",4.425000,73.928333,"28/10/2026"],
+["G10D01 · nearest Gaafaru, Kaafu",4.753333,73.728333,"09/04/2025"],
+["H10D01 · nearest Maafushi, Kaafu",3.866944,73.688056,"20/07/2022"],
+["H10D02 · nearest Hulhumalé, Malé City",4.133333,73.800000,"20/10/2023"],
+["H08D01-01 · nearest Mathiveri, Alifu Alifu",4.273333,72.535000,"02/11/2026"],
+["I07D01 · nearest Maalhos, Alifu Alifu",3.900000,72.483333,"01/11/2025"],
+["J08D01-01 · nearest Fenfushi, Alifu Dhaalu",3.418611,72.517778,"25/05/2023"],
+["I10D02-01 · nearest Felidhoo, Vaavu",3.583333,73.806667,"18/12/2023"],
+["K10D01.01 · nearest Naalaafushi, Meemu",2.842500,73.794167,"26/09/2026"],
+["K10D02-01 · nearest Kolhufushi, Meemu",2.556667,73.576667,"27/09/2026"],
+["J10D01-01 · nearest Raiymandhoo, Meemu",3.143611,73.824722,"10/02/2024"],
+["K11D01 · nearest Raiymandhoo, Meemu",2.957500,74.109444,"08/08/2023"],
+["J07D01 · nearest Fenfushi, Alifu Dhaalu",3.166667,72.350000,"07/11/2024"],
+["K08D02 · nearest Kudahuvadhoo, Dhaalu",2.550833,72.667778,"23/10/2024"],
+["K07D01 · nearest Hulhudheli, Dhaalu",2.675000,72.378611,"01/09/2023"],
+["K08D01-01 · nearest Hulhudheli, Dhaalu",2.846667,72.628333,"08/11/2024"],
+["L08D01-01 · nearest Hirilandhoo, Thaa",2.183333,72.766667,"09/02/2026"],
+["L09D04 · nearest Madifushi, Thaa",2.268333,73.453333,"28/09/2026"],
+["L09D01 · nearest Omadhoo, Thaa",2.032778,73.015833,"23/03/2022"],
+["L08D02 · nearest Hirilandhoo, Thaa",2.083333,72.483333,"03/05/2025"],
+["L09D03-02 · nearest Madifushi, Thaa",2.450000,73.466667,"05/08/2025"],
+["M09D01 · nearest Maavah, Laamu",1.753333,73.073056,"26/05/2023"],
+["M10D02 · nearest Fonadhoo, Laamu",1.636111,73.509444,"09/11/2024"],
+["M09D02 · nearest Kunahandhoo, Laamu",1.641667,73.276389,"25/01/2025"],
+["L10D01-01 · nearest Isdhoo, Laamu",2.040000,73.721667,"29/09/2026"],
+["M10D01 · nearest Gan, Laamu",1.755000,73.765000,"11/02/2026"],
+["O09D01-01 · nearest Kolamaafushi, Gaafu Alifu",1.010000,73.063333,"21/12/2023"],
+["515 · nearest Kolamaafushi, Gaafu Alifu",1.102778,73.266667,"30/03/2019"],
+["O10D01-01 · nearest Vilin'gili, Gaafu Alifu",0.847500,73.611667,"30/09/2026"],
+["O10D02-01 · nearest Kon'dey, Gaafu Alifu",0.621667,73.735000,"08/09/2026"],
+["O08D01-01 · nearest Thinadhoo, Gaafu Dhaalu",0.766667,72.866667,"11/05/2024"],
+["P10D01-01 · nearest Kan'duhulhudhoo, Gaafu Alifu",0.200000,73.800000,"26/10/2024"],
+["P10D02 · nearest Gadhdhoo, Gaafu Dhaalu",0.083333,73.508333,"09/09/2026"],
+["P08D01 · nearest Madaveli, Gaafu Dhaalu",0.431944,72.751667,"10/08/2023"],
+["Q09D01-01 · nearest Faresmaathodaa, Gaafu Dhaalu",0.001667,73.101667,"28/08/2025"],
+["P08D02 · nearest Nadellaa, Gaafu Dhaalu",0.166667,72.818333,"12/05/2024"],
+["R10D01 · nearest Fuvahmulah, Gnaviyani",-0.426983,73.575400,"13/11/2024"],
+["R08D01 · nearest Hithadhoo, Seenu",-0.531667,72.878333,"13/09/2026"],
+["R09D01-03 · nearest Addu Hulhudhoo, Seenu",-0.736667,73.450000,"12/09/2026"],
+["548 · nearest Maradhoofeydhoo, Seenu",-0.828889,72.933056,"19/06/2021"]
 ];
 const SPORT=[
-["Gaafaru sport FAD (4.5 mi E Gaafaru)",4.7400,73.5450],
-["Kaashidhoo sport FAD (4.5 mi N Kaashidhoo)",5.0250,73.4700],
-["Hulhumalé sport FAD (5 mi E Hulhumalé)",4.2100,73.6300],
-["Ungoofaaru sport FAD (6 mi E Ungoofaaru)",5.6700,73.1000],
-["Nalandhoo sport FAD (4 nm SE Nalandhoo)",6.2400,73.2000],
-["Dhigelaabadhoo sport FAD (5 nm SW)",0.2200,72.8800],
-["Dhiggaru sport FAD (6 nm NE Dhiggaru)",2.9400,73.6300],
-["Veyvah sport FAD (near Veyvah)",2.8300,73.5200],
-["Kolhufushi sport FAD (7 mi SE Dhiththundi)",2.6800,73.4500],
-["K08V02 · Maadheli sport FAD (6 nm W Maadheli)",2.8300,72.8500],
-["K09V02 · Meedhoo sport FAD (5.5 nm E Meedhoo, Dhaalu)",2.9200,72.9600],
-["I10V02 · Hulhidhoo sport FAD (5 nm NE Hulhidhoo)",3.6400,73.4800],
-["Thoddoo sport/trolling FAD (5 nm NW Thoddoo)",4.4900,72.9000],
-["Fuvahmulah sport FAD (10 mi E Fuvahmulah)",-0.2951,73.5696]
+["C09V02-01 · nearest Baarah, Haa Alifu",6.801667,73.318333,"01/06/2025"],
+["C09V04 · nearest Kelaa, Haa Alifu",7.008333,73.293333,"03/10/2025"],
+["C09V03 · nearest Nolhivaran, Haa Dhaalu",6.621667,73.140000,"08/07/2024"],
+["D08V02 · nearest Makunudhoo, Haa Dhaalu",6.333333,72.728333,"06/10/2025"],
+["D09V01 · nearest Funadhoo, Shaviyani",6.164167,73.368333,"03/03/2024"],
+["D09V02 · nearest Milandhoo, Shaviyani",6.308333,73.303333,"12/04/2025"],
+["D08V01 · nearest Komandoo, Shaviyani",6.078333,72.951667,"14/04/2025"],
+["D09V03 · nearest Maaun'goodhoo, Shaviyani",6.060000,73.360000,"01/10/2025"],
+["D09V04 · nearest Noomaraa, Shaviyani",6.436583,73.157750,"26/01/2026"],
+["D08V03 · nearest Bileiyfahi, Shaviyani",6.261833,72.923333,"29/01/2026"],
+["E09V01 · nearest Hen'badhoo, Noonu",6.006944,73.396111,"30/08/2023"],
+["E09V04 · nearest Velidhoo, Noonu",5.568333,73.286667,"04/05/2026"],
+["E08V01 · nearest Alifushi, Raa",5.934533,72.856117,"17/03/2023"],
+["F09V02 · nearest In'guraidhoo, Raa",5.490700,73.121933,"21/10/2023"],
+["E09V03-01 · nearest Dhuvaafaru, Raa",5.650650,73.116850,"29/10/2026"],
+["F09V04 · nearest Maalhos, Baa",5.066667,73.166667,"27/05/2025"],
+["G08V01 · nearest Fulhadhoo, Baa",4.936667,72.915000,"04/11/2025"],
+["F09V05 · nearest Naifaru, Lhaviyani",5.420000,73.288333,"28/05/2025"],
+["G10V01 · nearest Gaafaru, Kaafu",4.738333,73.580000,"22/01/2025"],
+["H10V01 · nearest Hulhumalé, Malé City",4.188333,73.624167,"01/03/2024"],
+["I10V01 · nearest Maafushi, Kaafu",3.925000,73.560000,"02/05/2026"],
+["I08V02 · nearest Maalhos, Alifu Alifu",3.988333,72.643333,"02/11/2025"],
+["I09V01 · nearest Mahibadhoo, Alifu Dhaalu",3.774167,73.056667,"05/03/2024"],
+["I09V02 · nearest Dhan'gethi, Alifu Dhaalu",3.553333,73.025000,"25/11/2025"],
+["J10V01 · nearest Raiymandhoo, Meemu",3.163333,73.638333,"30/04/2025"],
+["K09V03 · nearest Kolhufushi, Meemu",2.676667,73.481667,"04/08/2025"],
+["K09V02 · nearest Meedhoo, Dhaalu",3.018333,73.096667,"24/01/2025"],
+["K08V02 · nearest Hulhudheli, Dhaalu",2.900000,72.741667,"01/05/2025"],
+["L09V01 · nearest Madifushi, Thaa",2.347222,73.419444,"20/06/2023"],
+["K09V01-01 · nearest Buruni, Thaa",2.625000,73.106667,"01/05/2025"],
+["L08V01 · nearest Kan'doodhoo, Thaa",2.345000,72.848333,"02/08/2026"],
+["M09V01 · nearest Maavah, Laamu",1.886667,73.175000,"12/01/2025"],
+["L10V01 · nearest Maabaidhoo, Laamu",2.041667,73.615000,"10/02/2026"],
+["O10V01 · nearest Maamendhoo, Gaafu Alifu",0.706133,73.504300,"02/03/2023"],
+["P10V01-01 · nearest Gemanafushi, Gaafu Alifu",0.435000,73.653333,"31/03/2026"],
+["O09V01 · nearest Kolamaafushi, Gaafu Alifu",0.851667,73.110000,"25/08/2025"],
+["O09V02 · nearest Kolamaafushi, Gaafu Alifu",0.716667,73.133333,"25/08/2025"],
+["P09V01 · nearest Gadhdhoo, Gaafu Dhaalu",0.223333,73.480000,"13/05/2024"],
+["P08V01-01 · nearest Thinadhoo, Gaafu Dhaalu",0.500000,72.900000,"04/02/2026"],
+["Q10V01-02 · nearest Fuvahmulah, Gnaviyani",-0.268333,73.600000,"10/09/2026"]
 ];
 const ATOLLS=[
 ["Haa Alifu",6.95,72.95],["Haa Dhaalu",6.58,73.05],["Shaviyani",6.25,73.20],["Noonu",5.85,73.30],
@@ -360,10 +418,9 @@ function add(kind,name,lat,lon,note,hIdx){
   m.addTo(layers[kind]);all.push({kind,name,lat,lon,marker:m});return m;
 }
 TUNA.forEach(t=>add("tuna",t[0],t[1],t[2],
-  (t[3]==="approx"?"approx. position from deployment report. ":"Ministry FAD list position (2020). ")
-  +"Tuna FAD buoy (Dhoshi Kandhufathi) — pole-and-line area; check current ministry list, buoys break loose."));
+  "Tuna FAD buoy (Mas Kandhufathi). Ministry FAD list 4 Nov 2026 (entry date "+t[3]+"); lost/blue-listed FADs are not shown. Buoys break loose — check the current ministry list before a trip."));
 SPORT.forEach(t=>add("sport",t[0],t[1],t[2],
-  "approx. position from reported distance/bearing. Sports-fishing buoy (Vadhu Kandhufathi, yellow)."));
+  "Sports-fishing buoy (Vadhu Kandhufathi, yellow). Ministry FAD list 4 Nov 2026 (entry date "+t[3]+"); lost/blue-listed FADs are not shown. Buoys break loose — check the current ministry list before a trip."));
 ATOLLS.forEach(a=>{
   add("shore",a[0]+" — night fishing (general area)",a[1],a[2],"approx. general night fishing area on sea. Not a guaranteed spot.");
   add("boat",a[0]+" — boat / reef edge (general area)",a[1]+0.16,a[2]+0.22,"approx. general reef-edge / channel area for boats. Not a guaranteed spot.");
