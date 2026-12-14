@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T14:14:16.322026Z",
-  "generatedAt": "2026-12-14T14:14:16.322026Z",
+  "checkedAt": "2026-12-14T14:18:41.385903Z",
+  "generatedAt": "2026-12-14T14:18:41.385903Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޕާސްޕޯޓު ގެއްލިއްޖެ ނަމަ، އިމިގްރޭޝަނަށް ބައިލައްކަ ރުފިޔާއިން ޖޫރިމަނާކުރެވިދާނެ",
+      "url": "https://voice.mv/story/14-12-2026-1917-passport-gellije-nama-imigration-ah-bailakka-rufiyaain-joorimanaa-kurevidhaane",
+      "publishedAt": "2026-12-14T14:17:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޑޮލަރު މާރުނުކުރާ ރިސޯޓުތަކުގެ ނަން އާންމު ކުރާގޮތަށް، ގަވާއިދު ހަރުކަށިކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "ތޫފާން ކާނީގައި ގެއްލުންވި ސިއްޙީ މަރުކަޒުތަކަށް އުރީދޫން ހެލްތު ކިޓް ހަދިޔާކޮށްފި",
       "url": "https://dhuvas.mv/story/14-12-2026-1456-thoofaan-kaani-gai-gellunvi-sihhee-marukazuthakah-ooredoo-in-health-kit-hadhiyaa",
       "publishedAt": "2026-12-14T09:56:31Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތޫފާން \"ކާނި\" އާ ގުޅިގެން އެމްޓީސީސީ މުވައްޒަފުން ކުރި މަސައްކަތުގެ އަގު ވަޒަންކޮށްފި",
-      "url": "https://voice.mv/story/14-12-2026-1431-thoofaan-kaani-aa-gulhigen-mtcc-muvazzafun-kuri-masahkathuge-agu-vazan-koffi",
-      "publishedAt": "2026-12-14T09:31:31Z"
     }
   ],
   "x": {
