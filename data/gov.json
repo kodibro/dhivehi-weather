@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-14T15:01:01.158312Z",
-  "generatedAt": "2026-12-14T15:01:01.158312Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-14T15:05:28.627424Z",
+  "generatedAt": "2026-12-14T15:05:28.627424Z",
+  "error": "island Thinadhoo failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "Green",
@@ -575,43 +575,8 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 9.0,
-      "gustKmh": 13.7,
-      "directionDeg": 185,
-      "pressureHpa": 1011.5,
-      "tempC": 28.1,
-      "table5day": [
-        {
-          "date": "2026-12-14",
-          "maxGustKmh": 22.1,
-          "rainMm": 5.5
-        },
-        {
-          "date": "2026-12-15",
-          "maxGustKmh": 25.2,
-          "rainMm": 14.1
-        },
-        {
-          "date": "2026-12-16",
-          "maxGustKmh": 24.7,
-          "rainMm": 20.8
-        },
-        {
-          "date": "2026-12-17",
-          "maxGustKmh": 23.3,
-          "rainMm": 29.2
-        },
-        {
-          "date": "2026-12-18",
-          "maxGustKmh": 14.7,
-          "rainMm": 6.5
-        },
-        {
-          "date": "2026-12-19",
-          "maxGustKmh": 16.2,
-          "rainMm": 8.1
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Fuvahmulah",
