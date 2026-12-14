@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T18:40:10.522112Z",
-  "generatedAt": "2026-12-14T18:40:10.522112Z",
+  "checkedAt": "2026-12-14T18:44:41.130629Z",
+  "generatedAt": "2026-12-14T18:44:41.130629Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރައީސުލްޖުމްހޫރިއްޔާ ދަންޖައްސަން ގޮވާލި މައްސަލާގައި މީހަކު ހައްޔަރުކޮށްފި",
+      "url": "https://voice.mv/story/14-12-2026-2330-raeesuljumhooriyyaa-dhanjassan-govaali-massalaagai-meehaku-hayyarukohffi",
+      "publishedAt": "2026-12-14T18:30:38Z"
+    },
     {
       "source": "Dhauru",
       "title": "Maruge adhabaa gulhey bill anburaa gendhan Amnesty in govaalaifi",
@@ -157,12 +163,6 @@
       "title": "ދުޅަހެޔޮކަމާ ގުޅޭ ޤައުމީ ސާވޭއަށް ދުވާލަކު 500 ރުފިޔާގެ އުޖޫރައަށް 150 ފީލްޑް ވޯކަރުން ހޯދަނީ",
       "url": "https://dhuvas.mv/story/14-12-2026-1632-dhulha-heyokamaai-behey-gaumy-survey-ah-dhuvaalaku-500-rufiyaage-ujoora-ah-field",
       "publishedAt": "2026-12-14T11:32:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތޫފާނުގައި ގެއްލުންވި ސިއްހީ މަރުކަޒުތަކަށް އުރީދޫގެ ފަރާތުން 300 އަށްވުރެ ގިނަ ހެލްތު ކިޓް",
-      "url": "https://voice.mv/story/14-12-2026-1534-thoofaanu-gai-gellunvi-sihhee-marukazu-thakah-ooredoo-ge-faraathun-300-ahvure",
-      "publishedAt": "2026-12-14T10:34:00Z"
     }
   ],
   "x": {
