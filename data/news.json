@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T10:28:30.054787Z",
-  "generatedAt": "2026-12-14T10:28:30.054787Z",
+  "checkedAt": "2026-12-14T10:32:55.642291Z",
+  "generatedAt": "2026-12-14T10:32:55.642291Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ތެވެލި އިންޓަނޭޝަނަލް ކޮންފަރެންސް 2027 އަށް ކަރުދާސް ހުށަހެޅުމުގެ ފުރުޞަތު އެމްއެންޔޫއިން ހުޅުވާލައިފި",
+      "url": "https://voice.mv/story/14-12-2026-1531-theveli-international-conference-2027-ah-karudhaas-hushehelhumuge-furusathu-mnu",
+      "publishedAt": "2026-12-14T10:31:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ފުވައްމުލަކުގައި ދެ ވަނަ މޯލްޑިވްސް އިންޓަނޭޝަނަލް މެރެތަން 2027 ބާއްވަނީ",
@@ -130,6 +136,12 @@
     },
     {
       "source": "VOICE",
+      "title": "އެސްޓީއޯ ރަމަޒާން ބާޒާރު 2027؛ ހޯލްސޭލް ވިޔަފާރިވެރިންނަށް އަގުހުރި އިނާމުތަކާއެކު ހާއްސަ ކެމްޕޭނެއް ފަށައިފި",
+      "url": "https://voice.mv/story/14-12-2026-1335-sto-ramazan-baazaar-2027-wholesale-viyafaara-verinnah-agu-huri-inaamu-thakaa-eku",
+      "publishedAt": "2026-12-14T08:35:47Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ރައީސުލްޖުމްހޫރިއްޔާ ދަންޖައްސަން ގޮވާލި މައްސަލައެއް",
       "url": "https://voice.mv/story/14-12-2026-1248-raeesuljumhooriyyaa-dhanjassan-govaali-massalaeh-fuluhun-ge-samaalukamah",
       "publishedAt": "2026-12-14T07:48:00Z"
@@ -151,18 +163,6 @@
       "title": "Hidhumaiythakugai digital identity ge nizaamu beynukura bill majileehun faaskoffi",
       "url": "https://dhauru.com/post/news/47371",
       "publishedAt": "2026-12-14T07:12:55Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރައީސް ޑރ. މުޢިއްޒުގެ ދެކަނބަލުންނަށް ބަންގްލަދޭޝް އިން ރަސްމީކޮށް މަރުޙަބާ ދަންނަވައިފި",
-      "url": "https://voice.mv/story/14-12-2026-1206-raees-dr-muizzu-ge-dhekambalunnah-bangladesh-in-rashmee-maruhabaa-dhannavaifi",
-      "publishedAt": "2026-12-14T07:06:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މައިކްރޯސޮފްޓް އެޒުއަރގެ ހިދުމަތް މެދުކެނޑި އިންޑިގޯ ދަތުރުތަކަށް ބުރޫ އަރައިފި",
-      "url": "https://voice.mv/story/14-12-2026-1200-microsoft-azure-ge-khidhumayy-medhukendi-indigo-dhathuruthakah-buroo-araifi",
-      "publishedAt": "2026-12-14T07:00:00Z"
     }
   ],
   "x": {
