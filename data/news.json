@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T03:46:40.652805Z",
-  "generatedAt": "2026-12-14T03:46:40.652805Z",
+  "checkedAt": "2026-12-14T03:51:04.709594Z",
+  "generatedAt": "2026-12-14T03:51:04.709594Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ކްރިސްޓަލް ޕެލަސް އަތުން ބަލިވެ، މެންޗެސްޓާ ޔުނައިޓެޑް ތާވަލްގެ ފުލަށް",
+      "url": "https://voice.mv/story/14-12-2026-0839-cristal-palas-athun-balive-manchester-united-table-ge-fulah",
+      "publishedAt": "2026-12-14T03:39:40Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ލަންކާގައި އޮޅުވާލައިގެން ވިޔަފާރިކުރި ފަރާތްތައް 8.8 މިލިއަން ރުޕީސްއިން ޖޫރިމަނާކޮށްފި",
       "url": "https://voice.mv/story/14-12-2026-0700-lanka-ga-olhuvalaan-viyafaarikuri-faraathah-8-84-miliion-rupees-in",
       "publishedAt": "2026-12-14T02:00:00Z"
@@ -91,12 +97,6 @@
       "title": "ފޯކައިދޫ އަންހެން ކައުންސިލަރެއްގެ ގައިމައްޗަށް ބެކްޑްރޮޕެއް ވެއްޓި އަނިޔާވެއްޖެ",
       "url": "https://dhuvas.mv/story/13-12-2026-2343-foakaidhoo-anhen-councilor-egge-gaimahchah-backdrop-eh-vetti-aniyaavejje",
       "publishedAt": "2026-12-13T18:43:07Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތޫފާން ކާނީގައި 27 ސްކޫލަކަށާއި 9 ސިއްހީމަރުކަޒަކަށް ގެއްލުންތައް ލިބުނު: އެންޑީއެމްއޭ",
-      "url": "https://voice.mv/story/13-12-2026-2319-thoofaan-kaani-gai-27-school-akashaai-9-sihheemarukazakah-gelluntah-libunu-ndma",
-      "publishedAt": "2026-12-13T18:19:00Z"
     },
     {
       "source": "Dhuvas",
