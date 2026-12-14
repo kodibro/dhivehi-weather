@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T09:30:04.141004Z",
-  "generatedAt": "2026-12-14T09:30:04.141004Z",
+  "checkedAt": "2026-12-14T09:34:33.435014Z",
+  "generatedAt": "2026-12-14T09:34:33.435014Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އެސްޓީއޯ ރަމަޒާން ބާޒާރުގެ ހޯލްސޭލް ކެމްޕެއިން ފަށައިފި",
+      "url": "https://dhuvas.mv/story/14-12-2026-1426-sto-ramazan-baazaar-ge-whole-sale-campaign-fashaifi",
+      "publishedAt": "2026-12-14T09:26:09Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ބަންގްލާދޭޝް އާއި އެކު 11 އެމްއޯޔޫއެއްގައި ރާއްޖެއިން ސޮއިކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "މެޓާގެ ހުރިހާ ޕްލެޓްފޯމަކަށް ބޮޑު އައުޓޭޖެއް - ވަޓްސް އެޕް އަދި ފޭސްބުކްވެސް ރަނގަޅަށް ފަންކްޝަން ނުކުރޭ",
       "url": "https://dhuvas.mv/story/14-12-2026-1014-meta-ge-hurihaa-platform-akah-bodu-outage-eh-whatsapp-adhi-facebook-ves",
       "publishedAt": "2026-12-14T05:14:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ނިދަން އޮށޯންނަ އިރަށް ނުނިމި ހުރި ކަންކަން ހަނދާންވަނީ ކީއްވެ؟",
-      "url": "https://dhuvas.mv/story/14-12-2026-0953-nidhan-oshoanna-irah-nunimi-huri-kankan-handhaan-vany-keevve",
-      "publishedAt": "2026-12-14T04:53:59Z"
     }
   ],
   "x": {
