@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T06:10:53.279998Z",
-  "generatedAt": "2026-12-14T06:10:53.279998Z",
+  "checkedAt": "2026-12-14T06:15:18.217441Z",
+  "generatedAt": "2026-12-14T06:15:18.217441Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,6 +57,12 @@
   ],
   "items": [
     {
+      "source": "Dhauru",
+      "title": "Microsoft ge massala aka hedhi IndiGo ge 230 ah vure gina flight cancel",
+      "url": "https://dhauru.com/post/world/47374",
+      "publishedAt": "2026-12-14T06:13:14Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ޓޫރިޒަމް ދެމެހެއްޓެނިވި ގޮތުގައި ކުރިއެރުވުމުގައި ސަރުކާރު ދެމި އޮންނާނެ: ރައީސް",
       "url": "https://dhuvas.mv/story/14-12-2026-1059-tourism-dhemehettenivi-gothugai-kurieruvumugai-sarukaaru-dhemi-onnaane-raees",
@@ -68,34 +75,10 @@
       "publishedAt": "2026-12-14T05:58:03Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Israel ge Hamalaa ehgai Palestine Qaumy Basketball team ge kureege Thari Musa Shaheedhu kollaifi",
-      "url": "https://sun.mv/231950",
-      "publishedAt": "2026-12-14T05:57:34Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Whatsapp aa messaging appthakuge aa account thah SIM card aa gulhuvan India in majuboorukoffi",
       "url": "https://dhauru.com/post/world/47370",
       "publishedAt": "2026-12-14T05:38:22Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Asia ge AI viyafaariah oiy ithubaaru kudave, baazaaru hama akah elhuvumah sarukaaru thakun nukumejje",
-      "url": "https://sun.mv/231938",
-      "publishedAt": "2026-12-14T05:38:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Facebook, WhatsApp adhi Messenger ge khidhumathakah bodethi buroothakeh araifi",
-      "url": "https://sun.mv/231945",
-      "publishedAt": "2026-12-14T05:30:01Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "China ge hulhangu uthurah ai 5.8 magnitude binhelumeh gai 39 meehun maruvejje",
-      "url": "https://sun.mv/231948",
-      "publishedAt": "2026-12-14T05:28:08Z"
     },
     {
       "source": "VOICE",
@@ -110,22 +93,10 @@
       "publishedAt": "2026-12-14T05:17:28Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Fulugai oiy Crystal Palace athunves balive United ah Relegation zone gai ithurah Thaashivejje",
-      "url": "https://sun.mv/231946",
-      "publishedAt": "2026-12-14T05:14:05Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "މެޓާގެ ހުރިހާ ޕްލެޓްފޯމަކަށް ބޮޑު އައުޓޭޖެއް - ވަޓްސް އެޕް އަދި ފޭސްބުކްވެސް ރަނގަޅަށް ފަންކްޝަން ނުކުރޭ",
       "url": "https://dhuvas.mv/story/14-12-2026-1014-meta-ge-hurihaa-platform-akah-bodu-outage-eh-whatsapp-adhi-facebook-ves",
       "publishedAt": "2026-12-14T05:14:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Microsoft ah dhimaavi massala akaa gulhigen Indigo ge 231 Flight cancel koffi",
-      "url": "https://sun.mv/231947",
-      "publishedAt": "2026-12-14T05:07:01Z"
     },
     {
       "source": "Dhuvas",
@@ -192,12 +163,6 @@
       "title": "Thoofaanun libunu gellun thakun araigathumah Aima construction in MVR 1 million ge ehee",
       "url": "https://dhauru.com/post/news/47367",
       "publishedAt": "2026-12-13T15:05:31Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Hiyaaluthah himanaigen real-estate bill redraft koh masakkai ninmmanee",
-      "url": "https://dhauru.com/post/news/47366",
-      "publishedAt": "2026-12-13T14:23:43Z"
     }
   ],
   "x": {
