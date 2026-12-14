@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T19:02:31.798452Z",
-  "generatedAt": "2026-12-14T19:02:31.798452Z",
+  "checkedAt": "2026-12-14T19:06:55.084564Z",
+  "generatedAt": "2026-12-14T19:06:55.084564Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރައީސުލްޖުމްހޫރިއްޔާ، ބަންގްލަދޭޝްގެ ރައީސާ ބައްދަލުކުރައްވައިފި",
+      "url": "https://voice.mv/story/15-12-2026-0002-raees-bangladesh-ge-raees-aa-bahdhalukurahvaifi",
+      "publishedAt": "2026-12-14T19:02:10Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ބަންގްލަދޭޝް މީހުންގެ މުސާރަ އެ ޤައުމުގެ ފައިސާއިން ފޮނުވޭނެ ގޮތެއް ހޯދުމަށް މަޝްވަރާކޮށްފި",
@@ -139,12 +145,6 @@
       "title": "ކުރިއަށް އޮތް ހަތް ދުވަހު ބަންގާޅު ކަނޑާއި އަރަބި ކަނޑުގައި ތޫފާނެއް އުފެދުމުގެ ފުރުސަތެއް ނެތް: އައިއެމްޑީ",
       "url": "https://dhuvas.mv/story/14-12-2026-1711-kuriah-oiy-7-dhuvahu-bangaalhu-kandaai-arabi-kandugai-thoofaaneh-ufedhumuge",
       "publishedAt": "2026-12-14T12:11:03Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "\"ކާނި\" ތޫފާނުގެ ގެއްލުންތަކުން އަރައިގަތުމަށް ރާއްޖެއަށް އެހީތެރިވާނަން: ތާރިގް",
-      "url": "https://voice.mv/story/14-12-2026-1710-kaani-thoofan-ga-libunu-gehlunthakun-araigathumah-raajje-ah-eheetherivaanan",
-      "publishedAt": "2026-12-14T12:10:00Z"
     },
     {
       "source": "Dhuvas",
