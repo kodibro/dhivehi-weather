@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T09:48:04.753485Z",
-  "generatedAt": "2026-12-14T09:48:04.753485Z",
+  "checkedAt": "2026-12-14T09:52:59.229850Z",
+  "generatedAt": "2026-12-14T09:52:59.229850Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ގާފަރުގައި ގެނބިގެން މަރުވި ބަންގްލަދޭޝް މީހާގެ ހަށިގަނޑު ޤައުމަށް ފޮނުވަނީ",
+      "url": "https://dhuvas.mv/story/14-12-2026-1440-gaafarugai-genbigen-maruvi-bangladesh-meehaage-hashigandu-gaumah-fonuvany",
+      "publishedAt": "2026-12-14T09:40:50Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އެސްޓީއޯ ރަމަޒާން ބާޒާރުގެ ހޯލްސޭލް ކެމްޕެއިން ފަށައިފި",
@@ -157,12 +163,6 @@
       "title": "ޗައިނާގެ ހުޅަނގު އުތުރަށް އައި ބިންހެލުމެއްގައި 39 މީހުން މަރުވެއްޖެ",
       "url": "https://dhuvas.mv/story/14-12-2026-1017-china-ge-hulhangu-uthurah-ai-binhelumeggai-39-meehun-maruvejje",
       "publishedAt": "2026-12-14T05:17:28Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "މެޓާގެ ހުރިހާ ޕްލެޓްފޯމަކަށް ބޮޑު އައުޓޭޖެއް - ވަޓްސް އެޕް އަދި ފޭސްބުކްވެސް ރަނގަޅަށް ފަންކްޝަން ނުކުރޭ",
-      "url": "https://dhuvas.mv/story/14-12-2026-1014-meta-ge-hurihaa-platform-akah-bodu-outage-eh-whatsapp-adhi-facebook-ves",
-      "publishedAt": "2026-12-14T05:14:00Z"
     }
   ],
   "x": {
