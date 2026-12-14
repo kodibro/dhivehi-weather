@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T01:59:55.340802Z",
-  "generatedAt": "2026-12-14T01:59:55.340802Z",
+  "checkedAt": "2026-12-14T02:04:23.018963Z",
+  "generatedAt": "2026-12-14T02:04:23.018963Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ލަންކާގައި އޮޅުވާލައިގެން ވިޔަފާރިކުރި ފަރާތްތައް 8.8 މިލިއަން ރުޕީސްއިން ޖޫރިމަނާކޮށްފި",
+      "url": "https://voice.mv/story/14-12-2026-0700-lanka-ga-olhuvalaan-viyafaarikuri-faraathah-8-84-miliion-rupees-in",
+      "publishedAt": "2026-12-14T02:00:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ސައުދީން ޔަމަން، ޣައްޒާ އަދި ޗާޑަށް އެހީތެރިކަން ފޯރުކޮށްދިނުން ކުރިއަށް ގެންދަނީ",
       "url": "https://voice.mv/story/14-12-2026-1405-saudi-yaman-gaza-adhi-chadah-ehytherikan-forukohdinun-kuriah-gendhanee",
       "publishedAt": "2026-12-14T01:05:00Z"
@@ -91,12 +97,6 @@
       "title": "ތޫފާން ކާނީގައި 27 ސްކޫލަކަށާއި 9 ސިއްހީމަރުކަޒަކަށް ގެއްލުންތައް ލިބުނު: އެންޑީއެމްއޭ",
       "url": "https://voice.mv/story/13-12-2026-2319-thoofaan-kaani-gai-27-school-akashaai-9-sihheemarukazakah-gelluntah-libunu-ndma",
       "publishedAt": "2026-12-13T18:19:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހޯމް-ސްކޫލިންގެ ޒިންމާ އެޑިއުކޭޝަނަށް ބަދަލުކޮށް ބިލް ކޮމިޓީން ފާސްކޮށްފި",
-      "url": "https://voice.mv/story/13-12-2026-2254-home-schooling-ge-zinma-education-ah-badhalukoh-bill-comiteen-faaskohfi",
-      "publishedAt": "2026-12-13T17:54:33Z"
     },
     {
       "source": "Dhuvas",
