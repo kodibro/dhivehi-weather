@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T07:04:34.421879Z",
-  "generatedAt": "2026-12-14T07:04:34.421879Z",
+  "checkedAt": "2026-12-14T07:08:58.763180Z",
+  "generatedAt": "2026-12-14T07:08:58.763180Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރައީސް ޑރ. މުޢިއްޒުގެ ދެކަނބަލުންނަށް ބަންގްލަދޭޝް އިން ރަސްމީކޮށް މަރުޙަބާ ދަންނަވައިފި",
+      "url": "https://voice.mv/story/14-12-2026-1206-raees-dr-muizzu-ge-dhekambalunnah-bangladesh-in-rashmee-maruhabaa-dhannavaifi",
+      "publishedAt": "2026-12-14T07:06:00Z"
+    },
     {
       "source": "VOICE",
       "title": "މައިކްރޯސޮފްޓް އެޒުއަރގެ ހިދުމަތް މެދުކެނޑި އިންޑިގޯ ދަތުރުތަކަށް ބުރޫ އަރައިފި",
@@ -151,12 +157,6 @@
       "title": "ފޯކައިދޫ އަންހެން ކައުންސިލަރެއްގެ ގަޔަށް ބެކް ޑްރޮޕެއް ވެއްޓި އަނިޔާވެއްޖެ",
       "url": "https://voice.mv/story/14-12-2026-0913-foakaidhoo-anhen-councilareh-ge-gayah-backdrop-eh-vettti-aniyaa-vejje",
       "publishedAt": "2026-12-14T04:13:39Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އޮޑެގާޑްގެ ލަނޑުތަކާއެކު ބޯންމައުތު ބަލިކޮށް ތާވަލްގެ ކުރީގައި އާސެނަލް ހަމަޖެހިލައިފި",
-      "url": "https://voice.mv/story/14-12-2026-0850-odegard-ge-landuthakaaeku-bournemouth-balikoh-arsenal-hamajehi-laifi",
-      "publishedAt": "2026-12-14T03:50:12Z"
     },
     {
       "source": "Dhuvas",
