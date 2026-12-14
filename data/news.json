@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T14:41:06.876432Z",
-  "generatedAt": "2026-12-14T14:41:06.876432Z",
+  "checkedAt": "2026-12-14T14:45:34.417810Z",
+  "generatedAt": "2026-12-14T14:45:34.417810Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރާއްޖޭގައި ގާމެންޓް ފެކްޓަރީއެއް އެޅުމަށް ބަންގްލަދޭޝްއަށް ރައީސް ދަޢުވަތު ދެއްވައިފި",
+      "url": "https://voice.mv/story/14-12-2026-1943-rajjeyga-garments-fectory-eh-elhumah-bangladeshi-ah-raees-dhauvathu-dhevvaifi",
+      "publishedAt": "2026-12-14T14:43:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ބީއެމްއެލް އެޕް މެދުވެރިކޮށް ޢުމްރާވެރިންނަށް ޑޮލަރު ވިއްކަން ފަށައިފި",
@@ -157,12 +163,6 @@
       "title": "ތޫފާނުގައި ގެއްލުންވި ސިއްހީ މަރުކަޒުތަކަށް އުރީދޫގެ ފަރާތުން 300 އަށްވުރެ ގިނަ ހެލްތު ކިޓް",
       "url": "https://voice.mv/story/14-12-2026-1534-thoofaanu-gai-gellunvi-sihhee-marukazu-thakah-ooredoo-ge-faraathun-300-ahvure",
       "publishedAt": "2026-12-14T10:34:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތެވެލި އިންޓަނޭޝަނަލް ކޮންފަރެންސް 2027 އަށް ކަރުދާސް ހުށަހެޅުމުގެ ފުރުޞަތު އެމްއެންޔޫއިން ހުޅުވާލައިފި",
-      "url": "https://voice.mv/story/14-12-2026-1531-theveli-international-conference-2027-ah-karudhaas-hushehelhumuge-furusathu-mnu",
-      "publishedAt": "2026-12-14T10:31:00Z"
     }
   ],
   "x": {
