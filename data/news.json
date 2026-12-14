@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T04:18:10.063748Z",
-  "generatedAt": "2026-12-14T04:18:10.063748Z",
+  "checkedAt": "2026-12-14T04:23:05.973258Z",
+  "generatedAt": "2026-12-14T04:23:05.973258Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Hulhangu asseyreega hamanujehun hinga vazanverinnakee terroristun: Israel ge aa haarijee vazeeru",
+      "url": "https://dhauru.com/post/world/47369",
+      "publishedAt": "2026-12-14T04:21:22Z"
+    },
     {
       "source": "VOICE",
       "title": "އޮޑެގާޑްގެ ލަނޑުތަކާއެކު ބޯންމައުތު ބަލިކޮށް ތާވަލްގެ ކުރީގައި އާސެނަލް ހަމަޖެހިލައިފި",
@@ -157,12 +163,6 @@
       "title": "7 vana faharah dhuniyeyge enmme maguboolu manzilakah raajje",
       "url": "https://dhauru.com/post/business/47363",
       "publishedAt": "2026-12-13T06:50:09Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Mihaaru mivehey vaare akee vihsaara vilaathakehge asaru: MET",
-      "url": "https://dhauru.com/post/news/47362",
-      "publishedAt": "2026-12-13T06:48:31Z"
     }
   ],
   "x": {
