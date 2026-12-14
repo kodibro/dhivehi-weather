@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-14T16:05:07.239089Z",
-  "generatedAt": "2026-12-14T16:05:07.239089Z",
-  "error": "atoll Thaa forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-14T16:09:59.559714Z",
+  "generatedAt": "2026-12-14T16:09:59.559714Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "Green",
@@ -343,9 +343,9 @@
       "lon": 73.2,
       "alertLevel": "Green",
       "alertSource": "Alert Green",
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-15T07:00",
+      "peakGustKmh": 30.2,
+      "rain48mm": 14.8,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
