@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T12:07:29.568687Z",
-  "generatedAt": "2026-12-14T12:07:29.568687Z",
+  "checkedAt": "2026-12-14T12:11:55.792437Z",
+  "generatedAt": "2026-12-14T12:11:55.792437Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "\"ކާނި\" ތޫފާނުގެ ގެއްލުންތަކުން އަރައިގަތުމަށް ރާއްޖެއަށް އެހީތެރިވާނަން: ތާރިގް",
+      "url": "https://voice.mv/story/14-12-2026-1710-kaani-thoofan-ga-libunu-gehlunthakun-araigathumah-raajje-ah-eheetherivaanan",
+      "publishedAt": "2026-12-14T12:10:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Immigration madhanee hidhumathakah badhalu kuranee; Passport gehlijenama MVR 50,000 ge joorimanaeh",
@@ -157,12 +163,6 @@
       "title": "STO Ramadan Baazaaruge wholesale promotion: Konme MVR 3,000 ah coupon eh",
       "url": "https://dhauru.com/post/business/47378",
       "publishedAt": "2026-12-14T09:12:35Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޒާތީ މައުލޫމާތު ރައްކާތެރިކުރުމާބެހޭ ބިލު ރައްޔިތުންގެ މަޖިލީހުން ފާސްކޮށްފި",
-      "url": "https://voice.mv/story/14-12-2026-1340-zaathee-mauloomaathu-rakkaatheri-kurumaa-behey-bill-rayyithunge-majileehun-faas",
-      "publishedAt": "2026-12-14T08:40:00Z"
     }
   ],
   "x": {
