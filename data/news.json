@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T06:19:44.502962Z",
-  "generatedAt": "2026-12-14T06:19:44.502962Z",
+  "checkedAt": "2026-12-14T06:24:39.508672Z",
+  "generatedAt": "2026-12-14T06:24:39.508672Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މުހިންމު އިސްލާހްތަކާއެކު ރިއަލް އެސްޓޭޓް ބިލް ކޮމިޓީން ފާސްކޮށްފި",
+      "url": "https://voice.mv/story/14-12-2026-1122-muhinnmu-islaahuthakaaeku-real-estat-bill-comitteen-faaskohffi",
+      "publishedAt": "2026-12-14T06:22:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Umrah dollar BML app in ganevey gothah hadhaifi",
@@ -151,12 +157,6 @@
       "title": "ލަންކާގައި އޮޅުވާލައިގެން ވިޔަފާރިކުރި ފަރާތްތައް 8.8 މިލިއަން ރުޕީސްއިން ޖޫރިމަނާކޮށްފި",
       "url": "https://voice.mv/story/14-12-2026-0700-lanka-ga-olhuvalaan-viyafaarikuri-faraathah-8-84-miliion-rupees-in",
       "publishedAt": "2026-12-14T02:00:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސައުދީން ޔަމަން، ޣައްޒާ އަދި ޗާޑަށް އެހީތެރިކަން ފޯރުކޮށްދިނުން ކުރިއަށް ގެންދަނީ",
-      "url": "https://voice.mv/story/14-12-2026-1405-saudi-yaman-gaza-adhi-chadah-ehytherikan-forukohdinun-kuriah-gendhanee",
-      "publishedAt": "2026-12-14T01:05:00Z"
     },
     {
       "source": "Dhuvas",
