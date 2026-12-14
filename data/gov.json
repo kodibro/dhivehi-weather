@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-14T12:03:00.916487Z",
-  "generatedAt": "2026-12-14T12:03:00.916487Z",
+  "checkedAt": "2026-12-14T12:07:29.568687Z",
+  "generatedAt": "2026-12-14T12:07:29.568687Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -178,7 +178,7 @@
       "worstHour": "2026-12-16T01:00",
       "peakGustKmh": 40.7,
       "rain48mm": 12.3,
-      "cycloneTrackKm": 1711.0,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -190,7 +190,7 @@
       "worstHour": "2026-12-14T13:00",
       "peakGustKmh": 42.1,
       "rain48mm": 9.9,
-      "cycloneTrackKm": 1686.7,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -202,7 +202,7 @@
       "worstHour": "2026-12-14T14:00",
       "peakGustKmh": 31.3,
       "rain48mm": 12.2,
-      "cycloneTrackKm": 1645.9,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -214,7 +214,7 @@
       "worstHour": "2026-12-16T01:00",
       "peakGustKmh": 37.4,
       "rain48mm": 5.7,
-      "cycloneTrackKm": 1596.3,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -226,7 +226,7 @@
       "worstHour": "2026-12-16T00:00",
       "peakGustKmh": 37.4,
       "rain48mm": 9.3,
-      "cycloneTrackKm": 1599.7,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -238,7 +238,7 @@
       "worstHour": "2026-12-15T23:00",
       "peakGustKmh": 33.1,
       "rain48mm": 11.3,
-      "cycloneTrackKm": 1546.7,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -250,7 +250,7 @@
       "worstHour": "2026-12-16T00:00",
       "peakGustKmh": 31.0,
       "rain48mm": 7.4,
-      "cycloneTrackKm": 1546.7,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -262,7 +262,7 @@
       "worstHour": "2026-12-15T17:00",
       "peakGustKmh": 32.4,
       "rain48mm": 7.0,
-      "cycloneTrackKm": 1441.9,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -274,7 +274,7 @@
       "worstHour": "2026-12-15T21:00",
       "peakGustKmh": 29.5,
       "rain48mm": 8.5,
-      "cycloneTrackKm": 1450.9,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -286,7 +286,7 @@
       "worstHour": "2026-12-15T18:00",
       "peakGustKmh": 31.3,
       "rain48mm": 7.9,
-      "cycloneTrackKm": 1423.8,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -298,7 +298,7 @@
       "worstHour": "2026-12-15T17:00",
       "peakGustKmh": 27.7,
       "rain48mm": 11.6,
-      "cycloneTrackKm": 1358.2,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -310,7 +310,7 @@
       "worstHour": "2026-12-15T16:00",
       "peakGustKmh": 22.7,
       "rain48mm": 11.1,
-      "cycloneTrackKm": 1330.8,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -322,7 +322,7 @@
       "worstHour": "2026-12-15T19:00",
       "peakGustKmh": 28.1,
       "rain48mm": 11.1,
-      "cycloneTrackKm": 1363.5,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -334,7 +334,7 @@
       "worstHour": "2026-12-15T12:00",
       "peakGustKmh": 26.3,
       "rain48mm": 13.6,
-      "cycloneTrackKm": 1345.9,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -346,7 +346,7 @@
       "worstHour": "2026-12-15T14:00",
       "peakGustKmh": 25.2,
       "rain48mm": 16.8,
-      "cycloneTrackKm": 1288.4,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -358,7 +358,7 @@
       "worstHour": "2026-12-15T19:00",
       "peakGustKmh": 28.4,
       "rain48mm": 22.6,
-      "cycloneTrackKm": 1239.7,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -370,7 +370,7 @@
       "worstHour": "2026-12-15T00:00",
       "peakGustKmh": 32.4,
       "rain48mm": 24.3,
-      "cycloneTrackKm": 1118.2,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -382,7 +382,7 @@
       "worstHour": "2026-12-15T11:00",
       "peakGustKmh": 32.8,
       "rain48mm": 15.8,
-      "cycloneTrackKm": 1085.1,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -394,7 +394,7 @@
       "worstHour": "2026-12-15T17:00",
       "peakGustKmh": 30.2,
       "rain48mm": 32.9,
-      "cycloneTrackKm": 1014.9,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -406,7 +406,7 @@
       "worstHour": "2026-12-15T16:00",
       "peakGustKmh": 33.5,
       "rain48mm": 41.6,
-      "cycloneTrackKm": 992.1,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     }
   ],
