@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <link rel="preload" href="MV_Faseyha.otf?v=138" as="font" type="font/otf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dhivehi Weather — Fishing Map · ފިޝިންގ މެޕް</title>
-<meta name="description" content="Maldives fishing spots, sports-fishing buoys and tuna FAD buoys. Not for navigation.">
+<title>ދިވެހި މޫސުން — މަސްވެރިންގެ ޗާޓް</title>
+<meta name="description" id="metaDesc" content="ދިވެހިރާއްޖޭގެ މަސްވެރިކަމުގެ ތަންތަން، ސްޕޯޓްސް ބޯއި އަދި ކަނޑު މަސް FAD ބޯއި. ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ.">
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <style>
 /* v1.4.38: revert to kodi-provided MV Faseyha, as fixed in v1.4.30. Regular-only: unicode-range forces Thaana to Faseyha, Latin/digits stay system, no synthetic bold/italic. Layout unchanged. */
@@ -66,77 +66,172 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
 <body>
 <header>
   <div>
-    <h1 id="title">🗺 ފިޝިންގ މެޕް · Fishing Map</h1>
-    <div class="sub" id="subtitle">ދިވެހިރާއްޖެ — ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި، ކަނޑު މަސް ކަނޑުފަތި</div>
+    <h1 id="title">🗺 މަސްވެރިންގެ ޗާޓް</h1>
+    <div class="sub" id="subtitle">ދިވެހިރާއްޖެ — މަސްވެރިކަމުގެ ތަންތަން، ސްޕޯޓްސް ބޯއި، ކަނޑު މަސް ކަނޑުފަތި</div>
   </div>
   <button id="btnDV" class="active" type="button">ދިވެހި</button>
   <button id="btnEN" type="button">English</button>
   <a class="back" href="index.html" id="backLink">← ދިވެހި މޫސުން</a>
 </header>
-<div class="warn" id="warn">⚠️ މި މެޕް ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ — NOT FOR NAVIGATION. ތަންތަން ބައެއް އަޕްރޮކްސިމޭޓް.</div>
+<div class="warn" id="warn">⚠️ މި މެޕް ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ. ތަންތަން ބައެއް އަޕްރޮކްސިމޭޓް — މިހާރުގެ FAD ލިސްޓާއި ރަސްމީ ޗާޓް ބައްލަވާ.</div>
 
 <div class="layout">
 <aside>
-  <h2 id="startHead">⚓ ފެށޭ ބަނދަރު · Start harbour</h2>
-  <input id="harbourFilter" type="search" placeholder="🔎 Search island / harbour…" aria-label="Search harbour">
-  <select id="startHarbour" aria-label="Start harbour"></select>
-  <p class="legend-note" id="startNote">All 189 inhabited islands are harbours here. Search/pick your island (or tap a ⚓ cluster/harbour on the map), then click any spot/buoy — popup shows hours from your harbour, any distance, plus nearest harbours.</p>
+  <h2 id="startHead">⚓ ފެށޭ ބަނދަރު</h2>
+  <input id="harbourFilter" type="search" placeholder="🔎 ރަށް / ބަނދަރު ހޯދާ…" aria-label="ބަނދަރު ހޯދާ">
+  <select id="startHarbour" aria-label="ފެށޭ ބަނދަރު"></select>
+  <p class="legend-note" id="startNote"></p>
 
-  <h2 id="layersHead">ލޭޔަރތައް · Layers</h2>
-  <label><input type="checkbox" data-layer="tuna" checked><span class="sym">🐟</span><span data-t="tuna">ކަނޑު މަސް ކަނޑުފަތި · Tuna FAD buoys</span></label>
-  <label><input type="checkbox" data-layer="sport" checked><span class="sym">🎣</span><span data-t="sport">ސްޕޯޓްސް ބޯއި · Sports-fishing buoys</span></label>
-  <label><input type="checkbox" data-layer="shore" checked><span class="sym">🌙</span><span data-t="shore">ރޭގަނޑު މަސްވެރިކަން · Night fishing spots (general)</span></label>
-  <label><input type="checkbox" data-layer="boat" checked><span class="sym">🚤</span><span data-t="boat">ބޯޓުން މަސްވެރިކަން · Boat / reef-edge spots (general)</span></label>
-  <label><input type="checkbox" data-layer="sea" checked><span class="sym">⚓</span><span data-t="sea">ސީ މާކްސް · Sea marks (OpenSeaMap)</span></label>
-  <label><input type="checkbox" data-layer="harbour" checked><span class="sym">⚓</span><span data-t="harbour">ބަނދަރުތައް · Harbours (all inhabited islands)</span></label>
+  <h2 id="layersHead">ލޭޔަރތައް</h2>
+  <label><input type="checkbox" data-layer="tuna" checked><span class="sym">🐟</span><span data-t="tuna">ކަނޑު މަސް ކަނޑުފަތި · FAD</span></label>
+  <label><input type="checkbox" data-layer="sport" checked><span class="sym">🎣</span><span data-t="sport">ސްޕޯޓްސް ބޯއި · FAD</span></label>
+  <label><input type="checkbox" data-layer="shore" checked><span class="sym">🌙</span><span data-t="shore">ރޭގަނޑު މަސްވެރިކަން (އާންމު)</span></label>
+  <label><input type="checkbox" data-layer="boat" checked><span class="sym">🚤</span><span data-t="boat">ބޯޓުން މަސްވެރިކަން / ރީފު ކައިރި (އާންމު)</span></label>
+  <label><input type="checkbox" data-layer="sea" checked><span class="sym">⚓</span><span data-t="sea">ސީ މާކްސް (OpenSeaMap)</span></label>
+  <label><input type="checkbox" data-layer="harbour" checked><span class="sym">⚓</span><span data-t="harbour">ބަނދަރުތައް (ހުރިހާ އާބާދީ ރަށްތައް)</span></label>
 
-  <h2 id="legendHead">ލެޖެންޑް · Legend</h2>
+  <h2 id="legendHead">ލެޖެންޑް</h2>
   <p class="legend-note" id="legendNote">
-    🐟 <span data-t="legTuna">Orange diamond + fish = tuna FAD (Dhoshi Kandhufathi)</span><br>
-    🎣 <span data-t="legSport">Yellow + fishing rod = sports FAD (Vadhu Kandhufathi)</span><br>
-    🌙 <span data-t="legShore">Teal moon = general night fishing area (on sea)</span><br>
-    🚤 <span data-t="legBoat">Blue = general boat / reef-edge area</span><br>
-    ⚓ <span data-t="legHarbour">Navy anchor = inhabited-island harbour (189 islands + Gan, island-centre approx.) — clusters show counts, tap to zoom in. Pick a start harbour above (search + list by atoll) or click a harbour, then click a spot for hours from your harbour + nearest harbours</span><br>
-    <span data-t="legApprox">“approx.” = position worked out from reported distance/bearing, or a general area — not exact, not a guarantee of fish.</span>
+    🐟 <span data-t="legTuna">ނާރިންޖު ޑައިމަންޑް + މަސް = ކަނޑު މަސް FAD (ދޮށީ ކަނޑުފަތި)</span><br>
+    🎣 <span data-t="legSport">ރީދޫ + މަސްވެރިކަމުގެ ދަނޑި = ސްޕޯޓްސް FAD (ވަދު ކަނޑުފަތި)</span><br>
+    🌙 <span data-t="legShore">ޓީލް ހަނދު = އާންމު ރޭގަނޑު މަސްވެރިކަމުގެ ހިސާބު (ކަނޑުގައި)</span><br>
+    🚤 <span data-t="legBoat">ނޫ = އާންމު ބޯޓު / ރީފު ކައިރި ހިސާބު</span><br>
+    ⚓ <span data-t="legHarbour">ނޭވީ ބަނދަރު ނިޝާން = އާބާދީ ރަށެއްގެ ބަނދަރު (189 ރަށާއި Gan، ރަށުގެ މެދު އަޕްރޮކްސިމޭޓް) — ޖަމާވެފައިވާ ތަންތަނުގައި ގުނަން ދައްކާނެ، ބޮޑުކުރުމަށް ފިއްތާލާ. މަތީގައި ފެށޭ ބަނދަރެއް ހޮވާ (ހޯދާ އަދި އަތޮޅުން ލިސްޓު) ނުވަތަ ބަނދަރެއް ފިއްތާލާ، ދެން ތަނެއް ފިއްތާލުމުން ތިބާގެ ބަނދަރުން ގަޑިތަކާއި އެންމެ ކައިރި ބަނދަރުތައް ދައްކާނެ</span><br>
+    <span data-t="legApprox">“އަޕްރޮކްސިމޭޓް” = ރިޕޯޓްކުރެވިފައިވާ ދުރުމިނާއި ދިމާލުން ބަލައި ނެގިފައިވާ ތަނެއް، ނުވަތަ އާންމު ހިސާބެއް — ސީދާ ތަނެއް ނޫން، މަސް ހުންނާނެކަމުގެ ޔަގީންކަމެއް ނޫން.</span>
   </p>
 
-  <h2 id="speedHead">ދަތުރު ވަގުތު · Travel speeds (approx, editable)</h2>
+  <h2 id="speedHead">ދަތުރު އަވަސްމިންތައް (އަޕްރޮކްސިމޭޓް، ބަދަލުކުރެވޭނެ)</h2>
   <div class="speeds">
-    <label><span class="sym">🐢</span><span>Slow boat · knots</span><input type="number" id="spSlow" value="5" min="1" max="60" step="0.5"></label>
-    <label><span class="sym">⛵</span><span>Fishing dhoni · knots</span><input type="number" id="spDhoni" value="8" min="1" max="60" step="0.5"></label>
-    <label><span class="sym">🚤</span><span>Speedboat (outboard) · knots</span><input type="number" id="spSpeed" value="25" min="1" max="60" step="0.5"></label>
+    <label><span class="sym">🐢</span><span id="spSlowLbl">މަޑު ބޯޓު · kn</span><input type="number" id="spSlow" value="5" min="1" max="60" step="0.5"></label>
+    <label><span class="sym">⛵</span><span id="spDhoniLbl">މަސްވެރި ދޯނި · kn</span><input type="number" id="spDhoni" value="8" min="1" max="60" step="0.5"></label>
+    <label><span class="sym">🚤</span><span id="spSpeedLbl">ސްޕީޑްބޯޓު · kn</span><input type="number" id="spSpeed" value="25" min="1" max="60" step="0.5"></label>
   </div>
-  <p class="legend-note">Hours in spot popups use these speeds, straight-line distance. Sea, wind and current change real time — approx only.</p>
+  <p class="legend-note" id="speedNote">ތަންތަނުގެ ޕޮޕްއަޕްތަކުގައި ގަޑިތައް މި އަވަސްމިންތަކާއި ސީދާ ދުރުމިން ބޭނުންކޮށްގެން ހިސާބުކުރެވިފައިވަނީ. ކަނޑާއި ވައި އަދި އޮއިވަރުން ހަގީގީ ވަގުތު ބަދަލުވާނެ — އަޕްރޮކްސިމޭޓް އެކަނި.</p>
 
-  <h2 id="listHead">ތަންތަން · Places</h2>
+  <h2 id="listHead">ތަންތަން</h2>
   <ul id="list"></ul>
 
-  <h2 id="srcHead">ސޯސް · Sources</h2>
-  <p class="src">
-    FAD coordinates: Ministry-style FAD lists dated 4 Nov 2026 (tuna “maskadhu” + sport “vadhukadhu”, supplied 14 Dec 2026) — 62 tuna + 40 sport FADs plotted at the printed coordinates; blue-highlighted lost/cable-cut FADs (4 tuna + 19 sport) are excluded. Current lists: <a href="https://www.fisheries.gov.mv/fad" target="_blank" rel="noopener">fisheries.gov.mv/fad</a>. Buoys break loose and are replaced — check the ministry list before a trip.<br>
-    Night fishing/boat spots: general atoll areas only, approx.<br>
-    Harbours: all 189 inhabited islands (+ Gan airport-island port), island-centre coordinates approx. from the <a href="https://mv-islands.vercel.app/downloads" target="_blank" rel="noopener">Maldives Island Registry</a> (consolidated OneMap/census sources, snapshot 2026-06-11) — centre of island, not the harbour entrance. Travel hours: straight-line distance at the editable speeds above (slow boat / fishing dhoni / speedboat), approx only.<br>
-    Base chart: Esri Ocean. Sea marks: OpenSeaMap.
-  </p>
+  <h2 id="srcHead">ސޯސް</h2>
+  <p class="src" id="srcBody"></p>
 </aside>
 
 <div class="chart-wrap">
-  <div class="chart-frame"><div id="map" aria-label="Maldives fishing chart"></div></div>
+  <div class="chart-frame"><div id="map" aria-label="ދިވެހިރާއްޖޭގެ މަސްވެރިންގެ ޗާޓް"></div></div>
 </div>
 </div>
 
 
 <div class="fadpdf" style="clear:both;text-align:center;padding:14px 10px">
-  <b>📄 Original FAD lists (PDF, 4 Nov 2026)</b><br>
-  <a href="maskadhu-fad-4nov2026.pdf" download style="display:inline-block;margin:8px 6px 0;padding:10px 16px;border-radius:10px;background:#f97316;color:#fff;font-weight:bold;text-decoration:none">⬇ Tuna FAD list — maskadhu (PDF)</a>
-  <a href="vadhukadhu-fad-4nov2026.pdf" download style="display:inline-block;margin:8px 6px 0;padding:10px 16px;border-radius:10px;background:#eab308;color:#111;font-weight:bold;text-decoration:none">⬇ Sport FAD list — vadhukadhu (PDF)</a>
-  <div style="font-size:13px;margin-top:6px">Blue-highlighted rows in the PDFs are lost/cable-cut and are not plotted on this chart.</div>
+  <b id="pdfHead">📄 އަސްލު FAD ލިސްޓުތައް (PDF, 4/11/2026)</b><br>
+  <a href="maskadhu-fad-4nov2026.pdf" download style="display:inline-block;margin:8px 6px 0;padding:10px 16px;border-radius:10px;background:#f97316;color:#fff;font-weight:bold;text-decoration:none" id="pdfTuna">⬇ ކަނޑު މަސް FAD ލިސްޓު — މަސްކަދު (PDF)</a>
+  <a href="vadhukadhu-fad-4nov2026.pdf" download style="display:inline-block;margin:8px 6px 0;padding:10px 16px;border-radius:10px;background:#eab308;color:#111;font-weight:bold;text-decoration:none" id="pdfSport">⬇ ސްޕޯޓްސް FAD ލިސްޓު — ވަދުކަދު (PDF)</a>
+  <div style="font-size:13px;margin-top:6px" id="pdfNote">PDF ތަކުގައި ނޫ ކުލައިން ދައްކާފައިވާ ސަފުތައް ގެއްލިފައިވާ / ކޭބަލް ކެނޑިފައިވާ އެއްޗެތި، މި ޗާޓުގައި ނުދައްކާ.</div>
 </div>
-<footer id="foot">ދިވެހި މޫސުން · Dhivehi Weather — fishing map. Not for navigation. Follow MMS / NDMA warnings and official charts.</footer>
+<footer id="foot">ދިވެހި މޫސުން — މަސްވެރިންގެ ޗާޓް. ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ. MMS / NDMA އިންޒާރުތަކާއި ރަސްމީ ޗާޓްތައް ފޮލޯކުރާ.</footer>
 
 <script src="leaflet/leaflet.js"></script>
 <script>
 "use strict";
+/* Language purity: EN mode shows no Thaana, DV mode no English except
+   numbers/units/times, proper names (islands, MMS/NDMA, FAD, WGS 84,
+   Leaflet/Esri/OpenSeaMap credits) and the EN/DV toggle itself.
+   Stored preference key matches the main site (kw-lang2, default dv). */
+let LANG="dv";try{LANG=localStorage.getItem("kw-lang2")==="en"?"en":"dv";}catch(e){}
+const STR={
+en:{dir:"ltr",docTitle:"Dhivehi Weather — Fishing Map",
+ metaDesc:"Maldives fishing spots, sports-fishing buoys and tuna FAD buoys. Not for navigation.",
+ title:"🗺 Fishing Map",sub:"Maldives — fishing spots, sports-fishing buoys, tuna FAD buoys",
+ warn:"⚠️ NOT FOR NAVIGATION. Some positions are approximate — check the current FAD list and official charts.",
+ back:"← Dhivehi Weather",startHead:"⚓ Start harbour",
+ searchPh:"🔎 Search island / harbour…",searchAria:"Search harbour",startAria:"Start harbour",
+ startNoteSel:"Start harbour: {name} — now click any spot/buoy for hours from here (any distance), plus nearest harbours.",
+ layersHead:"Layers",tuna:"Tuna FAD buoys",sport:"Sports-fishing buoys",
+ shore:"Night fishing spots (general)",boat:"Boat / reef-edge spots (general)",
+ sea:"Sea marks (OpenSeaMap)",harbour:"Harbours (all inhabited islands)",
+ legendHead:"Legend",
+ legTuna:"Orange diamond + fish = tuna FAD (Dhoshi Kandhufathi)",
+ legSport:"Yellow + fishing rod = sports FAD (Vadhu Kandhufathi)",
+ legShore:"Teal moon = general night fishing area (on sea)",
+ legBoat:"Blue = general boat / reef-edge area",
+ legHarbour:"Navy anchor = inhabited-island harbour (189 islands + Gan, island-centre approx.) — clusters show counts, tap to zoom in. Pick a start harbour above (search + list by atoll) or click a harbour, then click a spot for hours from your harbour + nearest harbours",
+ legApprox:"“approx.” = position worked out from reported distance/bearing, or a general area — not exact, not a guarantee of fish.",
+ speedHead:"Travel speeds (approx, editable)",spSlowLbl:"Slow boat · kn",
+ spDhoniLbl:"Fishing dhoni · kn",spSpeedLbl:"Speedboat (outboard) · kn",
+ speedNote:"Hours in spot popups use these speeds, straight-line distance. Sea, wind and current change real time — approx only.",
+ listHead:"Places",srcHead:"Sources",
+ srcHtml:'FAD coordinates: Ministry-style FAD lists dated 4 Nov 2026 (tuna “maskadhu” + sport “vadhukadhu”, supplied 14 Dec 2026) — 62 tuna + 40 sport FADs plotted at the printed coordinates; blue-highlighted lost/cable-cut FADs (4 tuna + 19 sport) are excluded. Current lists: <a href="https://www.fisheries.gov.mv/fad" target="_blank" rel="noopener">fisheries.gov.mv/fad</a>. Buoys break loose and are replaced — check the ministry list before a trip.<br>Night fishing/boat spots: general atoll areas only, approx.<br>Harbours: all 189 inhabited islands (+ Gan airport-island port), island-centre coordinates approx. from the <a href="https://mv-islands.vercel.app/downloads" target="_blank" rel="noopener">Maldives Island Registry</a> (consolidated OneMap/census sources, snapshot 2026-06-11) — centre of island, not the harbour entrance. Travel hours: straight-line distance at the editable speeds above (slow boat / fishing dhoni / speedboat), approx only.<br>Base chart: Esri Ocean. Sea marks: OpenSeaMap.',
+ pdfHead:"📄 Original FAD lists (PDF, 4 Nov 2026)",
+ pdfTuna:"⬇ Tuna FAD list — maskadhu (PDF)",pdfSport:"⬇ Sport FAD list — vadhukadhu (PDF)",
+ pdfNote:"Blue-highlighted rows in the PDFs are lost/cable-cut and are not plotted on this chart.",
+ foot:"Dhivehi Weather — fishing map. Not for navigation. Follow MMS / NDMA warnings and official charts.",
+ mapAria:"Maldives fishing chart",chartTitle:"MALDIVES FISHING CHART",
+ chartSub:"WGS 84 · Harbours + spots approx.",chartWarn:"NOT FOR NAVIGATION",
+ compassAria:"Compass, north up",compass:["N","S","E","W"],zoomIn:"Zoom in",zoomOut:"Zoom out",
+ noMatch:"No island matches — clear search",nearest:"nearest",
+ nightSuffix:" — night fishing (general area)",boatSuffix:" — boat / reef edge (general area)",
+ tunaNote:"Tuna FAD buoy (Mas Kandhufathi). Ministry FAD list 4 Nov 2026 (entry date {date}); lost/blue-listed FADs are not shown. Buoys break loose — check the current ministry list before a trip.",
+ sportNote:"Sports-fishing buoy (Vadhu Kandhufathi, yellow). Ministry FAD list 4 Nov 2026 (entry date {date}); lost/blue-listed FADs are not shown. Buoys break loose — check the current ministry list before a trip.",
+ shoreNote:"approx. general night fishing area on sea. Not a guaranteed spot.",
+ boatNote:"approx. general reef-edge / channel area for boats. Not a guaranteed spot.",
+ harbourNote:"Inhabited-island harbour (island centre, approx.). Set it as your start harbour, then click any spot/buoy — even far away — for distance + hours from here.",
+ setStartBtn:"⚓ Set as my start harbour",
+ fromStart:"⚓ From your start harbour (approx)",nearestHarbours:"Nearest harbours",
+ travelFoot:"Straight-line, speeds editable in the side panel. Sea/wind/current change real time. Change start harbour in the side panel or click a ⚓ harbour.",
+ slowWord:"slow",dhoniWord:"dhoni",speedboatWord:"speedboat",hourWord:"h",minWord:"min"},
+dv:{dir:"rtl",docTitle:"ދިވެހި މޫސުން — މަސްވެރިންގެ ޗާޓް",
+ metaDesc:"ދިވެހިރާއްޖޭގެ މަސްވެރިކަމުގެ ތަންތަން، ސްޕޯޓްސް ބޯއި އަދި ކަނޑު މަސް FAD ބޯއި. ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ.",
+ title:"🗺 މަސްވެރިންގެ ޗާޓް",sub:"ދިވެހިރާއްޖެ — މަސްވެރިކަމުގެ ތަންތަން، ސްޕޯޓްސް ބޯއި، ކަނޑު މަސް ކަނޑުފަތި",
+ warn:"⚠️ މި މެޕް ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ. ތަންތަން ބައެއް އަޕްރޮކްސިމޭޓް — މިހާރުގެ FAD ލިސްޓާއި ރަސްމީ ޗާޓް ބައްލަވާ.",
+ back:"← ދިވެހި މޫސުން",startHead:"⚓ ފެށޭ ބަނދަރު",
+ searchPh:"🔎 ރަށް / ބަނދަރު ހޯދާ…",searchAria:"ބަނދަރު ހޯދާ",startAria:"ފެށޭ ބަނދަރު",
+ startNoteSel:"ފެށޭ ބަނދަރު: {name} — ދެން އެއްވެސް ތަނެއް / ބޯއިއެއް ފިއްތާލާ، އެތަނަށް މިތަނުން ގަޑިތައް ދައްކާނެ (ކޮންމެ ދުރުމިނެއް ވިޔަސް)، އަދި އެންމެ ކައިރި ބަނދަރުތައް ވެސް ދައްކާނެ.",
+ layersHead:"ލޭޔަރތައް",tuna:"ކަނޑު މަސް ކަނޑުފަތި · FAD",sport:"ސްޕޯޓްސް ބޯއި · FAD",
+ shore:"ރޭގަނޑު މަސްވެރިކަން (އާންމު)",boat:"ބޯޓުން މަސްވެރިކަން / ރީފު ކައިރި (އާންމު)",
+ sea:"ސީ މާކްސް (OpenSeaMap)",harbour:"ބަނދަރުތައް (ހުރިހާ އާބާދީ ރަށްތައް)",
+ legendHead:"ލެޖެންޑް",
+ legTuna:"ނާރިންޖު ޑައިމަންޑް + މަސް = ކަނޑު މަސް FAD (ދޮށީ ކަނޑުފަތި)",
+ legSport:"ރީދޫ + މަސްވެރިކަމުގެ ދަނޑި = ސްޕޯޓްސް FAD (ވަދު ކަނޑުފަތި)",
+ legShore:"ޓީލް ހަނދު = އާންމު ރޭގަނޑު މަސްވެރިކަމުގެ ހިސާބު (ކަނޑުގައި)",
+ legBoat:"ނޫ = އާންމު ބޯޓު / ރީފު ކައިރި ހިސާބު",
+ legHarbour:"ނޭވީ ބަނދަރު ނިޝާން = އާބާދީ ރަށެއްގެ ބަނދަރު (189 ރަށާއި Gan، ރަށުގެ މެދު އަޕްރޮކްސިމޭޓް) — ޖަމާވެފައިވާ ތަންތަނުގައި ގުނަން ދައްކާނެ، ބޮޑުކުރުމަށް ފިއްތާލާ. މަތީގައި ފެށޭ ބަނދަރެއް ހޮވާ (ހޯދާ އަދި އަތޮޅުން ލިސްޓު) ނުވަތަ ބަނދަރެއް ފިއްތާލާ، ދެން ތަނެއް ފިއްތާލުމުން ތިބާގެ ބަނދަރުން ގަޑިތަކާއި އެންމެ ކައިރި ބަނދަރުތައް ދައްކާނެ",
+ legApprox:"“އަޕްރޮކްސިމޭޓް” = ރިޕޯޓްކުރެވިފައިވާ ދުރުމިނާއި ދިމާލުން ބަލައި ނެގިފައިވާ ތަނެއް، ނުވަތަ އާންމު ހިސާބެއް — ސީދާ ތަނެއް ނޫން، މަސް ހުންނާނެކަމުގެ ޔަގީންކަމެއް ނޫން.",
+ speedHead:"ދަތުރު އަވަސްމިންތައް (އަޕްރޮކްސިމޭޓް، ބަދަލުކުރެވޭނެ)",spSlowLbl:"މަޑު ބޯޓު · kn",
+ spDhoniLbl:"މަސްވެރި ދޯނި · kn",spSpeedLbl:"ސްޕީޑްބޯޓު · kn",
+ speedNote:"ތަންތަނުގެ ޕޮޕްއަޕްތަކުގައި ގަޑިތައް މި އަވަސްމިންތަކާއި ސީދާ ދުރުމިން ބޭނުންކޮށްގެން ހިސާބުކުރެވިފައިވަނީ. ކަނޑާއި ވައި އަދި އޮއިވަރުން ހަގީގީ ވަގުތު ބަދަލުވާނެ — އަޕްރޮކްސިމޭޓް އެކަނި.",
+ listHead:"ތަންތަން",srcHead:"ސޯސް",
+ srcHtml:'FAD ކޯޯޑިނޭޓްތައް: 4/11/2026 ތާރީޚުގެ މިނިސްޓްރީ ފަދަ FAD ލިސްޓުތައް (ކަނޑު މަސް “މަސްކަދު” + ސްޕޯޓްސް “ވަދުކަދު”، 14/12/2026 ލިބިފައިވާ) — 62 ކަނޑު މަސް + 40 ސްޕޯޓްސް FAD ލިޔެވިފައިވާ ކޯޯޑިނޭޓްތަކުގައި ދައްކާފައިވަނީ؛ ނޫ ކުލައިން ދައްކާފައިވާ ގެއްލިފައިވާ / ކޭބަލް ކެނޑިފައިވާ FAD ތައް (4 ކަނޑު މަސް + 19 ސްޕޯޓްސް) ނުދައްކާ. މިހާރުގެ ލިސްޓުތައް: <a href="https://www.fisheries.gov.mv/fad" target="_blank" rel="noopener">fisheries.gov.mv/fad</a>. ބޯއިތައް ފައި ދާނެ އަދި ބަދަލުކުރެވޭނެ — ދަތުރެއްގެ ކުރިން މިނިސްޓްރީގެ ލިސްޓު ބައްލަވާ.<br>ރޭގަނޑު މަސްވެރިކަން / ބޯޓު ތަންތަން: އާންމު އަތޮޅު ހިސާބުތައް އެކަނި، އަޕްރޮކްސިމޭޓް.<br>ބަނދަރުތައް: ހުރިހާ 189 އާބާދީ ރަށްތައް (+ Gan އެއަރޕޯޓު-ރަށުގެ ބަނދަރު)، ރަށުގެ މެދު ކޯޯޑިނޭޓްތައް އަޕްރޮކްސިމޭޓް، <a href="https://mv-islands.vercel.app/downloads" target="_blank" rel="noopener">Maldives Island Registry</a> އިން (OneMap / ސެންސަސް ސޯސްތައް ޖަމާކޮށްފައި، 2026-06-11 ސްނެޕްޝޮޓް) — ރަށުގެ މެދު، ބަނދަރަށް ވަންނަ ތަނެއް ނޫން. ދަތުރު ގަޑިތައް: މަތީގައިވާ ބަދަލުކުރެވޭ އަވަސްމިންތަކުން (މަޑު ބޯޓު / މަސްވެރި ދޯނި / ސްޕީޑްބޯޓު) ސީދާ ދުރުމިނުން، އަޕްރޮކްސިމޭޓް އެކަނި.<br>ބޭސް ޗާޓް: Esri Ocean. ސީ މާކްސް: OpenSeaMap.',
+ pdfHead:"📄 އަސްލު FAD ލިސްޓުތައް (PDF, 4/11/2026)",
+ pdfTuna:"⬇ ކަނޑު މަސް FAD ލިސްޓު — މަސްކަދު (PDF)",pdfSport:"⬇ ސްޕޯޓްސް FAD ލިސްޓު — ވަދުކަދު (PDF)",
+ pdfNote:"PDF ތަކުގައި ނޫ ކުލައިން ދައްކާފައިވާ ސަފުތައް ގެއްލިފައިވާ / ކޭބަލް ކެނޑިފައިވާ އެއްޗެތި، މި ޗާޓުގައި ނުދައްކާ.",
+ foot:"ދިވެހި މޫސުން — މަސްވެރިންގެ ޗާޓް. ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ. MMS / NDMA އިންޒާރުތަކާއި ރަސްމީ ޗާޓްތައް ފޮލޯކުރާ.",
+ mapAria:"ދިވެހިރާއްޖޭގެ މަސްވެރިންގެ ޗާޓް",chartTitle:"ދިވެހިރާއްޖޭގެ މަސްވެރިންގެ ޗާޓް",
+ chartSub:"WGS 84 · ބަނދަރުތަކާއި ތަންތަން އަޕްރޮކްސިމޭޓް",chartWarn:"ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ",
+ compassAria:"ކޮމްޕަސް، އުތުރު މަތީގައި",compass:["އުތުރު","ދެކުނު","އިރުމަތި","ހުޅަނގު"],zoomIn:"ބޮޑުކުރޭ",zoomOut:"ކުޑަކުރޭ",
+ noMatch:"އެއްވެސް ރަށެއް ނުގުޅޭ — ހޯދުން ފޮހެލާ",nearest:"އެންމެ ކައިރީގައި އޮތް",
+ nightSuffix:" — ރޭގަނޑު މަސްވެރިކަން (އާންމު ހިސާބު)",boatSuffix:" — ބޯޓު / ރީފު ކައިރި (އާންމު ހިސާބު)",
+ tunaNote:"ކަނޑު މަސް FAD ބޯއި (މަސް ކަނޑުފަތި). މިނިސްޓްރީ FAD ލިސްޓު 4/11/2026 (އެންޓްރީ ތާރީޚު {date}); ގެއްލިފައިވާ / ނޫ-ލިސްޓު FAD ތައް ނުދައްކާ. ބޯއިތައް ފައި ދާނެ — ދަތުރެއްގެ ކުރިން މިހާރުގެ މިނިސްޓްރީ ލިސްޓު ބައްލަވާ.",
+ sportNote:"ސްޕޯޓްސް-މަސްވެރިކަމުގެ ބޯއި (ވަދު ކަނޑުފަތި، ރީދޫ). މިނިސްޓްރީ FAD ލިސްޓު 4/11/2026 (އެންޓްރީ ތާރީޚު {date}); ގެއްލިފައިވާ / ނޫ-ލިސްޓު FAD ތައް ނުދައްކާ. ބޯއިތައް ފައި ދާނެ — ދަތުރެއްގެ ކުރިން މިހާރުގެ މިނިސްޓްރީ ލިސްޓު ބައްލަވާ.",
+ shoreNote:"އަޕްރޮކްސިމޭޓް އާންމު ރޭގަނޑު މަސްވެރިކަމުގެ ހިސާބު ކަނޑުގައި. މަސް ހުންނާނެކަމުގެ ޔަގީންކަމެއް ނޫން.",
+ boatNote:"އަޕްރޮކްސިމޭޓް އާންމު ބޯޓު / ރީފު ކައިރި ނުވަތަ ޗެނަލް ހިސާބު. މަސް ހުންނާނެކަމުގެ ޔަގީންކަމެއް ނޫން.",
+ harbourNote:"އާބާދީ ރަށެއްގެ ބަނދަރު (ރަށުގެ މެދު، އަޕްރޮކްސިމޭޓް). މިތަން ތިބާގެ ފެށޭ ބަނދަރުކަމުގައި ހަމަޖައްސާ، ދެން އެއްވެސް ތަނެއް / ބޯއިއެއް ފިއްތާލާ — ދުރުގައި ވިޔަސް — މިތަނުން ދުރުމިނާއި ގަޑިތައް ބެލުމަށް.",
+ setStartBtn:"⚓ މަގޭ ފެށޭ ބަނދަރުކަމުގައި ހަމަޖައްސާ",
+ fromStart:"⚓ ތިބާގެ ފެށޭ ބަނދަރުން (އަޕްރޮކްސިމޭޓް)",nearestHarbours:"އެންމެ ކައިރި ބަނދަރުތައް",
+ travelFoot:"ސީދާ ދުރުމިން، އަވަސްމިންތައް ފަރާތު ޕެނަލުގައި ބަދަލުކުރެވޭނެ. ކަނޑާއި ވައި / އޮއިވަރުން ހަގީގީ ވަގުތު ބަދަލުވާނެ. ފަރާތު ޕެނަލުގައި ފެށޭ ބަނދަރު ބަދަލުކުރޭ ނުވަތަ ⚓ ބަނދަރެއް ފިއްތާލާ.",
+ slowWord:"މަޑު",dhoniWord:"ދޯނި",speedboatWord:"ސްޕީޑްބޯޓު",hourWord:"ގަޑި",minWord:"މިނެޓު"}
+};
+function T(){return STR[LANG];}
+/* Display name in current language: FAD codes + island/atoll proper names stay,
+   the words around them switch. Raw data names are never rewritten. */
+function dispName(kind,name){
+  if(kind==="tuna"||kind==="sport")return name.replace("· nearest ","· "+T().nearest+" ");
+  if(kind==="shore")return name.replace(" — night fishing (general area)",T().nightSuffix);
+  if(kind==="boat")return name.replace(" — boat / reef edge (general area)",T().boatSuffix);
+  return name;
+}
+/* One harbour name carries an English description; translate just that part. */
+function harbourDisp(name){
+  return LANG==="dv"?name.replace("(airport island)","(އެއަރޕޯޓު ރަށް)"):name;
+}
 /* FADs rebuilt 14 Dec 2026 from Ministry-style PDF lists dated 4 Nov 2026
    (maskadhu tuna / vadhukadhu sport, files supplied by kodi): non-blue only,
    62 tuna + 40 sport. Blue-highlighted = lost/cable-cut, excluded (4 tuna + 19 sport).
@@ -257,7 +352,7 @@ const ATOLLS=[
 ];
 const map=L.map("map",{zoomControl:true,attributionControl:true,maxZoom:16}).setView([3.2,73.3],7);
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
- {attribution:"Esri Ocean · OpenSeaMap seamarks · FAD data: Ministry of Fisheries (see Sources)",maxZoom:16,maxNativeZoom:10}).addTo(map);
+ {attribution:"Esri Ocean · OpenSeaMap",maxZoom:16,maxNativeZoom:10}).addTo(map);
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,maxNativeZoom:10,opacity:.85}).addTo(map);
 const seaLayer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{maxZoom:16,maxNativeZoom:18,opacity:.9}).addTo(map);
 
@@ -276,20 +371,20 @@ L.control.scale({imperial:true,metric:true,position:"bottomleft"}).addTo(map);
 /* Compass rose + chart title block */
 const Compass=L.Control.extend({options:{position:"topright"},onAdd(){
   const d=L.DomUtil.create("div","compass");
-  d.innerHTML='<svg width="84" height="84" viewBox="0 0 100 100" aria-label="Compass, north up">'
+  d.innerHTML='<svg id="compassSvg" width="84" height="84" viewBox="0 0 100 100" aria-label="'+T().compassAria+'">'
    +'<circle cx="50" cy="50" r="46" fill="none" stroke="#123c5e" stroke-width="1.5"/>'
    +'<circle cx="50" cy="50" r="34" fill="none" stroke="#7aa7bd"/>'
    +'<polygon points="50,4 56,50 44,50" fill="#b91c1c"/><polygon points="50,96 56,50 44,50" fill="#123c5e"/>'
    +'<polygon points="4,50 50,44 50,56" fill="#7aa7bd"/><polygon points="96,50 50,44 50,56" fill="#7aa7bd"/>'
-   +'<text x="50" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">N</text>'
-   +'<text x="50" y="90" text-anchor="middle" font-size="11" fill="#123c5e">S</text>'
-   +'<text x="86" y="54" text-anchor="middle" font-size="11" fill="#123c5e">E</text>'
-   +'<text x="14" y="54" text-anchor="middle" font-size="11" fill="#123c5e">W</text></svg>';
+   +'<text class="cmp" x="50" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">'+T().compass[0]+'</text>'
+   +'<text class="cmp" x="50" y="90" text-anchor="middle" font-size="11" fill="#123c5e">'+T().compass[1]+'</text>'
+   +'<text class="cmp" x="82" y="54" text-anchor="middle" font-size="11" fill="#123c5e">'+T().compass[2]+'</text>'
+   +'<text class="cmp" x="18" y="54" text-anchor="middle" font-size="11" fill="#123c5e">'+T().compass[3]+'</text></svg>';
   return d;}});
 map.addControl(new Compass());
 const TitleBlock=L.Control.extend({options:{position:"bottomright"},onAdd(){
   const d=L.DomUtil.create("div","chart-title");
-  d.innerHTML="<b>MALDIVES FISHING CHART</b><small>ދިވެހިރާއްޖެ · WGS 84 · Harbours + spots approx.</small><small><b>NOT FOR NAVIGATION</b></small>";
+  d.innerHTML='<b id="chartTitle"></b><small id="chartSub"></small><small><b id="chartWarn"></b></small>';
   return d;}});
 map.addControl(new TitleBlock());
 
@@ -372,9 +467,9 @@ function distNm(lat1,lon1,lat2,lon2){
 }
 function speedKn(id,def){const v=parseFloat(document.getElementById(id).value);return (isFinite(v)&&v>=1&&v<=60)?v:def;}
 function fmtHours(h){
-  if(h<1)return "~"+Math.max(1,Math.round(h*60))+" min";
+  if(h<1)return "~"+Math.max(1,Math.round(h*60))+" "+T().minWord;
   const H=Math.floor(h),M=Math.round((h-H)*60);
-  return "~"+H+" h"+(M?" "+M+" min":"");
+  return "~"+H+" "+T().hourWord+(M?" "+M+" "+T().minWord:"");
 }
 let startIdx=Math.max(0,HARBOURS.findIndex(h=>h[0]==="Hulhumalé")); /* Hulhumalé default */
 try{const v=localStorage.getItem("kw-start-harbour-name");
@@ -382,20 +477,20 @@ try{const v=localStorage.getItem("kw-start-harbour-name");
 function harbourRow(h,slow,dhoni,speed,cls){
   return '<div class="row '+cls+'"><b>'+h.name+'</b><br><span class="coord">'
     +h.nm.toFixed(1)+' nm ('+(h.nm*1.852).toFixed(1)+' km)</span><br><span class="times">'
-    +'🐢 slow '+slow+' kn: '+fmtHours(h.nm/slow)
-    +' · ⛵ dhoni '+dhoni+' kn: '+fmtHours(h.nm/dhoni)
-    +' · 🚤 speedboat '+speed+' kn: '+fmtHours(h.nm/speed)+'</span></div>';
+    +'🐢 '+T().slowWord+' '+slow+' kn: '+fmtHours(h.nm/slow)
+    +' · ⛵ '+T().dhoniWord+' '+dhoni+' kn: '+fmtHours(h.nm/dhoni)
+    +' · 🚤 '+T().speedboatWord+' '+speed+' kn: '+fmtHours(h.nm/speed)+'</span></div>';
 }
 function travelHtml(lat,lon){
   const slow=speedKn("spSlow",5),dhoni=speedKn("spDhoni",8),speed=speedKn("spSpeed",25);
-  const allH=HARBOURS.map((h,i)=>({i,name:h[0]+" · "+h[1],nm:distNm(lat,lon,h[2],h[3])}));
+  const allH=HARBOURS.map((h,i)=>({i,name:harbourDisp(h[0])+" · "+h[1],nm:distNm(lat,lon,h[2],h[3])}));
   const sel=allH[startIdx];
   const near=allH.slice().sort((a,b)=>a.nm-b.nm).slice(0,3);
-  return '<div class="travel"><b>⚓ From your start harbour (approx)</b>'
+  return '<div class="travel"><b>'+T().fromStart+'</b>'
     +harbourRow(sel,slow,dhoni,speed,"sel")
-    +'<b>Nearest harbours</b>'
+    +'<b>'+T().nearestHarbours+'</b>'
     +near.map(h=>harbourRow(h,slow,dhoni,speed,"")).join("")
-    +'<div class="times">Straight-line, speeds editable in the side panel. Sea/wind/current change real time. Change start harbour in the side panel or click a ⚓ harbour.</div></div>';
+    +'<div class="times">'+T().travelFoot+'</div></div>';
 }
 function setStartHarbour(i,announce){
   if(!(i>=0&&i<HARBOURS.length))return;
@@ -403,27 +498,25 @@ function setStartHarbour(i,announce){
   const sel=document.getElementById("startHarbour");if(sel)sel.value=String(i);
   try{localStorage.setItem("kw-start-harbour-name",HARBOURS[i][0]+"|"+HARBOURS[i][1]);}catch(e){}
   const note=document.getElementById("startNote");
-  if(note)note.textContent="Start harbour: "+HARBOURS[i][0]+" · "+HARBOURS[i][1]+" — now click any spot/buoy for hours from here (any distance), plus nearest harbours.";
+  if(note)note.textContent=T().startNoteSel.replace("{name}",harbourDisp(HARBOURS[i][0])+" · "+HARBOURS[i][1]);
   if(announce)map.closePopup();
 }
 const layers={tuna:L.layerGroup().addTo(map),sport:L.layerGroup().addTo(map),
               shore:L.layerGroup().addTo(map),boat:L.layerGroup().addTo(map),harbour:L.layerGroup().addTo(map)};
 const all=[];
-function add(kind,name,lat,lon,note,hIdx){
+function add(kind,name,lat,lon,noteFn,hIdx){
   const m=L.marker([lat,lon],{icon:icon(kind,kind==="tuna"?"🐟":kind==="sport"?"🎣":kind==="shore"?"🌙":kind==="harbour"?"⚓":"🚤")})
-    .bindPopup(()=>"<b>"+name+"</b><br><span class='coord'>"+lat.toFixed(4)+", "+lon.toFixed(4)+"</span><br>"+note
+    .bindPopup(()=>"<b>"+dispName(kind,name)+"</b><br><span class='coord'>"+lat.toFixed(4)+", "+lon.toFixed(4)+"</span><br>"+noteFn()
       +(kind==="harbour"
-        ?'<br><button type="button" class="setstart" onclick="setStartHarbour('+hIdx+',true)">⚓ Set as my start harbour</button>'
+        ?'<br><button type="button" class="setstart" onclick="setStartHarbour('+hIdx+',true)">'+T().setStartBtn+'</button>'
         :travelHtml(lat,lon)));
   m.addTo(layers[kind]);all.push({kind,name,lat,lon,marker:m});return m;
 }
-TUNA.forEach(t=>add("tuna",t[0],t[1],t[2],
-  "Tuna FAD buoy (Mas Kandhufathi). Ministry FAD list 4 Nov 2026 (entry date "+t[3]+"); lost/blue-listed FADs are not shown. Buoys break loose — check the current ministry list before a trip."));
-SPORT.forEach(t=>add("sport",t[0],t[1],t[2],
-  "Sports-fishing buoy (Vadhu Kandhufathi, yellow). Ministry FAD list 4 Nov 2026 (entry date "+t[3]+"); lost/blue-listed FADs are not shown. Buoys break loose — check the current ministry list before a trip."));
+TUNA.forEach(t=>add("tuna",t[0],t[1],t[2],()=>T().tunaNote.replace("{date}",t[3])));
+SPORT.forEach(t=>add("sport",t[0],t[1],t[2],()=>T().sportNote.replace("{date}",t[3])));
 ATOLLS.forEach(a=>{
-  add("shore",a[0]+" — night fishing (general area)",a[1],a[2],"approx. general night fishing area on sea. Not a guaranteed spot.");
-  add("boat",a[0]+" — boat / reef edge (general area)",a[1]+0.16,a[2]+0.22,"approx. general reef-edge / channel area for boats. Not a guaranteed spot.");
+  add("shore",a[0]+" — night fishing (general area)",a[1],a[2],()=>T().shoreNote);
+  add("boat",a[0]+" — boat / reef edge (general area)",a[1]+0.16,a[2]+0.22,()=>T().boatNote);
 });
 /* Harbour markers clustered by zoom (190 anchors would bury the chart):
    grid-cluster in projected pixels; cluster tap zooms in, single ⚓ opens popup. */
@@ -439,9 +532,9 @@ function renderHarbours(){
     if(idx.length===1){
       const i=idx[0],h=HARBOURS[i];
       L.marker([h[2],h[3]],{icon:L.divIcon({className:"buoy-icon",html:'<div class="buoy harbour"><span>⚓</span></div>',iconSize:[24,24],iconAnchor:[12,12],popupAnchor:[0,-13]})})
-        .bindPopup("<b>⚓ "+h[0]+" · "+h[1]+"</b><br><span class='coord'>"+h[2].toFixed(4)+", "+h[3].toFixed(4)+"</span><br>"
-          +"Inhabited-island harbour (island centre, approx.). Set it as your start harbour, then click any spot/buoy — even far away — for distance + hours from here."
-          +'<br><button type="button" class="setstart" onclick="setStartHarbour('+i+',true)">⚓ Set as my start harbour</button>')
+        .bindPopup(()=>"<b>⚓ "+harbourDisp(h[0])+" · "+h[1]+"</b><br><span class='coord'>"+h[2].toFixed(4)+", "+h[3].toFixed(4)+"</span><br>"
+          +T().harbourNote
+          +'<br><button type="button" class="setstart" onclick="setStartHarbour('+i+',true)">'+T().setStartBtn+'</button>')
         .addTo(layers.harbour);
     }else{
       const lat=idx.reduce((s,i)=>s+HARBOURS[i][2],0)/idx.length;
@@ -456,6 +549,7 @@ function renderHarbours(){
 renderHarbours();
 map.on("zoomend",renderHarbours);
 /* Start-harbour dropdown */
+let buildHarbourOptions=null;
 (function(){
   const sel=document.getElementById("startHarbour");
   function buildOptions(q){
@@ -463,11 +557,12 @@ map.on("zoomend",renderHarbours);
     HARBOURS.forEach((h,i)=>{
       if(q&&!(h[0]+" "+h[1]).toLowerCase().includes(q))return;
       if(h[1]!==groupName){groupName=h[1];group=document.createElement("optgroup");group.label=h[1];sel.appendChild(group);}
-      const o=document.createElement("option");o.value=String(i);o.textContent="⚓ "+h[0]+" · "+h[1];group.appendChild(o);shown++;
+      const o=document.createElement("option");o.value=String(i);o.textContent="⚓ "+harbourDisp(h[0])+" · "+h[1];group.appendChild(o);shown++;
     });
-    if(!shown){const o=document.createElement("option");o.value=String(startIdx);o.textContent="No island matches — clear search";sel.appendChild(o);}
+    if(!shown){const o=document.createElement("option");o.value=String(startIdx);o.textContent=T().noMatch;sel.appendChild(o);}
     sel.value=String(startIdx);
   }
+  buildHarbourOptions=buildOptions;
   buildOptions("");
   document.getElementById("harbourFilter").addEventListener("input",e=>buildOptions(e.target.value.trim().toLowerCase()));
   sel.addEventListener("change",()=>setStartHarbour(parseInt(sel.value,10),false));
@@ -481,33 +576,54 @@ document.querySelectorAll("[data-layer]").forEach(cb=>{
   });
 });
 const list=document.getElementById("list");
-all.forEach(p=>{
-  const li=document.createElement("li");
-  li.innerHTML=(p.kind==="tuna"?"🐟 ":p.kind==="sport"?"🎣 ":p.kind==="shore"?"🌙 ":p.kind==="harbour"?"⚓ ":"🚤 ")
-    +p.name+'<br><span class="coord">'+p.lat.toFixed(4)+", "+p.lon.toFixed(4)+"</span>";
-  li.onclick=()=>{map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),9));p.marker.openPopup();};
-  list.appendChild(li);
-});
-/* Language toggle: headings/labels only, place names stay as published */
-const STR={
- dv:{title:"🗺 ފިޝިންގ މެޕް · Fishing Map",sub:"ދިވެހިރާއްޖެ — ފިޝިންގ ތަންތަން، ސްޕޯޓްސް ބޯއި، ކަނޑު މަސް ކަނޑުފަތި",
-     warn:"⚠️ މި މެޕް ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ — NOT FOR NAVIGATION. ތަންތަން ބައެއް އަޕްރޮކްސިމޭޓް.",back:"← ދިވެހި މޫސުން",dir:"rtl"},
- en:{title:"🗺 Fishing Map · ފިޝިންގ މެޕް",sub:"Maldives — fishing spots, sports-fishing buoys, tuna FAD buoys",
-     warn:"⚠️ NOT FOR NAVIGATION. Some positions are approximate — check the current Ministry FAD list and official charts.",back:"← Dhivehi Weather",dir:"ltr"}
-};
+function renderList(){
+  list.innerHTML="";
+  all.forEach(p=>{
+    const li=document.createElement("li");
+    li.innerHTML=(p.kind==="tuna"?"🐟 ":p.kind==="sport"?"🎣 ":p.kind==="shore"?"🌙 ":p.kind==="harbour"?"⚓ ":"🚤 ")
+      +dispName(p.kind,p.name)+'<br><span class="coord">'+p.lat.toFixed(4)+", "+p.lon.toFixed(4)+"</span>";
+    li.onclick=()=>{map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),9));p.marker.openPopup();};
+    list.appendChild(li);
+  });
+}
+renderList();
+/* Language toggle: every visible string switches (see STR above). */
 function setLang(l){
-  document.documentElement.lang=l;document.documentElement.dir=STR[l].dir;
-  document.getElementById("title").textContent=STR[l].title;
-  document.getElementById("subtitle").textContent=STR[l].sub;
-  document.getElementById("warn").textContent=STR[l].warn;
-  document.getElementById("backLink").textContent=STR[l].back;
+  LANG=l;try{localStorage.setItem("kw-lang2",l);}catch(e){}
+  const t=T();
+  document.documentElement.lang=l;document.documentElement.dir=t.dir;
+  document.title=t.docTitle;
+  document.getElementById("metaDesc").setAttribute("content",t.metaDesc);
+  const byId={title:t.title,subtitle:t.sub,warn:t.warn,backLink:t.back,startHead:t.startHead,
+    layersHead:t.layersHead,legendHead:t.legendHead,speedHead:t.speedHead,spSlowLbl:t.spSlowLbl,
+    spDhoniLbl:t.spDhoniLbl,spSpeedLbl:t.spSpeedLbl,speedNote:t.speedNote,listHead:t.listHead,
+    srcHead:t.srcHead,pdfHead:t.pdfHead,pdfTuna:t.pdfTuna,pdfSport:t.pdfSport,pdfNote:t.pdfNote,
+    foot:t.foot,chartTitle:t.chartTitle,chartSub:t.chartSub,chartWarn:t.chartWarn};
+  for(const id in byId){const el=document.getElementById(id);if(el)el.textContent=byId[id];}
+  document.getElementById("srcBody").innerHTML=t.srcHtml;
+  document.querySelectorAll("[data-t]").forEach(el=>{if(t[el.dataset.t])el.textContent=t[el.dataset.t];});
+  const hf=document.getElementById("harbourFilter");
+  hf.placeholder=t.searchPh;hf.setAttribute("aria-label",t.searchAria);
+  document.getElementById("startHarbour").setAttribute("aria-label",t.startAria);
+  document.getElementById("map").setAttribute("aria-label",t.mapAria);
+  const svg=document.getElementById("compassSvg");
+  if(svg){svg.setAttribute("aria-label",t.compassAria);
+    svg.querySelectorAll(".cmp").forEach((el,i)=>{el.textContent=t.compass[i];
+      el.setAttribute("font-size",l==="dv"?"9.5":(i===0?"13":"11"));});}
+  const zi=document.querySelector(".leaflet-control-zoom-in"),zo=document.querySelector(".leaflet-control-zoom-out");
+  if(zi){zi.title=t.zoomIn;zi.setAttribute("aria-label",t.zoomIn);}
+  if(zo){zo.title=t.zoomOut;zo.setAttribute("aria-label",t.zoomOut);}
   document.getElementById("btnDV").classList.toggle("active",l==="dv");
   document.getElementById("btnEN").classList.toggle("active",l==="en");
+  if(buildHarbourOptions)buildHarbourOptions(hf.value.trim().toLowerCase());
+  setStartHarbour(startIdx,false); /* refresh start-harbour note in new language */
+  renderList();
+  map.closePopup(); /* no stale-language popup left open */
   setTimeout(()=>map.invalidateSize(),60);
 }
 document.getElementById("btnDV").onclick=()=>setLang("dv");
 document.getElementById("btnEN").onclick=()=>setLang("en");
-setLang(localStorage.getItem("kw-lang2")==="en"?"en":"dv");
+setLang(LANG);
 </script>
 </body>
 </html>
