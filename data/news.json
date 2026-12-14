@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-14T04:23:05.973258Z",
-  "generatedAt": "2026-12-14T04:23:05.973258Z",
+  "checkedAt": "2026-12-14T04:27:36.630622Z",
+  "generatedAt": "2026-12-14T04:27:36.630622Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -64,6 +64,12 @@
     },
     {
       "source": "VOICE",
+      "title": "ފޯކައިދޫ އަންހެން ކައުންސިލަރެއްގެ ގަޔަށް ބެކް ޑްރޮޕެއް ވެއްޓި އަނިޔާވެއްޖެ",
+      "url": "https://voice.mv/story/14-12-2026-0913-foakaidhoo-anhen-councilareh-ge-gayah-backdrop-eh-vettti-aniyaa-vejje",
+      "publishedAt": "2026-12-14T04:13:39Z"
+    },
+    {
+      "source": "VOICE",
       "title": "އޮޑެގާޑްގެ ލަނޑުތަކާއެކު ބޯންމައުތު ބަލިކޮށް ތާވަލްގެ ކުރީގައި އާސެނަލް ހަމަޖެހިލައިފި",
       "url": "https://voice.mv/story/14-12-2026-0850-odegard-ge-landuthakaaeku-bournemouth-balikoh-arsenal-hamajehi-laifi",
       "publishedAt": "2026-12-14T03:50:12Z"
@@ -91,12 +97,6 @@
       "title": "ހަތްވަނަ ފަހަރަށް ދުނިޔޭގެ އެންމެ މަގުބޫލު މަންޒިލްގެ އެވޯޑް ރާއްޖެއަށް؛ ރައީސް ވިދާޅުވީ މިއީ ހުރިހާ ދިވެހިން ފަޚުރުވެރިވާފަދަ ކާމިޔާބީއެއް ކަމަށް",
       "url": "https://voice.mv/story/14-12-2026-0204-raajje-ah-bodu-sharafeh-raees-vidhaulhuve-mee-hurihaa-dhivehin-fakhuruveriyaa",
       "publishedAt": "2026-12-13T21:04:26Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ވިހާ ގަދަވުމުން ފަރީދުގެ ބަންގްލަދޭޝް އަނބިމީހާ ވެސް ހައްޔަރުކޮށްފި",
-      "url": "https://voice.mv/story/14-12-2026-0056-vihaa-gadhavumun-fareedhu-ge-anbi-meehaa-ves-hayyaru-koffi",
-      "publishedAt": "2026-12-13T19:56:16Z"
     },
     {
       "source": "Dhuvas",
