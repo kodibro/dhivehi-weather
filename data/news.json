@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T05:27:58.956288Z",
-  "generatedAt": "2026-12-15T05:27:58.956288Z",
+  "checkedAt": "2026-12-15T05:32:36.160328Z",
+  "generatedAt": "2026-12-15T05:32:36.160328Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ކާށިދޫ ބޭރުން މުދާ އުފުލާ ބޯޓަކާއި ސަޕްލައި ދޯންޏެއް ޖެހި އެކްސިޑެންޓެއް ހިނގައިފި",
+      "url": "https://dhuvas.mv/story/15-12-2026-1024-kaashidhoo-beyrun-mudhaa-ufulaa-boatakaai-supply-dhoangneh-jehi-accident-eh",
+      "publishedAt": "2026-12-15T05:24:37Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރައީސް މުޢިއްޒު ބަންގްލަދޭޝްގެ ރައީސާ ބައްދަލުކުރައްވައިފި",
@@ -133,12 +139,6 @@
       "title": "ތޫފާން ކާންޏާ ގުޅިގެން އެމްޓީސީސީން ކުރަމުންގެންދާ މަސައްކަތްތައް ފެންނަ ހާއްސަ ވެބް ޕޭޖެއް",
       "url": "https://voice.mv/story/15-12-2026-0720-thoofaan-kaannaa-gulhigen-mtcc-in-kuramungendhaa-massakattah-fenna-khaassa-web",
       "publishedAt": "2026-12-15T02:20:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ބަންގްލަދޭޝް މީހުންގެ މުސާރަ އެ ޤައުމުގެ ފައިސާއިން ފޮނުވޭނެ ގޮތެއް ހޯދުމަށް މަޝްވަރާކޮށްފި",
-      "url": "https://dhuvas.mv/story/14-12-2026-2348-bangladesh-meehunge-musaara-egaumuge-faisaa-in-fonuveyne-gotheh-hadhan-mashvaraa",
-      "publishedAt": "2026-12-14T18:48:59Z"
     },
     {
       "source": "Dhauru",
