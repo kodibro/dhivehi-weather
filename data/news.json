@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T17:34:14.210461Z",
-  "generatedAt": "2026-12-15T17:34:14.210461Z",
+  "checkedAt": "2026-12-15T17:38:48.598005Z",
+  "generatedAt": "2026-12-15T17:38:48.598005Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "MDP ge riyasee primary Anna 24 April gai",
+      "url": "https://dhauru.com/post/news/47416",
+      "publishedAt": "2026-12-15T17:36:17Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މަޖިލީސް މެމްބަރުންނަކީ ރައްޔިތުންގެ ނޯކަރުން ކަމަށް ބުނުމުން ކަންގަނާ ރުޅިއަތުވެއްޖެ",
@@ -157,12 +163,6 @@
       "title": "Juva kulhun jinaee kushakah hadhan faaskohfil; 1 aharai 4 ahara dhemedhuge jalu adhabu thakeh",
       "url": "https://dhauru.com/post/news/47411",
       "publishedAt": "2026-12-15T10:29:02Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "High court fandiyaarunge adhadhu 15 ah ithurukura bill Majileehun Faaskohfi",
-      "url": "https://dhauru.com/post/news/47410",
-      "publishedAt": "2026-12-15T10:26:40Z"
     }
   ],
   "x": {
