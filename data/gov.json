@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-15T04:03:09.192103Z",
-  "generatedAt": "2026-12-15T04:03:09.192103Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-15T04:07:32.855698Z",
+  "generatedAt": "2026-12-15T04:07:32.855698Z",
+  "error": "island Kulhudhuffushi failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "Green",
@@ -482,43 +482,8 @@
       "atoll": "Haa Dhaalu Atoll",
       "lat": 6.62,
       "lon": 73.07,
-      "windKmh": 20.7,
-      "gustKmh": 28.8,
-      "directionDeg": 77,
-      "pressureHpa": 1013.1,
-      "tempC": 28.1,
-      "table5day": [
-        {
-          "date": "2026-12-15",
-          "maxGustKmh": 21.9,
-          "rainMm": 1.6
-        },
-        {
-          "date": "2026-12-16",
-          "maxGustKmh": 30.9,
-          "rainMm": 13.4
-        },
-        {
-          "date": "2026-12-17",
-          "maxGustKmh": 24.3,
-          "rainMm": 2.2
-        },
-        {
-          "date": "2026-12-18",
-          "maxGustKmh": 10.8,
-          "rainMm": 1.7
-        },
-        {
-          "date": "2026-12-19",
-          "maxGustKmh": 12.0,
-          "rainMm": 0.0
-        },
-        {
-          "date": "2026-12-20",
-          "maxGustKmh": 13.3,
-          "rainMm": 0.0
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Laamu Gan",
