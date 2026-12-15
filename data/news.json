@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T11:59:20.802919Z",
-  "generatedAt": "2026-12-15T11:59:20.802919Z",
+  "checkedAt": "2026-12-15T12:03:47.181511Z",
+  "generatedAt": "2026-12-15T12:03:47.181511Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ދަންޖައްސައިގެން މަރުގެ އަދަބު ތަންފީޒުކުރުމުގެ ބިލް ފާސްކޮށްފި",
+      "url": "https://dhuvas.mv/story/15-12-2026-1654-dhanjassaigen-maruge-adhabu-thanfeezu-kurumuge-bill-faaskoffi",
+      "publishedAt": "2026-12-15T11:54:49Z"
+    },
     {
       "source": "VOICE",
       "title": "ރާއްޖޭގެ ހާލަތު މިހާރު އޮތްގޮތުން މަރުގެ އަދަބު ތަންފީޒުކުރެވޭނޭ ކަމަށް ޤަބޫލެއް ނުކުރެވޭ: ފައްޔާޒް",
@@ -157,12 +163,6 @@
       "title": "ދިވެހިންނަށް ބަންގްލަދޭޝްގައި މެޑިސިން ކިޔެވުމުގެ ފުރުސަތު ފުޅާކުރަން މަޝްވަރާކޮށްފި",
       "url": "https://dhuvas.mv/story/15-12-2026-1153-dhivehinnah-bangladesh-gai-medicine-kiyevumuge-furusathu-fulhaa-kuran-mashvaraa",
       "publishedAt": "2026-12-15T06:53:52Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ޑިމޮކްރަސީގެ ދާއިރާއިން ޑާކާ ޔުނިވާސިޓީން ރައީސް މުއިއްޒަށް އޮނަރަރީ ޑޮކްޓަރޭޓް އަރުވައިފި",
-      "url": "https://dhuvas.mv/story/15-12-2026-1133-democracyge-dhaairaa-in-dhaka-university-in-raees-muizzu-ah-honorary-doctorate",
-      "publishedAt": "2026-12-15T06:33:41Z"
     }
   ],
   "x": {
