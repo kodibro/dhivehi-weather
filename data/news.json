@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T06:25:55.690310Z",
-  "generatedAt": "2026-12-15T06:25:55.690310Z",
+  "checkedAt": "2026-12-15T06:30:20.584633Z",
+  "generatedAt": "2026-12-15T06:30:20.584633Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Dhaka University in Raees Muizzu ah honorary doctorate eh aruvaifi",
+      "url": "https://dhauru.com/post/news/47398",
+      "publishedAt": "2026-12-15T06:27:40Z"
+    },
     {
       "source": "Dhauru",
       "title": "Thoofanah thayaruvumugai Sarukaarun ihumaaluvi kamah bune ekan baladhey edhin hushaelhi kuhli mahsala beyru",
@@ -157,12 +163,6 @@
       "title": "Court thah minivan nukoh maruge adhab thanfeez koggen nuvaane; Bill anburaa gendhey: MDP",
       "url": "https://dhauru.com/post/news/47386",
       "publishedAt": "2026-12-14T13:19:49Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Resort thakun 460 Million Dollar, Guest House takuge 50% Dollar maaru nukurey: MMA",
-      "url": "https://dhauru.com/post/news/47385",
-      "publishedAt": "2026-12-14T13:18:12Z"
     }
   ],
   "x": {
