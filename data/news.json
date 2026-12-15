@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T01:26:48.688742Z",
-  "generatedAt": "2026-12-15T01:26:48.688742Z",
+  "checkedAt": "2026-12-15T01:31:16.195537Z",
+  "generatedAt": "2026-12-15T01:31:16.195537Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޑިއުޓީއާ ނުލައި ރޯ-ޝުގަރ އެތެރެކުރުމުގެ މުއްދަތު އިންޑިއާއިން 2027 އަށް އިތުރުކޮށްފި",
+      "url": "https://voice.mv/story/15-12-2026-0630-diuty-nulaa-sugger-etherekurumuge-muhdhathathu-india-in-2027-ithurukohfi",
+      "publishedAt": "2026-12-15T01:30:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ރައީސުލްޖުމްހޫރިއްޔާ، ބަންގްލަދޭޝްގެ ރައީސާ ބައްދަލުކުރައްވައިފި",
@@ -115,12 +121,6 @@
       "title": "ޕާސްޕޯޓު ގެއްލިއްޖެ ނަމަ، އިމިގްރޭޝަނަށް ބައިލައްކަ ރުފިޔާއިން ޖޫރިމަނާކުރެވިދާނެ",
       "url": "https://voice.mv/story/14-12-2026-1917-passport-gellije-nama-imigration-ah-bailakka-rufiyaain-joorimanaa-kurevidhaane",
       "publishedAt": "2026-12-14T14:17:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޑޮލަރު މާރުނުކުރާ ރިސޯޓުތަކުގެ ނަން އާންމު ކުރާގޮތަށް، ގަވާއިދު ހަރުކަށިކޮށްފި",
-      "url": "https://voice.mv/story/14-12-2026-1804-dollaru-maarunukuraa-resort-thakuge-nan-aannmu-kuraa-gotah-gavaidhu-harukashi",
-      "publishedAt": "2026-12-14T13:47:00Z"
     },
     {
       "source": "Dhauru",
