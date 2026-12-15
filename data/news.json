@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T13:17:18.733101Z",
-  "generatedAt": "2026-12-15T13:17:18.733101Z",
+  "checkedAt": "2026-12-15T13:21:45.349860Z",
+  "generatedAt": "2026-12-15T13:21:45.349860Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,8 +56,14 @@
   ],
   "items": [
     {
+      "source": "Dhauru",
+      "title": "Majilis chutee ah; midhaurugai jumla 17 billeh faaskuri",
+      "url": "https://dhauru.com/post/news/47415",
+      "publishedAt": "2026-12-15T13:18:47Z"
+    },
+    {
       "source": "VOICE",
-      "title": "ޖުވާ ކުޅުން ޖިނާއީ ކުށަކަށް ހަދަން ފާސްކޮށްފި؛ 1 އަހަރާއި 4 އަހަރާ ދެމެދުގެ ޖަލު އަދަބުތަކެއް",
+      "title": "ޖުވާ ކުޅުން ޖިނާއީ ކުށަކަށް ހަދަން ފާސްކޮށްފި، 1 އަހަރާއި 4 އަހަރާ ދެމެދުގެ ޖަލު އަދަބުތަކެއް",
       "url": "https://voice.mv/story/15-12-2026-1756-juvaakun-jinaaee-kushakah-hadhan-faaskohfi-1-aharaai-4-aharaa-demedhu-jalu",
       "publishedAt": "2026-12-15T12:56:37Z"
     },
@@ -180,12 +186,6 @@
       "title": "ޞާލިހުންގެ ޙިތްތަކަށް ފާފައިގެ ތަދު އިހްސާސް ވާގޮތް",
       "url": "https://voice.mv/story/15-12-2026-1519-solihull-ge-hin-dhaka-faafain-ge-thadhu-ihsaas-vaagoi",
       "publishedAt": "2026-12-15T10:19:00Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Dhan jahsaigen maruge adhabu dhey bill Majileehun faaskohfi",
-      "url": "https://dhauru.com/post/news/47409",
-      "publishedAt": "2026-12-15T10:17:33Z"
     },
     {
       "source": "VOICE",
