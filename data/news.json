@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T11:30:06.933501Z",
-  "generatedAt": "2026-12-15T11:30:06.933501Z",
+  "checkedAt": "2026-12-15T11:35:02.439858Z",
+  "generatedAt": "2026-12-15T11:35:02.439858Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރާއްޖޭގެ ހާލަތު މިހާރު އޮތްގޮތުން މަރުގެ އަދަބު ތަންފީޒުކުރެވޭނޭ ކަމަށް ޤަބޫލެއް ނުކުރެވޭ: ފައްޔާޒް",
+      "url": "https://voice.mv/story/15-12-2026-1623-raajjey-ge-haalathu-oth-gothun-maruge-adhab-thanfeez-kureveyne-kamah-qabooleh",
+      "publishedAt": "2026-12-15T11:23:56Z"
+    },
     {
       "source": "Dhauru",
       "title": "Juva kulhun jinaee kushakah hadhan faaskohfil; 1 aharai 4 ahara dhemedhuge jalu adhabu thakeh",
@@ -127,12 +133,6 @@
       "title": "މާލޭ ލޮނުޒިޔާރަތް ޕާކު ކައިރީ ބްރިޖު ބޭރުން މިރޭ ހަވާ އަރުވަނީ",
       "url": "https://dhuvas.mv/story/15-12-2026-1435-male-lonuziyaaraiy-park-kairy-bridge-beyrun-mirey-havaa-aruvany",
       "publishedAt": "2026-12-15T09:35:59Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެމްއެންޔޫގެ ސްޓޫޑެންޓްސް ޔޫނިއަންއިން ލޭ ހަދިޔާކުރާ ފަރާތްތަކުގެ ރަޖިސްޓްރީއެއް ގާއިމުކުރަނީ",
-      "url": "https://voice.mv/story/15-12-2026-1421-mnu-ge-students-union-in-ley-hadhiyaa-kuraa-faraaiythakuge-registry-eh-gaaim",
-      "publishedAt": "2026-12-15T09:21:35Z"
     },
     {
       "source": "Dhuvas",
