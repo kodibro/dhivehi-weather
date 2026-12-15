@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T02:56:33.325285Z",
-  "generatedAt": "2026-12-15T02:56:33.325285Z",
+  "checkedAt": "2026-12-15T03:00:57.838534Z",
+  "generatedAt": "2026-12-15T03:00:57.838534Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ހަލް ސިޓީގެ އަތުން ބަލިވެ ޓޮޓެންހަމް އިތުރަށް މާޔޫސްވެއްޖެ",
+      "url": "https://voice.mv/story/15-12-2026-0800-hull-city-athun-balive-totenham-ithurah-maayoosvejje",
+      "publishedAt": "2026-12-15T03:00:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ޫތޫފާން ކާންޏާ ގުޅިގެން އެމްޓީސީސީން ކުރަމުންގެންދާ މަސައްކަތްތައް ފެންނަ ހާއްސަ ވެބް ޕޭޖެއް",
       "url": "https://voice.mv/story/15-12-2026-0720-thoofaan-kaannaa-gulhigen-mtcc-in-kuramungendhaa-massakattah-fenna-khaassa-web",
       "publishedAt": "2026-12-15T02:20:00Z"
@@ -97,12 +103,6 @@
       "title": "Maruge adhabaa gulhey bill anburaa gendhan Amnesty in govaalaifi",
       "url": "https://dhauru.com/post/news/47387",
       "publishedAt": "2026-12-14T17:45:23Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޞިއްޙީ ދާއިރާއަށް ބަންގްލަދޭޝްއިން ވެދޭ އެހީތެރިކަމަށް ރައީސް ޝުކުރު",
-      "url": "https://voice.mv/story/14-12-2026-2143-siheedhaaira-in-bangladesh-in-vedey-eheetherikamah-raees-shukuru-adhaa",
-      "publishedAt": "2026-12-14T16:43:09Z"
     },
     {
       "source": "Dhuvas",
