@@ -61,6 +61,27 @@ aside label{display:flex;gap:9px;align-items:center;padding:8px 10px;border:1px 
 .leaflet-popup-content .coord{direction:ltr;unicode-bidi:isolate}
 footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top:1px solid rgba(255,255,255,.15)}
 @media(max-width:820px){.layout{grid-template-columns:1fr}aside{max-height:none;order:2}#map{height:68vh;min-height:460px}.chart-wrap{order:1}}
+
+/* Mobile + desktop friendly: Maldives-only chart, big touch targets */
+#map{touch-action:none}
+.leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:40px!important;font-size:22px!important}
+.leaflet-popup-content{max-width:min(320px,calc(100vw - 84px))}
+.leaflet-popup-content-wrapper{border-radius:14px}
+.leaflet-popup-close-button{width:36px!important;height:36px!important;font-size:24px!important;line-height:36px!important}
+@media(max-width:820px){
+ header{gap:8px;padding:10px 12px}header h1{font-size:21px}header .sub{font-size:13px;width:100%}
+ header button,header a.back{padding:10px 14px;min-height:44px}
+ .warn{font-size:14px;padding:8px 10px;line-height:1.55}
+ .chart-wrap{padding:6px}#map{height:72dvh;min-height:480px}
+ .compass{width:62px;height:62px}.compass svg{width:56px;height:56px}
+ .chart-title{max-width:190px;padding:5px 8px}.chart-title b{font-size:13px}.chart-title small{font-size:10px}
+ .leaflet-popup-content{font-size:14px;line-height:1.55;min-width:0;margin:12px 14px}
+ aside{padding:12px}aside label{min-height:48px}
+ #harbourFilter,#startHarbour{font-size:16px;min-height:48px}
+ #list li{padding:12px 10px}.setstart{min-height:44px;padding:10px 16px}
+ .speeds input[type=number]{min-height:44px;width:72px}
+}
+@media(min-width:821px){#map{min-height:560px}.leaflet-popup-content{font-size:15px}}
 </style>
 </head>
 <body>
@@ -96,7 +117,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
     🎣 <span data-t="legSport">ރީދޫ + މަސްވެރިކަމުގެ ދަނޑި = ސްޕޯޓްސް FAD (ވަދު ކަނޑުފަތި)</span><br>
     🌙 <span data-t="legShore">ޓީލް ހަނދު = އާންމު ރޭގަނޑު މަސްވެރިކަމުގެ ހިސާބު (ކަނޑުގައި)</span><br>
     🚤 <span data-t="legBoat">ނޫ = އާންމު ބޯޓު / ރީފު ކައިރި ހިސާބު</span><br>
-    ⚓ <span data-t="legHarbour">ނޭވީ ބަނދަރު ނިޝާން = އާބާދީ ރަށެއްގެ ބަނދަރު (189 ރަށާއި Gan، ރަށުގެ މެދު އަޕްރޮކްސިމޭޓް) — ޖަމާވެފައިވާ ތަންތަނުގައި ގުނަން ދައްކާނެ، ބޮޑުކުރުމަށް ފިއްތާލާ. މަތީގައި ފެށޭ ބަނދަރެއް ހޮވާ (ހޯދާ އަދި އަތޮޅުން ލިސްޓު) ނުވަތަ ބަނދަރެއް ފިއްތާލާ، ދެން ތަނެއް ފިއްތާލުމުން ތިބާގެ ބަނދަރުން ގަޑިތަކާއި އެންމެ ކައިރި ބަނދަރުތައް ދައްކާނެ</span><br>
+    ⚓ <span data-t="legHarbour">ނޭވީ ބަނދަރު ނިޝާން = އާބާދީ ރަށެއްގެ ބަނދަރު (189 ރަށާއި Gan، ރަށުގެ މެދު އަޕްރޮކްސިމޭޓް) — ޖަމާވެފައިވާ ތަންތަނުގައި ގުނަން ދައްކާނެ، ބޮޑުކުރުމަށް ފިއްތާލާ. މަތީގައި ފެށޭ ބަނދަރެއް ހޮވާ (ހޯދާ އަދި އަތޮޅުން ލިސްޓު) ނުވަތަ ބަނދަރެއް ފިއްތާލާ، ދެން ތަނެއް ފިއްތާލުމުން ތިބާގެ ބަނދަރުން ގަޑިތައް ދައްކާނެ</span><br>
     <span data-t="legApprox">“އަޕްރޮކްސިމޭޓް” = ރިޕޯޓްކުރެވިފައިވާ ދުރުމިނާއި ދިމާލުން ބަލައި ނެގިފައިވާ ތަނެއް، ނުވަތަ އާންމު ހިސާބެއް — ސީދާ ތަނެއް ނޫން، މަސް ހުންނާނެކަމުގެ ޔަގީންކަމެއް ނޫން.</span>
   </p>
 
@@ -144,7 +165,7 @@ en:{dir:"ltr",docTitle:"Dhivehi Weather — Fishing Map",
  warn:"⚠️ NOT FOR NAVIGATION. Some positions are approximate — check the current FAD list and official charts.",
  back:"← Dhivehi Weather",startHead:"⚓ Start harbour",
  searchPh:"🔎 Search island / harbour…",searchAria:"Search harbour",startAria:"Start harbour",
- startNoteSel:"Start harbour: {name} — now click any spot/buoy for hours from here (any distance), plus nearest harbours.",
+ startNoteSel:"Start harbour: {name} — now click any spot/buoy for hours from here (any distance).",
  layersHead:"Layers",tuna:"Tuna FAD buoys",sport:"Sports-fishing buoys",
  shore:"Night fishing spots (general)",boat:"Boat / reef-edge spots (general)",
  sea:"Sea marks (OpenSeaMap)",harbour:"Harbours (all inhabited islands)",
@@ -153,7 +174,7 @@ en:{dir:"ltr",docTitle:"Dhivehi Weather — Fishing Map",
  legSport:"Yellow + fishing rod = sports FAD (Vadhu Kandhufathi)",
  legShore:"Teal moon = general night fishing area (on sea)",
  legBoat:"Blue = general boat / reef-edge area",
- legHarbour:"Navy anchor = inhabited-island harbour (189 islands + Gan, island-centre approx.) — clusters show counts, tap to zoom in. Pick a start harbour above (search + list by atoll) or click a harbour, then click a spot for hours from your harbour + nearest harbours",
+ legHarbour:"Navy anchor = inhabited-island harbour (189 islands + Gan, island-centre approx.) — clusters show counts, tap to zoom in. Pick a start harbour above (search + list by atoll) or click a harbour, then click a spot for hours from your harbour",
  legApprox:"“approx.” = position worked out from reported distance/bearing, or a general area — not exact, not a guarantee of fish.",
  speedHead:"Travel speeds (approx, editable)",spSlowLbl:"Slow boat · kn",
  spDhoniLbl:"Fishing dhoni · kn",spSpeedLbl:"Speedboat (outboard) · kn",
@@ -175,7 +196,7 @@ en:{dir:"ltr",docTitle:"Dhivehi Weather — Fishing Map",
  boatNote:"approx. general reef-edge / channel area for boats. Not a guaranteed spot.",
  harbourNote:"Inhabited-island harbour (island centre, approx.). Set it as your start harbour, then click any spot/buoy — even far away — for distance + hours from here.",
  setStartBtn:"⚓ Set as my start harbour",
- fromStart:"⚓ From your start harbour (approx)",nearestHarbours:"Nearest harbours",
+ fromStart:"⚓ From your start harbour (approx)",
  travelFoot:"Straight-line, speeds editable in the side panel. Sea/wind/current change real time. Change start harbour in the side panel or click a ⚓ harbour.",
  slowWord:"slow",dhoniWord:"dhoni",speedboatWord:"speedboat",hourWord:"h",minWord:"min"},
 dv:{dir:"rtl",docTitle:"ދިވެހި މޫސުން — މަސްވެރިންގެ ޗާޓް",
@@ -184,7 +205,7 @@ dv:{dir:"rtl",docTitle:"ދިވެހި މޫސުން — މަސްވެރިންގެ �
  warn:"⚠️ މި މެޕް ނޭވިގޭޝަނަށް ބޭނުން ނުކުރޭ. ތަންތަން ބައެއް އަޕްރޮކްސިމޭޓް — މިހާރުގެ FAD ލިސްޓާއި ރަސްމީ ޗާޓް ބައްލަވާ.",
  back:"← ދިވެހި މޫސުން",startHead:"⚓ ފެށޭ ބަނދަރު",
  searchPh:"🔎 ރަށް / ބަނދަރު ހޯދާ…",searchAria:"ބަނދަރު ހޯދާ",startAria:"ފެށޭ ބަނދަރު",
- startNoteSel:"ފެށޭ ބަނދަރު: {name} — ދެން އެއްވެސް ތަނެއް / ބޯއިއެއް ފިއްތާލާ، އެތަނަށް މިތަނުން ގަޑިތައް ދައްކާނެ (ކޮންމެ ދުރުމިނެއް ވިޔަސް)، އަދި އެންމެ ކައިރި ބަނދަރުތައް ވެސް ދައްކާނެ.",
+ startNoteSel:"ފެށޭ ބަނދަރު: {name} — ދެން އެއްވެސް ތަނެއް / ބޯއިއެއް ފިއްތާލާ، އެތަނަށް މިތަނުން ގަޑިތައް ދައްކާނެ (ކޮންމެ ދުރުމިނެއް ވިޔަސް).",
  layersHead:"ލޭޔަރތައް",tuna:"ކަނޑު މަސް ކަނޑުފަތި · FAD",sport:"ސްޕޯޓްސް ބޯއި · FAD",
  shore:"ރޭގަނޑު މަސްވެރިކަން (އާންމު)",boat:"ބޯޓުން މަސްވެރިކަން / ރީފު ކައިރި (އާންމު)",
  sea:"ސީ މާކްސް (OpenSeaMap)",harbour:"ބަނދަރުތައް (ހުރިހާ އާބާދީ ރަށްތައް)",
@@ -193,7 +214,7 @@ dv:{dir:"rtl",docTitle:"ދިވެހި މޫސުން — މަސްވެރިންގެ �
  legSport:"ރީދޫ + މަސްވެރިކަމުގެ ދަނޑި = ސްޕޯޓްސް FAD (ވަދު ކަނޑުފަތި)",
  legShore:"ޓީލް ހަނދު = އާންމު ރޭގަނޑު މަސްވެރިކަމުގެ ހިސާބު (ކަނޑުގައި)",
  legBoat:"ނޫ = އާންމު ބޯޓު / ރީފު ކައިރި ހިސާބު",
- legHarbour:"ނޭވީ ބަނދަރު ނިޝާން = އާބާދީ ރަށެއްގެ ބަނދަރު (189 ރަށާއި Gan، ރަށުގެ މެދު އަޕްރޮކްސިމޭޓް) — ޖަމާވެފައިވާ ތަންތަނުގައި ގުނަން ދައްކާނެ، ބޮޑުކުރުމަށް ފިއްތާލާ. މަތީގައި ފެށޭ ބަނދަރެއް ހޮވާ (ހޯދާ އަދި އަތޮޅުން ލިސްޓު) ނުވަތަ ބަނދަރެއް ފިއްތާލާ، ދެން ތަނެއް ފިއްތާލުމުން ތިބާގެ ބަނދަރުން ގަޑިތަކާއި އެންމެ ކައިރި ބަނދަރުތައް ދައްކާނެ",
+ legHarbour:"ނޭވީ ބަނދަރު ނިޝާން = އާބާދީ ރަށެއްގެ ބަނދަރު (189 ރަށާއި Gan، ރަށުގެ މެދު އަޕްރޮކްސިމޭޓް) — ޖަމާވެފައިވާ ތަންތަނުގައި ގުނަން ދައްކާނެ، ބޮޑުކުރުމަށް ފިއްތާލާ. މަތީގައި ފެށޭ ބަނދަރެއް ހޮވާ (ހޯދާ އަދި އަތޮޅުން ލިސްޓު) ނުވަތަ ބަނދަރެއް ފިއްތާލާ، ދެން ތަނެއް ފިއްތާލުމުން ތިބާގެ ބަނދަރުން ގަޑިތައް ދައްކާނެ",
  legApprox:"“އަޕްރޮކްސިމޭޓް” = ރިޕޯޓްކުރެވިފައިވާ ދުރުމިނާއި ދިމާލުން ބަލައި ނެގިފައިވާ ތަނެއް، ނުވަތަ އާންމު ހިސާބެއް — ސީދާ ތަނެއް ނޫން، މަސް ހުންނާނެކަމުގެ ޔަގީންކަމެއް ނޫން.",
  speedHead:"ދަތުރު އަވަސްމިންތައް (އަޕްރޮކްސިމޭޓް، ބަދަލުކުރެވޭނެ)",spSlowLbl:"މަޑު ބޯޓު · kn",
  spDhoniLbl:"މަސްވެރި ދޯނި · kn",spSpeedLbl:"ސްޕީޑްބޯޓު · kn",
@@ -215,7 +236,7 @@ dv:{dir:"rtl",docTitle:"ދިވެހި މޫސުން — މަސްވެރިންގެ �
  boatNote:"އަޕްރޮކްސިމޭޓް އާންމު ބޯޓު / ރީފު ކައިރި ނުވަތަ ޗެނަލް ހިސާބު. މަސް ހުންނާނެކަމުގެ ޔަގީންކަމެއް ނޫން.",
  harbourNote:"އާބާދީ ރަށެއްގެ ބަނދަރު (ރަށުގެ މެދު، އަޕްރޮކްސިމޭޓް). މިތަން ތިބާގެ ފެށޭ ބަނދަރުކަމުގައި ހަމަޖައްސާ، ދެން އެއްވެސް ތަނެއް / ބޯއިއެއް ފިއްތާލާ — ދުރުގައި ވިޔަސް — މިތަނުން ދުރުމިނާއި ގަޑިތައް ބެލުމަށް.",
  setStartBtn:"⚓ މަގޭ ފެށޭ ބަނދަރުކަމުގައި ހަމަޖައްސާ",
- fromStart:"⚓ ތިބާގެ ފެށޭ ބަނދަރުން (އަޕްރޮކްސިމޭޓް)",nearestHarbours:"އެންމެ ކައިރި ބަނދަރުތައް",
+ fromStart:"⚓ ތިބާގެ ފެށޭ ބަނދަރުން (އަޕްރޮކްސިމޭޓް)",
  travelFoot:"ސީދާ ދުރުމިން، އަވަސްމިންތައް ފަރާތު ޕެނަލުގައި ބަދަލުކުރެވޭނެ. ކަނޑާއި ވައި / އޮއިވަރުން ހަގީގީ ވަގުތު ބަދަލުވާނެ. ފަރާތު ޕެނަލުގައި ފެށޭ ބަނދަރު ބަދަލުކުރޭ ނުވަތަ ⚓ ބަނދަރެއް ފިއްތާލާ.",
  slowWord:"މަޑު",dhoniWord:"ދޯނި",speedboatWord:"ސްޕީޑްބޯޓު",hourWord:"ގަޑި",minWord:"މިނެޓު"}
 };
@@ -350,11 +371,13 @@ const ATOLLS=[
 ["Faafu",3.20,73.00],["Dhaalu",2.80,73.00],["Thaa",2.30,73.20],["Laamu",1.90,73.35],
 ["Gaafu Alifu",0.70,73.40],["Gaafu Dhaalu",0.30,73.20],["Gnaviyani · Fuvahmulah",-0.30,73.18],["Seenu · Addu",-0.60,73.10]
 ];
-const map=L.map("map",{zoomControl:true,attributionControl:true,maxZoom:16}).setView([3.2,73.3],7);
+const MV_BOUNDS=L.latLngBounds([[-1.5,71.8],[8.0,74.6]]);
+const map=L.map("map",{zoomControl:true,attributionControl:true,minZoom:6,maxZoom:14,maxBounds:MV_BOUNDS,maxBoundsViscosity:1,worldCopyJump:false,zoomSnap:.5,zoomDelta:.5,wheelPxPerZoomLevel:90,tapTolerance:20}).setView([3.2,73.3],7);
+map.fitBounds([[-1.1,72.2],[7.5,74.3]],{padding:[8,8]});
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
- {attribution:"Esri Ocean · OpenSeaMap",maxZoom:16,maxNativeZoom:10}).addTo(map);
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,maxNativeZoom:10,opacity:.85}).addTo(map);
-const seaLayer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{maxZoom:16,maxNativeZoom:18,opacity:.9}).addTo(map);
+ {attribution:"Esri Ocean · OpenSeaMap",maxZoom:14,maxNativeZoom:10}).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:14,maxNativeZoom:10,opacity:.85}).addTo(map);
+const seaLayer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{maxZoom:14,maxNativeZoom:18,opacity:.9}).addTo(map);
 
 /* Coordinate graticule every 1 degree with edge labels */
 const grat=L.layerGroup().addTo(map);
@@ -485,12 +508,8 @@ function travelHtml(lat,lon){
   const slow=speedKn("spSlow",5),dhoni=speedKn("spDhoni",8),speed=speedKn("spSpeed",25);
   const allH=HARBOURS.map((h,i)=>({i,name:harbourDisp(h[0])+" · "+h[1],nm:distNm(lat,lon,h[2],h[3])}));
   const sel=allH[startIdx];
-  const near=allH.slice().sort((a,b)=>a.nm-b.nm).slice(0,3);
   return '<div class="travel"><b>'+T().fromStart+'</b>'
-    +harbourRow(sel,slow,dhoni,speed,"sel")
-    +'<b>'+T().nearestHarbours+'</b>'
-    +near.map(h=>harbourRow(h,slow,dhoni,speed,"")).join("")
-    +'<div class="times">'+T().travelFoot+'</div></div>';
+    +harbourRow(sel,slow,dhoni,speed,"sel")+'</div>';
 }
 function setStartHarbour(i,announce){
   if(!(i>=0&&i<HARBOURS.length))return;
