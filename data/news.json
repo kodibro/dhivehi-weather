@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T09:33:30.568521Z",
-  "generatedAt": "2026-12-15T09:33:30.568521Z",
+  "checkedAt": "2026-12-15T09:37:55.896005Z",
+  "generatedAt": "2026-12-15T09:37:55.896005Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ދަރީން ބަލާގޮތާއި އޮންނަ ގުޅުން މީޑިއާގައި ސާބިތުކޮށްދޭން ނުޖެހޭ ކަމަށް ސައިފް ބުނެފި",
+      "url": "https://dhuvas.mv/story/15-12-2026-1420-dharin-balaa-gothaai-onna-gulhun-media-ga-saabithukohdheyn-nujehey-kamah-saif",
+      "publishedAt": "2026-12-15T09:20:59Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ޓީއެމްއޭ ސީޕްލޭން އަރިއަޅާލި ހާދިސާގައި ސީރިއަސް އަނިޔާތަކެއް ލިބުނު ޒުވާނާ ނިޔާވެއްޖެ",
@@ -145,12 +151,6 @@
       "title": "ކާށިދޫ ބޭރުން މުދާ އުފުލާ ބޯޓަކާއި ސަޕްލައި ދޯންޏެއް ޖެހި އެކްސިޑެންޓެއް ހިނގައިފި",
       "url": "https://dhuvas.mv/story/15-12-2026-1024-kaashidhoo-beyrun-mudhaa-ufulaa-boatakaai-supply-dhoangneh-jehi-accident-eh",
       "publishedAt": "2026-12-15T05:24:37Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރައީސް މުޢިއްޒު ބަންގްލަދޭޝްގެ ރައީސާ ބައްދަލުކުރައްވައިފި",
-      "url": "https://dhuvas.mv/story/15-12-2026-1020-raees-muizzu-bangladesh-ge-raees-aai-bahdhalu-kuravvaifi",
-      "publishedAt": "2026-12-15T05:20:04Z"
     },
     {
       "source": "VOICE",
