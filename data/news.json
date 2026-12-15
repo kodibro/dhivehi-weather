@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T04:30:12.401408Z",
-  "generatedAt": "2026-12-15T04:30:12.401408Z",
+  "checkedAt": "2026-12-15T04:34:35.477363Z",
+  "generatedAt": "2026-12-15T04:34:35.477363Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -36,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
