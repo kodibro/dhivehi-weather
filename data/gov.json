@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-15T00:37:40.150461Z",
-  "generatedAt": "2026-12-15T00:37:40.150461Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-15T00:42:03.509511Z",
+  "generatedAt": "2026-12-15T00:42:03.509511Z",
+  "error": "atoll Addu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "Green",
@@ -403,9 +403,9 @@
       "lon": 73.2,
       "alertLevel": "Green",
       "alertSource": "Alert Green",
-      "worstHour": "2026-12-15T15:00",
-      "peakGustKmh": 37.4,
-      "rain48mm": 41.5,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     }
