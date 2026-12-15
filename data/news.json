@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T15:40:35.053621Z",
-  "generatedAt": "2026-12-15T15:40:35.053621Z",
+  "checkedAt": "2026-12-15T15:45:07.131282Z",
+  "generatedAt": "2026-12-15T15:45:07.131282Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އިއްޒުއްދީން މަގު ބަންދުކޮށް، ޓީ-ޖެޓީ ސަރަހައްދުގެ ޓްރެފިކަށް ބަދަލުތަކެއް",
+      "url": "https://voice.mv/story/15-12-2026-2014-izzudheen-magu-bandukoh-t-jetty-sarahahdu-trafic-ah-badhaluthakeh",
+      "publishedAt": "2026-12-15T15:14:46Z"
+    },
     {
       "source": "VOICE",
       "title": "ޢަރަބިއްޔާ ސްކޫލުގެ ޕްރިންސިޕަލަކަށް އައްޝައިޚް މުތީއު ހަމަޖައްސައިފި",
@@ -157,12 +163,6 @@
       "title": "High court fandiyaarunge adhadhu 15 ah ithurukura bill Majileehun Faaskohfi",
       "url": "https://dhauru.com/post/news/47410",
       "publishedAt": "2026-12-15T10:26:40Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މަރުގެ އަދަބު ތަންފީޒުކުރުމުގެ ބިލު ހިމެނޭހެން 8 ބިލެއްގެ މަސައްކަތް ނިންމަން މަޖިލީހުގެ ވަގުތު އިތުރުކޮށްފި",
-      "url": "https://voice.mv/story/15-12-2026-1525-maruge-adhabu-thanfeezkurumuge-bill-himeneyhen-8-bilehge-masahkah-ninman-majish",
-      "publishedAt": "2026-12-15T10:25:00Z"
     }
   ],
   "x": {
