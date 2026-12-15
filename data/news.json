@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T07:01:26.539983Z",
-  "generatedAt": "2026-12-15T07:01:26.539983Z",
+  "checkedAt": "2026-12-15T07:05:50.613854Z",
+  "generatedAt": "2026-12-15T07:05:50.613854Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ސްޓެލްކޯއިން ޒުވާނުނަށް މެލޭޝިއާގައި މަތީ ތަޢުލީމު ހާސިލުކުރުމުގެ ފުރުޞަތު ހުޅުވާލައިފި",
+      "url": "https://voice.mv/story/15-12-2026-1201-stelco-in-zuvaanunah-malaysia-gai-mathee-thauleem-haasilkurumuge-furusathu",
+      "publishedAt": "2026-12-15T07:01:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ޑިމޮކްރަސީގެ ދާއިރާއިން ޑާކާ ޔުނިވާސިޓީން ރައީސް މުއިއްޒަށް އޮނަރަރީ ޑޮކްޓަރޭޓް އަރުވައިފި",
@@ -145,12 +151,6 @@
       "title": "ހަލް ސިޓީގެ އަތުން ބަލިވެ ޓޮޓެންހަމް އިތުރަށް މާޔޫސްވެއްޖެ",
       "url": "https://voice.mv/story/15-12-2026-0800-hull-city-athun-balive-totenham-ithurah-maayoosvejje",
       "publishedAt": "2026-12-15T03:00:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތޫފާން ކާންޏާ ގުޅިގެން އެމްޓީސީސީން ކުރަމުންގެންދާ މަސައްކަތްތައް ފެންނަ ހާއްސަ ވެބް ޕޭޖެއް",
-      "url": "https://voice.mv/story/15-12-2026-0720-thoofaan-kaannaa-gulhigen-mtcc-in-kuramungendhaa-massakattah-fenna-khaassa-web",
-      "publishedAt": "2026-12-15T02:20:00Z"
     },
     {
       "source": "Dhauru",
