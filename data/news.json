@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T04:39:01.504021Z",
-  "generatedAt": "2026-12-15T04:39:01.504021Z",
+  "checkedAt": "2026-12-15T04:43:25.762814Z",
+  "generatedAt": "2026-12-15T04:43:25.762814Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -36,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ޖަޕާނުގެ ރަސްކަމުގެ ތަހުތު ވާރުތަވާގޮތް ބަދަލު ކުރުމަށް ގޮވާލާ އާންމުން މުޒާހަރާއަށް!",
+      "url": "https://dhuvas.mv/story/14-12-2026-2140-japan-ge-raskamuge-thahuthu-vaarutha-vaagoiy-badhalu-kurumah-govaalaa-aanmun",
+      "publishedAt": "2026-12-15T04:40:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ކުޑަކުދިންނަށް ހަނގާކުރުން ހުއްޓުވުމާ ބެހޭ ބިލު މަޖިލީހަށް ހުށަހަޅައިފި",
@@ -157,12 +163,6 @@
       "title": "ކުރިއަށް އޮތް ހަތް ދުވަހު ބަންގާޅު ކަނޑާއި އަރަބި ކަނޑުގައި ތޫފާނެއް އުފެދުމުގެ ފުރުސަތެއް ނެތް: އައިއެމްޑީ",
       "url": "https://dhuvas.mv/story/14-12-2026-1711-kuriah-oiy-7-dhuvahu-bangaalhu-kandaai-arabi-kandugai-thoofaaneh-ufedhumuge",
       "publishedAt": "2026-12-14T12:11:03Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އިންޑިއާގައި މައިނެއް ގޮވައި 50 އަށްވުރެ ގިނަ މީހުން ބިމުއަޑީގައި ތާށިވެއްޖެ",
-      "url": "https://dhuvas.mv/story/14-12-2026-1708-india-gai-maineh-govai-50-avvure-gina-meehun-bimuadeegai-thaashivejje",
-      "publishedAt": "2026-12-14T12:08:00Z"
     }
   ],
   "x": {
