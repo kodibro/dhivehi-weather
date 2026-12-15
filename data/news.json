@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T05:19:08.747766Z",
-  "generatedAt": "2026-12-15T05:19:08.747766Z",
+  "checkedAt": "2026-12-15T05:23:32.466831Z",
+  "generatedAt": "2026-12-15T05:23:32.466831Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކާށިދޫ ބޭރުން ދެ އުޅަނދު ޖެހި، ނުރައްކާތެރި އެކްސިޑެންޓެއް",
+      "url": "https://voice.mv/story/15-12-2026-1017-kaaashidhoo-beyrun-2-ulhandhu-jehi-nurakkaatheri-accident-eh",
+      "publishedAt": "2026-12-15T05:17:54Z"
+    },
     {
       "source": "VOICE",
       "title": "މާފުށީ ކައުންސިލަށް ލިބެންޖެހޭ ފައިސާގެ އަދަދުތައް ރެކޯޑް ކުރުމުގައި މައްސަލަތަކެއް",
@@ -121,12 +127,6 @@
       "title": "ޑިއުޓީއާ ނުލައި ރޯ-ޝުގަރ އެތެރެކުރުމުގެ މުއްދަތު އިންޑިއާއިން 2027 އަށް އިތުރުކޮށްފި",
       "url": "https://voice.mv/story/15-12-2026-0630-diuty-nulaa-sugger-etherekurumuge-muhdhathathu-india-in-2027-ithurukohfi",
       "publishedAt": "2026-12-15T01:30:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރައީސުލްޖުމްހޫރިއްޔާ، ބަންގްލަދޭޝްގެ ރައީސާ ބައްދަލުކުރައްވައިފި",
-      "url": "https://voice.mv/story/15-12-2026-0002-raees-bangladesh-ge-raees-aa-bahdhalukurahvaifi",
-      "publishedAt": "2026-12-14T19:02:10Z"
     },
     {
       "source": "Dhuvas",
