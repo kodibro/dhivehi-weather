@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T04:56:46.790795Z",
-  "generatedAt": "2026-12-15T04:56:46.790795Z",
+  "checkedAt": "2026-12-15T05:01:08.730553Z",
+  "generatedAt": "2026-12-15T05:01:08.730553Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ރައީސް ދަންޖައްސަން ގޮވާލި މައްސަލައެއްގަ ދިވެހި ފިރިހެނަކު ހައްޔަރުކޮށްފި",
+      "url": "https://dhuvas.mv/story/15-12-2026-0951-raees-dhanjassan-govaali-massala-eggai-dhivehi-firihenaku-hayyaru-koffi",
+      "publishedAt": "2026-12-15T04:51:15Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ތެވެލި ބައިނަލްއަޤުވާމީ ކޮންފަރެންސް 2027 އަށް ކަރުދާސް ހުށަހެޅުމުގެ ފުރުޞަތު ހުޅުވާލައިފި",
@@ -139,12 +145,6 @@
       "title": "ބީއެމްއެލް އެޕް މެދުވެރިކޮށް ޢުމްރާވެރިންނަށް ޑޮލަރު ވިއްކަން ފަށައިފި",
       "url": "https://dhuvas.mv/story/14-12-2026-1934-bml-app-medhuverikoh-umraverinnah-dollar-vikkan-fashaifi",
       "publishedAt": "2026-12-14T14:34:44Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރައީސްގެ ދަތުރުފުޅުން ދެ ޤައުމުގެ ގުޅުމަށް އާ ބާބެއް ޢިތުރުވެއްޖެ: ބަންގްލަދޭޝްގެ ބޮޑުވަޒީރު",
-      "url": "https://dhuvas.mv/story/14-12-2026-1923-raees-ge-dhathurufulhun-2-gaumuge-gulhumah-aa-baabeh-ithuruvejje-bangladesh-ge",
-      "publishedAt": "2026-12-14T14:23:09Z"
     },
     {
       "source": "Dhauru",
