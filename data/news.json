@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T05:05:39.522103Z",
-  "generatedAt": "2026-12-15T05:05:39.522103Z",
+  "checkedAt": "2026-12-15T05:10:13.212970Z",
+  "generatedAt": "2026-12-15T05:10:13.212970Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މާފުށީ ކައުންސިލަށް ލިބެންޖެހޭ ފައިސާގެ އަދަދުތައް ރެކޯޑް ކުރުމުގައި މައްސަލަތަކެއް",
+      "url": "https://voice.mv/story/15-12-2026-1005-maafushi-council-ah-liben-jehey-faisaa-ge-adhadhutah-record-kurumugai",
+      "publishedAt": "2026-12-15T05:05:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ޝެއިހް ހަސީނާއަށް އިންޑިއާ ރައްޔިތުކަން ދީފި، އުޅެނީ ޔޫރަޕަށް ފޮނުވާލަން: ބަންގްލަދޭޝް",
+      "url": "https://dhuvas.mv/story/15-12-2026-1001-sheikh-hasina-ah-india-ge-rayyithukan-dheefi-ulheny-europe-ah-fonuvaalan",
+      "publishedAt": "2026-12-15T05:01:58Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރައީސް ދަންޖައްސަން ގޮވާލި މައްސަލައެއްގަ ދިވެހި ފިރިހެނަކު ހައްޔަރުކޮށްފި",
@@ -123,12 +135,6 @@
       "publishedAt": "2026-12-14T18:48:59Z"
     },
     {
-      "source": "VOICE",
-      "title": "ރަނުގެ ފުރުސަތެއް؛ އަސްރުގެ ކޮފީ ވިތް ޝައިޚްގައި ބައިވެރިވާން ފުރުސަތު ހުޅުވާލައިފި",
-      "url": "https://voice.mv/story/14-12-2026-2347-ranuge-furusatheh-asr-ge-coffee-with-sheikh-gai-baiverivaan-furusathu",
-      "publishedAt": "2026-12-14T18:47:01Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Maruge adhabaa gulhey bill anburaa gendhan Amnesty in govaalaifi",
       "url": "https://dhauru.com/post/news/47387",
@@ -139,12 +145,6 @@
       "title": "ރާއްޖޭގައި ގާމަންޓް ފެކްޓަރީއެއް ހަދަން ބަންގްލަދޭޝްއަށް ރައީސް ދައުވަތު ދެއްވައިފި",
       "url": "https://dhuvas.mv/story/14-12-2026-2000-raajjeygai-garment-factory-eh-alhan-bangladesh-ah-raees-dhauvathu-dhevvaifi",
       "publishedAt": "2026-12-14T15:00:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ބީއެމްއެލް އެޕް މެދުވެރިކޮށް ޢުމްރާވެރިންނަށް ޑޮލަރު ވިއްކަން ފަށައިފި",
-      "url": "https://dhuvas.mv/story/14-12-2026-1934-bml-app-medhuverikoh-umraverinnah-dollar-vikkan-fashaifi",
-      "publishedAt": "2026-12-14T14:34:44Z"
     },
     {
       "source": "Dhauru",
