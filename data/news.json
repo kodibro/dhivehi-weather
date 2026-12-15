@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-15T07:24:06.128690Z",
-  "generatedAt": "2026-12-15T07:24:06.128690Z",
+  "checkedAt": "2026-12-15T07:28:29.490405Z",
+  "generatedAt": "2026-12-15T07:28:29.490405Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ތަރައްޤީއަކީ ވަކި ސަރަޙައްދަކަށް ނުވަތަ ވަކި ފަންތިއަކަށް ޚާއްޞަ އިމްތިޔާޒަކަށް ވެގެންނުވާނެ: ރައީސް",
+      "url": "https://voice.mv/story/15-12-2026-1219-tharaggee-akee-vaki-sarahaddhakah-nuvatha-vaki-fanthi-akah-khaassa-imthiyaazakah",
+      "publishedAt": "2026-12-15T07:19:21Z"
+    },
     {
       "source": "Dhauru",
       "title": "Dhaulai hingumuge kaamiyaabee akee vaguthee siyaasee maslahathah nubalaa dhuru visnumaa eku masakkai kurun: Raees",
@@ -151,12 +157,6 @@
       "title": "US aa India in $500 billion ge viyafaareege ebbasvumuga soekoffi",
       "url": "https://dhauru.com/post/world/47391",
       "publishedAt": "2026-12-15T03:24:39Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހަލް ސިޓީގެ އަތުން ބަލިވެ ޓޮޓެންހަމް އިތުރަށް މާޔޫސްވެއްޖެ",
-      "url": "https://voice.mv/story/15-12-2026-0800-hull-city-athun-balive-totenham-ithurah-maayoosvejje",
-      "publishedAt": "2026-12-15T03:00:00Z"
     },
     {
       "source": "Dhauru",
