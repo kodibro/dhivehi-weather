@@ -2,9 +2,9 @@
   "version": 1,
   "status": "error",
   "updateFailed": true,
-  "checkedAt": "2026-12-15T10:35:51.644827Z",
-  "generatedAt": "2026-12-15T10:35:51.644827Z",
-  "error": "atoll Baa forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "checkedAt": "2026-12-15T10:40:40.139205Z",
+  "generatedAt": "2026-12-15T10:40:40.139205Z",
+  "error": "island Fuvahmulah failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "Green",
@@ -235,9 +235,9 @@
       "lon": 73.0,
       "alertLevel": "Green",
       "alertSource": "Alert Green",
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-17T09:00",
+      "peakGustKmh": 33.1,
+      "rain48mm": 12.5,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -611,43 +611,8 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 29.2,
-      "gustKmh": 40.7,
-      "directionDeg": 220,
-      "pressureHpa": 1009.7,
-      "tempC": 27.3,
-      "table5day": [
-        {
-          "date": "2026-12-15",
-          "maxGustKmh": 34.3,
-          "rainMm": 39.9
-        },
-        {
-          "date": "2026-12-16",
-          "maxGustKmh": 28.3,
-          "rainMm": 36.1
-        },
-        {
-          "date": "2026-12-17",
-          "maxGustKmh": 23.0,
-          "rainMm": 17.4
-        },
-        {
-          "date": "2026-12-18",
-          "maxGustKmh": 9.4,
-          "rainMm": 9.0
-        },
-        {
-          "date": "2026-12-19",
-          "maxGustKmh": 20.0,
-          "rainMm": 5.7
-        },
-        {
-          "date": "2026-12-20",
-          "maxGustKmh": 18.0,
-          "rainMm": 6.9
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Addu City",
