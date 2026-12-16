@@ -104,6 +104,7 @@ function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";documen
   if(typeof renderFish==="function"){try{renderFish()}catch(e){}}
   paintStatus();
   if(typeof paintCollapse==="function")paintCollapse();
+  if(typeof paintRainbow==="function")paintRainbow();
   const rn=$("#rainNote");if(rn)rn.textContent=lang==="dv"?"ފުރުސަތު ދައްކަނީ، ވައުދެއް ނޫން":"chance shown, never a promise";
   if(typeof repaintCamLang==="function")repaintCamLang();
   /* Cameras/gov repaint before renderAll, and renderAll is guarded:
@@ -416,6 +417,7 @@ function renderHours(){
 async function pickPlace(lat,lon,name){
   place={lat:+lat.toFixed(4),lon:+lon.toFixed(4),name:name||await reverseName(lat,lon)||`${f2(lat)}, ${f2(lon)}`};
   localStorage.setItem("kw-place",JSON.stringify(place));
+  if(typeof loadRainbow==="function")loadRainbow(place.lat,place.lon);
   statusKind="loadingPlace";paintStatus();
   try{await loadWeather(place.lat,place.lon);renderAll();statusKind="live";paintStatus();}
   catch(e){statusKind="wxError";statusArg=e.message;paintStatus();}
@@ -2511,6 +2513,155 @@ setInterval(fishTick,1000);
 fishTick();
 const fishRefreshBtn=$("#btnRefresh");
 if(fishRefreshBtn)fishRefreshBtn.addEventListener("click",()=>{FISH.at=0;FISH.lastTry=0;fishTick()});
+
+
+/* RAINBOW-START */
+/* ================================================================
+   Rainbow rain nowcast (16 Dec 2026, kodi confirmed twice):
+   satellite/radar minute rain for the next 4 hours, card directly
+   under Current conditions on the MAIN WEB only. Later hours and
+   days keep the existing model blend — untouched.
+   The API key is server-side in the Cloudflare Worker secret;
+   this page only calls the Worker. Attribution linked below.
+   ================================================================ */
+/* >>> PARENT: replace ahmedazmanego with the deployed Worker
+   subdomain after deploy (see files/rainbow-worker/README.md). <<< */
+const RAINBOW_WORKER_URL="https://dhivehi-weather-rainbow.ahmedazmanego.workers.dev";
+const RB_WET=0.1; /* mm/h at/above this counts as rain, below is drizzle-level */
+let rbState={data:null,error:false,loading:false,at:0,seq:0,lat:null,lon:null};
+/* New Dhivehi below is DRAFT for kodi to correct (reported 16 Dec 2026),
+   built from existing app wording patterns where possible. */
+const RB_T={
+ en:{head:"Rain · next 4 hours",noRain:"No rain in the next 4 hours",
+  light:"Light rain",moderate:"Moderate rain",heavy:"Heavy rain",intense:"Intense rain",
+  startsIn:"starts in",nowEnds:"now — ends in",startsBeyond:"starts in",beyond:"continues beyond 4 hours",
+  peak:"Peak",total:"Total next 4 hours",updated:"Updated",
+  loading:"Loading rain for the next 4 hours…",
+  unavailable:"Rain for the next 4 hours is unavailable right now."},
+ dv:{head:"ވާރޭ · ކުރިޔަށް އޮތް 4 ގަޑިއިރު",noRain:"ކުރިޔަށް އޮތް 4 ގަޑިއިރުގައި ވާރޭ ނެތް",
+  light:"ކުދި ވާރޭ",moderate:"އާދައިގެ ވާރޭ",heavy:"ބާރު ވާރޭ",intense:"ވަރަށް ބާރު ވާރޭ",
+  startsIn:"ން ފަށާނެ",nowEnds:"މިހާރު ވެހޭ —",startsBeyond:"ން ފަށާނެ —",beyond:"4 ގަޑިއިރަށްވުރެ ދެމިހުންނާނެ",
+  peak:"އެންމެ ބާރު",total:"ކުރިޔަށް އޮތް 4 ގަޑިއިރުގެ ޖުމްލަ",updated:"އަޕްޑޭޓް",
+  loading:"ކުރިޔަށް އޮތް 4 ގަޑިއިރުގެ ވާރޭ މައުލޫމާތު ލޯޑުވަމުން…",
+  unavailable:"މިހާރު ކުރިޔަށް އޮތް 4 ގަޑިއިރުގެ ވާރޭ މައުލޫމާތު ނުލިބޭ."}};
+function rbIntensity(rate){return rate>=15?"intense":rate>=7.6?"heavy":rate>=2.5?"moderate":"light"}
+/* Pure headline logic, minute rows [{t,rate}] -> spell summary.
+   A spell ends after 10 straight dry minutes; still wet at the
+   last row means it continues beyond the 4-hour window. */
+function rainbowAnalyse(rows,nowSec){
+  const rs=(rows||[]).filter(r=>r&&isFinite(r.t)&&isFinite(r.rate)).sort((a,b)=>a.t-b.t);
+  if(!rs.length)return null;
+  const peak=Math.max(...rs.map(r=>r.rate));
+  const totalMm=rs.reduce((a,r)=>a+Math.max(0,r.rate)/60,0);
+  const curRow=rs.find(r=>r.t<=nowSec&&nowSec<r.t+60)||rs.find(r=>r.t>nowSec);
+  const current=curRow?curRow.rate:0;
+  const firstWet=rs.findIndex(r=>r.t>=nowSec-60&&r.rate>=RB_WET);
+  if(firstWet<0)return{kind:"dry",peak,current,totalMm};
+  const startT=rs[firstWet].t;
+  let endT=null,dryRun=0,dryStart=null;
+  for(let i=firstWet;i<rs.length;i++){
+    if(rs[i].rate>=RB_WET){dryRun=0;dryStart=null}
+    else{if(dryStart===null)dryStart=rs[i].t;dryRun++;
+      if(dryRun>=10){endT=dryStart;break}}
+  }
+  const beyond=endT===null;
+  const rainingNow=current>=RB_WET||startT<=nowSec+60;
+  return{kind:rainingNow?"now":"starts",peak,current,totalMm,beyond,
+    startMin:Math.max(0,Math.round((startT-nowSec)/60)),
+    endMin:endT===null?null:Math.max(0,Math.round((endT-nowSec)/60))};
+}
+function rbDur(min){
+  const h=Math.floor(min/60),m=min%60,num=v=>`<span class="num nw" dir="ltr">${v}</span>`;
+  if(lang==="dv"){
+    if(h&&m)return `${num(h)} ގަޑިއިރު ${num(m)} މިނެޓު`;
+    if(h)return `${num(h)} ގަޑިއިރު`;
+    return `${num(Math.max(1,m))} މިނެޓު`;
+  }
+  if(h&&m)return `${h}h ${m}m`;
+  if(h)return `${h}h`;
+  return `${Math.max(1,m)} min`;
+}
+function rbBars(rows,nowSec){
+  const start=Math.floor(nowSec/300)*300,buckets=[];
+  for(let i=0;i<48;i++){
+    const t0=start+i*300,rs=rows.filter(r=>r.t>=t0&&r.t<t0+300);
+    buckets.push(rs.length?rs.reduce((a,r)=>a+r.rate,0)/rs.length:0);
+  }
+  const scale=Math.max(10,...buckets);
+  return buckets.map((v,i)=>{
+    const h=v<RB_WET?2:Math.max(6,Math.round(100*Math.sqrt(v/scale)));
+    const cls=v>=15?"rb-b4":v>=7.6?"rb-b3":v>=2.5?"rb-b2":v>=RB_WET?"rb-b1":"rb-b0";
+    const when=fmtClock(new Date((start+i*300)*1000));
+    return `<div class="rb-bar ${cls}" style="height:${h}%" title="${when} · ${f2(v)} mm/h"></div>`;
+  }).join("");
+}
+function paintRainbow(){
+  const card=$("#rainbowCard");if(!card)return;
+  if(!document.body.classList.contains("page-weather")){card.hidden=true;return}
+  const T=RB_T[lang]||RB_T.en,head=$("#rainbowHead"),body=$("#rainbowBody");
+  if(head)head.textContent=T.head;
+  const credit=`<div class="rb-credit"><a href="https://rainbow.ai" target="_blank" rel="noopener">Powered by Rainbow.ai</a></div>`;
+  if(!rbState.data){
+    if(rbState.loading){card.hidden=false;body.innerHTML=`<p class="rb-note">${T.loading}</p>${credit}`}
+    else if(rbState.error){card.hidden=false;body.innerHTML=`<p class="rb-note">${T.unavailable}</p>${credit}`}
+    else card.hidden=true;
+    return;
+  }
+  const rows=rbState.data.forecast||[],nowSec=Math.floor(Date.now()/1000);
+  const a=rainbowAnalyse(rows,nowSec);
+  if(!a){card.hidden=false;body.innerHTML=`<p class="rb-note">${T.unavailable}</p>${credit}`;return}
+  const word=T[rbIntensity(a.peak)];
+  let headline;
+  if(a.kind==="dry")headline=T.noRain;
+  else if(lang==="dv"){
+    if(a.kind==="now")headline=a.beyond?`${word} ${T.nowEnds} ${T.beyond}`
+      :`${word} ${T.nowEnds} ${rbDur(a.endMin)} ން ހުއްޓާނެ`;
+    else headline=a.beyond?`${word} ${rbDur(a.startMin)} ${T.startsBeyond} ${T.beyond}`
+      :`${word} ${rbDur(a.startMin)} ${T.startsIn}`;
+  }else{
+    if(a.kind==="now")headline=a.beyond?`${word} ${T.beyond}`:`${word} ${T.nowEnds} ${rbDur(a.endMin)}`;
+    else headline=a.beyond?`${word} ${T.startsIn} ${rbDur(a.startMin)} — ${T.beyond}`
+      :`${word} ${T.startsIn} ${rbDur(a.startMin)}`;
+  }
+  const upd=rbState.data.fetchedAt?fmtClock(new Date(rbState.data.fetchedAt)):"";
+  card.hidden=false;
+  body.innerHTML=`
+   <div class="rb-headline">${headline}</div>
+   <div class="rb-detail">${T.peak} <span class="num nw" dir="ltr">${f2(a.peak)} mm/h</span> · ${T.total} <span class="num nw" dir="ltr">${f2(a.totalMm)} mm</span>${upd?` · ${T.updated} <span class="num nw" dir="ltr">${upd}</span>`:""}</div>
+   <div class="rb-chart" dir="ltr" role="img" aria-label="${T.head}">${rbBars(rows,nowSec)}</div>
+   <div class="rb-axis" dir="ltr"><span>${lang==="dv"?"މިހާރު":"Now"}</span><span>1h</span><span>2h</span><span>3h</span><span>4h</span></div>
+   ${credit}`;
+}
+async function loadRainbow(lat,lon){
+  if(!document.body.classList.contains("page-weather"))return;
+  if(lat==null&&place){lat=place.lat;lon=place.lon}
+  if(lat==null||lon==null)return;
+  const seq=++rbState.seq;
+  rbState.loading=true;rbState.lat=lat;rbState.lon=lon;paintRainbow();
+  try{
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+    const r=await fetch(`${RAINBOW_WORKER_URL}/?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`,{signal:ctl.signal});
+    clearTimeout(timer);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    if(!d||!Array.isArray(d.forecast)||!d.forecast.length)throw new Error("empty");
+    if(seq!==rbState.seq)return;
+    rbState.data=d;rbState.error=false;rbState.at=Date.now();
+  }catch(e){
+    if(seq!==rbState.seq)return;
+    rbState.data=null;rbState.error=true; /* plain unavailable line, never fake data */
+  }
+  rbState.loading=false;paintRainbow();
+}
+/* Refresh every 10 minutes while open (Worker cache matches);
+   skip hidden tabs, catch up when the tab returns. */
+setInterval(()=>{if(!document.hidden&&place)loadRainbow()},10*60*1000);
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&place&&Date.now()-rbState.at>10*60*1000)loadRainbow();
+});
+const rbRefreshBtn=$("#btnRefresh");
+if(rbRefreshBtn)rbRefreshBtn.addEventListener("click",()=>{if(place)loadRainbow()});
+/* RAINBOW-END */
 
 applyLang();setUnits();initSky();initSeaGL();loadGov();initCams();
 /* Gov alerts refresh live while the page
