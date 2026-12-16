@@ -1,22 +1,36 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-16T18:18:25.498646Z",
-  "generatedAt": "2026-12-16T18:18:25.498646Z",
-  "error": "Open-Meteo home failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-16T18:23:13.937571Z",
+  "generatedAt": "2026-12-16T18:23:13.937571Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
     "headline": "Alert white",
-    "description": "Heavy rain and thunderstorms with gusts of 40 mph expected.",
-    "area": "From Laamu Atoll to Addu City",
-    "onset": "2026-12-16T10:25:00Z",
-    "expires": "2026-12-16T16:00:00Z",
-    "issuedAt": "2026-12-16T10:10:30Z",
-    "url": "https://cap.meteorology.gov.mv/rss/alerts/3524"
+    "description": "Heavy rain and thunderstorms expected.",
+    "area": "From Baa Atoll to Vaavu Atoll",
+    "onset": "2026-12-16T18:30:00Z",
+    "expires": "2026-12-17T00:30:00Z",
+    "issuedAt": "2026-12-16T18:21:40Z",
+    "url": "https://cap.meteorology.gov.mv/rss/alerts/3525"
   },
   "alerts": [
+    {
+      "headline": "Alert white",
+      "level": "White",
+      "description": "Heavy rain and thunderstorms expected.",
+      "issuedAt": "2026-12-16T18:21:40Z",
+      "url": "https://cap.meteorology.gov.mv/rss/alerts/3525",
+      "area": "From Baa Atoll to Vaavu Atoll",
+      "onset": "2026-12-16T18:30:00Z",
+      "expires": "2026-12-17T00:30:00Z",
+      "event": "Thunderstorms, Heavy rain",
+      "severity": "Minor",
+      "latMin": 3.1975,
+      "latMax": 5.31758
+    },
     {
       "headline": "Alert white",
       "level": "White",
@@ -142,26 +156,12 @@
       "severity": "Moderate",
       "latMin": 3.1975,
       "latMax": 5.31758
-    },
-    {
-      "headline": "Red Warning",
-      "level": "Red",
-      "description": "The Severe Cyclonic Storm “Kaani” lies approximately 110 km east-southeast of L. Kahdhdhoo. Maximum sustained wind speed of 68 – 75 gusting to 80 mph is expected. The system is expected to move west-northweswards and is likley to make landfall over the Maldives between Meemu and Laamu Atoll within the next 6 hours.",
-      "issuedAt": "2026-12-10T15:43:59Z",
-      "url": "https://cap.meteorology.gov.mv/rss/alerts/3511",
-      "area": "From Meemu Atoll to Laamu Atoll",
-      "onset": "2026-12-10T16:00:00Z",
-      "expires": "2026-12-11T02:00:00Z",
-      "event": "Tropical Cyclone",
-      "severity": "Extreme",
-      "latMin": 1.70428,
-      "latMax": 3.21249
     }
   ],
   "bridge": {
-    "windKmh": null,
-    "windMph": null,
-    "gustKmh": null,
+    "windKmh": 12.7,
+    "windMph": 7.89,
+    "gustKmh": 17.3,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -233,8 +233,8 @@
       "name": "Baa",
       "lat": 5.1,
       "lon": 73.0,
-      "alertLevel": null,
-      "alertSource": null,
+      "alertLevel": "White",
+      "alertSource": "Alert white",
       "worstHour": "2026-12-17T03:00",
       "peakGustKmh": 24.5,
       "rain48mm": 3.1,
@@ -245,8 +245,8 @@
       "name": "Lhaviyani",
       "lat": 5.4,
       "lon": 73.5,
-      "alertLevel": null,
-      "alertSource": null,
+      "alertLevel": "White",
+      "alertSource": "Alert white",
       "worstHour": "2026-12-17T07:00",
       "peakGustKmh": 19.1,
       "rain48mm": 2.6,
@@ -257,8 +257,8 @@
       "name": "Kaafu",
       "lat": 4.3,
       "lon": 73.5,
-      "alertLevel": null,
-      "alertSource": null,
+      "alertLevel": "White",
+      "alertSource": "Alert white",
       "worstHour": "2026-12-17T04:00",
       "peakGustKmh": 30.6,
       "rain48mm": 8.2,
@@ -269,8 +269,8 @@
       "name": "Alif Alif",
       "lat": 4.0,
       "lon": 72.9,
-      "alertLevel": null,
-      "alertSource": null,
+      "alertLevel": "White",
+      "alertSource": "Alert white",
       "worstHour": "2026-12-18T00:00",
       "peakGustKmh": 27.4,
       "rain48mm": 8.9,
@@ -281,8 +281,8 @@
       "name": "Alif Dhaalu",
       "lat": 3.7,
       "lon": 72.9,
-      "alertLevel": null,
-      "alertSource": null,
+      "alertLevel": "White",
+      "alertSource": "Alert white",
       "worstHour": "2026-12-18T00:00",
       "peakGustKmh": 28.8,
       "rain48mm": 7.0,
@@ -293,8 +293,8 @@
       "name": "Vaavu",
       "lat": 3.4,
       "lon": 73.5,
-      "alertLevel": null,
-      "alertSource": null,
+      "alertLevel": "White",
+      "alertSource": "Alert white",
       "worstHour": "2026-12-17T11:00",
       "peakGustKmh": 27.0,
       "rain48mm": 12.4,
@@ -305,8 +305,8 @@
       "name": "Meemu",
       "lat": 3.1,
       "lon": 73.5,
-      "alertLevel": null,
-      "alertSource": null,
+      "alertLevel": "White",
+      "alertSource": "Alert white",
       "worstHour": "2026-12-18T00:00",
       "peakGustKmh": 26.6,
       "rain48mm": 19.0,
@@ -317,8 +317,8 @@
       "name": "Faafu",
       "lat": 3.1,
       "lon": 73.0,
-      "alertLevel": null,
-      "alertSource": null,
+      "alertLevel": "White",
+      "alertSource": "Alert white",
       "worstHour": "2026-12-17T06:00",
       "peakGustKmh": 23.4,
       "rain48mm": 9.8,
@@ -341,8 +341,8 @@
       "name": "Thaa",
       "lat": 2.4,
       "lon": 73.2,
-      "alertLevel": "White",
-      "alertSource": "Alert white",
+      "alertLevel": null,
+      "alertSource": null,
       "worstHour": "2026-12-17T06:00",
       "peakGustKmh": 31.3,
       "rain48mm": 19.5,
@@ -353,8 +353,8 @@
       "name": "Laamu",
       "lat": 2.0,
       "lon": 73.4,
-      "alertLevel": "White",
-      "alertSource": "Alert white",
+      "alertLevel": null,
+      "alertSource": null,
       "worstHour": "2026-12-17T01:00",
       "peakGustKmh": 31.0,
       "rain48mm": 25.7,
@@ -365,8 +365,8 @@
       "name": "Gaafu Alif",
       "lat": 0.7,
       "lon": 73.4,
-      "alertLevel": "White",
-      "alertSource": "Alert white",
+      "alertLevel": null,
+      "alertSource": null,
       "worstHour": "2026-12-17T09:00",
       "peakGustKmh": 32.4,
       "rain48mm": 49.7,
@@ -377,8 +377,8 @@
       "name": "Gaafu Dhaalu",
       "lat": 0.3,
       "lon": 73.2,
-      "alertLevel": "White",
-      "alertSource": "Alert white",
+      "alertLevel": null,
+      "alertSource": null,
       "worstHour": "2026-12-16T23:00",
       "peakGustKmh": 30.6,
       "rain48mm": 62.2,
@@ -389,8 +389,8 @@
       "name": "Gnaviyani",
       "lat": -0.3,
       "lon": 73.4,
-      "alertLevel": "White",
-      "alertSource": "Alert white",
+      "alertLevel": null,
+      "alertSource": null,
       "worstHour": "2026-12-17T10:00",
       "peakGustKmh": 32.8,
       "rain48mm": 60.4,
@@ -401,8 +401,8 @@
       "name": "Addu",
       "lat": -0.6,
       "lon": 73.2,
-      "alertLevel": "White",
-      "alertSource": "Alert white",
+      "alertLevel": null,
+      "alertSource": null,
       "worstHour": "2026-12-17T09:00",
       "peakGustKmh": 32.8,
       "rain48mm": 60.4,
@@ -410,7 +410,22 @@
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     }
   ],
-  "severityTimeline": [],
+  "severityTimeline": [
+    {
+      "date": "2026-12-13",
+      "score": 25,
+      "peakGustKmh": 32.8,
+      "rainMm": 10.5,
+      "note": "Model-derived severity guide (Open-Meteo), not an official MMS score."
+    },
+    {
+      "date": "2026-12-14",
+      "score": 19,
+      "peakGustKmh": 24.8,
+      "rainMm": 0.2,
+      "note": "Model-derived severity guide (Open-Meteo), not an official MMS score."
+    }
+  ],
   "islands": [
     {
       "name": "Male",
@@ -672,11 +687,155 @@
     }
   ],
   "forecast3h": {
-    "slots": [],
+    "slots": [
+      {
+        "time": "2026-12-16T19:00",
+        "tempC": 28.0,
+        "windKmh": 9.8,
+        "directionDeg": 232,
+        "humidityPct": null,
+        "rainMm": 0.2,
+        "code": 51
+      },
+      {
+        "time": "2026-12-16T22:00",
+        "tempC": 27.6,
+        "windKmh": 7.4,
+        "directionDeg": 68,
+        "humidityPct": null,
+        "rainMm": 0.3,
+        "code": 51
+      },
+      {
+        "time": "2026-12-17T01:00",
+        "tempC": 26.8,
+        "windKmh": 12.2,
+        "directionDeg": 52,
+        "humidityPct": null,
+        "rainMm": 0.4,
+        "code": 51
+      },
+      {
+        "time": "2026-12-17T04:00",
+        "tempC": 25.5,
+        "windKmh": 6.9,
+        "directionDeg": 65,
+        "humidityPct": null,
+        "rainMm": 1.4,
+        "code": 61
+      },
+      {
+        "time": "2026-12-17T07:00",
+        "tempC": 26.8,
+        "windKmh": 12.9,
+        "directionDeg": 63,
+        "humidityPct": null,
+        "rainMm": 0.1,
+        "code": 51
+      },
+      {
+        "time": "2026-12-17T10:00",
+        "tempC": 27.2,
+        "windKmh": 13.3,
+        "directionDeg": 100,
+        "humidityPct": null,
+        "rainMm": 0.1,
+        "code": 51
+      },
+      {
+        "time": "2026-12-17T13:00",
+        "tempC": 28.5,
+        "windKmh": 11.4,
+        "directionDeg": 101,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 0
+      },
+      {
+        "time": "2026-12-17T16:00",
+        "tempC": 28.4,
+        "windKmh": 15.7,
+        "directionDeg": 89,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 1
+      }
+    ],
     "note": "Open-Meteo forecast — MMS publishes no structured 3-hourly feed."
   },
-  "outlook": [],
-  "rain24mm": null,
+  "outlook": [
+    {
+      "date": "2026-12-13",
+      "tmaxC": 28.9,
+      "tminC": 27.2,
+      "windMaxKmh": 24.9,
+      "rainMm": 10.5
+    },
+    {
+      "date": "2026-12-14",
+      "tmaxC": 29.4,
+      "tminC": 27.5,
+      "windMaxKmh": 16.2,
+      "rainMm": 0.2
+    },
+    {
+      "date": "2026-12-15",
+      "tmaxC": 29.0,
+      "tminC": 27.1,
+      "windMaxKmh": 25.3,
+      "rainMm": 4.5
+    },
+    {
+      "date": "2026-12-16",
+      "tmaxC": 28.7,
+      "tminC": 25.7,
+      "windMaxKmh": 18.9,
+      "rainMm": 5.2
+    },
+    {
+      "date": "2026-12-17",
+      "tmaxC": 28.7,
+      "tminC": 25.1,
+      "windMaxKmh": 19.6,
+      "rainMm": 7.2
+    },
+    {
+      "date": "2026-12-18",
+      "tmaxC": 28.6,
+      "tminC": 27.7,
+      "windMaxKmh": 16.2,
+      "rainMm": 1.2
+    },
+    {
+      "date": "2026-12-19",
+      "tmaxC": 28.5,
+      "tminC": 27.6,
+      "windMaxKmh": 23.8,
+      "rainMm": 0.2
+    },
+    {
+      "date": "2026-12-20",
+      "tmaxC": 27.9,
+      "tminC": 26.3,
+      "windMaxKmh": 37.3,
+      "rainMm": 4.8
+    },
+    {
+      "date": "2026-12-21",
+      "tmaxC": 28.5,
+      "tminC": 26.4,
+      "windMaxKmh": 28.0,
+      "rainMm": 16.5
+    },
+    {
+      "date": "2026-12-22",
+      "tmaxC": 28.6,
+      "tminC": 26.8,
+      "windMaxKmh": 25.2,
+      "rainMm": 3.3
+    }
+  ],
+  "rain24mm": 5.2,
   "hotlines": [
     {
       "name": "NDMA (emergency)",
