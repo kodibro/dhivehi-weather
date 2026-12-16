@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-16T12:30:49.158133Z",
-  "generatedAt": "2026-12-16T12:30:49.158133Z",
-  "error": "atoll Baa forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Kulhudhuffushi failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-16T12:36:31.437947Z",
+  "generatedAt": "2026-12-16T12:36:31.437947Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -235,9 +235,9 @@
       "lon": 73.0,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-16T14:00",
+      "peakGustKmh": 26.6,
+      "rain48mm": 3.5,
       "cycloneTrackKm": 1546.7,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -475,8 +475,43 @@
       "atoll": "Haa Dhaalu Atoll",
       "lat": 6.62,
       "lon": 73.07,
-      "windKmh": null,
-      "table5day": []
+      "windKmh": 16.0,
+      "gustKmh": 22.3,
+      "directionDeg": 119,
+      "pressureHpa": 1010.4,
+      "tempC": 28.0,
+      "table5day": [
+        {
+          "date": "2026-12-16",
+          "maxGustKmh": 23.0,
+          "rainMm": 3.6
+        },
+        {
+          "date": "2026-12-17",
+          "maxGustKmh": 17.5,
+          "rainMm": 0.2
+        },
+        {
+          "date": "2026-12-18",
+          "maxGustKmh": 11.2,
+          "rainMm": 0.1
+        },
+        {
+          "date": "2026-12-19",
+          "maxGustKmh": 14.9,
+          "rainMm": 0.3
+        },
+        {
+          "date": "2026-12-20",
+          "maxGustKmh": 12.3,
+          "rainMm": 0.1
+        },
+        {
+          "date": "2026-12-21",
+          "maxGustKmh": 14.3,
+          "rainMm": 0.3
+        }
+      ]
     },
     {
       "name": "Laamu Gan",
