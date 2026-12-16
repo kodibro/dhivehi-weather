@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T12:54:20.515658Z",
-  "generatedAt": "2026-12-16T12:54:20.515658Z",
+  "checkedAt": "2026-12-16T12:58:48.609115Z",
+  "generatedAt": "2026-12-16T12:58:48.609115Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Raajjeyn loi beyru kurun hifahataifi; Haasa hudha eh beynun vaane",
+      "url": "https://dhauru.com/post/news/47424",
+      "publishedAt": "2026-12-16T12:54:39Z"
+    },
     {
       "source": "VOICE",
       "title": "ބޯކޮށް ވާރޭވެހޭނެ ކަމަށް ލަފާކޮށް، ލ. އަތޮޅުން ފެށިގެން އައްޑޫ ސިޓީއާއި ހަމައަށް ހުދު ސަމާލު ނެރެފި",
@@ -157,12 +163,6 @@
       "title": "REPORT - Thoofaanah fahu fini kandeh; Masverikamah unmeedheh tha?",
       "url": "https://dhauru.com/post/report/47417",
       "publishedAt": "2026-12-16T04:30:25Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "MDP ge riyasee primary Anna 24 April gai",
-      "url": "https://dhauru.com/post/news/47416",
-      "publishedAt": "2026-12-15T17:36:17Z"
     }
   ],
   "x": {
