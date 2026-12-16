@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="dv" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="MV_Faseyha.otf?v=138" as="font" type="font/otf" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>މިހާރު މަސްވެރިކަމުގެ ހާލަތު</title>
+<meta name="description" content="Dhivehi Weather — live weather from Open-Meteo, multi-model consensus, rain, wind and map.">
+<link rel="stylesheet" href="app.css?v=1461">
+</head>
+<body class="page-fishing">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="kudFix" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 1 0 0 0  1 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></defs></svg>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="seaGl" aria-hidden="true"></canvas>
+<div class="wrap">
+<div id="alertStrip" style="display:none" role="status"></div>
+<header>
+  <img class="logo" src="logo.webp" alt="Dhivehi Weather logo" onerror="this.style.display='none'">
+  <div><h1><span class="gold" data-i="app1">Dhivehi</span> <span data-i="app">Weather</span></h1></div>
+  <div class="toggles">
+    <button id="btnC" class="active">°C</button><button id="btnF">°F</button>
+    <button id="btnKmh" class="active">km/h</button><button id="btnMph">mph</button>
+    <button id="btnEN" class="active">English</button><button id="btnDV">ދިވެހި</button>
+    <a href="tel:115" style="text-decoration:none"><button id="btnNdma" style="border-color:var(--red);color:#fecaca" title="NDMA emergency">🚨 115</button></a>
+    <button id="btnRefresh" title="Refresh live data" data-i="refresh">↻ Refresh</button>
+  </div>
+</header>
+
+<div class="searchrow">
+  <input id="q" type="search" dir="ltr" placeholder="Search a place — e.g. Hulhumalé, Kochi, London…" autocomplete="off">
+  <button id="btnSearch" data-i="search">Search</button>
+  <button id="btnLoc" data-i="myloc">📍 Use my location</button>
+</div>
+<div id="results"></div>
+<div id="status">ލޯޑުވަމުން…</div>
+
+
+<a class="back-weather-btn" href="index.html"><span data-en="← Dhivehi Weather" data-dv="← ދިވެހި މޫސުން">← ދިވެހި މޫސުން</span></a>
+<div id="wxGroup" aria-label="މޫސުން">
+  <div class="wx-group-head">
+    <h2>🌦 <span data-i="wxGroup">މޫސުން</span></h2>
+    <button type="button" class="collapse-btn" data-collapse="wxGroup" aria-expanded="true" title="ކުޑަކުރޭ">−</button>
+  </div>
+  <div id="topRow">
+<section class="card" id="curCard">
+  <h2><span data-i="now">Current conditions</span> <small id="placeName">—</small></h2>
+  <div id="curBody"><p data-i="pick">Pick a place above, or use your location. Your real location is used first — never Hulhumalé by default.</p></div>
+</section>
+<section class="card" id="summaryCard">
+  <h2><span data-i="summary24">Next 24 hours</span></h2>
+  <div id="summaryBody"><p>—</p></div>
+</section>
+<section class="card" id="rainCard">
+  <h2><span data-i="rain48">Rain · next 48 hours</span> <span class="rain-note" id="rainNote">chance shown, never a promise</span> <button type="button" class="collapse-btn" data-collapse="rainCard" aria-expanded="true" title="ކުޑަކުރޭ">−</button></h2>
+  <div id="rainBody"><p>—</p></div>
+</section>
+<section class="card hourly-card" id="hourlyCard">
+  <div class="hourly-head">
+    <h2 style="margin:0"><span id="hourlyHead">Next 48 hours</span> <small id="hourlySub"></small></h2>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="hrange" role="group" aria-label="ދައްކާ ގަޑިތައް">
+        <button type="button" data-range="24">24h</button><button type="button" data-range="48" class="active">48h</button><button type="button" data-range="96">96h</button>
+      </div>
+      <button type="button" class="collapse-btn" data-collapse="hourlyCard" aria-expanded="true" title="ކުޑަކުރޭ">−</button>
+    </div>
+  </div>
+  <div id="hourlyBody">
+  <div class="toggles" style="margin:12px 0 10px">
+    <button data-tab="temp" class="active htab"><span data-i="temp">Temperature</span></button>
+    <button data-tab="rain" class="htab"><span data-i="rain">Rain</span></button>
+    <button data-tab="wind" class="htab"><span data-i="wind">Wind</span></button>
+  </div>
+  <div id="hourGraphWrap"></div>
+  <div class="graph-note" id="graphNote"></div>
+  <div class="hours" id="hours"></div>
+  <div id="hourDetail"></div>
+  <div class="graph-note" id="agreeNote"></div>
+  </div>
+</section>
+  </div>
+<section class="card" id="mapFull">
+  <h2><span data-i="map">Forecast map</span> <small data-i="mapsub">Maldives &middot; southern India &middot; Sri Lanka</small></h2>
+  <div class="toggles" style="margin:0 0 10px">
+    <button data-overlay="satellite" data-product="satellite" class="active maptab">🛰️ <span data-i="satellite">Satellite</span></button>
+    <button data-overlay="radar" data-product="radar" class="maptab">📡 <span data-i="radar">Radar</span></button>
+    <button data-overlay="wind" data-product="ecmwf" class="maptab">💨 <span data-i="wind">Wind</span></button>
+    <button data-overlay="rain" data-product="ecmwf" class="maptab">🌧 <span data-i="rain">Rain</span></button>
+    <button data-overlay="clouds" data-product="ecmwf" class="maptab">☁️ <span data-i="cloudL">Cloud</span></button>
+    <button data-overlay="temp" data-product="ecmwf" class="maptab">🌡 <span data-i="temp">Temperature</span></button>
+    <button data-overlay="waves" data-product="ecmwf" class="maptab">🌊 <span data-i="waves">Waves</span></button>
+  </div>
+  <iframe id="windyFrame" class="mapframe" data-src="https://embed.windy.com/embed2.html?lat=4.2&amp;lon=73.5&amp;zoom=6&amp;level=surface&amp;overlay=satellite&amp;product=satellite&amp;menu=&amp;message=&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=4.2&amp;detailLon=73.5&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1" title="Forecast map — Windy" loading="lazy" scrolling="no" frameborder="0" allowfullscreen></iframe>
+  <div class="map-resize"><button type="button" id="mapSmaller">− <span data-i="mapSmaller">Smaller</span></button><div class="map-drag" id="mapDrag" title="Drag to resize map">↕</div><button type="button" id="mapBigger">+ <span data-i="mapBigger">Bigger</span></button></div>
+  <div class="mapnote"><span data-i="mapBy">Map by</span> <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a> &middot; <a href="forecast-map.html" target="_blank" rel="noopener"><span data-i="mapFull">Open full-screen map</span> &#8599;</a></div>
+</section>
+
+<section class="card" id="govCard">
+  <h2>⚠️ <span data-i="govAlerts">Government alerts — MMS</span> <small id="govAge"></small></h2>
+  <div id="govBody"><p>MMS ގެ ރަސްމީ އެލާޓްތައް ލޯޑުވަމުން…</p></div>
+</section>
+
+</div>
+
+<a class="fish-page-btn" href="fishing.html"><span class="fpb-icon" aria-hidden="true">🎣</span><span data-en="Fishing · live sea conditions" data-dv="މިހާރު މަސްވެރިކަމުގެ ހާލަތު">މިހާރު މަސްވެރިކަމުގެ ހާލަތު</span><span class="fpb-arrow" aria-hidden="true">↗</span></a>
+<div id="fishGroup" aria-label="މަސްވެރިކަން">
+  <div class="fish-group-head">
+    <h2 id="fishHead">މިހާރު މަސްވެރިކަމުގެ ހާލަތު</h2>
+    <a class="fish-map-link" id="fishMapLink" href="fishing-map.html">🗺 މަސްވެރިންގެ ޗާޓް · ތަންތަން އަދި ބޯއި ↗</a>
+    <button type="button" class="collapse-btn" data-collapse="fishGroup" aria-expanded="true" title="ކުޑަކުރޭ">−</button>
+  </div>
+  <div class="fish-mini-grid">
+    <section class="card fish-mini" id="fishVerdictCard"><h3>🎣 <span class="fish-mini-title" data-en="Verdict · shore / boat · best time" data-dv="ނަތީޖާ · ރަށުން / ބޯޓުން · އެންމެ ރަނގަޅު ވަގުތު">ނަތީޖާ · ރަށުން / ބޯޓުން · އެންމެ ރަނގަޅު ވަގުތު</span></h3><div id="fishVerdictBody"><p class="fish-line">ކަނޑުގެ ހާލަތު ލޯޑުވަމުން…</p></div></section>
+    <section class="card fish-mini" id="fishSeaCard"><h3>🌊 <span class="fish-mini-title" data-en="Sea · wind · tide · moon" data-dv="ކަނޑު · ވައި · ދިޔަ · ހަނދު">ކަނޑު · ވައި · ދިޔަ · ހަނދު</span></h3><div id="fishSeaBody"></div></section>
+    <section class="card fish-mini" id="fishSafetyCard"><h3>⚠️ <span class="fish-mini-title" data-en="Safety &amp; return" data-dv="ސަލާމަތާއި އެނބުރި އައުން">ސަލާމަތާއި އެނބުރި އައުން</span></h3><div id="fishSafetyBody"></div></section>
+    <section class="card fish-mini" id="fishSpeciesCard"><h3>🐟 <span class="fish-mini-title" data-en="Fish conditions · now" data-dv="މިހާރު މަސްތަކުގެ ހާލަތު">މިހާރު މަސްތަކުގެ ހާލަތު</span></h3><div id="fishSpeciesBody"></div></section>
+    <section class="card fish-mini" id="fishMethodsCard"><h3>🎣 <span class="fish-mini-title" data-en="Casting · trolling · jigging" data-dv="ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ">ކާސްޓިންގ · ޓްރޯލިންގ · ޖިގިންގ</span></h3><div id="fishMethodsBody"></div></section>
+    <section class="card fish-mini" id="fishDaysCard"><h3>📅 <span class="fish-mini-title" data-en="Next 7 days" data-dv="ކުރިޔަށް އޮތް 7 ދުވަސް">ކުރިޔަށް އޮތް 7 ދުވަސް</span></h3><div id="fishDaysBody"></div></section>
+  </div>
+</div>
+
+<section class="card" id="cams">
+  <h2>📷 <span data-i="cams">Live cameras</span> <a href="live-video.html" class="videopagelink" data-i="videoPage">Live video page ↗</a></h2>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+    <button id="btnLowData" aria-pressed="false">📶 Low data: off</button>
+    <span id="camWxNote" style="font-size:12px;color:var(--muted)">ކެމެރާތަކުގެ މޫސުން ލޯޑުވަމުން…</span>
+  </div>
+  <div class="camgrid" id="camGrid"></div>
+</section>
+
+
+<section class="card dlwin" id="downloads">
+  <h2>💻 <span data-i="dlWinHead">Windows app</span></h2>
+  <p data-i="dlWinNote">Get Dhivehi Weather on your computer — live cameras, forecast map and government alerts.</p>
+  <a class="dlbtn" href="https://github.com/kodibro/dhivehi-weather/releases/latest" target="_blank" rel="noopener">⬇ <span data-i="dlWinBtn">Download for Windows</span></a>
+  <a class="dlbtn" href="DhivehiWeather.apk" download>⬇ <span data-i="dlApkBtn">Download Android APK</span></a>
+  <span class="dlfiles">DhivehiWeather.exe · DhivehiWeather-Setup.exe · DhivehiWeather.apk</span>
+</section>
+
+<section class="card" id="updates">
+  <h2>🆕 <span data-i="updHead">Updates</span></h2>
+  <p data-i="updNote">Built in free time while learning — it may have flaws. It started as a personal app, and keeps improving from your feedback.</p>
+  <ul class="updlist">
+    <li><b data-en="14 Dec 2026" data-dv="14 ޑިސެމްބަރު 2026">14 Dec 2026</b> — <span data-i="upd1">Fishing chart rebuilt from the 4 Nov 2026 Ministry FAD lists: 62 tuna + 40 sport FADs, lost buoys removed. Android APK download added; “raining now” only when rain is real (tiny amounts say possible drizzle).</span></li>
+    <li><b data-en="13 Dec 2026" data-dv="13 ޑިސެމްބަރު 2026">13 Dec 2026</b> — <span data-i="upd2">Fishing added: fish conditions now, Masveringe Chart with all harbours and hours by dhoni/speedboat, next-24-hours summary, and a more accurate model blend.</span></li>
+    <li><b data-en="12 Dec 2026" data-dv="12 ޑިސެމްބަރު 2026">12 Dec 2026</b> — <span data-i="upd3">Government alerts auto-update (Green to Red), live cameras checked — only verified live cameras stay.</span></li>
+    <li><b data-en="11 Dec 2026" data-dv="11 ޑިސެމްބަރު 2026">11 Dec 2026</b> — <span data-i="upd4">Became Dhivehi Weather: a normal everyday weather app, Dhivehi first, with satellite/radar/wind/rain map modes.</span></li>
+    <li><b data-en="Dec 2026" data-dv="ޑިސެމްބަރު 2026">Dec 2026</b> — <span data-i="upd5">Windows app, live cameras and automatic MMS alerts added; sky and sea now follow the live weather.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <span id="footApp">Dhivehi Weather</span> v1.4.61 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+</footer>
+</div>
+<script src="app.js?v=1461"></script>
+<script data-goatcounter="https://dhivehiweather.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"de542a1e3af94f639d4e215e1b4393cd"}'></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c53c5802-0816-4f92-808a-ef405c8ebc79"></script>
+</body>
+</html>

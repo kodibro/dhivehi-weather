@@ -82,6 +82,38 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
  .speeds input[type=number]{min-height:44px;width:72px}
 }
 @media(min-width:821px){#map{min-height:560px}.leaflet-popup-content{font-size:15px}}
+
+/* v1.4.61 declutter redesign: calm lagoon-ledger to match main web.
+   Default view = tuna FADs + sport FADs + harbours only; night/boat/
+   sea-marks off until ticked. Legend, speeds, spot list and sources
+   fold away. NOT FOR NAVIGATION strip, FADs, PDFs, zoom limits kept. */
+html{scrollbar-gutter:stable}
+body{background:#0a3049;color:#f4efe2;font-size:17px;line-height:1.65}
+header{background:none;border-bottom:1px solid rgba(244,239,226,.16);padding:16px 20px}
+header .sub{color:#c3d4cf}
+header a.back{background:#e3b341;color:#1c1607;min-height:48px;display:inline-flex;align-items:center}
+header button{min-height:48px;padding:10px 18px}
+.warn{padding:13px 16px}
+.layout{grid-template-columns:340px 1fr}
+aside{background:rgba(7,32,42,.55);border-inline-end:1px solid rgba(244,239,226,.16);padding:20px}
+aside h2{font-size:20px;margin:6px 0 12px}
+aside label{border:0;border-bottom:1px solid rgba(244,239,226,.12);border-radius:0;background:none;padding:13px 6px;margin:0;min-height:56px;font-size:16.5px}
+aside label input[type=checkbox]{width:22px;height:22px;flex:0 0 auto}
+.fold{border-bottom:1px solid rgba(244,239,226,.12);padding:6px 0}
+.fold summary{cursor:pointer;font-size:19px;line-height:1.6;padding:12px 2px;min-height:52px;list-style-position:outside}
+.fold summary:hover{color:#e3b341}
+.legend-note,.src{font-size:15px;color:#c3d4cf;line-height:1.9}
+#list li{padding:13px 6px;border-bottom:1px solid rgba(244,239,226,.1)}
+.chart-wrap{background:none;padding:16px}
+.chart-frame{border:1px solid rgba(244,239,226,.25);outline:none;border-radius:18px}
+.compass{width:72px;height:72px;opacity:.92}
+.compass svg{width:66px;height:66px}
+.chart-title{max-width:230px;border:1px solid #123c5e;border-radius:12px;opacity:.94}
+#harbourFilter,#startHarbour{min-height:52px;font-size:16px;border-radius:14px}
+.fadpdf{padding:22px 14px!important}
+.fadpdf a{min-height:52px;border-radius:99px!important;padding:14px 22px!important}
+footer{color:#c3d4cf;border-top:1px solid rgba(244,239,226,.16);padding:20px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{padding:16px}.chart-wrap{padding:8px}header{padding:12px 14px}}
 </style>
 </head>
 <body>
@@ -92,6 +124,7 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
   </div>
   <button id="btnDV" class="active" type="button">ދިވެހި</button>
   <button id="btnEN" type="button">English</button>
+  <a class="back" href="fishing.html" id="fishLink">🎣 މަސްވެރިކަން</a>
   <a class="back" href="index.html" id="backLink">← ދިވެހި މޫސުން</a>
 </header>
 <div class="warn" id="warn">⚠️ މި ޗާޓުން މަގު ބަލައިގެން ދަތުރު ނުކުރޭ. ތަން ބައެއް ހަމަ ތަނެއް ނޫން — ދަތުރުގެ ކުރިން މިހާރުގެ FAD ލިސްޓާއި ރަސްމީ ޗާޓު ބައްލަވާ.</div>
@@ -106,12 +139,12 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
   <h2 id="layersHead">ދައްކާ އެއްޗެތި</h2>
   <label><input type="checkbox" data-layer="tuna" checked><span class="sym">🐟</span><span data-t="tuna">ކަނޑު މަސް ކަނޑުފަތި · FAD</span></label>
   <label><input type="checkbox" data-layer="sport" checked><span class="sym">🎣</span><span data-t="sport">ވަދު ކަނޑުފަތި · FAD</span></label>
-  <label><input type="checkbox" data-layer="shore" checked><span class="sym">🌙</span><span data-t="shore">ރޭގަނޑު މަސްވެރިކަން (އާންމު)</span></label>
-  <label><input type="checkbox" data-layer="boat" checked><span class="sym">🚤</span><span data-t="boat">ބޯޓުން މަސްވެރިކަން / ފަރު އައްސޭރި (އާންމު)</span></label>
-  <label><input type="checkbox" data-layer="sea" checked><span class="sym">⚓</span><span data-t="sea">ކަނޑުގެ ނިޝާންތައް (OpenSeaMap)</span></label>
+  <label><input type="checkbox" data-layer="shore"><span class="sym">🌙</span><span data-t="shore">ރޭގަނޑު މަސްވެރިކަން (އާންމު)</span></label>
+  <label><input type="checkbox" data-layer="boat"><span class="sym">🚤</span><span data-t="boat">ބޯޓުން މަސްވެރިކަން / ފަރު އައްސޭރި (އާންމު)</span></label>
+  <label><input type="checkbox" data-layer="sea"><span class="sym">⚓</span><span data-t="sea">ކަނޑުގެ ނިޝާންތައް (OpenSeaMap)</span></label>
   <label><input type="checkbox" data-layer="harbour" checked><span class="sym">⚓</span><span data-t="harbour">ބަނދަރުތައް (ހުރިހާ އާބާދީ ރަށްތައް)</span></label>
 
-  <h2 id="legendHead">ނިޝާންތަކުގެ މާނަ</h2>
+  <details class="fold"><summary id="legendHead">ނިޝާންތަކުގެ މާނަ</summary>
   <p class="legend-note" id="legendNote">
     🐟 <span data-t="legTuna">ނާރިންޖު ކުލައިގެ މަސް ނިޝާން = ކަނޑު މަސް ކަނޑުފަތި، FAD (ދޮށީ ކަނޑުފަތި)</span><br>
     🎣 <span data-t="legSport">ރީދޫ ކުލައިގެ މަސްވެރިކަމުގެ ދަނޑި ނިޝާން = ވަދު ކަނޑުފަތި، FAD</span><br>
@@ -119,9 +152,9 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
     🚤 <span data-t="legBoat">ނޫ ނިޝާން = ބޯޓުން މަސްވެރިކަމަށް / ފަރު އައްސޭރިއަށް އާންމުކޮށް ދައްކާ ސަރަހައްދު</span><br>
     ⚓ <span data-t="legHarbour">ގަދަ ނޫ ނަގިލި ނިޝާން = އާބާދީ ރަށެއްގެ ބަނދަރު (189 ރަށާއި Gan އާއެކު). ނިޝާނުގައި ދައްކަނީ ރަށުގެ މެދު، ހަމަ ބަނދަރު ނޫން. ނިޝާން ގިނަ ތަނެއްގައި އެއްކޮށް ދައްކާއިރު އަދަދު ދައްކާނެ — ބޮޑުކުރުމަށް ފިއްތާލާ. މަތީން ދަތުރު ފަށާ ބަނދަރު ހޮވާ (ރަށް ހޯދައިގެން ނުވަތަ އަތޮޅުން ބަލައިގެން)، ނުވަތަ ބަނދަރު ނިޝާނަކަށް ފިއްތާލާ. ދެން ތަނަކަށް ފިއްތާލުމުން، ތިޔަ ބަނދަރުން އެތަނަށް ދާން ނަގާނެ ގަޑި ދައްކާނެ.</span><br>
     <span data-t="legApprox">“އަންދާޒު” ކިޔަނީ ހަމަ ތަނެއް ނޫން ކަމަށް. ތަން ނެގިފައިވަނީ ދުރުމިނާއި ދިމާލު ބަލައިގެން، ނުވަތަ އާންމު ސަރަހައްދެއް ކަމުގައި. އެތަނުގައި މަސް ހުންނާނެކަމުގެ ޔަގީންކަމެއް ނެތް.</span>
-  </p>
+  </p></details>
 
-  <h2 id="speedHead">ބޯޓު ހިނގާ އަވަސްކަން (އަންދާޒު، ބަދަލުކުރެވޭނެ)</h2>
+  <details class="fold"><summary id="speedHead">ބޯޓު ހިނގާ އަވަސްކަން (އަންދާޒު، ބަދަލުކުރެވޭނެ)</summary>
   <div class="speeds">
     <label><span class="sym">🐢</span><span id="spSlowLbl">މަޑު ބޯޓު · kn</span><input type="number" id="spSlow" value="5" min="1" max="60" step="0.5"></label>
     <label><span class="sym">⛵</span><span id="spDhoniLbl">މަސްވެރި ދޯނި · kn</span><input type="number" id="spDhoni" value="8" min="1" max="60" step="0.5"></label>
@@ -129,11 +162,15 @@ footer{padding:12px 16px;color:#b8d6d2;line-height:1.8;font-size:14px;border-top
   </div>
   <p class="legend-note" id="speedNote">ތަނަކަށް ފިއްތާލުމުން ދައްކާ ގަޑި ހިސާބުކޮށްފައިވަނީ މި އަވަސްކަންތަކުން، ސީދާ ދުރުމިނަށް. ކަނޑުގެ ހާލަތާއި ވައި އަދި އޮއިވަރު ބަދަލުވުމުން ހަގީގަތުގައި ނަގާނެ ވަގުތު ބަދަލުވާނެ. މިއީ އަންދާޒެއް އެކަނި.</p>
 
-  <h2 id="listHead">ތަންތަން</h2>
+  </details>
+
+  <details class="fold"><summary id="listHead">ތަންތަން</summary>
   <ul id="list"></ul>
 
-  <h2 id="srcHead">މަޢުލޫމާތު ނެގިފައިވާ ތަންތަން</h2>
-  <p class="src" id="srcBody"></p>
+  </details>
+
+  <details class="fold"><summary id="srcHead">މަޢުލޫމާތު ނެގިފައިވާ ތަންތަން</summary>
+  <p class="src" id="srcBody"></p></details>
 </aside>
 
 <div class="chart-wrap">
@@ -163,7 +200,7 @@ en:{dir:"ltr",docTitle:"Dhivehi Weather — Fishing Map",
  metaDesc:"Maldives fishing spots, sports-fishing buoys and tuna FAD buoys. Not for navigation.",
  title:"🗺 Fishing Map",sub:"Maldives — fishing spots, sports-fishing buoys, tuna FAD buoys",
  warn:"⚠️ NOT FOR NAVIGATION. Some positions are approximate — check the current FAD list and official charts.",
- back:"← Dhivehi Weather",startHead:"⚓ Start harbour",
+ back:"← Dhivehi Weather",fishLink:"🎣 Fishing",startHead:"⚓ Start harbour",
  searchPh:"🔎 Search island / harbour…",searchAria:"Search harbour",startAria:"Start harbour",
  startNoteSel:"Start harbour: {name} — now click any spot/buoy for hours from here (any distance).",
  layersHead:"Layers",tuna:"Tuna FAD buoys",sport:"Sports-fishing buoys",
@@ -203,7 +240,7 @@ dv:{dir:"rtl",docTitle:"ދިވެހި މޫސުން — މަސްވެރިންގެ �
  metaDesc:"ދިވެހިރާއްޖޭގެ މަސްވެރިކަމުގެ ތަންތަން، ވަދު ކަނޑުފަތި އަދި ކަނޑު މަސް ކަނޑުފަތި (FAD). މި ޗާޓުން މަގު ބަލައިގެން ދަތުރު ނުކުރޭ.",
  title:"🗺 މަސްވެރިންގެ ޗާޓް",sub:"ދިވެހިރާއްޖެ — މަސްވެރިކަމުގެ ތަންތަން، ވަދު ކަނޑުފަތި، ކަނޑު މަސް ކަނޑުފަތި",
  warn:"⚠️ މި ޗާޓުން މަގު ބަލައިގެން ދަތުރު ނުކުރޭ. ތަން ބައެއް ހަމަ ތަނެއް ނޫން — ދަތުރުގެ ކުރިން މިހާރުގެ FAD ލިސްޓާއި ރަސްމީ ޗާޓު ބައްލަވާ.",
- back:"← ދިވެހި މޫސުން",startHead:"⚓ ދަތުރު ފަށާ ބަނދަރު",
+ back:"← ދިވެހި މޫސުން",fishLink:"🎣 މަސްވެރިކަން",startHead:"⚓ ދަތުރު ފަށާ ބަނދަރު",
  searchPh:"🔎 ރަށް / ބަނދަރު ހޯދާ…",searchAria:"ބަނދަރު ހޯދާ",startAria:"ދަތުރު ފަށާ ބަނދަރު",
  startNoteSel:"ދަތުރު ފަށާ ބަނދަރު: {name} — ދެން ކޮންމެ ތަނަކަށް / ކަނޑުފަތިއަކަށް ފިއްތާލާ. މި ބަނދަރުން އެތަނަށް ދާން ނަގާނެ ގަޑި ދައްކާނެ، ދުރުމިން ކިހާ ވިޔަސް.",
  layersHead:"ދައްކާ އެއްޗެތި",tuna:"ކަނޑު މަސް ކަނޑުފަތި · FAD",sport:"ވަދު ކަނޑުފަތި · FAD",
@@ -376,17 +413,17 @@ const map=L.map("map",{zoomControl:true,attributionControl:true,minZoom:6,maxZoo
 map.fitBounds([[-1.1,72.2],[7.5,74.3]],{padding:[8,8]});
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
  {attribution:"Esri Ocean · OpenSeaMap",maxZoom:14,maxNativeZoom:10}).addTo(map);
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:14,maxNativeZoom:10,opacity:.85}).addTo(map);
-const seaLayer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{maxZoom:14,maxNativeZoom:18,opacity:.9}).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:14,maxNativeZoom:10,opacity:.55}).addTo(map);
+const seaLayer=L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{maxZoom:14,maxNativeZoom:18,opacity:.9}); /* v1.4.61 declutter: off by default, toggle in layers */
 
 /* Coordinate graticule every 1 degree with edge labels */
 const grat=L.layerGroup().addTo(map);
 for(let lat=-2;lat<=8;lat++){
-  L.polyline([[lat,71.5],[lat,75]],{color:"#2f6f8f",weight:1,dashArray:"4 5",opacity:.55}).addTo(grat);
+  L.polyline([[lat,71.5],[lat,75]],{color:"#2f6f8f",weight:1,dashArray:"4 5",opacity:.32}).addTo(grat);
   L.marker([lat,71.62],{interactive:false,icon:L.divIcon({className:"",html:'<span class="grat-label">'+Math.abs(lat)+"°"+(lat<0?"S":lat>0?"N":"")+"</span>",iconSize:[44,16]})}).addTo(grat);
 }
 for(let lon=72;lon<=75;lon++){
-  L.polyline([[-2,lon],[8,lon]],{color:"#2f6f8f",weight:1,dashArray:"4 5",opacity:.55}).addTo(grat);
+  L.polyline([[-2,lon],[8,lon]],{color:"#2f6f8f",weight:1,dashArray:"4 5",opacity:.32}).addTo(grat);
   L.marker([7.82,lon],{interactive:false,icon:L.divIcon({className:"",html:'<span class="grat-label">'+lon+"°E</span>",iconSize:[44,16]})}).addTo(grat);
 }
 L.control.scale({imperial:true,metric:true,position:"bottomleft"}).addTo(map);
@@ -521,7 +558,7 @@ function setStartHarbour(i,announce){
   if(announce)map.closePopup();
 }
 const layers={tuna:L.layerGroup().addTo(map),sport:L.layerGroup().addTo(map),
-              shore:L.layerGroup().addTo(map),boat:L.layerGroup().addTo(map),harbour:L.layerGroup().addTo(map)};
+              shore:L.layerGroup(),boat:L.layerGroup() /* v1.4.61 declutter: off by default */,harbour:L.layerGroup().addTo(map)};
 const all=[];
 function add(kind,name,lat,lon,noteFn,hIdx){
   const m=L.marker([lat,lon],{icon:icon(kind,kind==="tuna"?"🐟":kind==="sport"?"🎣":kind==="shore"?"🌙":kind==="harbour"?"⚓":"🚤")})
@@ -614,7 +651,7 @@ function setLang(l){
   document.title=t.docTitle;
   document.getElementById("metaDesc").setAttribute("content",t.metaDesc);
   const byId={title:t.title,subtitle:t.sub,warn:t.warn,backLink:t.back,startHead:t.startHead,
-    layersHead:t.layersHead,legendHead:t.legendHead,speedHead:t.speedHead,spSlowLbl:t.spSlowLbl,
+    layersHead:t.layersHead,fishLink:t.fishLink,legendHead:t.legendHead,speedHead:t.speedHead,spSlowLbl:t.spSlowLbl,
     spDhoniLbl:t.spDhoniLbl,spSpeedLbl:t.spSpeedLbl,speedNote:t.speedNote,listHead:t.listHead,
     srcHead:t.srcHead,pdfHead:t.pdfHead,pdfTuna:t.pdfTuna,pdfSport:t.pdfSport,pdfNote:t.pdfNote,
     foot:t.foot,chartTitle:t.chartTitle,chartSub:t.chartSub,chartWarn:t.chartWarn};

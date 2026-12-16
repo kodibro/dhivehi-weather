@@ -1,0 +1,595 @@
+/* v1.4.38: revert to kodi-provided MV Faseyha, as fixed in v1.4.30. Regular-only: unicode-range forces Thaana to Faseyha, Latin/digits stay system, no synthetic bold/italic. Layout unchanged. */
+@font-face{font-family:'MV Faseyha';src:url('MV_Faseyha.otf?v=138') format('opentype');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0780-07BF,U+060C,U+061B,U+061F,U+200C-200F}
+*{font-synthesis:none!important}
+body.dv,body.dv *,[lang=dv],[lang=dv] *{font-style:normal!important}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#0f766e;--gold:#d4a017;--ink:#eaf6f5;--muted:#b8d6d2;--card:rgba(13,33,56,.55);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--red:#ff5252;--amber:#ffb300;--green:#4ade80}
+html,body{min-height:100%}
+html{scroll-behavior:smooth}
+body{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#1f639e 0%,#448cbf 42%,#7db0d2 76%,#c3d6df 100%);overflow-x:hidden;text-shadow:0 1px 8px rgba(4,18,38,.45)}
+body.dv{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px}
+body.dv h1{font-size:clamp(24px,4.5vw,34px)}
+body.dv .card h2{font-size:20px}
+body.dv .stat .val{font-size:19px}
+body.dv .bigtemp{font-size:60px}
+body.dv .num,body.dv .unit,body.dv time,body.dv .en-only{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+/* v1.4.30 Dhivehi rendering fix (kodi: odd ones throughout web): MV Faseyha is
+   Regular-only calligraphic Thaana. Odd glyphs came from (1) Thaana falling
+   back to system fonts in English mode / .num / camera overlays, (2) synthetic
+   bold smearing vowel marks, (3) tight line-height clipping marks above/below,
+   (4) heavy text-shadow. Fix: unicode-range @font-face + Faseyha first in every
+   stack so ALL Thaana uses it, Latin/digits stay system; no synthetic bold/italic;
+   no letter-spacing/text-transform on Dhivehi; roomier line-height. */
+body{font-synthesis:none}
+:lang(dv),body.dv,body.dv button,body.dv input,body.dv select,body.dv textarea{font-family:'MV Faseyha',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:normal;text-transform:none}
+body.dv{line-height:1.7;text-shadow:0 1px 2px rgba(4,18,38,.35)}
+body.dv h1,body.dv h2,body.dv h3{line-height:1.6;font-weight:400}
+body.dv button,body.dv .badge,body.dv .lab,body.dv .rlab{line-height:1.6}
+body.dv .hcard .d{direction:rtl;unicode-bidi:plaintext}
+body.dv .hcard .d{font-size:12px}
+@media (max-width:560px){body.dv .hcard .d{font-size:11px!important}}
+#alertStrip .txt{line-height:1.6;padding:2px 0}
+
+/* RTL: Dhivehi flows right-to-left, but every number, unit and time stays LTR, unit after the number, never flipped. */
+.num{direction:ltr;unicode-bidi:isolate}
+.nw{white-space:nowrap}
+.ver,#hourlySub{direction:ltr;unicode-bidi:isolate}
+#govAge{unicode-bidi:isolate}
+.hcard .t,.hcard .d{direction:ltr;unicode-bidi:isolate}
+.cam .ov-wx{direction:ltr;unicode-bidi:isolate;text-align:left}
+.cam .ov-top small{direction:ltr;unicode-bidi:isolate}
+/* Dhivehi-first: Dhivehi text first, original English below, clearly labelled. */
+.dv-first{font-size:15px;line-height:1.8}
+.en-only{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:8px;padding-top:8px;line-height:1.6;direction:ltr;text-align:left;overflow-wrap:break-word}
+.notice,.dcard,.newsitem,.dv-first{overflow-wrap:break-word}
+.en-only b{color:var(--muted)}
+/* Forecast map / live video side by side (legacy note — the old map is gone).
+   Desktop: map left, cameras right. Phone: stacked, wind bar first, then map, then video. */
+.mapframe{display:block;width:100%;height:560px;border:0;border-radius:14px;background:#0a1420}
+@media (max-width:860px){.mapframe{height:480px}}
+@media (max-width:520px){.mapframe{height:420px}}
+/* v1.3.24 — Kodi: "like can u streach the map and keep videos aranged
+   below". The forecast map is now full width on its own row, and the Live
+   cameras sit BELOW it in a grid — no more side-by-side map/cameras row,
+   so there is no tall-cameras-column / short-map-card void at all. This
+   replaces the v1.3.22 stretch fix (map stretching to row height). */
+/* Full-width map, tall and readable on desktop. */
+.videopagelink{font-size:13px;margin-inline-start:8px}
+@media (max-width:560px){.windbar{font-size:14px;padding:10px 12px}.windbar .kmh,.windbar .gust{display:none}}
+html[dir="rtl"] .notice{border-left:0;border-right:4px solid var(--amber)}
+html[dir="rtl"] .notice.red{border-right-color:var(--red)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* WebGL shader sea strip (bottom 28%, horizon at 72% to match the 2D sky) */
+#seaGl{position:fixed;left:0;right:0;bottom:0;width:100%;height:28%;z-index:1;pointer-events:none}
+/* No severity darkening of the page background: it stays the rain / cloud /
+   sea sky from before, whatever the alert level is. Severity is shown in
+   the alerts section, not by darkening the whole app. */
+.wrap{position:relative;z-index:2;max-width:1800px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header img.logo{width:56px;height:56px;border-radius:14px;object-fit:cover;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.1}
+h1 .gold{color:var(--gold)}
+.ver{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap;background:rgba(255,255,255,.08)}
+.toggles{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.active{background:var(--teal);border-color:var(--teal)}
+.searchrow{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:0;font:inherit;color:#062a30;background:#fff;border:none;border-radius:99px;padding:11px 16px;direction:ltr;text-align:left}
+.searchrow input::placeholder{color:#6b8a96;opacity:1}
+#results{position:relative}
+#results ul{list-style:none;position:absolute;left:0;right:0;top:6px;z-index:20;background:rgba(11,43,51,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#results li{padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+#results li:hover{background:#134e5a}
+#results li small{display:block;color:var(--muted)}
+#status{font-size:13px;color:var(--muted);padding:8px 12px;margin:10px 0;min-height:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.card h2{font-size:18px;margin-bottom:10px}
+.card h2 small{color:var(--muted);font-weight:400}
+.bigtemp{font-size:56px;font-weight:700;line-height:1.35;overflow-wrap:break-word}
+.bigtemp small{font-size:24px}
+.cond{font-size:18px;margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat .lab{font-size:13px;color:var(--muted)}
+body.dv .stat .lab{font-size:16px;color:var(--ink);font-weight:700;line-height:1.5}
+.stat .sub{font-size:12px;color:var(--muted)}
+body.dv .stat .sub{font-size:14px;color:var(--ink);line-height:1.5}
+.stat .val{font-size:20px;font-weight:600;margin-top:2px;white-space:normal;overflow-wrap:break-word;line-height:1.25}
+#modelNote{font-size:13px;direction:ltr;unicode-bidi:isolate;text-align:left;line-height:1.6;overflow-wrap:break-word}
+body.dv #modelNote{font-size:14px}
+.badge{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.badge.ok{background:#14532d}.badge.warn{background:#713f12}.badge.bad{background:#7f1d1d}
+.hours{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.hcard{min-width:86px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;flex-shrink:0}
+.hcard .t{font-weight:700}
+.hcard .v{font-size:19px;font-weight:700;margin:4px 0}
+.hcard .s{font-size:12px;color:var(--muted);line-height:1.5}
+.hcard.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+/* ---------- Mobile hourly cards (v1.3.16): Kodi — "only 3 on screen, too
+   big". Compact strip so 5-6 hours fit across a phone at once; the
+   hourly card itself also gets tighter padding on mobile. Desktop
+   untouched (86px cards). ---------- */
+@media (max-width:560px){
+  .hours{gap:5px}
+  .hcard{flex:0 0 58px;min-width:58px;padding:7px 3px;border-radius:10px}
+  .hcard .t{font-size:11.5px;white-space:nowrap}
+  .hcard .d{font-size:9.5px!important;white-space:nowrap}
+  .hcard .v{font-size:14px;margin:3px 0}
+  .hcard .s{font-size:10px;line-height:1.35}
+  .hourly-card{padding:10px}
+}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0}
+.rline{font-size:15px;line-height:1.8}
+.rline .rlab{font-weight:600}
+body.dv .rline .rlab{font-size:16px;color:var(--ink);font-weight:700}
+.rnote{color:var(--muted);font-size:13px;line-height:1.6;margin-top:6px}
+body.dv .rnote{font-size:14px;color:var(--ink)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb)}
+.notice{border-left:4px solid var(--amber);background:rgba(18,50,64,.65);padding:12px;border-radius:10px;margin:10px 0}
+/* Minimal top alert strip — one thin line, auto-shows only while a current MMS alert exists (v1.4.9). */
+/* Alert strip v1.4.13 (Kodi: "too small and dont notice it" + "highlight alerts
+   according to status"): bigger, taller, and the WHOLE strip is the solid level
+   colour — bold, opaque — so the level is obvious at a glance. Still one clean
+   strip, not a giant banner. */
+#alertStrip{display:none;align-items:center;gap:10px;padding:13px 16px;border-radius:10px;margin:0 0 10px;font-size:18px;font-weight:700;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1}
+#alertStrip .dot{flex:0 0 auto;width:14px;height:14px;border-radius:50%;background:#64748b}
+#alertStrip.lv-Green{background:#16a34a;color:#fff;border-color:#14532d}
+#alertStrip.lv-Green .dot{background:#fff}
+#alertStrip.lv-Yellow{background:#facc15;color:#1c1917;border-color:#a16207}
+#alertStrip.lv-Yellow .dot{background:#713f12}
+#alertStrip.lv-Orange{background:#f97316;color:#431407;border-color:#9a3412}
+#alertStrip.lv-Orange .dot{background:#431407}
+#alertStrip.lv-Red{background:#dc2626;color:#fff;border-color:#7f1d1d}
+#alertStrip.lv-Red .dot{background:#fff}
+#alertStrip .txt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#alertStrip b{color:inherit}
+#alertStrip a{color:inherit}
+.notice.red{border-color:var(--red);background:#571512}
+/* Gov alerts section, same level colours (v1.4.13): each alert card is its
+   level colour, so the status is obvious without reading. */
+.notice.lv-Green{background:#16a34a;color:#fff;border-color:#14532d}
+.notice.lv-White{background:#f8fafc;color:#0f172a;border-color:#cbd5e1}
+.notice.lv-Yellow{background:#facc15;color:#1c1917;border-color:#a16207}
+.notice.lv-Orange{background:#f97316;color:#431407;border-color:#9a3412}
+.notice.lv-Red{background:#dc2626;color:#fff;border-color:#7f1d1d}
+.notice.lv-Green b,.notice.lv-White b,.notice.lv-Yellow b,.notice.lv-Orange b,.notice.lv-Red b{color:inherit}
+.notice.lv-Green a,.notice.lv-White a,.notice.lv-Yellow a,.notice.lv-Orange a,.notice.lv-Red a{color:inherit}
+a{color:#7dd3fc}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:18px 14px;line-height:1.7;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+/* v1.4.17: Windows app download (Kodi: "make it downloadable through live web") */
+.dlwin{text-align:center}
+.dlwin p{margin:4px 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
+.dlwin .dlbtn{display:inline-block;margin:4px;background:#d4a017;color:#122;font-size:18px;font-weight:800;padding:14px 26px;border-radius:12px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.dlwin .updlist{margin:8px 0 0;padding-inline-start:20px;line-height:1.55}.updlist li{margin:6px 0}.dlfiles{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);direction:ltr}
+.hidden{display:none!important}
+/* v1.3.24 — cameras live BELOW the full-width map in a grid, not squeezed
+   into a side column: 1 per row on small phones, 2 on larger phones/tablets,
+   3 on desktop, 4 on wide desktop. */
+.camgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media (min-width:560px){.camgrid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:861px){.camgrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1300px){.camgrid{grid-template-columns:repeat(4,1fr)}}
+.cam{background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cam .media{position:relative;aspect-ratio:16/9;background:#04121a}
+.cam video,.cam iframe,.cam img.snap{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+/* v1.4.30: Dhivehi rendering fix — MV Faseyha forced for all Thaana (unicode-range), no synthetic bold, roomier line-height, font preload. v1.4.29: removed all offline/unverified cameras web-only (kodi 13 Dec) — 6 verified-live cameras remain. v1.4.28 web-only camera fixes (kodi 13 Dec): Kudahuvadhoo feed is stuck in
+   IR false-colour (pink trees, purple sky) — R/G channel swap via SVG matrix
+   + hue/saturate/contrast tuned on his screenshot makes sky blue, trees green.
+   First filter line is the no-SVG-filter fallback. Velidhoo uses the clean
+   embed player, scaled up a touch so its page borders/label crop off and the
+   video fills the tile edge to edge like the other cameras. */
+.cam[data-cam="velidhoo"] iframe{transform:scale(1.18);transform-origin:center}
+.cam .ytposter{position:absolute;inset:0;cursor:pointer}
+.cam .ytposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .ytposter button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);border-color:#fff;font-size:15px}
+.cam .ov-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 10px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.cam .ov-top b{display:block;font-size:14px}
+.cam .ov-top small{display:block;font-size:11px;color:#dbeafe}
+.cam .ov-wx{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent);font-size:12.5px;line-height:1.5;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none}
+.cam .badge{pointer-events:none;white-space:nowrap}
+.cam .badge.live{background:#14532d}
+.cam .badge.photo{background:#713f12}
+.cam .badge.off{background:#7f1d1d}
+.cam .fs{position:absolute;right:8px;top:44px;padding:5px 10px;font-size:13px;background:rgba(0,0,0,.55);z-index:5}
+/* v1.3.19: minimise must be as easy as maximise. The ✕ button only shows
+   while fullscreen (big, touch-sized, top-right); the ⛶ button itself also
+   toggles back. In fullscreen the video is letterboxed (contain) so the
+   black bars around it are tappable to exit. */
+.cam .fs-exit{display:none;position:absolute;right:10px;top:10px;z-index:6;padding:10px 16px;font-size:16px;font-weight:700;background:rgba(0,0,0,.78);border:1px solid #fff;border-radius:10px;color:#fff}
+.cam .media:fullscreen .fs-exit,.cam .media:-webkit-full-screen .fs-exit{display:block}
+.cam .media:fullscreen,.cam .media:-webkit-full-screen{background:#000}
+.cam .media:fullscreen video,.cam .media:fullscreen iframe,.cam .media:-webkit-full-screen video,.cam .media:-webkit-full-screen iframe{object-fit:contain}
+.cam .unavail{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#04121a;padding:16px;text-align:center;font-size:14px;line-height:1.6}
+.cam .tapplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#d4a017;color:#122;border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.camlink{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.6;margin-top:8px}
+
+/* Bridge status — big, high-contrast, impossible to miss. White box under
+   the Rain card so the wind / 40 mph limit / OPEN-CLOSED reads at a glance,
+   phone and desktop, Dhivehi and English. */
+/* Bridge danger warning (open, wind high) + official closure notice.
+   Solid light fills with dark bold text, so they read on the white box
+   and on the red closed box alike. border-inline-start flips in RTL. */
+.lv-Green{color:#4ade80}.lv-White{color:#e2e8f0}.lv-Yellow{color:#facc15}.lv-Orange{color:#fb923c}.lv-Red{color:#f87171}
+@media (max-width:520px){.bigtemp{font-size:46px}.wrap{padding:10px 10px 30px}}
+
+/* ---------- Desktop full width (v1.3.10): use the whole screen, like the
+   live app. Phone layout (<=860px) is untouched. ---------- */
+/* Right column of the top pair: Rain card, then the bridge box
+   (v1.3.28) — fills the gap under the Rain card. */
+.paircol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.paircol>.card{margin:0;min-width:0}
+@media (min-width:861px){
+  .pairrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin:12px 0}
+  .pairrow>.card{margin:0;min-width:0}
+  .pairrow>.paircol{margin:0;min-width:0}
+  .grid2{grid-template-columns:repeat(4,1fr)}
+  .wrap{padding:16px 20px 48px}
+}
+
+/* v1.4.31 Fishing card: after Current conditions, before Rain.
+   Desktop: Current (top) + Rain (under it) in one column, Fishing tall
+   beside them, so the order reads Current -> Fishing -> Rain without
+   squeezing the fishing content into a short half-row. Phone: stacked
+   in that same order. Windy map below is untouched. */
+@media (min-width:861px){
+  .pairrow{grid-template-areas:"cur fish" "rain fish"}
+  #curCard{grid-area:cur}
+  #fishCard{grid-area:fish}
+  .pairrow>.paircol{grid-area:rain}
+}
+#fishCard{font-size:17px;line-height:1.65}
+#fishCard h2{font-size:22px}
+body.dv #fishCard h2{font-size:23px;line-height:1.6}
+.fish-place{font-size:15px;color:var(--muted);margin-bottom:8px;line-height:1.6}
+body.dv .fish-place{font-size:16px;color:var(--ink)}
+.fish-line{margin:4px 0;overflow-wrap:break-word}
+.fish-verdict{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.fish-score{font-size:56px;font-weight:700;line-height:1.1;white-space:nowrap}
+.fish-score small{font-size:22px;color:var(--muted)}
+.fish-grade{display:inline-block;border-radius:99px;padding:5px 16px;font-size:19px;font-weight:700;line-height:1.5;color:#122}
+.fish-grade.g-good{background:#4ade80}
+.fish-grade.g-fair{background:#facc15}
+.fish-grade.g-rough{background:#fb923c}
+.fish-grade.g-bad{background:#f87171}
+.fish-phrase{font-size:20px;line-height:1.7;flex:1;min-width:220px}
+body.dv .fish-phrase{font-size:21px;line-height:1.8}
+.fish-subhead{font-size:19px;margin:18px 0 8px;line-height:1.6}
+body.dv .fish-subhead{font-size:20px}
+.fish-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:10px 0}
+.fish-tile{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px}
+.fish-tile .lab{font-size:15px;color:var(--muted);line-height:1.55}
+body.dv .fish-tile .lab{font-size:16px;color:var(--ink)}
+.fish-tile .val{font-size:25px;font-weight:700;line-height:1.35;margin:2px 0;overflow-wrap:break-word}
+.fish-tile .sub{font-size:15px;line-height:1.6}
+.fish-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.fish-box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:17px;line-height:1.65}
+.fish-box .fish-grade{font-size:17px;padding:3px 13px}
+.fish-safety{border:2px solid var(--amber);background:rgba(18,50,64,.65);border-radius:14px;padding:13px 15px;margin:14px 0;font-size:17px;line-height:1.7}
+.fish-safety.danger{border-color:var(--red);background:rgba(87,21,18,.72)}
+.fish-row{display:flex;gap:13px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.fish-pic{flex:0 0 96px;width:96px;height:72px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#0f766e,#1f639e)}
+.fish-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.fish-row .fish-name{font-size:20px;font-weight:700;line-height:1.5}
+body.dv .fish-row .fish-name{font-size:21px}
+.fish-row .fish-why{font-size:16px;line-height:1.65}
+.fish-row .fish-grade{font-size:16px;padding:2px 12px;margin-inline-start:8px;vertical-align:middle}
+.fish-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:9px;margin:10px 0}
+.fish-day{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:16px;line-height:1.6}
+.fish-day .fish-grade{font-size:16px;padding:2px 12px}
+.fish-note{font-size:14px;color:var(--muted);line-height:1.65;margin-top:10px}
+body.dv .fish-note{font-size:15px;color:var(--ink)}
+@media (max-width:520px){
+  .fish-score{font-size:46px}
+  .fish-pic{flex-basis:76px;width:76px;height:60px}
+  .fish-tiles{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+}
+
+/* v1.4.32 rich Rain + Hourly (space panels ported) + collapsible added sections */
+.card h2 .collapse-btn{float:inline-end;padding:2px 12px;font-size:18px;line-height:1.4;border-radius:99px}
+.card.collapsed>*:not(h2):not(.hourly-head){display:none!important}
+.rain-note{float:inline-end;font-size:12.5px;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
+body.dv .rain-note{font-size:14px;color:var(--ink)}
+.rain-head{font-size:24px;font-weight:700;line-height:1.45;margin:6px 0 12px}
+body.dv .rain-head{font-size:25px;line-height:1.7}
+.rain-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.rain-tile{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.rain-tile .lab{font-size:13px;color:var(--muted);letter-spacing:.08em}
+.rain-tile .val{font-size:24px;font-weight:700;margin:3px 0}
+.rain-tile .sub{font-size:13px;color:var(--muted)}
+body.dv .rain-tile .sub{color:var(--ink);font-size:14px}
+.rain-chart{display:flex;align-items:flex-end;gap:2px;height:110px;margin:16px 0 0;direction:ltr}
+.rain-bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;min-width:0}
+.rain-bar .blab{font-size:11px;text-align:center;color:var(--ink);margin-bottom:2px}
+.rain-bar i{display:block;border-radius:3px 3px 0 0;background:#5ec8d8;min-height:2px}
+.rain-bar.mod i{background:#38bdf8}.rain-bar.heavy i{background:#2563eb}
+.rain-agree{display:flex;gap:2px;direction:ltr;margin-top:3px}
+.rain-agree i{flex:1;height:4px;border-radius:2px;background:#facc15}
+.rain-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);direction:ltr;margin-top:5px}
+.rain-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin:12px 0 4px;line-height:1.6}
+body.dv .rain-legend{font-size:15px}
+.rain-legend .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.rain-win{font-size:16px;line-height:1.75;margin:5px 0}
+body.dv .rain-win{font-size:17px;line-height:1.9}
+.hourly-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hrange{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:99px;padding:3px}
+.hrange button{border:0;background:transparent;padding:5px 14px;border-radius:99px;font-weight:600}
+.hrange button.active{background:#fff;color:#122}
+.htab{border-radius:99px;padding:8px 18px;font-size:16px}
+.htab.active{background:#fff;color:#122;border-color:#fff}
+#hourGraph{width:100%;height:auto;display:block;margin-top:6px;direction:ltr}
+.graph-note{font-size:13.5px;color:var(--muted);line-height:1.65;margin:4px 0 10px}
+body.dv .graph-note{font-size:15px;color:var(--ink)}
+.hcard{cursor:pointer;min-width:96px}
+.hcard .ic{font-size:24px;line-height:1.3}
+.hcard .pill{background:rgba(212,160,23,.35);border-radius:8px;padding:5px 2px;margin:5px 0;font-size:14px;line-height:1.45}
+.hcard .pill b{display:block;font-size:16px}
+.hcard.sel{background:#fff;color:#122;border-color:#fff}
+.hcard.sel .d,.hcard.sel .s{color:#334155!important}
+.hcard .agree{height:4px;border-radius:2px;margin-top:7px;background:#facc15}
+.hour-detail{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:10px;font-size:17px;line-height:1.7}
+body.dv .hour-detail{font-size:18px;line-height:1.9}
+.hour-detail b{font-size:18px}
+@media (max-width:560px){
+  .rain-tiles{gap:6px}.rain-tile .val{font-size:18px}.rain-head{font-size:20px}
+  .hcard{flex:0 0 78px;min-width:78px}
+  .rain-note{display:block;float:none;margin-top:2px}
+}
+
+/* v1.4.33 stackable/collapsible tiles, no gaps (kodi: ugly, too many gaps, font gone) */
+.wrap{padding:10px 10px 24px}
+.card{margin:10px 0;padding:14px}
+.card h2{margin-bottom:8px}
+body.dv{line-height:1.55}
+body.dv h1,body.dv h2,body.dv h3{line-height:1.5}
+.pairrow{display:block;margin:0}
+.pairrow>.card{margin:10px 0}
+.paircol{display:block}
+.paircol>.card{margin:10px 0}
+@media(min-width:861px){
+  .wrap{padding:12px 14px 32px}
+  .pairrow{columns:2;column-gap:10px}
+  .pairrow>.card,.pairrow>.paircol{break-inside:avoid;-webkit-column-break-inside:avoid;width:100%;margin:0 0 10px}
+  .paircol>.card{margin:0}
+}
+.card.collapsed{padding:10px 14px}
+.card.collapsed h2{margin:0}
+.fish-verdict{padding:12px;margin:8px 0}
+.fish-subhead{margin:12px 0 6px}
+.fish-tiles,.fish-duo,.fish-days{gap:8px;margin:8px 0}
+.fish-row{margin:6px 0;padding:8px 10px}
+.fish-safety{margin:10px 0;padding:11px 13px}
+.rain-head{margin:4px 0 8px}
+.rain-tiles{gap:8px;margin:8px 0}
+.rain-chart{height:90px;margin-top:10px}
+.rain-legend{margin:8px 0 2px}
+.hour-detail{padding:11px 13px;margin-top:8px}
+.grid2{gap:8px;margin-top:10px}
+
+/* v1.4.33 responsive movable tiles */
+#tiles{columns:1;column-gap:10px;margin-top:10px}
+#tiles>.card{break-inside:avoid;-webkit-column-break-inside:avoid;width:100%;margin:0 0 10px}
+@media(min-width:861px){#tiles{columns:2}}
+@media(min-width:1500px){#tiles{columns:3}}
+.pairrow,.paircol{display:contents}
+.drag-handle{float:inline-end;padding:2px 10px;margin-inline-start:6px;font-size:16px;line-height:1.4;cursor:grab;touch-action:none}
+.card.dragging{opacity:.45;outline:2px dashed var(--gold)}
+#tiles .camgrid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+/* v1.4.34: map big full-width tile (kodi: "map should be big"), Windows download kept at bottom */
+#tiles>#mapFull{column-span:all;-webkit-column-span:all}
+#tiles .mapframe{height:min(72vh,680px);min-height:540px}
+@media(max-width:860px){#tiles .mapframe{height:520px;min-height:460px}}
+@media(max-width:560px){#tiles .mapframe{height:460px;min-height:420px}}
+.dlwin{margin:10px 0}
+
+/* v1.4.35 fishing small grouped tiles + map alone resizable (kodi) */
+#tiles>#fishGroup{column-span:all;-webkit-column-span:all;background:rgba(10,40,60,.35);border:1px solid rgba(212,160,23,.45);border-radius:16px;padding:12px;margin:0 0 10px;break-inside:avoid}
+.fish-group-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fish-group-head h2{margin:0;font-size:22px}
+.fish-map-link{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:72px;background:linear-gradient(180deg,#f2c94c,#d4a017);color:#122;font-weight:800;text-decoration:none;padding:18px 20px;border-radius:14px;font-size:22px;line-height:1.5;text-align:center;box-shadow:0 4px 18px rgba(212,160,23,.45);border:2px solid #ffe08a}
+.fish-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+.fish-mini{margin:0!important;padding:12px}
+.fish-mini>h3{font-size:18px;margin:0 0 8px;line-height:1.6}
+.fish-mini .fish-tiles{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+.fish-mini .fish-pic{flex-basis:76px;width:76px;height:60px}
+.fish-mini .fish-score{font-size:44px}
+#fishGroup.collapsed .fish-mini-grid{display:none}
+.map-resize{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.map-resize button{border-radius:99px;padding:6px 14px}
+.map-drag{flex:1;min-width:140px;height:18px;border-radius:99px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 18px,transparent 18px 36px);cursor:ns-resize;touch-action:none;text-align:center;font-size:12px;line-height:18px}
+@media(max-width:560px){.fish-mini-grid{grid-template-columns:1fr}.fish-map-link{margin-inline-start:0;min-height:68px;padding:16px 14px;font-size:20px}}
+
+/* small equal tiles + equal fish cards */
+.fish-mini-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}
+.fish-mini{height:100%}
+.fish-mini .fish-tiles{grid-auto-rows:1fr}
+.fish-mini .fish-tile{height:100%}
+#fishSpeciesBody{display:grid;grid-auto-rows:1fr;gap:8px}
+#fishSpeciesBody .fish-row{margin:0;min-height:104px;height:100%}
+.fish-days{grid-auto-rows:1fr}.fish-day{height:100%}
+.fish-duo{grid-auto-rows:1fr}.fish-box{height:100%}
+@media(max-width:1100px){.fish-mini-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.fish-mini-grid{grid-template-columns:1fr}}
+
+/* v1.4.37 (kodi: first tile stretched, bring rain+hourly up with 1st tile, no gaps):
+   Current stretched full width on top; Rain + Hourly side by side directly
+   under it in the first row block; remaining tiles stack full width below
+   (flex column, so no masonry column voids beside tall tiles). */
+#wxGroup{background:rgba(10,40,60,.35);border:1px solid rgba(45,212,191,.45);border-radius:16px;padding:12px;margin-top:10px}
+.wx-group-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.wx-group-head h2{margin:0;font-size:22px}
+.wx-group-head .collapse-btn{margin-inline-start:auto}
+#wxGroup.collapsed #topRow{display:none}
+#topRow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
+#topRow>.card{margin:0;min-width:0}
+/* v1.4.38 (kodi: keep the bottom one on top): Current tile pinned first
+   in the weather group, Rain + Hourly below it — explicit order/rows so
+   no saved tile order or grid auto-placement can drop Current to bottom. */
+#topRow>#curCard{order:1;grid-row:1}
+#topRow>#summaryCard{order:2}
+#topRow>#rainCard{order:3}
+#topRow>#hourlyCard{order:4}
+#summaryCard .summary-sentence{font-size:clamp(20px,2.4vw,30px);line-height:1.65;font-weight:650;margin:6px 0 2px}
+@media(min-width:861px){#topRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#topRow>#curCard{grid-column:1/-1;grid-row:1}#topRow>#summaryCard{grid-column:1/-1;grid-row:2}#topRow>#rainCard,#topRow>#hourlyCard{grid-row:3}#curCard .grid2{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:861px) and (max-width:1200px){#curCard .grid2{grid-template-columns:repeat(4,1fr)}}
+#tiles{display:flex;flex-direction:column;gap:10px}
+#tiles>.card,#tiles>#fishGroup{margin:0;width:100%}
+body.dv,body.dv *{font-style:normal}
+/* v1.4.39 (kodi: people don't know where the fishing map is — make it big
+   and visible so people click it): the header map link is now a big gold
+   full-width button on its own row under the fishing heading. */
+/* v1.4.40 (kodi: stretch it and make font big): fishing map buttons
+   stretched full width, taller, with bigger text. */
+.fish-group-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.fish-group-head h2{grid-column:1;grid-row:1}
+.fish-group-head .collapse-btn{grid-column:2;grid-row:1}
+#fishMapLink{grid-column:1/-1;grid-row:2;margin:0;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;min-height:92px;padding:22px 24px;border-radius:16px;background:linear-gradient(180deg,#f2c94c,#d4a017);color:#122;font-size:30px;font-weight:800;line-height:1.5;text-align:center;text-decoration:none;box-shadow:0 4px 18px rgba(212,160,23,.45);border:2px solid #ffe08a}
+#fishMapLink:hover,#fishMapLink:focus-visible,.fish-map-link:hover,.fish-map-link:focus-visible{background:linear-gradient(180deg,#ffd95e,#e0ac1a);outline:3px solid rgba(255,224,138,.8);outline-offset:2px}
+@media(max-width:560px){#fishMapLink{font-size:24px;min-height:84px;padding:18px 14px}}
+/* v1.4.41 (kodi): methods stretched full width, stacked vertically inside tile */
+#fishMethodsBody .fish-duo{grid-template-columns:minmax(0,1fr)}
+#fishMethodsBody .fish-box{width:100%;box-sizing:border-box}
+/* v1.4.43 full-check: pack fishing tiles (masonry) so short tiles do not
+   stretch to the tallest column leaving empty voids; same for rain/hourly. */
+#fishGroup{background:rgba(10,40,60,.35);border:1px solid rgba(212,160,23,.45);border-radius:16px;padding:12px;margin:10px 0}
+.fish-mini-grid{display:block;columns:3;column-gap:10px}
+.fish-mini{display:inline-block;width:100%;height:auto;margin:0 0 10px!important;break-inside:avoid;-webkit-column-break-inside:avoid;vertical-align:top}
+#fishSpeciesBody{display:block}#fishSpeciesBody .fish-row{height:auto;margin:0 0 8px}
+.fish-days,.fish-duo{grid-auto-rows:auto}.fish-day,.fish-box{height:auto}
+.fish-mini .fish-tile{height:auto}
+#topRow{align-items:start}
+@media(max-width:1100px){.fish-mini-grid{columns:2}}
+@media(max-width:640px){.fish-mini-grid{columns:1}}
+
+/* Weather first: forecast map + government alerts live inside the weather
+   group, full width, map big and alone; fishing next, cameras last. */
+#wxGroup>#mapFull,#wxGroup>#govCard{margin:10px 0 0;width:100%}
+#wxGroup .mapframe{height:min(72vh,680px);min-height:540px}
+@media(max-width:860px){#wxGroup .mapframe{height:520px;min-height:460px}}
+@media(max-width:560px){#wxGroup .mapframe{height:460px;min-height:420px}}
+#wxGroup.collapsed #mapFull,#wxGroup.collapsed #govCard{display:none}
+
+/* Camera fullscreen fallback: when native element fullscreen is unavailable
+   or rejected (iOS Safari has no div fullscreen, so iframe cameras did
+   nothing), the media becomes a fixed full-viewport overlay with a big
+   Minimise button. Backdrop blur on ancestor cards would trap the fixed
+   overlay inside the card, so it is switched off while the overlay is up
+   (the overlay covers the screen, so nothing behind it is visible). */
+html.cam-css-fs,html.cam-css-fs body{overflow:hidden;overscroll-behavior:none}
+body.cam-css-fs .card,body.cam-css-fs #wxGroup,body.cam-css-fs #fishGroup{backdrop-filter:none;-webkit-backdrop-filter:none}
+.cam .media.css-fs{position:fixed;inset:0;width:100vw;width:100dvw;height:100vh;height:100dvh;z-index:9999;background:#000;aspect-ratio:auto}
+.cam .media.css-fs video,.cam .media.css-fs iframe,.cam .media.css-fs img.snap{width:100%;height:100%;object-fit:contain}
+.cam .media.css-fs .ytposter img{object-fit:contain}
+.cam[data-cam="velidhoo"] .media.css-fs iframe,.cam[data-cam="velidhoo"] .media:fullscreen iframe,.cam[data-cam="velidhoo"] .media:-webkit-full-screen iframe{transform:none}
+.cam .media.css-fs .fs{display:none}
+.cam .media.css-fs .fs-exit,.cam .media:fullscreen .fs-exit,.cam .media:-webkit-full-screen .fs-exit{display:block;z-index:10000;min-height:48px;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+
+/* ================================================================
+   v1.4.61 REDESIGN (16 Dec 2026, kodi: clean main web, neat, easy
+   on eyes, weather first, fishing on its own page, fishing map
+   less cluttered). Original direction: a calm "lagoon ledger" —
+   deep teal ink, sand-cream text, hairline rules, open sections,
+   generous spacing, one clear hierarchy. Animated sky/sea kept
+   but softened so text always wins. MV Faseyha kept.
+   Architecture: index.html (weather) + fishing.html share this
+   app.css and app.js; body class decides which sections show,
+   so live-data code and wording exist exactly once (no drift).
+   ================================================================ */
+html{scrollbar-gutter:stable}
+:root{--ink:#f4efe2;--muted:#c3d4cf;--gold:#e3b341;--teal:#2dd4bf;--line:rgba(244,239,226,.16);--card:rgba(7,32,42,.62);--card2:rgba(244,239,226,.06)}
+body{background:linear-gradient(180deg,#0a3049 0%,#0c4256 46%,#0a3547 100%);color:var(--ink);text-shadow:none;font-size:17px;line-height:1.65}
+#sky{opacity:.55}
+#seaGl{opacity:.5}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 48px}
+body.page-weather #fishGroup{display:none!important}
+body.page-fishing #wxGroup,body.page-fishing #cams,body.page-fishing #downloads,body.page-fishing #updates,body.page-fishing .fish-page-btn{display:none!important}
+body.page-weather .back-weather-btn{display:none!important}
+/* Header: open, hairline under, no box */
+header{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:6px 2px 18px;gap:14px}
+header img.logo{width:50px;height:50px;border-radius:50%;box-shadow:none;border:1px solid var(--line)}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:0}
+.toggles{gap:7px}
+button{background:rgba(7,32,42,.55);border:1px solid var(--line);color:var(--ink);padding:9px 15px;min-height:44px;font-size:15px}
+button:hover{border-color:var(--gold)}
+button.active{background:var(--gold);border-color:var(--gold);color:#1c1607}
+/* Search + status: quiet, roomy */
+.searchrow{margin:20px 0 6px;gap:9px}
+.searchrow input{padding:14px 20px;font-size:17px;background:#fbf7ea;color:#12303a;min-height:52px}
+.searchrow button{min-height:52px;padding:12px 20px;font-size:16px}
+#status{background:none;border:0;backdrop-filter:none;padding:8px 2px;margin:4px 0 8px;font-size:15px;color:var(--muted);min-height:26px}
+#results ul{background:rgba(7,32,42,.97);border-radius:16px}
+/* Sections: flat panels, hairlines, air */
+#wxGroup,#fishGroup{background:none;border:0;border-radius:0;padding:0;margin:14px 0 0}
+.wx-group-head,.fish-group-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 2px 4px}
+.wx-group-head h2,.fish-group-head h2{font-size:clamp(24px,3.4vw,34px);line-height:1.5;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:16px 0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.card h2{font-size:21px;line-height:1.55;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card h2 small{color:var(--muted);font-size:15px}
+.card h3{font-size:19px;line-height:1.55;margin-bottom:12px}
+#topRow{gap:16px}
+#wxGroup>#mapFull,#wxGroup>#govCard{margin:16px 0 0}
+.drag-handle{display:none!important}
+.collapse-btn{opacity:.75;min-height:40px}
+/* Current conditions hero */
+#curCard{background:linear-gradient(160deg,rgba(13,74,86,.72),rgba(7,32,42,.62))}
+.bigtemp{font-size:clamp(64px,10vw,96px);line-height:1.25}
+body.dv .bigtemp{font-size:clamp(64px,10vw,96px)}
+.cond{font-size:22px;line-height:1.6;margin:8px 0}
+.grid2{gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.stat{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 10px}
+.stat .lab{font-size:14px;color:var(--muted)}
+body.dv .stat .lab{font-size:17px;color:var(--muted)}
+.stat .val{font-size:21px;line-height:1.45}
+.stat .sub{font-size:13px;color:var(--muted)}
+body.dv .stat .sub{font-size:15px;color:var(--muted)}
+@media(min-width:861px){#curCard .grid2{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){#curCard .grid2{grid-template-columns:repeat(2,1fr)}}
+/* Rain / hourly / summary text */
+.rline{font-size:17px;line-height:1.9}
+.rnote{font-size:14.5px;color:var(--muted)}
+body.dv .rnote{font-size:16px;color:var(--muted)}
+.hours{gap:9px;padding:6px 0 10px}
+.hcard{min-width:92px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 8px}
+.graph-note{color:var(--muted);font-size:14.5px;line-height:1.7}
+/* Map */
+#mapFull .toggles{margin-bottom:14px!important}
+.mapframe{border-radius:16px;border:1px solid var(--line)}
+.mapnote{color:var(--muted);font-size:15px;margin-top:12px;line-height:1.7}
+/* Big fishing door + back door: existing wording only */
+.fish-page-btn{display:flex;align-items:center;gap:16px;margin:22px 0 6px;padding:26px 28px;border-radius:22px;text-decoration:none;color:#1c1607;background:linear-gradient(120deg,#e3b341,#f0cd72);font-size:clamp(22px,3.6vw,32px);line-height:1.55;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.fish-page-btn .fpb-icon{font-size:1.25em}
+.fish-page-btn .fpb-arrow{margin-inline-start:auto;font-size:1.1em}
+.back-weather-btn{display:inline-flex;align-items:center;gap:10px;margin:14px 0 4px;padding:14px 24px;border-radius:99px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:20px;line-height:1.55;min-height:56px}
+/* Fishing page */
+#tiles{columns:1!important;display:block}
+.fish-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;columns:auto}
+.fish-mini-grid>.card{margin:0;break-inside:auto}
+#fishVerdictCard,#fishDaysCard{grid-column:1/-1}
+.fish-map-link{display:flex;align-items:center;justify-content:center;min-height:76px;padding:18px 24px;border-radius:20px;background:linear-gradient(120deg,#0f766e,#14b8a6);color:#fff;text-decoration:none;font-size:clamp(20px,3vw,27px);line-height:1.55;margin:6px 0 18px;width:100%}
+.fish-group-head .fish-map-link{order:3;flex:1 1 100%}
+.fish-line{font-size:17px;line-height:1.9}
+/* Cameras last, bigger tiles */
+.camgrid{gap:16px;margin-top:16px}
+@media(min-width:861px){.camgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1300px){.camgrid{grid-template-columns:repeat(3,1fr)}}
+.cam{border-radius:18px;border:1px solid var(--line);background:rgba(7,32,42,.5)}
+.videopagelink{font-size:16px;margin-inline-start:10px}
+/* Downloads / updates / footer: quiet */
+.dlwin .dlbtn{border-radius:99px;padding:16px 30px;font-size:19px;margin:6px}
+.updlist{line-height:1.85;font-size:16.5px}
+.updlist li{margin:12px 0}
+footer{background:none;border:0;border-top:1px solid var(--line);border-radius:0;backdrop-filter:none;font-size:14.5px;color:var(--muted);padding:22px 10px 6px;margin-top:26px;line-height:1.85}
+/* Alert strip stays solid + opaque (safety) */
+#alertStrip{border-radius:16px;padding:16px 18px;margin-bottom:16px}
+@media(max-width:640px){
+ .wrap{padding:16px 14px 40px}
+ .card{padding:18px 16px;border-radius:18px;margin:14px 0}
+ .fish-mini-grid{grid-template-columns:1fr}
+ .toggles{margin-inline-start:0}
+ header{gap:10px}
+ .searchrow button{flex:1}
+ .fish-page-btn{padding:22px 20px}
+ #curCard .grid2{grid-template-columns:repeat(2,1fr)}
+ .hcard{min-width:78px}
+}
+@media(max-width:560px){.hours{gap:6px}.hcard{flex:0 0 64px;min-width:64px}}
