@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T08:30:44.161952Z",
-  "generatedAt": "2026-12-16T08:30:44.161952Z",
+  "checkedAt": "2026-12-16T08:35:13.377711Z",
+  "generatedAt": "2026-12-16T08:35:13.377711Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އިމްޕޯޓް އަދި އެކްސްޕޯޓަރުން ކަސްޓަމްސްގައި ރަޖިސްޓްރީކުރުން \"ޓްރޭޑިއަން\" އަށް ބަދަލުކޮށްފި",
+      "url": "https://voice.mv/story/16-12-2026-1331-importers-aai-exporters-customs-gai-registry-kurun-tradian-ah-badhalu-koffi",
+      "publishedAt": "2026-12-16T08:31:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ކެންޔާގައި ކަނޑުގެރި މަސް ކޭ ފަސް މީހުން މަރުވެ، މުޅި ސަރަހައްދަށް ބައްޔެއް ފެތުރެނީ",
@@ -145,12 +151,6 @@
       "title": "ސަބްސިޑީއަށް ކުރި ހޭދަ 53 އިންސައްތަ އިތުރުވެއްޖެ",
       "url": "https://voice.mv/story/16-12-2026-0919-subsidee-ah-kuri-heydha-53-ithuruvejje",
       "publishedAt": "2026-12-16T04:19:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބްރެޑްފޯޑް ބަލިކޮށް، މެންޗެސްޓަރ ސިޓީ ކަރަބާއޯ ކަޕްގެ ސެމީއަށް",
-      "url": "https://voice.mv/story/16-12-2026-0822-brentford-balikoh-manchester-city-carabao-cup-ge-semi-ah",
-      "publishedAt": "2026-12-16T03:22:03Z"
     },
     {
       "source": "Dhauru",
