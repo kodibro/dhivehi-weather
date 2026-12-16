@@ -635,3 +635,7 @@ body.dv .rb-detail{font-size:17px}
 .rb-credit{font-size:13px;color:var(--muted);margin-top:10px}
 .rb-credit a{color:var(--gold)}
 @media(max-width:640px){.rb-chart{height:88px;gap:1px}}
+
+/* v1.4.62 fix: summary had explicit grid-row 2, jumping ahead of Rainbow.
+   Order alone decides: current, Rainbow, summary, rain, hourly. */
+body.page-weather #topRow>#summaryCard,body.page-weather #topRow>#rainbowCard{grid-row:auto}
