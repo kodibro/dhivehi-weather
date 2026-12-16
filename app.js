@@ -133,7 +133,7 @@ paintCollapse();
 /* v1.4.33 movable tile order, remembered */
 (function(){const status=document.getElementById("status");if(!status)return;
 const tiles=document.createElement("div");tiles.id="tiles";
-const wxGroup=document.getElementById("wxGroup");if(wxGroup)wxGroup.after(tiles);else status.after(tiles);
+const wxGroup=document.getElementById("wxGroup");const fishBtn=document.querySelector(".fish-page-btn");if(fishBtn)fishBtn.after(tiles);else if(wxGroup)wxGroup.after(tiles);else status.after(tiles);
 /* Weather (incl. map + gov alerts) stays in #wxGroup and downloads/updates
    stay after the cameras, so only fishing and cameras are movable tiles.
    Saved-order key bumped to v2: an old saved order must not restore the
