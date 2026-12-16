@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="preload" href="MV_Faseyha.otf?v=138" as="font" type="font/otf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ދިވެހި މޫސުން މެޕް</title>
+<title>ދިވެހިރާއްޖޭގެ މޫސުން މެޕް</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 /* v1.4.38: revert to kodi-provided MV Faseyha, as fixed in v1.4.30. Regular-only: unicode-range forces Thaana to Faseyha, Latin/digits stay system, no synthetic bold/italic. Layout unchanged. */
@@ -60,35 +60,35 @@ body.dv,body.dv *,[lang=dv],[lang=dv] *{font-style:normal!important}
 </head>
 <body>
 <div id="map"></div>
-<div class="brand" id="brand">ދިވެހި މޫސުން މެޕް</div>
+<div class="brand" id="brand">ދިވެހިރާއްޖޭގެ މޫސުން މެޕް</div>
 <div class="toolbar">
   <select id="search" title="ރަށަކަށް ދާ"></select>
-  <button id="btn-radar" type="button">☁ ވިލާތައް</button>
-  <button id="btn-play" type="button" disabled title="ރޭޑާރު ލޫޕް ޕްލޭކުރާ">▶</button>
-  <input id="timeline" type="range" min="0" max="0" value="0" step="1" title="ރޭޑާރު ވަގުތު">
+  <button id="btn-radar" type="button">☁ ވިލާ</button>
+  <button id="btn-play" type="button" disabled title="ރޭޑާރު ކުޅޭ">▶</button>
+  <input id="timeline" type="range" min="0" max="0" value="0" step="1" title="ރޭޑާރުގެ ވަގުތު">
   <span id="ftime"></span>
   <button id="btn-rain" type="button" class="on">🌧 ވާރޭ %</button>
   <button id="btn-waves" type="button" class="on">🌊 ރާޅު</button>
   <button id="btn-wind" type="button" class="on">💨 ވައި</button>
   <button id="btn-sat" type="button">🛰 ސެޓެލައިޓް</button>
-  <button id="btn-refresh" type="button" title="އަލުން ލޯޑްކުރާ">↻</button>
+  <button id="btn-refresh" type="button" title="އަލުކުރޭ">↻</button>
   <button id="btn-dv" type="button" class="on">ދިވެހި</button>
   <button id="btn-en" type="button">English</button>
 </div>
 <div class="legend" id="legend">
-  <strong id="legendTitle">ރާޅު (m) · ވާރޭ % — އެއް ކުލަތައް</strong>
+  <strong id="legendTitle">ރާޅު (m) · ވާރޭ % — ކުލަތައް އެއްގޮތް</strong>
   <div class="bar"></div>
-  <div class="lbl"><span id="lblCalm">0.5 މަޑު</span><span id="lblRough">5+ ގަދަ</span></div>
+  <div class="lbl"><span id="lblCalm">0.5 މަޑު</span><span id="lblRough">5+ ކަނޑު ގަދަ</span></div>
 </div>
 <div class="panel" id="panel">
-  <h2 id="panelHead">އެއްވެސް ރަށެއް ނުވަތަ ކަނޑު ތަނެއް ފިއްތާލާ</h2>
+  <h2 id="panelHead">ރަށެއް ނުވަތަ ކަނޑުގެ ތަނެއް ފިއްތާ</h2>
   <div class="row">
-    <div><div class="k" id="kAir">ހަވާ</div><div class="v" id="p-temp">—</div></div>
+    <div><div class="k" id="kAir">ހޫނުމިން</div><div class="v" id="p-temp">—</div></div>
     <div><div class="k" id="kWind">ވައި</div><div class="v" id="p-wind">—</div></div>
     <div><div class="k" id="kWaves">ރާޅު</div><div class="v" id="p-wave">—</div></div>
-    <div><div class="k" id="kUpdated">އަޕްޑޭޓް</div><div class="v" id="p-time" style="font-weight:400">—</div></div>
+    <div><div class="k" id="kUpdated">އަލުކުރި ވަގުތު</div><div class="v" id="p-time" style="font-weight:400">—</div></div>
   </div>
-  <div class="note" id="panelNote">ތިބާގެ ބްރައުޒަރުގައި Open-Meteo އިން ލައިވް. ވިލާތައް RainViewer ސެޓެލައިޓުން. އެއްވެސް ތަނެއް ބެލުމަށް މެޕް ފިއްތާލާ. ރޭޑާރާއި ރާޅާއި ވާރޭ % އަދި ވައި ހުރިހާ އޮން — ލޭޔަރެއް ފޮރުވުމަށް ބަޓަނެއް ފިއްތާލާ.</div>
+  <div class="note" id="panelNote">މިއީ Open-Meteo އިން ތިބާގެ ބްރައުޒަރަށް ލައިވްކޮށް އަންނަ މައުލޫމާތު. ވިލާ ފެންނަނީ RainViewer ސެޓެލައިޓުން. އެއްވެސް ތަނެއްގެ މޫސުން ބަލަން މެޕް ފިއްތާ. ރޭޑާރު، ރާޅު، ވާރޭ % އަދި ވައި ހުރިހާ އޮން — އެއް ބައި ފޮރުވަން އެ ބަޓަން ފިއްތާ.</div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -108,14 +108,14 @@ en:{dir:"ltr",docTitle:"Dhivehi Forecast Map — Maldives",brand:"Dhivehi Foreca
  noteDefault:"Live from Open-Meteo in your browser. Clouds from RainViewer satellite. Tap map for any spot. Radar, waves, rain % and wind are all on — tap a button to hide a layer.",
  radarOffline:"Radar is offline.",refreshed:"Refreshed just now.",noConn:"No connection. Try again.",
  seaPoint:"Sea point",rainWord:"rain",zoomIn:"Zoom in",zoomOut:"Zoom out"},
-dv:{dir:"rtl",docTitle:"ދިވެހި މޫސުން މެޕް",brand:"ދިވެހި މޫސުން މެޕް",
- searchTitle:"ރަށަކަށް ދާ",searchOpt:"🔍 ރަށް…",clouds:"☁ ވިލާތައް",playTitle:"ރޭޑާރު ލޫޕް ޕްލޭކުރާ",
- timelineTitle:"ރޭޑާރު ވަގުތު",rain:"🌧 ވާރޭ %",waves:"🌊 ރާޅު",wind:"💨 ވައި",sat:"🛰 ސެޓެލައިޓް",
- refreshTitle:"އަލުން ލޯޑްކުރާ",legendTitle:"ރާޅު (m) · ވާރޭ % — އެއް ކުލަތައް",calm:"0.5 މަޑު",rough:"5+ ގަދަ",
- panelHead:"އެއްވެސް ރަށެއް ނުވަތަ ކަނޑު ތަނެއް ފިއްތާލާ",air:"ހަވާ",windL:"ވައި",wavesL:"ރާޅު",updated:"އަޕްޑޭޓް",
- noteDefault:"ތިބާގެ ބްރައުޒަރުގައި Open-Meteo އިން ލައިވް. ވިލާތައް RainViewer ސެޓެލައިޓުން. އެއްވެސް ތަނެއް ބެލުމަށް މެޕް ފިއްތާލާ. ރޭޑާރާއި ރާޅާއި ވާރޭ % އަދި ވައި ހުރިހާ އޮން — ލޭޔަރެއް ފޮރުވުމަށް ބަޓަނެއް ފިއްތާލާ.",
- radarOffline:"ރޭޑާރު އޮފްލައިން.",refreshed:"މިހާރު އަލުން ލޯޑްކުރެވިއްޖެ.",noConn:"ކަނެކްޝަނެއް ނެތް. އަލުން މަސައްކަތްކުރާ.",
- seaPoint:"ކަނޑު ތަން",rainWord:"ވާރޭ",zoomIn:"ބޮޑުކުރޭ",zoomOut:"ކުޑަކުރޭ"}
+dv:{dir:"rtl",docTitle:"ދިވެހިރާއްޖޭގެ މޫސުން މެޕް",brand:"ދިވެހިރާއްޖޭގެ މޫސުން މެޕް",
+ searchTitle:"ރަށަކަށް ދާ",searchOpt:"🔍 ރަށް ހޯދާ…",clouds:"☁ ވިލާ",playTitle:"ރޭޑާރު ކުޅޭ",
+ timelineTitle:"ރޭޑާރުގެ ވަގުތު",rain:"🌧 ވާރޭ %",waves:"🌊 ރާޅު",wind:"💨 ވައި",sat:"🛰 ސެޓެލައިޓް",
+ refreshTitle:"އަލުކުރޭ",legendTitle:"ރާޅު (m) · ވާރޭ % — ކުލަތައް އެއްގޮތް",calm:"0.5 މަޑު",rough:"5+ ކަނޑު ގަދަ",
+ panelHead:"ރަށެއް ނުވަތަ ކަނޑުގެ ތަނެއް ފިއްތާ",air:"ހޫނުމިން",windL:"ވައި",wavesL:"ރާޅު",updated:"އަލުކުރި ވަގުތު",
+ noteDefault:"މިއީ Open-Meteo އިން ތިބާގެ ބްރައުޒަރަށް ލައިވްކޮށް އަންނަ މައުލޫމާތު. ވިލާ ފެންނަނީ RainViewer ސެޓެލައިޓުން. އެއްވެސް ތަނެއްގެ މޫސުން ބަލަން މެޕް ފިއްތާ. ރޭޑާރު، ރާޅު، ވާރޭ % އަދި ވައި ހުރިހާ އޮން — އެއް ބައި ފޮރުވަން އެ ބަޓަން ފިއްތާ.",
+ radarOffline:"ރޭޑާރު މިހާރު ނުހިނގޭ.",refreshed:"މިހާރު އަލުކުރެވިއްޖެ.",noConn:"އިންޓަރނެޓް ކަނެކްޝަން ނެތް. އަލުން މަސައްކަތްކުރޭ.",
+ seaPoint:"ކަނޑުގެ ތަން",rainWord:"ވާރޭ ވެހޭ",zoomIn:"ބޮޑުކުރޭ",zoomOut:"ކުޑަކުރޭ"}
 };
 function T(){return STR[LANG];}
 var noteKey="noteDefault", panelState={type:"default"};

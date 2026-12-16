@@ -148,30 +148,30 @@ body.cam-css-fs .card,body.cam-css-fs #wxGroup,body.cam-css-fs #fishGroup{backdr
   </div>
 </header>
 
-<a class="backlink" href="index.html" data-i="back">← މައި ޕޭޖަށް</a>
+<a class="backlink" href="index.html" data-i="back">← މައި ޕޭޖަށް ދާ</a>
 
-<div id="windBar" class="windbar">💨 <span class="fw-label"><span data-i="liveWind">ލައިވް ވައި</span>:</span> <b class="num" dir="ltr" id="windBarVal">—</b> <span id="windBarPlace" style="color:var(--muted);font-size:14px"></span></div>
+<div id="windBar" class="windbar">💨 <span class="fw-label"><span data-i="liveWind">މިހާރުގެ ވައި</span>:</span> <b class="num" dir="ltr" id="windBarVal">—</b> <span id="windBarPlace" style="color:var(--muted);font-size:14px"></span></div>
 
 <section class="card">
-  <h2>📷 <span data-i="cams">ލައިވް ކެމެރާ</span></h2>
+  <h2>📷 <span data-i="cams">ލައިވް ކެމެރާތައް</span></h2>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
     <button id="btnCctv" class="cctv-btn" type="button">📺 CCTV</button>
     <button id="btnLowData" aria-pressed="false">📶 Low data: off</button>
     <span id="camWxNote" style="font-size:12px;color:var(--muted)">Camera weather loading…</span>
   </div>
-  <p class="intro" data-i="intro">ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).</p>
+  <p class="intro" data-i="intro">ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ކެމެރާއެއްގައިވެސް ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓް، އަދި މިހާރުގެ ހޫނުމިނާއި ވައި ވީޑިއޯގައި ފެންނާނެ. ޑޭޓާ މަދުކުރުން އޮންކުރިއްޔާ، ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތުން އައު ފޮޓޯއެއް ފެންނާނެ (ޑޭޓާ 95% އާ ވުރެ މަދުން ބޭނުންވާނެ).</p>
   <div class="camgrid" id="camGrid"></div>
-  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="noold">ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.</span></p>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px"><span data-i="noold">ކެމެރާ ނިއްވިއްޔާ އެކަން ސާފުކޮށް ބުނެދޭނެ — ދުވަސްވީ ވީޑިއޯ އަނބުރާ ނުދައްކާނެ.</span></p>
 </section>
 
 <footer>
-  <span id="footApp">Dhivehi Weather</span> · <span data-i="foot">ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.</span><br>
-  <span data-i="foot2">އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.</span>
+  <span id="footApp">Dhivehi Weather</span> · <span data-i="foot">މޫސުންގެ މައުލޫމާތު Open-Meteo އިން ލައިވްކޮށް ތިބާގެ ބްރައުޒަރަށް ގެނެސްދޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.</span><br>
+  <span data-i="foot2">އޮފިޝަލް އިންޒާރަކަށް ވުރެ މޫސުން ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އާއި NDMA ގެ އިރުޝާދަށް ތަބާވޭ.</span>
 </footer>
 </div>
 <!-- v1.3.26: mobile playback fix (retries, tap-to-play, auto-retry) — v1.3.25: CCTV monitor wall — all 14 cameras at once, fullscreen. -->
 <div id="cctvWall" class="cctv-wall hidden" role="dialog" aria-label="CCTV wall">
-  <div class="cctv-bar"><b data-i="cctvTitle">ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ</b><span id="cctvCount"></span><button id="btnCctvExit" type="button">✕ Exit</button></div>
+  <div class="cctv-bar"><b data-i="cctvTitle">ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާތައް</b><span id="cctvCount"></span><button id="btnCctvExit" type="button">✕ Exit</button></div>
   <div class="cctv-grid" id="cctvGrid"></div>
 </div>
 <script>
@@ -184,7 +184,7 @@ body.cam-css-fs .card,body.cam-css-fs #wxGroup,body.cam-css-fs #fishGroup{backdr
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I18N={
 en:{app1:"Dhivehi",app:"Weather",back:"← Main app",liveWind:"Live wind",cams:"Live cameras",cctv:"📺 CCTV",cctvExit:"✕ Exit CCTV",cctvExitBtn:"✕ Exit",cctvTitle:"CCTV — all live cameras",intro:"Live video — Hulhumalé first. Each feed shows its place, island/atoll, coordinates, and live temperature + wind on the video itself. Low data shows a fresh photo every 5 seconds instead of video (about 95% less data).",sources:"Sources:",noold:"If a feed goes dark it says so plainly — old footage is never looped.",foot:"Weather fetched live in your browser from Open-Meteo. No server, no account.",foot2:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",gust:"Gust",feedOff:"Feed unavailable",feedOffSub:"This camera is offline right now. It will not show old footage.",retry:"↻ Retry",lowDataMode:"Low data mode",noPhoto:"No still photo exists for this camera — tap Retry to play the live video instead.",wxUnavail:"Weather unavailable right now — will retry",wxLoading:"Weather loading…",wxNoteLive:"Camera weather live from Open-Meteo · updated ",wxNoteFail:"Camera weather could not be fetched — values will appear when Open-Meteo answers.",lowOn:"📶 Low data: ON",lowOff:"📶 Low data: off",tapLive:"▶ Tap for live video",tapTry:"▶ Tap to try anyway",playLive:"▶ Play live",tapPlay:"▶ Tap to play",full:"Full screen",min:"Minimise",windUnavail:"wind unavailable"},
-dv:{app1:"ދިވެހި",app:"މޫސުން",back:"← މައި ޕޭޖަށް",liveWind:"ލައިވް ވައި",cams:"ލައިވް ކެމެރާ",cctv:"📺 ސީސީޓީވީ",cctvExit:"✕ ސީސީޓީވީ ނިންމާ",cctvExitBtn:"✕ ނިންމާ",cctvTitle:"ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާ",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ފީޑެއްގައި ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓްސް، އަދި ލައިވް ފިނިހޫނުމިން + ވައި ވީޑިއޯގައި ފެންނާނެ. ލޯ ޑޭޓާގައި ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތަކުން އައު ފޮޓޯއެއް ފެންނާނެ (ވަރަށް މަދު ޑޭޓާ).",sources:"މަސްދަރުތައް:",noold:"ފީޑެއް ނިއްވިއްޔާ އެނގޭނެ — ދުވަސްވީ ފުޓޭޖެއް ނުދައްކާނެ.",foot:"ޑޭޓާ ލައިވްކޮށް Open-Meteo އިން ފެޗްކުރެވޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް ވޯނިންގ އަށް ވުރެ ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އަދި NDMA އަށް ތަބާވޭ.",gust:"ވިލާގަނޑު",feedOff:"ފީޑް ލިބޭކަށް ނެތް",feedOffSub:"މި ކެމެރާ މިހާރު އޮފްލައިން. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން ބަލާ",lowDataMode:"ލޯ ޑޭޓާ މޯޑް",noPhoto:"މި ކެމެރާގެ ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބެލުމަށް އަލުން ބަލާ ޖަހާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން ބަލާނަން",wxLoading:"މޫސުން ލޯޑްކުރަނީ…",wxNoteLive:"ކެމެރާ މޫސުން Open-Meteo އިން ލައިވް · އަޕްޑޭޓް ",wxNoteFail:"ކެމެރާ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން ފެންނާނެ.",lowOn:"📶 ލޯ ޑޭޓާ: އޮން",lowOff:"📶 ލޯ ޑޭޓާ: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބެލުމަށް ޖަހާ",tapTry:"▶ އަލުން މަސައްކަތްކޮށްލާ",playLive:"▶ ލައިވް ބަލާ",tapPlay:"▶ ޖަހާލައިގެން ކުޅޭ",full:"ފުލް ސްކްރީން",min:"ކުޑަކުރޭ",windUnavail:"ވައި ނުލިބޭ"}};
+dv:{app1:"ދިވެހި",app:"މޫސުން",back:"← މައި ޕޭޖަށް ދާ",liveWind:"މިހާރުގެ ވައި",cams:"ލައިވް ކެމެރާތައް",cctv:"📺 ސީސީޓީވީ",cctvExit:"✕ ސީސީޓީވީން ނުކުމޭ",cctvExitBtn:"✕ ނުކުމޭ",cctvTitle:"ސީސީޓީވީ — ހުރިހާ ލައިވް ކެމެރާތައް",intro:"ލައިވް ވީޑިއޯ — ހުޅުމާލެ ފުރަތަމަ. ކޮންމެ ކެމެރާއެއްގައިވެސް ތަން، ރަށް/އަތޮޅު، ކޯޑިނޭޓް، އަދި މިހާރުގެ ހޫނުމިނާއި ވައި ވީޑިއޯގައި ފެންނާނެ. ޑޭޓާ މަދުކުރުން އޮންކުރިއްޔާ، ވީޑިއޯގެ ބަދަލުގައި ކޮންމެ 5 ސިކުންތުން އައު ފޮޓޯއެއް ފެންނާނެ (ޑޭޓާ 95% އާ ވުރެ މަދުން ބޭނުންވާނެ).",sources:"މަސްދަރުތައް:",noold:"ކެމެރާ ނިއްވިއްޔާ އެކަން ސާފުކޮށް ބުނެދޭނެ — ދުވަސްވީ ވީޑިއޯ އަނބުރާ ނުދައްކާނެ.",foot:"މޫސުންގެ މައުލޫމާތު Open-Meteo އިން ލައިވްކޮށް ތިބާގެ ބްރައުޒަރަށް ގެނެސްދޭ. ސާވަރެއް ނެތް، އެކައުންޓެއް ނެތް.",foot2:"އޮފިޝަލް އިންޒާރަކަށް ވުރެ މޫސުން ފޯރްކާސްޓަށް އިތުބާރު ނުކުރޭ. ސަލާމަތަށް MMS އާއި NDMA ގެ އިރުޝާދަށް ތަބާވޭ.",gust:"ވިލާގަނޑު",feedOff:"ކެމެރާ ނުހިނގޭ",feedOffSub:"މި ކެމެރާ މިހާރު ނުހިނގޭ. ދުވަސްވީ ވީޑިއޯއެއް ނުދައްކާނެ.",retry:"↻ އަލުން މަސައްކަތްކުރޭ",lowDataMode:"ޑޭޓާ މަދުކުރުން",noPhoto:"މި ކެމެރާއަށް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބަލަން އަލުން މަސައްކަތްކުރޭ ބަޓަން ފިއްތާ.",wxUnavail:"މޫސުން މިހާރު ނުލިބޭ — އަލުން މަސައްކަތްކުރާނަން",wxLoading:"މޫސުން ގެނެސްދެނީ…",wxNoteLive:"ކެމެރާތަކުގެ މޫސުން Open-Meteo އިން ލައިވް · އަލުކުރީ ",wxNoteFail:"ކެމެރާތަކުގެ މޫސުން ނުލިބުނު — Open-Meteo އިން ޖަވާބު ލިބުމުން މައުލޫމާތު ފެންނާނެ.",lowOn:"📶 ޑޭޓާ މަދުކުރުން: އޮން",lowOff:"📶 ޑޭޓާ މަދުކުރުން: އޮފް",tapLive:"▶ ލައިވް ވީޑިއޯ ބަލަން ފިއްތާ",tapTry:"▶ އެހެންވިޔަސް މަސައްކަތްކޮށްލަން ފިއްތާ",playLive:"▶ ލައިވް ކުޅޭ",tapPlay:"▶ ކުޅެން ފިއްތާ",full:"މުޅި ސްކްރީން",min:"ކުޑަކުރޭ",windUnavail:"ވައިގެ މައުލޫމާތު ނުލިބޭ"}};
 let lang=localStorage.getItem("kw-lang2")||"dv", unitT=localStorage.getItem("kw-temp")||"C", unitW=localStorage.getItem("kw-wind")||"kmh";
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const f2=n=>(Math.round(n*100)/100).toFixed(2);
@@ -192,8 +192,8 @@ function fmtClock(d){let h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM";h=h%
 const temp=v=>unitT==="F"?f2(v*9/5+32)+" °F":f2(v)+" °C";
 const wind=v=>unitW==="mph"?f2(v*0.621371)+" mph":f2(v)+" km/h";
 const dir=d=>{const p=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d/22.5)%16];if(lang!=="dv")return p;return{N:"އުތުރު",NNE:"އުތުރު",NE:"އިރުއުތުރު",ENE:"އިރުމަތި",E:"އިރުމަތި",ESE:"އިރުމަތި",SE:"އިރުދެކުނު",SSE:"ދެކުނު",S:"ދެކުނު",SSW:"ދެކުނު",SW:"ހުޅަނގުދެކުނު",WSW:"ހުޅަނގު",W:"ހުޅަނގު",WNW:"ހުޅަނގު",NW:"ހުޅަނގުއުތުރު",NNW:"އުތުރު"}[p]||p};
-function codeText(c){if(lang==="dv"){if(c===0)return"އުޑު ސާފު";if(c===1||c===2)return"އުޑު ގިނައިން ސާފު";if(c===3)return"ވިލާ ޖެހިފައި";if(c===45||c===48)return"ދުންފުނި";if(c>=51&&c<=57)return"ކުޑަކޮށް ވާރޭ ވެހެނީ";if(c===61)return"ކުޑަކޮށް ވާރޭ ވެހެނީ";if(c===63)return"ވާރޭ";if(c===65)return"ބޮޑަށް ވާރޭ ވެހެނީ";if(c===66||c===67)return"ފިނި ވާރޭ";if(c>=71&&c<=77)return"ހިމު";if(c===80)return"ކުޑަކޮށް ވާރޭ ވެހިދާނެ";if(c===81)return"ވާރޭ ވެހިދާނެ";if(c===82)return"ބޮޑަށް ވާރޭ ވެހިދާނެ";if(c===85||c===86)return"ހިމު";if(c===95||c===96||c===99)return"ގުގުރާއެކު ވާރޭ";return"ވިލާ އެބަހުރި"}if(c===0)return"Clear sky";if(c===1||c===2)return"Partly cloudy";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";if(c===51||c===53||c===55)return"Drizzle";if(c===56||c===57)return"Freezing drizzle";if(c===61)return"Light rain";if(c===63)return"Rain";if(c===65)return"Heavy rain";if(c===66||c===67)return"Freezing rain";if(c===71||c===73||c===75||c===77)return"Snow";if(c===80)return"Light showers";if(c===81)return"Showers";if(c===82)return"Heavy showers";if(c===85||c===86)return"Snow showers";if(c===95)return"Thunderstorm";if(c===96||c===99)return"Thunderstorm with hail";return"Cloudy"}
-function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.documentElement.dir=lang==="dv"?"rtl":"ltr";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");renderCamWx();paintLowData();paintCctvBtn();cctvCount();paintCamFs();repaintCamStatus();repaintCamText();paintFloatWind();const cw=$("#cctvWall");if(cw)cw.setAttribute("aria-label",t("cctvTitle"));document.title=lang==="dv"?"ދިވެހި މޫސުން — ލައިވް ކެމެރާ":"Dhivehi Weather — Live cameras";const lg=document.querySelector("header img.logo");if(lg)lg.alt=lang==="dv"?"ދިވެހި މޫސުން ލޯގޯ":"Dhivehi Weather logo";const fa=$("#footApp");if(fa)fa.textContent=lang==="dv"?"ދިވެހި މޫސުން":"Dhivehi Weather";}
+function codeText(c){if(lang==="dv"){if(c===0)return"އުޑު ސާފު";if(c===1||c===2)return"ވިލާ ކޮޅެއް އެބަހުރި";if(c===3)return"ވިލާބޯ";if(c===45||c===48)return"ދުންފުނި";if(c>=51&&c<=57)return"ވާރޭ ކުޑަކޮށް ވެހެނީ";if(c===61)return"ވާރޭ މަޑުކޮށް ވެހެނީ";if(c===63)return"ވާރޭ ވެހެނީ";if(c===65)return"ވާރޭ ބޮޑަށް ވެހެނީ";if(c===66||c===67)return"ވަރަށް ފިނި ވާރޭ ވެހެނީ";if(c>=71&&c<=77)return"ހިމު";if(c===80)return"ވާރޭ ކުޑަކޮށް ވެހިދާނެ";if(c===81)return"ވާރޭ ވެހިދާނެ";if(c===82)return"ވާރޭ ބޮޑަށް ވެހިދާނެ";if(c===85||c===86)return"ހިމު";if(c===95||c===96||c===99)return"ގުގުރުމާއެކު ވިއްސާރަ";return"ވިލާ އެބަހުރި"}if(c===0)return"Clear sky";if(c===1||c===2)return"Partly cloudy";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";if(c===51||c===53||c===55)return"Drizzle";if(c===56||c===57)return"Freezing drizzle";if(c===61)return"Light rain";if(c===63)return"Rain";if(c===65)return"Heavy rain";if(c===66||c===67)return"Freezing rain";if(c===71||c===73||c===75||c===77)return"Snow";if(c===80)return"Light showers";if(c===81)return"Showers";if(c===82)return"Heavy showers";if(c===85||c===86)return"Snow showers";if(c===95)return"Thunderstorm";if(c===96||c===99)return"Thunderstorm with hail";return"Cloudy"}
+function applyLang(){document.documentElement.lang=lang==="dv"?"dv":"en";document.documentElement.dir=lang==="dv"?"rtl":"ltr";document.body.classList.toggle("dv",lang==="dv");$$("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});$("#btnEN").classList.toggle("active",lang==="en");$("#btnDV").classList.toggle("active",lang==="dv");renderCamWx();paintLowData();paintCctvBtn();cctvCount();paintCamFs();repaintCamStatus();repaintCamText();paintFloatWind();const cw=$("#cctvWall");if(cw)cw.setAttribute("aria-label",t("cctvTitle"));document.title=lang==="dv"?"ދިވެހި މޫސުން — ލައިވް ކެމެރާތައް":"Dhivehi Weather — Live cameras";const lg=document.querySelector("header img.logo");if(lg)lg.alt=lang==="dv"?"ދިވެހި މޫސުން ލޯގޯ":"Dhivehi Weather logo";const fa=$("#footApp");if(fa)fa.textContent=lang==="dv"?"ދިވެހި މޫސުން":"Dhivehi Weather";}
 function setUnits(){$("#btnC").classList.toggle("active",unitT==="C");$("#btnF").classList.toggle("active",unitT==="F");$("#btnKmh").classList.toggle("active",unitW==="kmh");$("#btnMph").classList.toggle("active",unitW==="mph");localStorage.setItem("kw-temp",unitT);localStorage.setItem("kw-wind",unitW);renderCamWx();floatWind(true);}
 $("#btnC").onclick=()=>{unitT="C";setUnits()};$("#btnF").onclick=()=>{unitT="F";setUnits()};
 $("#btnKmh").onclick=()=>{unitW="kmh";setUnits()};$("#btnMph").onclick=()=>{unitW="mph";setUnits()};
@@ -259,8 +259,8 @@ function setCamStatus(tile,st){
   const dv=lang==="dv";
   if(st==="live"){b.textContent=dv?"● ލައިވް":"● LIVE";b.className="badge live"}
   else if(st==="photo"){b.textContent=dv?"◉ ފޮޓޯ":"◉ PHOTO";b.className="badge photo"}
-  else if(st==="off"){b.textContent=dv?"○ އޮފްލައިން":"○ OFFLINE";b.className="badge off"}
-  else{b.textContent=dv?"… ކޮނެކްޓްވަނީ":"… CONNECTING";b.className="badge photo"}
+  else if(st==="off"){b.textContent=dv?"○ ނުހިނގޭ":"○ OFFLINE";b.className="badge off"}
+  else{b.textContent=dv?"… ގުޅެނީ":"… CONNECTING";b.className="badge photo"}
 }
 function repaintCamStatus(){$$(".cam").forEach(tile=>setCamStatus(tile,tile._kwStatus||"connecting"))}
 function repaintCamText(){$$(".cam").forEach(tile=>{const c=CAMS.find(x=>x.id===tile.dataset.cam);if(!c)return;
@@ -531,7 +531,7 @@ function buildCams(){
       :`<div class="ytposter"><img src="${ytThumb(c)}" alt="" onerror="this.onerror=null;this.src='${ytThumb(c,"hqdefault")}'"><button type="button">${t("playLive")}</button></div><iframe title="${camName(c)}${lang==="dv"?" ލައިވް":" live"}" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     return `<div class="cam" data-cam="${c.id}">
       <div class="media">${media}
-        <div class="ov-top"><div><b>${camName(c)}</b><small>${camAtoll(c)} · <span dir="ltr">${f2(c.lat)}, ${f2(c.lon)}</span></small></div><span class="badge photo">… ${lang==="dv"?"ކޮނެކްޓްވަނީ":"CONNECTING"}</span></div>
+        <div class="ov-top"><div><b>${camName(c)}</b><small>${camAtoll(c)} · <span dir="ltr">${f2(c.lat)}, ${f2(c.lon)}</span></small></div><span class="badge photo">… ${lang==="dv"?"ގުޅެނީ":"CONNECTING"}</span></div>
         <div class="ov-wx num">${t("wxLoading")}</div>
         <button class="fs" type="button" title="${t("full")}">⛶</button>
         <button class="fs-exit" type="button" title="${t("min")}">✕ ${t("min")}</button>
@@ -557,7 +557,7 @@ function buildCams(){
 }
 function applyLowDataTile(tile,c){
   if(c.kind==="snap"){camSnapStart(tile,c,60000);setCamStatus(tile,"photo")}
-  else if(c.kind==="frame"){setCamStatus(tile,"photo");const u=tile.querySelector(".unavail");u.classList.remove("hidden");u.querySelector("div").innerHTML=(typeof t==="function"&&t("lowDataMode")!=="lowDataMode")?"<b>"+t("lowDataMode")+"</b><br>"+t("noPhoto"):(lang==="dv"?"<b>ލޯ ޑޭޓާ</b><br>މި ކެމެރާއަށް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ކުޅުމަށް އަލުން ބަލާ ޖަހާ.":"<b>Low data mode</b><br>No still photo exists for this camera — tap Retry to play the live video instead.")}
+  else if(c.kind==="frame"){setCamStatus(tile,"photo");const u=tile.querySelector(".unavail");u.classList.remove("hidden");u.querySelector("div").innerHTML=(typeof t==="function"&&t("lowDataMode")!=="lowDataMode")?"<b>"+t("lowDataMode")+"</b><br>"+t("noPhoto"):(lang==="dv"?"<b>ޑޭޓާ މަދުކުރުން</b><br>މި ކެމެރާއަށް ފޮޓޯއެއް ނެތް — ލައިވް ވީޑިއޯ ބަލަން އަލުން މަސައްކަތްކުރޭ ބަޓަން ފިއްތާ.":"<b>Low data mode</b><br>No still photo exists for this camera — tap Retry to play the live video instead.")}
   else if(c.kind==="hls"){
     if(c.snap){tile.querySelector("video").classList.add("hidden");camSnapStart(tile,c,5000);setCamStatus(tile,"photo")}
     else{setCamStatus(tile,"photo");const u=tile.querySelector(".unavail");u.classList.remove("hidden");u.querySelector("div").innerHTML="<b>"+t("lowDataMode")+"</b><br>"+t("noPhoto")}
@@ -602,7 +602,7 @@ function paintFloatWind(){
     const mph=f2(c.wind_speed_10m*0.621371), kmh=f2(c.wind_speed_10m), g=f2(c.wind_gusts_10m*0.621371);
     el.innerHTML=mph+" mph <span class='kmh'>· "+kmh+" km/h</span> "+dir(c.wind_direction_10m)+"<span class='gust'> · "+t("gust")+" "+g+" mph</span>";
     const wp=$("#windBarPlace"); if(wp)wp.textContent=lang==="dv"?"· ހުޅުމާލެ":"· Hulhumalé";
-    $("#windBar").title=t("liveWind")+" — "+(lang==="dv"?"އަޕްޑޭޓް ":"updated ")+fmtClock(new Date(__fwAt));
+    $("#windBar").title=t("liveWind")+" — "+(lang==="dv"?"އަލުކުރީ ":"updated ")+fmtClock(new Date(__fwAt));
   }else if(__fwErr){ el.textContent=t("windUnavail"); }
 }
 async function floatWind(force){
