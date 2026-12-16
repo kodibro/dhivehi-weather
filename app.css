@@ -652,3 +652,13 @@ body.dv .hour-legend{font-size:18px}
 .graph-note{font-size:16px;line-height:1.8;margin:10px 2px 6px;color:var(--muted)}
 body.dv .graph-note{font-size:18px;line-height:1.95;color:var(--ink)}
 @media(max-width:560px){.hours{gap:8px}.hcard{flex:0 0 80px;min-width:80px}}
+
+/* v1.4.65 kodi: alert tile directly above Current conditions, thick
+   highlighted border so people notice fast, full text wraps. */
+#alertStrip{border:4px solid #f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.35),0 10px 28px rgba(0,0,0,.35);border-radius:18px;padding:18px 20px;margin:14px 0 16px;font-size:20px;line-height:1.65}
+#alertStrip .txt{white-space:normal;overflow:visible;text-overflow:clip}
+#alertStrip.lv-Green{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.4),0 10px 28px rgba(0,0,0,.35)}
+#alertStrip.lv-Yellow{border-color:#eab308;box-shadow:0 0 0 3px rgba(234,179,8,.45),0 10px 28px rgba(0,0,0,.35)}
+#alertStrip.lv-Orange{border-color:#ea580c;box-shadow:0 0 0 3px rgba(234,88,12,.45),0 10px 28px rgba(0,0,0,.35)}
+#alertStrip.lv-Red{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.5),0 10px 28px rgba(0,0,0,.4)}
+body.dv #alertStrip{font-size:22px}

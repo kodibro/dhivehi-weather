@@ -2195,6 +2195,10 @@ function stripWindDv(a){
   const d=(a.description||"").replace(/\s+/g," ");
   const m=d.match(/strong winds of\s+(\d+)\s*[–-]\s*(\d+)\s*mph with gusts of\s+(\d+)\s*mph/i);
   if(m)return "ވައި "+N(m[1]+"–"+m[2])+" mph، ވިލާގަނޑު "+N(m[3])+" mph އަށް ގަދަވާނެ. ކަނޑު ގަދަވާނެ.";
+  const hr=d.match(/heavy rain and thunderstorms with gusts of\s+(\d+)\s*mph/i);
+  if(hr)return "ބާރު ވާރޭ އަދި ގުގުރުން ޖެހިދާނެ. ވިލާގަނޑު "+N(hr[1])+" mph އަށް ގަދަވާނެ.";
+  if(/heavy rain/i.test(d))return "ބާރު ވާރޭ ވެހިދާނެ.";
+  if(/thunderstorm/i.test(d))return "ގުގުރުން ޖެހިދާނެ.";
   return null;
 }
 function renderAlertStrip(al){
@@ -2208,7 +2212,7 @@ function renderAlertStrip(al){
     /* sum is trusted internal HTML (fixed Dhivehi strings + N() number spans
        around digits from the official text) — do NOT escHtml it, or the
        number spans would print as literal text. */
-    txt="<b class=\""+lvlClass(lvl)+"\">"+escHtml(levelDv(lvl))+"</b>"+(sum?" — "+sum:"");
+    txt="<b class=\""+lvlClass(lvl)+"\">"+escHtml(levelDv(lvl))+"</b> — "+(sum||escHtml(headlineDv(a))+" — "+DV_NOSUM);
   }else{
     const d=(a.description||"").split(".")[0].trim();
     txt="<b class=\""+lvlClass(lvl)+"\">"+escHtml(lvl)+" Alert</b>"+(d?" — "+escHtml(d):"");
