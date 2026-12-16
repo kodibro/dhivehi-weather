@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T06:01:31.121804Z",
-  "generatedAt": "2026-12-16T06:01:31.121804Z",
+  "checkedAt": "2026-12-16T06:05:55.039826Z",
+  "generatedAt": "2026-12-16T06:05:55.039826Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Thoofaanuge haalathugai ethah satheyka dharumaverinneh MRC aa eku hidhumathah",
+      "url": "https://dhauru.com/post/news/47418",
+      "publishedAt": "2026-12-16T06:02:29Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ރައީސުލްޖުމްހޫރިއްޔާގެ ދެކަނބަލުން ބަންގްލަދޭޝަށް ކުރެއްވި ދަތުރުފުޅު ނިންމަވާލައްވައިފި",
+      "url": "https://voice.mv/story/16-12-2026-1057-raeesuljumhooriyaa-ge-dhekambalun-banguladesh-ah-kureh-v-dhathurufulhu",
+      "publishedAt": "2026-12-16T05:57:22Z"
+    },
     {
       "source": "VOICE",
       "title": "ހުޅުމާލެ ބަނަފްސާ ހިނގުމާއި ރީތިގަސްމަގު ގުޅޭ ކަންމަތި ސަރަހައްދު މަރާމާތަށް މާދަމާ ބަންދުކުރަނީ",
@@ -135,12 +147,6 @@
       "publishedAt": "2026-12-15T17:36:17Z"
     },
     {
-      "source": "VOICE",
-      "title": "އިއްޒުއްދީން މަގު ބަންދުކޮށް، ޓީ-ޖެޓީ ސަރަހައްދުގެ ޓްރެފިކަށް ބަދަލުތަކެއް",
-      "url": "https://voice.mv/story/15-12-2026-2014-izzudheen-magu-bandukoh-t-jetty-sarahahdu-trafic-ah-badhaluthakeh",
-      "publishedAt": "2026-12-15T15:14:46Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Majilis chutee ah; midhaurugai jumla 17 billeh faaskuri",
       "url": "https://dhauru.com/post/news/47415",
@@ -157,12 +163,6 @@
       "title": "Maalee thanavaskan nethas homeschooling dheyn jehey gothah bill faaskohfi",
       "url": "https://dhauru.com/post/news/47412",
       "publishedAt": "2026-12-15T12:08:50Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Rasmale mashroouah gaanoonee maaru dhey realsetate bill faas kohffi",
-      "url": "https://dhauru.com/post/news/47396",
-      "publishedAt": "2026-12-15T12:04:08Z"
     }
   ],
   "x": {
