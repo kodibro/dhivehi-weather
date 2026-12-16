@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T09:55:25.619824Z",
-  "generatedAt": "2026-12-16T09:55:25.619824Z",
+  "checkedAt": "2026-12-16T09:59:51.916983Z",
+  "generatedAt": "2026-12-16T09:59:51.916983Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Maavashugai thoofaan 'Kaani' ah vure bodah fenboduve; Ehbayaku canoe gai",
+      "url": "https://dhauru.com/post/news/47421",
+      "publishedAt": "2026-12-16T09:58:04Z"
+    },
     {
       "source": "VOICE",
       "title": "ހުއްދަނެތި އެކައުންޓްތަކަށް ވަނުމަށް މަސައްކަތްކުރާތީ ސަމާލުވުމަށް ފުލުހުން އިލްތިމާސްކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "MDP ge riyasee primary Anna 24 April gai",
       "url": "https://dhauru.com/post/news/47416",
       "publishedAt": "2026-12-15T17:36:17Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Majilis chutee ah; midhaurugai jumla 17 billeh faaskuri",
-      "url": "https://dhauru.com/post/news/47415",
-      "publishedAt": "2026-12-15T13:18:47Z"
     }
   ],
   "x": {
