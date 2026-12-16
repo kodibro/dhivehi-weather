@@ -662,3 +662,18 @@ body.dv .graph-note{font-size:18px;line-height:1.95;color:var(--ink)}
 #alertStrip.lv-Orange{border-color:#ea580c;box-shadow:0 0 0 3px rgba(234,88,12,.45),0 10px 28px rgba(0,0,0,.35)}
 #alertStrip.lv-Red{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.5),0 10px 28px rgba(0,0,0,.4)}
 body.dv #alertStrip{font-size:22px}
+
+/* v1.4.66 web welcome intro — same look as APK slides */
+#webWelcome{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 90% at 50% 0%,#14506b 0%,#0b3448 55%,#072636 100%);color:#f4efe2;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));box-sizing:border-box}
+#webWelcome .aw-top{display:flex;justify-content:flex-end}
+#webWelcome .aw-skip{background:none;border:1px solid rgba(244,239,226,.4);color:#f4efe2;border-radius:999px;padding:9px 20px;font-size:16px;cursor:pointer;font-family:inherit}
+#webWelcome .aw-slide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:640px;margin:0 auto;width:100%}
+#webWelcome .aw-icon{width:128px;height:128px;border:2px solid #e3b341;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:62px;margin-bottom:30px;background:rgba(7,32,42,.45)}
+#webWelcome h2{font-size:clamp(28px,6vw,42px);line-height:1.5;margin:0 0 16px;color:#f4efe2}
+#webWelcome p{font-size:clamp(18px,4.4vw,23px);line-height:1.85;color:#dbe7e2;margin:0;max-width:560px}
+#webWelcome .aw-app{margin-top:28px;background:#e3b341;color:#14313f;font-weight:700;font-size:18px;text-decoration:none;border-radius:999px;padding:15px 30px}
+#webWelcome .aw-bottom{display:flex;align-items:center;justify-content:space-between;max-width:640px;margin:0 auto;width:100%}
+#webWelcome .aw-dots{display:flex;gap:9px}
+#webWelcome .aw-dot{width:10px;height:10px;border-radius:999px;background:rgba(244,239,226,.35)}
+#webWelcome .aw-dot.on{width:30px;background:#e3b341}
+#webWelcome .aw-next{background:#e3b341;color:#14313f;border:none;border-radius:999px;padding:14px 38px;font-size:19px;font-weight:700;cursor:pointer;font-family:inherit}

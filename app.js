@@ -2720,3 +2720,47 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadGov()
  const orig=applyLang;
  applyLang=function(){orig();document.title=lang==="dv"?"މިހާރު މަސްވެރިކަމުގެ ހާލަތު":"Fishing · live sea conditions";};
  applyLang();})();
+
+/* v1.4.66 welcome intro (kodi 16 Dec 2026): same 4 slides as APK,
+   Dhivehi wording approved by kodi that evening. First visit only,
+   weather page only, skip/next/dots/swipe. */
+(function(){
+ if(!document.body.classList.contains("page-weather"))return;
+ try{if(localStorage.getItem("web-welcome-v1")==="1")return}catch(e){}
+ const SLIDES=[
+  {icon:"🌦",enT:"Welcome to Dhivehi Weather",dvT:"މަރުޙަބާ، ދިވެހި މޫސުންއަށް",
+   en:"Current weather, hourly forecast and government alerts — all in one place, in Dhivehi.",
+   dv:"މިހާރުގެ މޫސުން، ކޮންމެ ގަޑިއެއްގެ ފޯރްކާސްޓް އަދި ސަރުކާރުގެ އެލާޓްތައް އެއް ތަނުން ދިވެހިން ބަލެވޭނެ."},
+  {icon:"🌧",enT:"Rain, before it arrives",dvT:"ވާރޭ ފެށުމުގެ ކުރިން ދެނެގަންނެވޭނެ",
+   en:"Minute-by-minute rain for the next 4 hours. The Android app can notify you before rain starts.",
+   dv:"ކުރިޔަށް އޮތް 4 ގަޑިއިރުގައި ވާރޭ ވެހޭނެތޯ މިނެޓުން މިނެޓަށް ބަލެވޭނެ. ނޮޓިފިކޭޝަން ހުޅުވާލައިފިނަމަ ވާރޭ ފެށުމުގެ ކުރިން އަންގާނަން.",app:true},
+  {icon:"🎣",enT:"Fishing",dvT:"މަސްވެރިކަން",
+   en:"Sea conditions, fish, and the FAD chart with hours to harbours by dhoni and speedboat.",
+   dv:"ކަނޑުގެ ހާލަތު، މަސްތައް އަދި FAD ޗާޓް. ބަނދަރުތަކަށް ދޯނިއާއި ސްޕީޑްބޯޓުން ދާނެ ގަޑިވެސް ބަލެވޭނެ."},
+  {icon:"📷",enT:"Cameras and alerts",dvT:"ކެމެރާތަކާއި އެލާޓްތައް",
+   en:"See the weather yourself on live cameras. MMS government alerts update by themselves.",
+   dv:"ލައިވް ކެމެރާތަކުން މޫސުން އަމިއްލައަށް ބަލެވޭނެ. MMS ގެ ސަރުކާރުގެ އެލާޓްތައް އަމިއްލައަށް އަޕްޑޭޓް ވާނެ."}];
+ let idx=0;const L=(en,dv)=>lang==="dv"?dv:en;
+ const o=document.createElement("div");o.id="webWelcome";
+ o.innerHTML='<div class="aw-top"><button class="aw-skip"></button></div><div class="aw-slide"><div class="aw-icon"></div><h2></h2><p></p><a class="aw-app" href="DhivehiWeather.apk" download hidden></a></div><div class="aw-bottom"><div class="aw-dots">'+SLIDES.map(()=>'<span class="aw-dot"></span>').join("")+'</div><button class="aw-next"></button></div>';
+ document.body.appendChild(o);document.body.style.overflow="hidden";
+ function paint(){const s=SLIDES[idx];
+  o.querySelector(".aw-icon").textContent=s.icon;
+  o.querySelector("h2").textContent=L(s.enT,s.dvT);
+  o.querySelector("p").textContent=L(s.en,s.dv);
+  o.querySelector(".aw-skip").textContent=L("Skip","ދޫކޮށްލާ");
+  o.querySelector(".aw-next").textContent=idx===SLIDES.length-1?L("Start","ފަށާ"):L("Next","ކުރިޔަށް");
+  const a=o.querySelector(".aw-app");a.hidden=!s.app;
+  a.textContent=L("📱 Android app — rain notifications","📱 އެންޑްރޮއިޑް އެޕް — ވާރޭ ނޮޓިފިކޭޝަން");
+  o.querySelectorAll(".aw-dot").forEach((d,i)=>d.classList.toggle("on",i===idx));
+  o.dir=lang==="dv"?"rtl":"ltr";}
+ function close(){try{localStorage.setItem("web-welcome-v1","1")}catch(e){}o.remove();document.body.style.overflow=""}
+ o.querySelector(".aw-skip").onclick=close;
+ o.querySelector(".aw-next").onclick=()=>{if(idx<SLIDES.length-1){idx++;paint()}else close()};
+ let tx=null;
+ o.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+ o.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
+  const fwd=lang==="dv"?dx>48:dx<-48,back=lang==="dv"?dx<-48:dx>48;
+  if(fwd&&idx<SLIDES.length-1){idx++;paint()}else if(back&&idx>0){idx--;paint()}},{passive:true});
+ paint();
+})();
