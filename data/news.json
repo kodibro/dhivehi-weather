@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T06:28:11.386297Z",
-  "generatedAt": "2026-12-16T06:28:11.386297Z",
+  "checkedAt": "2026-12-16T06:33:01.417696Z",
+  "generatedAt": "2026-12-16T06:33:01.417696Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Jensen beyruge eki meehunna eku sirru gulhunthakeh beyvvi kamah ebbasvejje",
+      "url": "https://dhauru.com/post/world/47419",
+      "publishedAt": "2026-12-16T06:29:03Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މަރާމާތު ކުރަން ހުޅުމާލެ ބަނަފްސާ ހިނގުމާއި ރީތިގަސްމަގު ގުޅޭ ސަރަހައްދު މާދަމާ ބަންދުކުރަނީ",
@@ -157,12 +163,6 @@
       "title": "Ulhandhuge umuru dhigukoh, vehicle fee thah beynunkurane goiy islaahukura bill faas kohfi",
       "url": "https://dhauru.com/post/news/47414",
       "publishedAt": "2026-12-15T12:27:20Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Maalee thanavaskan nethas homeschooling dheyn jehey gothah bill faaskohfi",
-      "url": "https://dhauru.com/post/news/47412",
-      "publishedAt": "2026-12-15T12:08:50Z"
     }
   ],
   "x": {
