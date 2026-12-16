@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T15:11:30.892502Z",
-  "generatedAt": "2026-12-16T15:11:30.892502Z",
+  "checkedAt": "2026-12-16T15:15:58.381071Z",
+  "generatedAt": "2026-12-16T15:15:58.381071Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,9 +58,27 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "މާވަށަށް ބޯކޮށް ވާރޭވެހި 50 އަށް ވުރެ ގިނަ ގެއަށް ފެންވަދެ ބޮޑެތި ގެއްލުންތަކެއް",
+      "url": "https://voice.mv/story/16-12-2026-2015-maavashah-bokoh-vaarey-vehi-50-ah-vure-gina-geah-fenvade-bodethi-gehlun-thakeh",
+      "publishedAt": "2026-12-16T15:15:00Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "AI beynun kohgen dhey cyber hamalaathah Raajje gai ves ithuru vaathee fuluhun kanboduvehjje",
+      "url": "https://dhauru.com/post/news/47425",
+      "publishedAt": "2026-12-16T15:13:13Z"
+    },
+    {
+      "source": "VOICE",
       "title": "މާލޭގެ ހަނި މަގުތަކުގައި ޕާކިން ސްލޮޓް ކުރެހުމުގެ މަސައްކަތް މާދަމާ ފަށަނީ",
       "url": "https://voice.mv/story/16-12-2026-1723-male-hani-maguthakuga-parking-slot-kurehumuge-masahkah-maadhan-fasany",
       "publishedAt": "2026-12-16T15:06:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ލޮއިގެ އެއްވެސް ބާވަތެއް އެކްސްޕޯޓް ކުރާނަމަ ހުއްދަ ނަގަން ޖެހޭގޮތް ހަދައިފި",
+      "url": "https://dhuvas.mv/story/16-12-2026-1948-loige-evves-baavatheh-export-kuraanama-huhdha-nagan-jehey-goiy-hadhaifi",
+      "publishedAt": "2026-12-16T14:48:24Z"
     },
     {
       "source": "VOICE",
@@ -105,22 +123,16 @@
       "publishedAt": "2026-12-16T12:05:00Z"
     },
     {
+      "source": "VOICE",
+      "title": "މޯލްޑިވްސް މީޑިއާ ކޮމިޝަންގެ ރައީސްކަމުގެ މަޤާމަށް ޙަމްދީ",
+      "url": "https://voice.mv/story/16-12-2026-1700-maldives-media-commission-ge-raees-kamuge-magaamah-hamdhee",
+      "publishedAt": "2026-12-16T12:00:52Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "މޭޔަރު އާޒިމްގެ ސިޔާސީ ޕޯސްޓެއް މާލެ ސިޓީ ކައުންސިލްގެ ޕޭޖުގައި ޖެހުމަށްފަހު ޑިލީޓްކޮށްފި",
       "url": "https://dhuvas.mv/story/16-12-2026-1640-mayor-azim-ge-siyaasee-post-eh-male-city-council-ge-page-gai-jehumah-fahu-delete",
       "publishedAt": "2026-12-16T11:40:19Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އޭއައި މެދުވެރިކޮށް ދޭ ސައިބަރ ހަމަލާތައް އިތުރުވަނީ، ސަމާލުވުމަށް ފުލުހުންގެ އިލްތިމާސެއް.",
-      "url": "https://voice.mv/story/16-12-2026-1632-ai-meduverikoh-dhey-ciber-hamalaathah-ithuruvany-samaaluvumah-fuluhunge",
-      "publishedAt": "2026-12-16T11:32:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އައްޑޫ ސިޓީގައި މޫސުމީ ރާޑާރު ސިސްޓަމެއް ޤާއިމުކުރަނީ",
-      "url": "https://voice.mv/story/16-12-2026-1628-addu-city-gai-moosumee-radar-system-eh-gaaim-kuranee",
-      "publishedAt": "2026-12-16T11:28:00Z"
     },
     {
       "source": "Dhuvas",
@@ -141,12 +153,6 @@
       "publishedAt": "2026-12-16T09:58:04Z"
     },
     {
-      "source": "Dhuvas",
-      "title": "ރާއްޖެއަށް ހިޖުރަކުރާ ދޫނި މަޅި ޖަހައި ހިފާ ވީޑިއޯތައް، ގާނޫނީ ކުށެއް، ރިޕޯޓު ކުރޭ!",
-      "url": "https://dhuvas.mv/story/16-12-2026-1457-raajje-ah-hjura-kuraa-dhoonithah-malhi-jahaigen-hifaa-video-thakah-e-ee",
-      "publishedAt": "2026-12-16T09:57:25Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Russia in hanguraama ninmaifi nama isthiufa dheyn thayyaru: Zelensky",
       "url": "https://dhauru.com/post/world/47420",
@@ -157,12 +163,6 @@
       "title": "Jensen beyruge eki meehunna eku sirru gulhunthakeh beyvvi kamah ebbasvejje",
       "url": "https://dhauru.com/post/world/47419",
       "publishedAt": "2026-12-16T06:29:03Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Thoofaanuge haalathugai ethah satheyka dharumaverinneh MRC aa eku hidhumathah",
-      "url": "https://dhauru.com/post/news/47418",
-      "publishedAt": "2026-12-16T06:02:29Z"
     }
   ],
   "x": {
