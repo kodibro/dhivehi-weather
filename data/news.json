@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T03:25:02.452269Z",
-  "generatedAt": "2026-12-16T03:25:02.452269Z",
+  "checkedAt": "2026-12-16T03:29:26.456151Z",
+  "generatedAt": "2026-12-16T03:29:26.456151Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -55,6 +55,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ބްރެޑްފޯޑް ބަލިކޮށް، މެންޗެސްޓަރ ސިޓީ ކަރަބާއޯ ކަޕްގެ ސެމީއަށް",
+      "url": "https://voice.mv/story/16-12-2026-0822-brentford-balikoh-manchester-city-carabao-cup-ge-semi-ah",
+      "publishedAt": "2026-12-16T03:22:03Z"
+    },
     {
       "source": "VOICE",
       "title": "ކަންސެލޯގެ ތިން އެސިސްޓާއެކު ބާސެލޯނާ، ކޮޕާ ޑެލް ރޭގެ ގަދަ 16 އަށް",
@@ -144,12 +150,6 @@
       "title": "ބަންގްލަދޭޝް ވާންވީ އުފެއްދުންތެރިކަމާ އީޖާދީ އަދި އިޤުތިޞާދީ ކުރިއެރުމުގެ ބައިވެރިއަކަށް: ރައީސް",
       "url": "https://dhuvas.mv/story/15-12-2026-1834-bangladesh-vaanvee-ufehdhuntherikamaai-eejaadhee-adhi-igthisoadhy-kurierumuge",
       "publishedAt": "2026-12-15T13:34:53Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މަރުގެ އަދަބު ތަންފީޒުކުރާ ބިލު ފާސްކޮށްފި، އެމްޑީޕީން ވޯޓެއް ނުދޭ",
-      "url": "https://voice.mv/story/15-12-2026-1819-maruge-adhabu-thanfeezkuraa-bill-faaskofi-mdp-vote-eh-nudey",
-      "publishedAt": "2026-12-15T13:19:46Z"
     },
     {
       "source": "Dhauru",
