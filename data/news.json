@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T03:11:41.007537Z",
-  "generatedAt": "2026-12-16T03:11:41.007537Z",
+  "checkedAt": "2026-12-16T03:16:12.130060Z",
+  "generatedAt": "2026-12-16T03:16:12.130060Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކަންސެލޯގެ ތިން އެސިސްޓާއެކު ބާސެލޯނާ، ކޮޕާ ޑެލް ރޭގެ ގަދަ 16 އަށް",
+      "url": "https://voice.mv/story/16-12-2026-0811-cancelo-ge-3-asisit-aaeku-barcelona-copa-del-rey-ge-gadha-16-ah",
+      "publishedAt": "2026-12-16T03:11:38Z"
+    },
     {
       "source": "VOICE",
       "title": "ތޫފާނުގައި 32.6 މިލިއަން ރުފިޔާގެ ގެއްލުން ރަށްރަށަށް ލިބުނު، ފައިސާ ފޮނުވައިދީ: ރައީސް ނަޝީދު",
@@ -121,12 +127,6 @@
       "title": "ގައްޒާގެ މަގުތަކުގައި ފެން ބޮޑުވެ ނުރައްކާ ބޮޑުވުމުން ޕަންޕު ފޮނުވައިދިނުމަށް ގޮވާލައިފި",
       "url": "https://dhuvas.mv/story/15-12-2026-1812-gaza-maguthakugai-fen-boduve-nurakkaa-boduvumun-pump-fonuvaidhinumah-govaalaifi",
       "publishedAt": "2026-12-15T13:12:03Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޖުވާ ކުޅުން ޖިނާއީ ކުށަކަށް ހަދަން ފާސްކޮށްފި، 1 އަހަރާއި 4 އަހަރާ ދެމެދުގެ ޖަލު އަދަބުތަކެއް",
-      "url": "https://voice.mv/story/15-12-2026-1756-juvaakun-jinaaee-kushakah-hadhan-faaskohfi-1-aharaai-4-aharaa-demedhu-jalu",
-      "publishedAt": "2026-12-15T12:56:37Z"
     },
     {
       "source": "Dhuvas",
