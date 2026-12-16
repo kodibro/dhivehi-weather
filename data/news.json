@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T15:20:56.248474Z",
-  "generatedAt": "2026-12-16T15:20:56.248474Z",
+  "checkedAt": "2026-12-16T15:25:24.068362Z",
+  "generatedAt": "2026-12-16T15:25:24.068362Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރާއްޖެއިން ލޮއި އެކްސްޕޯޓް ކުރުމަށް ހާއްސަ ހުއްދައެއް ނަގަން ޖެހޭ ގޮތަށް ހަމަޖައްސައިފި",
+      "url": "https://voice.mv/story/16-12-2026-2017-raajje-in-loi-export-kurumah-haassa-huhdhaeh-nagan-jehey-gothah-hamajassaifi",
+      "publishedAt": "2026-12-16T15:17:00Z"
+    },
     {
       "source": "VOICE",
       "title": "މާވަށަށް ބޯކޮށް ވާރޭވެހި 50 އަށް ވުރެ ގިނަ ގެއަށް ފެންވަދެ ބޮޑެތި ގެއްލުންތަކެއް",
@@ -121,12 +127,6 @@
       "title": "ބޯކޮށް ވާރޭވެހޭނެ ކަމަށް ލަފާކޮށް، ލ. އަތޮޅުން ފެށިގެން އައްޑޫ ސިޓީއާއި ހަމައަށް ހުދު ސަމާލު ނެރެފި",
       "url": "https://voice.mv/story/16-12-2026-1705-boakoh-vaarey-veheyne-kamah-lafaa-koh-laamu-atoll-in-feshigen-addu-city-aa",
       "publishedAt": "2026-12-16T12:05:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މޯލްޑިވްސް މީޑިއާ ކޮމިޝަންގެ ރައީސްކަމުގެ މަޤާމަށް ޙަމްދީ",
-      "url": "https://voice.mv/story/16-12-2026-1700-maldives-media-commission-ge-raees-kamuge-magaamah-hamdhee",
-      "publishedAt": "2026-12-16T12:00:52Z"
     },
     {
       "source": "Dhuvas",
