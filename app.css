@@ -593,3 +593,9 @@ footer{background:none;border:0;border-top:1px solid var(--line);border-radius:0
  .hcard{min-width:78px}
 }
 @media(max-width:560px){.hours{gap:6px}.hcard{flex:0 0 64px;min-width:64px}}
+
+/* v1.4.61 kodi: all main tiles same full width, vertical tiles too —
+   rain and hourly stacked full width like current/summary/map/cameras. */
+body.page-weather #topRow{grid-template-columns:minmax(0,1fr)}
+body.page-weather #topRow>#curCard,body.page-weather #topRow>#summaryCard,body.page-weather #topRow>#rainCard,body.page-weather #topRow>#hourlyCard{grid-column:1/-1;width:100%}
+body.page-weather #topRow>#rainCard,body.page-weather #topRow>#hourlyCard{grid-row:auto}
