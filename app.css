@@ -599,3 +599,19 @@ footer{background:none;border:0;border-top:1px solid var(--line);border-radius:0
 body.page-weather #topRow{grid-template-columns:minmax(0,1fr)}
 body.page-weather #topRow>#curCard,body.page-weather #topRow>#summaryCard,body.page-weather #topRow>#rainCard,body.page-weather #topRow>#hourlyCard{grid-column:1/-1;width:100%}
 body.page-weather #topRow>#rainCard,body.page-weather #topRow>#hourlyCard{grid-row:auto}
+
+/* v1.4.61 kodi screenshot: current tile labels were far from numbers.
+   Temperature + condition together on the reading side; each stat is
+   one neat block, label directly above its number, same side. */
+#curCard .bigtemp{font-size:clamp(56px,8vw,84px);text-align:left}
+#curCard .cond{text-align:left}
+body.dv #curCard .bigtemp,body.dv #curCard .cond{text-align:right}
+#curCard .grid2{gap:12px;border-top:0;margin-top:20px}
+#curCard .stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+body.dv #curCard .stat{text-align:right}
+#curCard .stat .lab{font-size:15px;color:var(--muted);line-height:1.6}
+body.dv #curCard .stat .lab{font-size:18px}
+#curCard .stat .val{font-size:24px;font-weight:700;margin-top:4px;text-align:left}
+body.dv #curCard .stat .val{text-align:right}
+#curCard .stat .sub{margin-top:4px;text-align:left}
+body.dv #curCard .stat .sub{text-align:right}
