@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T09:11:00.993005Z",
-  "generatedAt": "2026-12-16T09:11:00.993005Z",
+  "checkedAt": "2026-12-16T09:15:24.672298Z",
+  "generatedAt": "2026-12-16T09:15:24.672298Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -86,28 +87,10 @@
       "publishedAt": "2026-12-16T08:26:42Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Ukraine ge mahsala hahluvaanee Zelensky isthiufaa dhehvaigen : Trump",
-      "url": "https://sun.mv/232069",
-      "publishedAt": "2026-12-16T08:20:32Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Maadhamaa school thah bandhuvaairu, kuriah othee vissaara dhuvasthakeh: Met",
-      "url": "https://sun.mv/232067",
-      "publishedAt": "2026-12-16T08:15:34Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ކެންޔާގައި ކަނޑުގެރި މަސް ކޭ ފަސް މީހުން މަރުވެ، މުޅި ސަރަހައްދަށް ބައްޔެއް ފެތުރެނީ",
       "url": "https://dhuvas.mv/story/16-12-2026-1259-kenya-gai-kandugeri-mas-key-5-meehun-maruve-mulhi-sarahahdhah-bayyeh-fethureny",
       "publishedAt": "2026-12-16T07:59:38Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "98 aharugai 25 pushup hadhai dhuniyege record eh gaaimukoffi",
-      "url": "https://sun.mv/232068",
-      "publishedAt": "2026-12-16T07:56:54Z"
     },
     {
       "source": "VOICE",
@@ -122,18 +105,6 @@
       "publishedAt": "2026-12-16T07:29:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Raajjey gai Bangladesh in annaunu factory gaaimu kuran dhauvathu dhinumaa eku bodu kanboduvun thakeh",
-      "url": "https://sun.mv/232063",
-      "publishedAt": "2026-12-16T07:19:12Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Bihaa cabbagaai fiyaa stock eh dhanee clear kuramun, anna hafthaa gai aa shipment eh libeyne: Sto",
-      "url": "https://sun.mv/232066",
-      "publishedAt": "2026-12-16T06:54:58Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "އެމްޑީޕީގެ ރިޔާސީ ޕްރައިމަރީ އަންނަ އަހަރުގެ އޭޕްރިލްގައި ބާއްވަނީ",
       "url": "https://dhuvas.mv/story/16-12-2026-1145-mdp-ge-riyaasee-primary-anna-aharuge-april-gai-baavvany",
@@ -144,12 +115,6 @@
       "title": "Russia in hanguraama ninmaifi nama isthiufa dheyn thayyaru: Zelensky",
       "url": "https://dhauru.com/post/world/47420",
       "publishedAt": "2026-12-16T06:35:31Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Hiya12 ge sidi golhi ah kuni elhi meehaa dhenegane eyna lahvai saafu kuruvaifi",
-      "url": "https://sun.mv/232065",
-      "publishedAt": "2026-12-16T06:34:24Z"
     },
     {
       "source": "Dhauru",
