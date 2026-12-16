@@ -400,6 +400,11 @@ function renderHours(){
       prevDay=day;
     }
   });
+  /* Clickable bars/chart (kodi 16 Dec 2026): invisible hit column per
+     hour over the whole plot, so tapping a blue bar (or anywhere in
+     that hour's column) selects it — tooltip + detail update. */
+  idx.forEach((i,k)=>{const x0=k===0?PL:(X(k-1)+X(k))/2,x1=k===count-1?W-PR:(X(k)+X(k+1))/2;
+    g+=`<rect class="hour-hit" data-hour="${i}" x="${x0.toFixed(1)}" y="${PT-6}" width="${(x1-x0).toFixed(1)}" height="${H-PB-PT+6}" fill="transparent" style="cursor:pointer"><title>${shortTime(h.time[i])}</title></rect>`});
   g+="</svg>";
   const legend=tab==="rain"
     ?`<span class="lg"><span class="lg-bar"></span>${t("rain")} mm</span><span class="lg"><span class="lg-dash"></span>${t("chanceLbl")} %</span>`
@@ -408,6 +413,9 @@ function renderHours(){
     :`<span class="lg"><span class="lg-line" style="background:#5ec8d8"></span>${t("wind")} ${unit}</span><span class="lg"><span class="lg-dash"></span>${t("gust")}</span>`;
   g=`<div class="hour-legend">${legend}</div>`+g;
   $("#hourGraphWrap").innerHTML=g;
+  $$("#hourGraph .hour-hit").forEach(r=>{r.addEventListener("pointerdown",e=>{e.preventDefault();const hr=+r.dataset.hour;if(hr!==selHour){selHour=hr;renderHours()}})});
+  const hg=$("#hourGraph");if(hg){let scrub=false;hg.addEventListener("pointerdown",()=>scrub=true);window.addEventListener("pointerup",()=>scrub=false,{once:true});
+    hg.addEventListener("pointermove",e=>{if(!scrub||e.pointerType!=="mouse")return;const rect=hg.getBoundingClientRect();const vx=(e.clientX-rect.left)/rect.width*960;const k=Math.round((vx-56)/(960-56-(tab==="rain"?58:18))*(count-1));const hr=start+Math.min(count-1,Math.max(0,k));if(hr!==selHour){selHour=hr;renderHours()}})}
   $("#hourlyHead").textContent=lang==="dv"?`ކުރިޔަށް އޮތް \u2066${hourRange}\u2069 ގަޑިއިރު`:`Next ${hourRange} hours`;
   $("#graphNote").textContent=tab==="rain"
     ?L("Bars = rain amount. Dashed line = chance. Models can differ on tropical showers — tap an hour below for detail.","ބާރު = ވާރޭގެ މިންވަރު. ޑޭޝް ލައިން = ފުރުސަތު. މޮޑެލްތައް އެކި ތަންތަނުގެ ވިއްސާރައިގައި އެއްބަސް ނުވެދާނެ — ތަފްސީލަށް ތިރީގައި ގަޑިއަކަށް ޖަހާ.")
