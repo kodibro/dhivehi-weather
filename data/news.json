@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T07:41:23.967190Z",
-  "generatedAt": "2026-12-16T07:41:23.967190Z",
+  "checkedAt": "2026-12-16T07:46:18.427285Z",
+  "generatedAt": "2026-12-16T07:46:18.427285Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެޗްޑީސީން މި ހެދީ އެންމެ ރަނގަޅަށް، ކުނި އެޅި މީހާ ލައްވައި ކުނިތައް ނަގުވައިފި",
+      "url": "https://voice.mv/story/16-12-2026-1244-hdc-in-mihedhee-enme-rangalah-kuni-elhi-meehaa-lavvai-kunitah-naguvaifi",
+      "publishedAt": "2026-12-16T07:44:00Z"
+    },
     {
       "source": "VOICE",
       "title": "މާލެސިޓީ ކައުންސިލުން އަނެއްކާވެސް ސިޔާސީ ޕޯސްޓެއް",
@@ -145,12 +151,6 @@
       "title": "ބްރެޑްފޯޑް ބަލިކޮށް، މެންޗެސްޓަރ ސިޓީ ކަރަބާއޯ ކަޕްގެ ސެމީއަށް",
       "url": "https://voice.mv/story/16-12-2026-0822-brentford-balikoh-manchester-city-carabao-cup-ge-semi-ah",
       "publishedAt": "2026-12-16T03:22:03Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކަންސެލޯގެ ތިން އެސިސްޓާއެކު ބާސެލޯނާ، ކޮޕާ ޑެލް ރޭގެ ގަދަ 16 އަށް",
-      "url": "https://voice.mv/story/16-12-2026-0811-cancelo-ge-3-asisit-aaeku-barcelona-copa-del-rey-ge-gadha-16-ah",
-      "publishedAt": "2026-12-16T03:11:38Z"
     },
     {
       "source": "Dhauru",
