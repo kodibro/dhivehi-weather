@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T15:02:34.295386Z",
-  "generatedAt": "2026-12-16T15:02:34.295386Z",
+  "checkedAt": "2026-12-16T15:07:00.262583Z",
+  "generatedAt": "2026-12-16T15:07:00.262583Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މާލޭގެ ހަނި މަގުތަކުގައި ޕާކިން ސްލޮޓް ކުރެހުމުގެ މަސައްކަތް މާދަމާ ފަށަނީ",
+      "url": "https://voice.mv/story/16-12-2026-1723-male-hani-maguthakuga-parking-slot-kurehumuge-masahkah-maadhan-fasany",
+      "publishedAt": "2026-12-16T15:06:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ބޮޑު ޗުއްޓީއާ ދިމާކޮށް ސްކޭމަރުންނަށް ސަމާލުވުމަށް އެދި ފުލުހުންގެ އިލްތިމާސެއް",
@@ -115,12 +121,6 @@
       "title": "އައްޑޫ ސިޓީގައި މޫސުމީ ރާޑާރު ސިސްޓަމެއް ޤާއިމުކުރަނީ",
       "url": "https://voice.mv/story/16-12-2026-1628-addu-city-gai-moosumee-radar-system-eh-gaaim-kuranee",
       "publishedAt": "2026-12-16T11:28:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އަންހެން ކުދިންގެ ހަށިގަނޑުގައި ދަގަނޑުގެ ބައި ދަށްވެ، ލޭ މަދުވާ މައްސަލަ އިތުރުވަނީ",
-      "url": "https://voice.mv/story/16-12-2026-1610-anhen-kudhinge-hashigandu-gai-dhagandu-ge-bai-dhahve-ley-madhuvaa-massala-ithuru",
-      "publishedAt": "2026-12-16T11:10:00Z"
     },
     {
       "source": "Dhuvas",
