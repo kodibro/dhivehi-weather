@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T04:17:59.535979Z",
-  "generatedAt": "2026-12-16T04:17:59.535979Z",
+  "checkedAt": "2026-12-16T04:22:30.142055Z",
+  "generatedAt": "2026-12-16T04:22:30.142055Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ސަބްސިޑީއަށް ކުރި ހޭދަ 53 އިންސައްތަ އިތުރުވެއްޖެ",
+      "url": "https://voice.mv/story/16-12-2026-0919-subsidee-ah-kuri-heydha-53-ithuruvejje",
+      "publishedAt": "2026-12-16T04:19:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ބްރެޑްފޯޑް ބަލިކޮށް، މެންޗެސްޓަރ ސިޓީ ކަރަބާއޯ ކަޕްގެ ސެމީއަށް",
       "url": "https://voice.mv/story/16-12-2026-0822-brentford-balikoh-manchester-city-carabao-cup-ge-semi-ah",
       "publishedAt": "2026-12-16T03:22:03Z"
@@ -97,12 +103,6 @@
       "title": "ޢަރަބިއްޔާ ސްކޫލުގެ ޕްރިންސިޕަލަކަށް އައްޝައިޚް މުތީއު ހަމަޖައްސައިފި",
       "url": "https://voice.mv/story/15-12-2026-1858-arabiya-schoolge-principle-akah-ah-shaik-mutheeu-hamajahsaifi",
       "publishedAt": "2026-12-15T13:58:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރިއަލް އެސްޓޭޓް ވިޔަފާރީގެ ބިލު 70 މެންބަރުންގެ ވޯޓާއެކު ފާސްކޮށްފި",
-      "url": "https://voice.mv/story/15-12-2026-1846-real-estate-viyafaareege-bill-70-memberunge-vote-aaeku-faaskohffi",
-      "publishedAt": "2026-12-15T13:46:20Z"
     },
     {
       "source": "Dhuvas",
