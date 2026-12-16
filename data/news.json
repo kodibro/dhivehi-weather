@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T07:23:43.110780Z",
-  "generatedAt": "2026-12-16T07:23:43.110780Z",
+  "checkedAt": "2026-12-16T07:28:05.317680Z",
+  "generatedAt": "2026-12-16T07:28:05.317680Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,28 +57,10 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "Raajjey gai Bangladesh in annaunu factory gaaimu kuran dhauvathu dhinumaa eku bodu kanboduvun thakeh",
-      "url": "https://sun.mv/232063",
-      "publishedAt": "2026-12-16T07:19:12Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Bihaa cabbagaai fiyaa stock eh dhanee clear kuramun, anna hafthaa gai aa shipment eh libeyne: Sto",
-      "url": "https://sun.mv/232066",
-      "publishedAt": "2026-12-16T06:54:58Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Russia in hanguraama ninmaifi nama isthiufa dheyn thayyaru: Zelensky",
       "url": "https://dhauru.com/post/world/47420",
       "publishedAt": "2026-12-16T06:35:31Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Hiya12 ge sidi golhi ah kuni elhi meehaa dhenegane eyna lahvai saafu kuruvaifi",
-      "url": "https://sun.mv/232065",
-      "publishedAt": "2026-12-16T06:34:24Z"
     },
     {
       "source": "Dhauru",
@@ -96,12 +79,6 @@
       "title": "މަރާމާތު ކުރަން ހުޅުމާލެ ބަނަފްސާ ހިނގުމާއި ރީތިގަސްމަގު ގުޅޭ ސަރަހައްދު މާދަމާ ބަންދުކުރަނީ",
       "url": "https://dhuvas.mv/story/16-12-2026-1112-maraamaathu-kuran-hulhumale-banafsaa-hingumaai-reethigas-magu-gulhey-sarahahdhu",
       "publishedAt": "2026-12-16T06:12:45Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Misrugai manma govaigen umra ah dhiyumun jehunu massala eggai anbimeehaa firimeehaa maraalaifi",
-      "url": "https://sun.mv/232064",
-      "publishedAt": "2026-12-16T06:09:47Z"
     },
     {
       "source": "Dhuvas",
@@ -128,12 +105,6 @@
       "publishedAt": "2026-12-16T05:47:58Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Atholhuthereyge court thakugai ahna aharu kaiveni kohdheyne gadithah iulaan koffi",
-      "url": "https://sun.mv/232062",
-      "publishedAt": "2026-12-16T05:42:53Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ތޫފާނާ ގުޅިގެން ސްޓޮކް މަދުވި ނަމަވެސް ކާބޯތަކެތި ހުސްނުވެ ލިބެން އެބަހުރި - އެސްޓީއޯ",
       "url": "https://dhuvas.mv/story/16-12-2026-1018-thoofaanaa-gulhigen-stock-madhuvi-namaves-kaaboathakethi-husnuve-liben-ebahuri",
@@ -144,12 +115,6 @@
       "title": "ލަދުގަންނަން ޖެހުނު ކަންކަން އެތައް އަހަރެއް ވާއިރު ހަނދާނުން ނުފިލަނީ ކީއްވެ؟",
       "url": "https://dhuvas.mv/story/16-12-2026-1009-ladhugannan-jehunu-kankan-ethah-ahareh-vaairuves-handhaanun-nufilany-keevve",
       "publishedAt": "2026-12-16T05:09:20Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Googlebook thakah khaassa Chrome 159 thaarafukoh, au 11 feature eh himanaifi",
-      "url": "https://sun.mv/232056",
-      "publishedAt": "2026-12-16T05:07:30Z"
     },
     {
       "source": "Dhuvas",
