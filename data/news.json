@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T05:06:39.604086Z",
-  "generatedAt": "2026-12-16T05:06:39.604086Z",
+  "checkedAt": "2026-12-16T05:11:03.703375Z",
+  "generatedAt": "2026-12-16T05:11:03.703375Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ސްޓެލްކޯއިން ޒުވާނުނަށް މެލޭޝިއާގައި މަތީ ތަޢުލީމަށް ކިޔެވުމުގެ ފުރުސަތު ދެނީ",
+      "url": "https://dhuvas.mv/story/16-12-2026-1004-stelco-in-zuvaanunnah-malaysia-gai-mathee-thauleemah-kiyevumuge-furusathu-dheny",
+      "publishedAt": "2026-12-16T05:04:25Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ގަތަރުގެ ސްޓޭޓް މިނިސްޓަރު ޑރ. މަރިޔަމް، ރާއްޖޭގެ އެމްބެސެޑަރު އާދަމް ޝަރީފާ ބައްދަލުކުރައްވައިފި",
@@ -133,12 +139,6 @@
       "title": "ޢަރަބިއްޔާ ސްކޫލުގެ ޕްރިންސިޕަލަކަށް އައްޝައިޚް މުތީއު ހަމަޖައްސައިފި",
       "url": "https://voice.mv/story/15-12-2026-1858-arabiya-schoolge-principle-akah-ah-shaik-mutheeu-hamajahsaifi",
       "publishedAt": "2026-12-15T13:58:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރިއަލް އެސްޓޭޓް ބިލް 84 މެންބަރުންގެ ވޯޓާއެކު މަޖިލީހުން ފާސްކޮށްފި",
-      "url": "https://dhuvas.mv/story/15-12-2026-1843-real-estate-bill-84-memberunge-vote-aai-eku-majileehun-faaskoffi",
-      "publishedAt": "2026-12-15T13:43:07Z"
     },
     {
       "source": "Dhauru",
