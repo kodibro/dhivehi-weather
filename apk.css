@@ -1,0 +1,54 @@
+/* Dhivehi Weather APK v1.4.65 — welcome slides + rain alert toggle.
+   Lagoon-ledger: deep teal, sand-cream, gold. Mobile-first. */
+#apkWelcome{position:fixed;inset:0;z-index:10000;background:linear-gradient(180deg,#0a3049 0%,#0c4256 52%,#0a3547 100%);color:#f4efe2;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));overflow:hidden}
+#apkWelcome[hidden]{display:none!important}
+#apkWelcome .aw-rings{position:absolute;inset:auto -30% -42% -30%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(227,179,65,.35);box-shadow:0 0 0 46px rgba(45,212,191,.05),0 0 0 92px rgba(227,179,65,.05),0 0 0 140px rgba(45,212,191,.04);pointer-events:none}
+#apkWelcome .aw-top{display:flex;justify-content:flex-end;min-height:48px;position:relative;z-index:2}
+#apkWelcome .aw-skip{background:rgba(7,32,42,.55);border:1px solid rgba(244,239,226,.25);color:#f4efe2;border-radius:999px;padding:10px 22px;font-size:17px;min-height:48px}
+#apkWelcome .aw-slide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:2;max-width:560px;margin:0 auto;width:100%}
+#apkWelcome .aw-icon{width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;background:rgba(7,32,42,.55);border:2px solid rgba(227,179,65,.65);box-shadow:0 14px 40px rgba(0,0,0,.3);margin-bottom:30px}
+#apkWelcome h2{font-size:clamp(30px,7vw,42px);line-height:1.45;margin:0 0 16px;font-weight:800}
+#apkWelcome p{font-size:clamp(18px,4.6vw,22px);line-height:1.85;color:#d8e6e0;margin:0;max-width:30em}
+#apkWelcome .aw-enable{margin-top:30px;background:linear-gradient(120deg,#e3b341,#f0cd72);color:#1c1607;border:0;border-radius:999px;padding:16px 34px;font-size:20px;font-weight:800;min-height:60px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#apkWelcome .aw-enable.done{background:rgba(45,212,191,.2);color:#f4efe2;border:1px solid rgba(45,212,191,.6);box-shadow:none}
+#apkWelcome .aw-bottom{position:relative;z-index:2;max-width:560px;margin:0 auto;width:100%}
+#apkWelcome .aw-dots{display:flex;gap:9px;justify-content:center;margin-bottom:20px;direction:ltr}
+#apkWelcome .aw-dot{width:10px;height:10px;border-radius:50%;background:rgba(244,239,226,.3);transition:all .25s}
+#apkWelcome .aw-dot.on{width:30px;border-radius:99px;background:#e3b341}
+#apkWelcome .aw-next{width:100%;background:linear-gradient(120deg,#e3b341,#f0cd72);color:#1c1607;border:0;border-radius:20px;padding:18px;font-size:22px;font-weight:800;min-height:64px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media(max-height:560px){#apkWelcome .aw-icon{width:88px;height:88px;font-size:44px;margin-bottom:16px}#apkWelcome h2{font-size:27px}#apkWelcome p{font-size:17px}}
+#apkRainCard .apk-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#apkRainCard .apk-row p{flex:1 1 220px;margin:0;font-size:17px;line-height:1.8}
+#apkRainToggle{min-height:56px;padding:14px 28px;border-radius:999px;font-size:19px;font-weight:800;border:1px solid rgba(244,239,226,.3);background:rgba(7,32,42,.55);color:#f4efe2}
+#apkRainToggle.on{background:linear-gradient(120deg,#e3b341,#f0cd72);color:#1c1607;border:0}
+#apkReplay{background:none;border:0;color:#e3b341;font-size:16px;padding:12px 4px;min-height:48px;text-decoration:underline}
+
+/* v1.4.66 one camera viewer: poster grid, single stream on tap.
+   No backdrop-filter anywhere in APK. */
+.camposter{cursor:pointer}
+.camposter .camposter-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camposter-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;background:linear-gradient(160deg,#0c4256,#07202a)}
+.camposter-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#1c1607;background:rgba(227,179,65,.92);box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+#camViewer{position:fixed;inset:0;z-index:9000;background:rgba(3,14,20,.96);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
+.camviewer-tile{width:100%;max-width:900px}
+.camviewer-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:#f4efe2;flex-wrap:wrap}
+.camviewer-head b{font-size:21px}
+.camviewer-head small{color:#9fb8b1;font-size:14px;flex:1}
+.camviewer-close{min-height:52px;padding:12px 24px;border-radius:999px;border:1px solid rgba(244,239,226,.4);background:rgba(7,32,42,.8);color:#f4efe2;font-size:17px;font-weight:700}
+.camviewer-tile .media{position:relative;aspect-ratio:16/9;background:#04121a;border-radius:16px;overflow:hidden;border:1px solid rgba(244,239,226,.2)}
+.camviewer-tile video,.camviewer-tile iframe,.camviewer-tile img.snap{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.camviewer-tile .ov-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 12px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);pointer-events:none}
+.camviewer-tile .fs{position:absolute;right:10px;top:48px;padding:8px 14px;font-size:16px;background:rgba(0,0,0,.55);z-index:5;border-radius:10px;color:#fff;border:1px solid rgba(255,255,255,.3);min-height:44px}
+.camviewer-tile .fs-exit{display:none;position:absolute;right:12px;top:12px;z-index:6;padding:12px 18px;font-size:17px;font-weight:700;background:rgba(0,0,0,.78);border:1px solid #fff;border-radius:10px;color:#fff;min-height:48px}
+.camviewer-tile .media:fullscreen .fs-exit,.camviewer-tile .media:-webkit-full-screen .fs-exit{display:block}
+.camviewer-tile .media:fullscreen video,.camviewer-tile .media:fullscreen iframe{object-fit:contain}
+.camviewer-tile .media.css-fs{position:fixed;inset:0;z-index:9500;aspect-ratio:auto;border-radius:0}
+.camviewer-tile .media.css-fs .fs-exit{display:block}
+.camviewer-tile .unavail{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#04121a;padding:18px;text-align:center;font-size:16px;line-height:1.7;color:#f4efe2}
+.camviewer-tile .tapplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e3b341;color:#1c1607;border:0;border-radius:999px;padding:14px 26px;font-size:17px;font-weight:800;cursor:pointer;z-index:6;min-height:52px}
+
+/* v1.4.67 LIGHT APK: static background, no sky/sea canvases, light shadows */
+#sky,#seaGl{display:none!important}
+body{background:linear-gradient(180deg,#0a3049 0%,#0c4256 45%,#072636 100%) fixed}
+.xm-tapload{position:absolute;inset:0;width:100%;height:100%;z-index:8;border:0;cursor:pointer;background:linear-gradient(160deg,#0c2f47,#071e30);color:#f4efe2;font-size:24px;font-weight:800;font-family:inherit;border-radius:inherit}
+#exeMap{position:relative}

@@ -158,6 +158,7 @@ if(drag){let y0=0,h0=0;drag.addEventListener("pointerdown",e=>{y0=e.clientY;h0=f
 const mv=ev=>setH(h0+ev.clientY-y0);const up=()=>{drag.removeEventListener("pointermove",mv);drag.removeEventListener("pointerup",up)};
 drag.addEventListener("pointermove",mv);drag.addEventListener("pointerup",up);});}})();
 /* Windy map modes (v1.4.12): Satellite / Radar / Wind / Rain / Clouds / Temperature / Waves — tapping a button swaps the embed's overlay+product in its URL and reloads the iframe; Satellite is the default. */
+(function(){const f=$("#windyFrame");if(f&&!f.src&&f.dataset.src)f.src=f.dataset.src;})();
 $$(".maptab").forEach(b=>b.onclick=()=>{const f=$("#windyFrame");if(!f)return;try{const u=new URL(f.src);u.searchParams.set("overlay",b.dataset.overlay);u.searchParams.set("product",b.dataset.product);f.src=u.toString();}catch(e){} $$(".maptab").forEach(x=>x.classList.toggle("active",x===b));});
 function locFailMsg(){return lang==="dv"?"ތިބާގެ ތަން ނުފެނުނު. މަތީން ތިބާގެ ތަން ހޯދާ — ހުޅުމާލެ އަމިއްލައަށް ނުނެގޭނެ.":"We couldn't find your location. Search for your place above — never Hulhumalé by default."}
 /* Status line repaint (v1.4.20): the kind is remembered so a language

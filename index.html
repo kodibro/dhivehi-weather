@@ -6,7 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dhivehi Weather</title>
 <meta name="description" content="Dhivehi Weather — live weather from Open-Meteo, multi-model consensus, rain, wind and map.">
-<link rel="stylesheet" href="app.css?v=1466">
+<link rel="stylesheet" href="app.css?v=1467">
+<script>
+/* v1.4.67 app mode: APK live-update shell loads this page with
+   ?app=apk (or native bridge present). App mode = light APK behaviour:
+   custom full-coverage map (NO Windy — web browser only), sky/sea
+   off, one camera viewer, welcome slides, rain notifications. */
+window.__APP_MODE=/[?&]app=apk/.test(location.search)||!!window.DhivehiNative;
+if(window.__APP_MODE){
+  document.documentElement.classList.add("app-apk");
+  try{window.__apkWelcomePending=localStorage.getItem("apk-welcome-v1")!=="1"}catch(e){window.__apkWelcomePending=true}
+  document.write('<link rel="stylesheet" href="apk.css?v=1467">');
+}
+</script>
+<style>html.app-apk #windyWrap{display:none!important}html:not(.app-apk) #exeMapWrap{display:none!important}</style>
 </head>
 <body class="page-weather">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="kudFix" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 1 0 0 0  1 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></defs></svg>
@@ -83,7 +96,7 @@
   </div>
 <section class="card" id="mapFull">
   <h2><span data-i="map">Forecast map</span> <small data-i="mapsub">Maldives &middot; southern India &middot; Sri Lanka</small></h2>
-  <div class="toggles" style="margin:0 0 10px">
+  <div id="windyWrap"><div class="toggles" style="margin:0 0 10px">
     <button data-overlay="satellite" data-product="satellite" class="active maptab">🛰️ <span data-i="satellite">Satellite</span></button>
     <button data-overlay="radar" data-product="radar" class="maptab">📡 <span data-i="radar">Radar</span></button>
     <button data-overlay="wind" data-product="ecmwf" class="maptab">💨 <span data-i="wind">Wind</span></button>
@@ -92,9 +105,33 @@
     <button data-overlay="temp" data-product="ecmwf" class="maptab">🌡 <span data-i="temp">Temperature</span></button>
     <button data-overlay="waves" data-product="ecmwf" class="maptab">🌊 <span data-i="waves">Waves</span></button>
   </div>
-  <iframe id="windyFrame" class="mapframe" src="https://embed.windy.com/embed2.html?lat=4.2&amp;lon=73.5&amp;zoom=6&amp;level=surface&amp;overlay=satellite&amp;product=satellite&amp;menu=&amp;message=&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=4.2&amp;detailLon=73.5&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1" title="Forecast map — Windy" loading="lazy" scrolling="no" frameborder="0" allowfullscreen></iframe>
+  <iframe id="windyFrame" class="mapframe" data-src="https://embed.windy.com/embed2.html?lat=4.2&amp;lon=73.5&amp;zoom=6&amp;level=surface&amp;overlay=satellite&amp;product=satellite&amp;menu=&amp;message=&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=4.2&amp;detailLon=73.5&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1" title="Forecast map — Windy" loading="lazy" scrolling="no" frameborder="0" allowfullscreen></iframe>
   <div class="map-resize"><button type="button" id="mapSmaller">− <span data-i="mapSmaller">Smaller</span></button><div class="map-drag" id="mapDrag" title="Drag to resize map">↕</div><button type="button" id="mapBigger">+ <span data-i="mapBigger">Bigger</span></button></div>
-  <div class="mapnote"><span data-i="mapBy">Map by</span> <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a> &middot; <a href="forecast-map.html" target="_blank" rel="noopener"><span data-i="mapFull">Open full-screen map</span> &#8599;</a></div>
+  <div class="mapnote"><span data-i="mapBy">Map by</span> <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a> &middot; <a href="forecast-map.html" target="_blank" rel="noopener"><span data-i="mapFull">Open full-screen map</span> &#8599;</a></div></div>
+<div id="exeMapWrap"><style>
+#exeMap{position:relative;height:min(66vh,620px);min-height:420px;border-radius:16px;overflow:hidden;background:#081831;direction:ltr}
+#exeMap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.xm-readout{position:absolute;left:14px;top:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);pointer-events:none;z-index:5}
+.xm-when{font-size:26px;font-weight:800;line-height:1.1}
+.xm-vals{font-size:13px;margin-top:4px;opacity:.95}
+.xm-zoom{position:absolute;right:12px;top:38%;display:flex;flex-direction:column;gap:8px;z-index:6}
+.xm-zoom button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(6,16,34,.72);color:#fff;font-size:19px}
+.xm-legend{position:absolute;left:12px;bottom:12px;z-index:5;background:rgba(6,16,34,.66);border-radius:12px;padding:10px 12px;color:#fff;font-size:12px;pointer-events:none}
+.xm-leg-bar{width:150px;height:8px;border-radius:4px;margin:5px 0 3px;background:linear-gradient(90deg,#3884ff,#4064f0,#6d4eed,#9333ea,#c026d3,#db27b4,#ec4899,#f8713c,#f97316,#fab015,#facc15,#fef08a)}
+.xm-leg-nums{display:flex;justify-content:space-between;width:150px}
+.xm-l{color:#ff8a8a;font-weight:800}.xm-h{color:#8ac2ff;font-weight:800}
+.xm-src{opacity:.85;margin-top:3px}
+.xm-tabs{position:absolute;right:10px;bottom:10px;z-index:6;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:78%}
+.xm-tabs button{border:1px solid rgba(255,255,255,.25);background:rgba(6,16,34,.72);color:#fff;border-radius:999px;padding:10px 15px;font-size:14px;min-height:44px}
+.xm-tabs button.active{background:#fff;color:#10263e;font-weight:700}
+#exeMapTimeline{display:flex;align-items:center;gap:10px;margin-top:10px;direction:ltr}
+.xm-play{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(6,16,34,.72);color:#fff;font-size:15px;flex:none}
+.xm-scrub{flex:1;accent-color:#e3b341;min-height:44px}
+.xm-timepill{background:rgba(255,255,255,.16);border-radius:999px;padding:7px 12px;font-size:13px;white-space:nowrap}
+</style>
+<div id="exeMap" aria-label="Animated forecast map"></div>
+<div id="exeMapTimeline"></div>
+<div class="mapnote"><a href="forecast-map.html"><span data-i="mapFull">Open full-screen map</span> &#8599;</a></div></div>
 </section>
 
 <section class="card" id="govCard">
@@ -152,10 +189,17 @@
 </section>
 
 <footer>
-  <span id="footApp">Dhivehi Weather</span> v1.4.66 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
+  <span id="footApp">Dhivehi Weather</span> v1.4.67 · <span data-i="foot2">Never trust a forecast over an official warning. Follow MMS and NDMA for safety.</span>
 </footer>
 </div>
-<script src="app.js?v=1466"></script>
+<script>
+if(window.__APP_MODE){
+  document.write('<script src="exe-coast.js"><\/script><script src="exe-map.js"><\/script>');
+  document.write('<script src="app-apk.js?v=1467"><\/script><script src="apk.js?v=1467"><\/script>');
+}else{
+  document.write('<script src="app.js?v=1467"><\/script>');
+}
+</script>
 <script data-goatcounter="https://dhivehiweather.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"de542a1e3af94f639d4e215e1b4393cd"}'></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c53c5802-0816-4f92-808a-ef405c8ebc79"></script>

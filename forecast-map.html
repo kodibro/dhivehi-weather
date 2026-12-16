@@ -30,13 +30,13 @@ body.dv,body.dv *,[lang=dv],[lang=dv] *{font-style:normal!important}
     position: absolute; top: 10px; left: 10px; z-index: 1000; display: flex; gap: 6px; flex-wrap: wrap;
   }
   .toolbar button {
-    font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+    font: inherit; font-size: 14px; font-weight: 600; padding: 10px 14px; min-height: 44px; border-radius: 8px;
     border: 1px solid #ccd0d5; background: #fff; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.2);
   }
   .toolbar button.on { background: #0a58ca; border-color: #0a58ca; color: #fff; }
   .legend {
     position: absolute; bottom: 10px; right: 10px; z-index: 1000; background: rgba(255,255,255,.94);
-    border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    border-radius: 8px; padding: 10px 12px; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,.2);
   }
   .legend .bar { height: 10px; width: 130px; border-radius: 5px;
     background: linear-gradient(to right, #2dc937, #e7b416, #e76e16, #cc3232); margin: 4px 0; }
@@ -47,7 +47,7 @@ body.dv,body.dv *,[lang=dv],[lang=dv] *{font-style:normal!important}
     background: rgba(10,40,70,.85); color: #fff; padding: 7px 12px; border-radius: 8px;
   }
   #search { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 8px; border: 1px solid #ccd0d5; background: #fff; max-width: 150px; }
-  #timeline { width: 110px; accent-color: #0a58ca; }
+  #timeline { width: 150px; min-height: 44px; accent-color: #0a58ca; }
   #ftime { font-size: 12px; color: #fff; background: rgba(10,40,70,.85); padding: 7px 8px; border-radius: 8px; min-width: 44px; text-align: center; }
   #btn-play.on { background: #0a58ca; border-color: #0a58ca; color: #fff; }
   .strip { display: flex; gap: 8px; overflow-x: auto; margin-top: 6px; padding-bottom: 2px; }
@@ -148,10 +148,14 @@ function applyLang(l){
 }
 /* Light forecast map for the Maldives. All layers on by default (v1.4.9) — radar
    latest frame only, no autoplay loop, to keep memory down in the iframe. */
-var map = L.map("map", { preferCanvas: true, zoomControl: true }).setView([3.2, 73.2], 6);
-map.setMinZoom(5);
+/* v1.4.67: full regional coverage — Maldives centre/focus, but the
+   whole available area (southern India, Sri Lanka, ocean to the
+   Indonesia edge) is reachable and RainViewer tiles fill it all;
+   previously bounds locked the map to a small Maldives box. */
+var map = L.map("map", { preferCanvas: true, zoomControl: true }).setView([3.5, 74.5], 5);
+map.setMinZoom(4);
 map.setMaxZoom(10);
-map.setMaxBounds([[ -2.5, 70.5 ], [ 9.0, 75.5 ]]);
+map.setMaxBounds([[ -14, 52 ], [ 24, 102 ]]);
 map.options.maxBoundsViscosity = 1.0;
 applyLang(LANG);
 document.getElementById("btn-dv").onclick=function(){applyLang("dv");};
