@@ -342,57 +342,76 @@ function renderHours(){
   const conv=v=>tab==="temp"&&unitT==="F"?v*9/5+32:tab==="wind"&&unitW==="mph"?v*0.621371:v;
   // Graph (SVG): selected metric only — temp line + dashed feels-like,
   // rain bars + dashed chance, wind line + dashed gust.
-  const W=960,H=250,PL=52,PR=tab==="rain"?54:14,PT=34,PB=30;
-  const modelKey=tab==="temp"?"temperature_2m":tab==="rain"?"precipitation":"wind_speed_10m";
-  const modelVals=i=>wx.live.map(m=>wx.d.hourly[modelKey+"_"+m.key]?.[i]).filter(v=>v!=null&&isFinite(v));
-  /* Band = middle spread (15th-85th percentile), not min-to-max: one
-     outlier model must not paint total disagreement (v1.4.51). */
-  const bandLo=idx.map(i=>{const v=modelVals(i).sort((a,b)=>a-b);return v.length?pctile(v,0.15):val(i)});
-  const bandHi=idx.map(i=>{const v=modelVals(i).sort((a,b)=>a-b);return v.length?pctile(v,0.85):val(i)});
-  // Rain chance (%) is a separate 0-100 scale: never let it set the mm axis.
-  const all=idx.flatMap((i,k)=>tab==="rain"?[val(i),bandLo[k],bandHi[k]]:[conv(val(i)),conv(val2(i)),conv(bandLo[k]),conv(bandHi[k])]).filter(v=>v!=null&&isFinite(v));
+  const W=960,H=270,PL=56,PR=tab==="rain"?58:18,PT=44,PB=52;
+  const all=idx.flatMap(i=>tab==="rain"?[val(i)]:[conv(val(i)),conv(val2(i))]).filter(v=>v!=null&&isFinite(v));
   let lo=tab==="temp"?Math.min(...all):0,hi=Math.max(...all,0);
   if(tab==="temp"){lo=Math.floor(lo-1);hi=Math.ceil(hi+1)}
-  else if(tab==="rain"){lo=0;hi=Math.max(hi*1.2,0.5)}
+  else if(tab==="rain"){lo=0;hi=Math.max(hi*1.25,0.5)}
   else{lo=0;hi=Math.max(hi*1.15,10)}
   if(hi-lo<1)hi=lo+1;
   const X=k=>PL+(W-PL-PR)*(count<=1?0:k/(count-1)), Y=v=>PT+(H-PT-PB)*(1-(v-lo)/(hi-lo));
   const line=(fn)=>idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+Y(conv(fn(i))).toFixed(1)).join(" ");
   const mainCol=tab==="temp"?"#f5a623":tab==="rain"?"#38bdf8":"#5ec8d8";
+  const axisNum=v=>tab==="temp"?Math.round(v)+"°":v>=10?String(Math.round(v)):v>=1?v.toFixed(1):v.toFixed(2);
+  const shortTime=iso=>{const d=new Date(iso);let hh=d.getHours();const ap=hh>=12?"PM":"AM";hh=hh%12||12;return hh+" "+ap};
   let g=`<svg id="hourGraph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t(tab==="temp"?"temp":tab)}">`;
-  for(let tI=0;tI<=3;tI++){const v=lo+(hi-lo)*tI/3,y=Y(v);
-    g+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="rgba(255,255,255,.14)"/><text x="${PL-8}" y="${y+4}" fill="#cbd5e1" font-size="14" text-anchor="end">${tab==="rain"?f2(v):Math.round(v)}${tab==="temp"?"°":""}</text>`;
-    if(tab==="rain")g+=`<text x="${W-PR+8}" y="${y+4}" fill="#e2e8f0" font-size="13">${Math.round(tI*100/3)}%</text>`}
-  if(tab==="rain")g+=`<text x="${PL-8}" y="${PT-12}" fill="#7dd3fc" font-size="13" text-anchor="end">mm</text><text x="${W-PR+8}" y="${PT-12}" fill="#e2e8f0" font-size="13">${L("chance","ފުރުސަތު")}</text>`;
-  const bandPath=idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+Y(conv(bandHi[k])).toFixed(1)).join(" ")+" "+idx.slice().reverse().map((i,r)=>{const k=count-1-r;return "L"+X(k).toFixed(1)+" "+Y(conv(bandLo[k])).toFixed(1)}).join(" ")+" Z";
-  g+=`<path d="${bandPath}" fill="${mainCol}" opacity="${tab==="rain"?0.32:0.18}"><title>${L("Model spread — narrow band = models agree, wide band = models disagree","މޮޑެލްތަކުގެ ފެތުރުން — ކުޑަ ބޭންޑް = އެއްބަސްވޭ، ބޮޑު ބޭންޑް = އެއްބަސް ނުވޭ")}</title></path>`;
-  if(tab==="rain"){const bw=Math.max(2,(W-PL-PR)/count-2);
-    idx.forEach((i,k)=>{const y=Y(conv(val(i)));g+=`<rect x="${(X(k)-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(Y(0)-y).toFixed(1)}" rx="2" fill="#38bdf8" opacity="0.85"/>`});
+  /* Clean chart (kodi 16 Dec 2026): bars/line + one dashed line only.
+     No filled model-spread band fighting the data; the note below
+     honestly says models can differ. Few gridlines, clear axes. */
+  [0,0.5,1].forEach(f=>{const v=lo+(hi-lo)*f,y=Y(v);
+    g+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="rgba(255,255,255,${f===0?0.28:0.12})"/><text x="${PL-10}" y="${y+6}" fill="#dbe7e2" font-size="17" text-anchor="end">${axisNum(v)}</text>`;
+    if(tab==="rain")g+=`<text x="${W-PR+10}" y="${y+6}" fill="#e2e8f0" font-size="16">${Math.round(f*100)}%</text>`});
+  if(tab==="rain"){const bw=Math.max(3,(W-PL-PR)/count-3);
+    idx.forEach((i,k)=>{const v=val(i),y=Y(v),hh=Math.max(v>0?3:0,Y(0)-y);
+      if(hh>0)g+=`<rect x="${(X(k)-bw/2).toFixed(1)}" y="${(Y(0)-hh).toFixed(1)}" width="${bw}" height="${hh.toFixed(1)}" rx="3" fill="#38bdf8" opacity="0.92"/>`});
     const probLine=idx.map((i,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+(PT+(H-PT-PB)*(1-Math.min(100,val2(i))/100)).toFixed(1)).join(" ");
-    g+=`<path d="${probLine}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity="0.85"/>`;
+    g+=`<path d="${probLine}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.9" stroke-linejoin="round"/>`;
   }else{
-    g+=`<path d="${line(val)} L${X(count-1)} ${Y(lo)} L${X(0)} ${Y(lo)} Z" fill="${mainCol}" opacity="0.28"/>`;
-    g+=`<path d="${line(val2)}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>`;
-    g+=`<path d="${line(val)}" fill="none" stroke="${mainCol}" stroke-width="3"/>`;
+    g+=`<path d="${line(val)} L${X(count-1)} ${Y(lo)} L${X(0)} ${Y(lo)} Z" fill="${mainCol}" opacity="0.10"/>`;
+    g+=`<path d="${line(val2)}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.85" stroke-linejoin="round"/>`;
+    g+=`<path d="${line(val)}" fill="none" stroke="${mainCol}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   }
-  const selK=selHour-start,sx=X(selK);
-  const selD=new Date(h.time[selHour]);
-  const selLab=lang==="dv"?(selHour===start?"މިހާރު · ":"")+fmtDay(h.time[selHour]).replace(/ (\d+) /," \u2066$1\u2069 ")+" · \u2066"+fmtTime(h.time[selHour])+"\u2069"
-    :(selHour===start?"Now · ":"")+fmtDay(h.time[selHour])+", "+fmtTime(h.time[selHour]);
-  const labW=Math.max(150,selLab.length*8.4),labX=Math.min(Math.max(sx-labW/2,PL),W-PR-labW);
-  g+=`<line x1="${sx}" y1="${PT-8}" x2="${sx}" y2="${H-PB}" stroke="#fff" stroke-width="2.5"/>`;
-  g+=`<circle cx="${sx}" cy="${Y(conv(val(selHour)))}" r="6" fill="${mainCol}" stroke="#fff" stroke-width="2.5"/>`;
-  g+=`<rect x="${labX}" y="2" width="${labW}" height="26" rx="13" fill="#fff"/><text x="${labX+labW/2}" y="20" fill="#122" font-size="15" font-weight="700" text-anchor="middle" direction="${lang==="dv"?"rtl":"ltr"}" unicode-bidi="isolate">${selLab}</text>`;
+  /* Selected hour: thin line + small dark tooltip (time + value),
+     never a giant white pill covering the chart. */
+  const selK=selHour-start,sx=X(selK),sy=Y(conv(val(selHour)));
+  const selVal=tab==="rain"?`${f2(val(selHour))} mm · ${Math.round(val2(selHour))}%`
+    :tab==="temp"?`${f2(conv(val(selHour)))} ${unit}`:`${f2(conv(val(selHour)))} ${unit}`;
+  const selLab=`${shortTime(h.time[selHour])} · ${selVal}`;
+  const labW=Math.max(120,selLab.length*10.5),labX=Math.min(Math.max(sx-labW/2,PL),W-PR-labW);
+  const labY=sy>PT+52?sy-46:sy+18;
+  g+=`<line x1="${sx}" y1="${PT-6}" x2="${sx}" y2="${H-PB}" stroke="#e3b341" stroke-width="2" opacity="0.85"/>`;
+  g+=`<circle cx="${sx}" cy="${sy}" r="6" fill="${mainCol}" stroke="#fff" stroke-width="2.5"/>`;
+  g+=`<rect x="${labX}" y="${labY}" width="${labW}" height="32" rx="10" fill="rgba(7,32,42,.94)" stroke="rgba(244,239,226,.35)"/><text x="${labX+labW/2}" y="${labY+22}" fill="#f4efe2" font-size="17" font-weight="700" text-anchor="middle" direction="ltr" unicode-bidi="isolate">${selLab}</text>`;
+  /* Time labels every 6 hours (12 for 96h), short "5 PM" form so they
+     can never collide; date once on its own row at each day change. */
   const step=count>48?12:6;
-  idx.forEach((i,k)=>{if(k%step===0||k===count-1)g+=`<text x="${X(k)}" y="${H-8}" fill="#cbd5e1" font-size="13.5" text-anchor="${k===0?"start":k===count-1?"end":"middle"}">${k===0?(new Date(h.time[i]).getDate()+"/"+(new Date(h.time[i]).getMonth()+1)+" · "+fmtTime(h.time[i])):fmtTime(h.time[i])}</text>`});
+  let prevDay=null;
+  idx.forEach((i,k)=>{
+    const d=new Date(h.time[i]),day=d.getDate()+"/"+(d.getMonth()+1);
+    if(k%step===0||k===count-1){
+      const anchor=k===0?"start":k===count-1?"end":"middle";
+      const tx=k===0?PL:k===count-1?W-PR:X(k);
+      g+=`<text x="${tx}" y="${H-28}" fill="#dbe7e2" font-size="17" text-anchor="${anchor}">${shortTime(h.time[i])}</text>`;
+    }
+    if(day!==prevDay){
+      const anchor=k===0?"start":"middle";
+      const tx=Math.min(Math.max(X(k),PL),W-PR);
+      g+=`<text x="${tx}" y="${H-6}" fill="#9fb8b1" font-size="15" text-anchor="${anchor}">${day}</text>`;
+      prevDay=day;
+    }
+  });
   g+="</svg>";
+  const legend=tab==="rain"
+    ?`<span class="lg"><span class="lg-bar"></span>${t("rain")} mm</span><span class="lg"><span class="lg-dash"></span>${t("chanceLbl")} %</span>`
+    :tab==="temp"
+    ?`<span class="lg"><span class="lg-line" style="background:#f5a623"></span>${L("Temp","ފިނިހޫނުމިން")} ${unit}</span><span class="lg"><span class="lg-dash"></span>${t("feels")}</span>`
+    :`<span class="lg"><span class="lg-line" style="background:#5ec8d8"></span>${t("wind")} ${unit}</span><span class="lg"><span class="lg-dash"></span>${t("gust")}</span>`;
+  g=`<div class="hour-legend">${legend}</div>`+g;
   $("#hourGraphWrap").innerHTML=g;
   $("#hourlyHead").textContent=lang==="dv"?`ކުރިޔަށް އޮތް \u2066${hourRange}\u2069 ގަޑިއިރު`:`Next ${hourRange} hours`;
-  $("#graphNote").textContent=tab==="temp"
-    ?L("Shaded band = model spread (narrow = agree, wide = disagree). Dashed line = feels-like. White line = selected hour. Tap any hour below for its full detail.","ކުލަ ލާފައިވާ ބޭންޑް = މޮޑެލްތަކުގެ ފެތުރުން (ކުދަ = އެއްބަސްވޭ، ބޮޑު = އެއްބަސް ނުވޭ). ޑޭޝް ލައިން = އިހުސާސްވާ ފިނިހޫނުމިން. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއަކަށް ޖަހާ.")
-    :tab==="rain"
-    ?L("Bars = rain mm. Shaded band = model spread (narrow = agree, wide = disagree). Dashed line = chance. White line = selected hour. Tap any hour below for its full detail.","ބާރު = ވާރޭ mm. ކުލަ ލާފައިވާ ބޭންޑް = މޮޑެލްތަކުގެ ފެތުރުން (ކުދަ = އެއްބަސްވޭ، ބޮޑު = އެއްބަސް ނުވޭ). ޑޭޝް ލައިން = ފުރުސަތު. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއަކަށް ޖަހާ.")
-    :L("Shaded band = model spread (narrow = agree, wide = disagree). Dashed line = gust. White line = selected hour. Tap any hour below for its full detail.","ކުލަ ލާފައިވާ ބޭންޑް = މޮޑެލްތަކުގެ ފެތުރުން (ކުދަ = އެއްބަސްވޭ، ބޮޑު = އެއްބަސް ނުވޭ). ޑޭޝް ލައިން = ވިލާގަނޑު. ހުދު ލައިން = ހޮވާފައިވާ ގަޑި. ތަފްސީލަށް ތިރީގައި ގަޑިއަކަށް ޖަހާ.");
+  $("#graphNote").textContent=tab==="rain"
+    ?L("Bars = rain amount. Dashed line = chance. Models can differ on tropical showers — tap an hour below for detail.","ބާރު = ވާރޭގެ މިންވަރު. ޑޭޝް ލައިން = ފުރުސަތު. މޮޑެލްތައް އެކި ތަންތަނުގެ ވިއްސާރައިގައި އެއްބަސް ނުވެދާނެ — ތަފްސީލަށް ތިރީގައި ގަޑިއަކަށް ޖަހާ.")
+    :L("Solid line = forecast. Dashed line = "+(tab==="temp"?"feels-like":"gust")+". Models can differ — tap an hour below for detail.","ސޮލިޑް ލައިން = ފޯރްކާސްޓް. ޑޭޝް ލައިން = "+(tab==="temp"?"އިހުސާސްވާ ފިނިހޫނުމިން":"ވިލާގަނޑު")+". މޮޑެލްތައް އެއްބަސް ނުވެދާނެ — ތަފްސީލަށް ތިރީގައި ގަޑިއަކަށް ޖަހާ.");
   const agreeCol=a=>a>=0.75?"#4ade80":a>=0.5?"#facc15":a>=0.25?"#fb923c":"#f87171";
   let html="";for(const i of idx){const con=consensusHour(i);
     let pill,sub;
@@ -411,7 +430,7 @@ function renderHours(){
   else if(tab==="rain")facts=`${t("rain")} <span class="num" dir="ltr">${f2(con.rain||0)} mm</span> &nbsp; ${t("chanceLbl")} <span class="num" dir="ltr">${Math.round(h.prob?.[i]??0)}%</span> &nbsp; ${L("Models agreeing","އެއްބަސްވާ މޮޑެލްތައް")} <span class="num" dir="ltr">${con.agree}/${con.models}</span>`;
   else facts=`${t("wind")} <span class="num" dir="ltr">${wind(h.wind[i]??0)}</span> &nbsp; ${t("gust")} <span class="num" dir="ltr">${wind(h.gust[i]??0)}</span> &nbsp; ${dir(h.wdir[i])}`;
   $("#hourDetail").innerHTML=`<div class="hour-detail"><div>${head}</div><div>${facts}</div></div>`;
-  $("#agreeNote").textContent=L("Coloured line under each hour = weighted share of models forecasting rain (green high, red low). Blend weights ECMWF/UKMO highest and trims outliers — models still disagree on tropical showers, the band shows it.","ކޮންމެ ގަޑިއެއްގެ ތިރީގައި ކުލަ ލައިން = ވާރޭ ވެހޭނެ ކަމަށް ދައްކާ މޮޑެލްތަކުގެ ވަރު (ފެހި = ބޮޑު، ރަތް = ކުދި). ECMWF/UKMO އަށް އެންމެ ބޮޑު ބަރުދަން ދެވޭ، ބޭރަށް ދާ މޮޑެލް ކަނޑާލެވޭ — އެކަމަވެސް މޮޑެލްތައް އެކި ތަންތަނުގެ ވިއްސާރައިގައި އެއްބަސް ނުވޭ، ބޭންޑުން އެކަން ފެންނާނެ.");
+  $("#agreeNote").textContent=L("Coloured line under each hour = share of models forecasting rain (green high, red low).","ކޮންމެ ގަޑިއެއްގެ ތިރީގައި ކުލަ ލައިން = ވާރޭ ވެހޭނެ ކަމަށް ދައްކާ މޮޑެލްތަކުގެ ވަރު (ފެހި = ބޮޑު، ރަތް = ކުދި).");
   $("#hourlySub").innerHTML="";
 }
 async function pickPlace(lat,lon,name){

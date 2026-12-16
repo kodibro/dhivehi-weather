@@ -639,3 +639,16 @@ body.dv .rb-detail{font-size:17px}
 /* v1.4.62 fix: summary had explicit grid-row 2, jumping ahead of Rainbow.
    Order alone decides: current, Rainbow, summary, rain, hourly. */
 body.page-weather #topRow>#summaryCard,body.page-weather #topRow>#rainbowCard{grid-row:auto}
+
+/* v1.4.63 kodi screenshot: hourly chart cleaned — plain legend,
+   bigger notes, hour cards not cramped on phone. */
+.hour-legend{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:14px 2px 4px;font-size:16.5px;line-height:1.7;color:var(--ink)}
+body.dv .hour-legend{font-size:18px}
+.hour-legend .lg{display:inline-flex;align-items:center;gap:9px}
+.lg-bar{display:inline-block;width:16px;height:16px;border-radius:4px;background:#38bdf8}
+.lg-line{display:inline-block;width:30px;height:4px;border-radius:2px}
+.lg-dash{display:inline-block;width:30px;border-top:3px dashed #fff}
+#hourGraph{margin-top:2px}
+.graph-note{font-size:16px;line-height:1.8;margin:10px 2px 6px;color:var(--muted)}
+body.dv .graph-note{font-size:18px;line-height:1.95;color:var(--ink)}
+@media(max-width:560px){.hours{gap:8px}.hcard{flex:0 0 80px;min-width:80px}}
