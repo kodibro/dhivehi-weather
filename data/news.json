@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T14:25:15.263244Z",
-  "generatedAt": "2026-12-16T14:25:15.263244Z",
+  "checkedAt": "2026-12-16T14:30:12.851665Z",
+  "generatedAt": "2026-12-16T14:30:12.851665Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Male' gai kula bokithakun gethah zeenaiy koh, avashu fenvarugai Roadha ah thayaaru vanee",
+      "url": "https://dhauru.com/post/news/47423",
+      "publishedAt": "2026-12-16T14:27:29Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މާވަށަށް ބޯކޮށް ވާރޭވެހި ރަށުގައި ފެންބޮޑުވެއްޖެ - ހާލަތު ކޮންޓްރޯލު ކުރެވިއްޖެ ކަމަށް ކައުންސިލުން ބުނޭ",
@@ -157,12 +163,6 @@
       "title": "Thoofaanuge haalathugai ethah satheyka dharumaverinneh MRC aa eku hidhumathah",
       "url": "https://dhauru.com/post/news/47418",
       "publishedAt": "2026-12-16T06:02:29Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "REPORT - Thoofaanah fahu fini kandeh; Masverikamah unmeedheh tha?",
-      "url": "https://dhauru.com/post/report/47417",
-      "publishedAt": "2026-12-16T04:30:25Z"
     }
   ],
   "x": {
