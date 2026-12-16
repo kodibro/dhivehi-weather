@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T18:27:55.618006Z",
-  "generatedAt": "2026-12-16T18:27:55.618006Z",
+  "checkedAt": "2026-12-16T18:32:45.075906Z",
+  "generatedAt": "2026-12-16T18:32:45.075906Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އަދަބީ ޙަރަކާތްތަކަކީ ޤައުމު ތަރައްޤީކުރުމުގައި މާނަވީ ބިނާކުރުމުގެ މުހިންމު އެއް ބައި: ރައީސް",
+      "url": "https://voice.mv/story/16-12-2026-2320-adhabee-harakaatthakakee-qaumu-tharaggee-kurumugai-maanavee-binaakurumuge",
+      "publishedAt": "2026-12-16T18:20:04Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ހުނަރުވެރި ރައްޔިތުން ބިނާކުރުމުން ޤައުމުގެ ސިޔާދަތު ކަށަވަރުވާނެ: ރައީސް",
@@ -145,12 +151,6 @@
       "title": "ބޮޑު ޗުއްޓީއާ ދިމާކޮށް ސްކޭމަރުންނަށް ސަމާލުވުމަށް އެދި ފުލުހުންގެ އިލްތިމާސެއް",
       "url": "https://voice.mv/story/16-12-2026-1948-bodu-chutty-aa-dhimaakoh-scamarunah-samaalvumah-edhi-fulihunge-ilthimaaseh",
       "publishedAt": "2026-12-16T14:48:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތޫފާން ކާންޏަށް ވި ތައްޔާރީތައް ރޫޅާލިތަނުން މާވަށަށް ގަދަ ވިއްސާރައެއް",
-      "url": "https://voice.mv/story/16-12-2026-1933-thoofaan-kaanyah-vi-thahyaareethah-roolhali-thanun-maavashah-gadha-vihsaara-eh",
-      "publishedAt": "2026-12-16T14:33:00Z"
     },
     {
       "source": "Dhauru",
