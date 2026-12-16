@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T10:13:12.597707Z",
-  "generatedAt": "2026-12-16T10:13:12.597707Z",
+  "checkedAt": "2026-12-16T10:17:46.858201Z",
+  "generatedAt": "2026-12-16T10:17:46.858201Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,10 +56,40 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "Chutty gai kotarithakaa apartment kuyyah dhey kamah bune, makaraai heelathun faisaa hoadhaane thee, samaaluvaan edhijje",
+      "url": "https://sun.mv/232075",
+      "publishedAt": "2026-12-16T10:15:12Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Dhivehi bahakee dhivehi vanthakan angaidhey mai than'bu, bas rakkaatherikamaa eku foarukohdhinumakee Dhivehin ge vaajibeh: Naibu raees",
+      "url": "https://sun.mv/232074",
+      "publishedAt": "2026-12-16T10:09:21Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Maavashugai thoofaan 'Kaani' ah vure bodah fenboduve; Ehbayaku canoe gai",
       "url": "https://dhauru.com/post/news/47421",
       "publishedAt": "2026-12-16T09:58:04Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Agentic AI hamalaathakuge nurakkaa boduvanee: samaalu vumah fuluhunge inzaareh!",
+      "url": "https://sun.mv/232073",
+      "publishedAt": "2026-12-16T09:50:04Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "\"Medhu irumathee hamanujehunthakuge sababun asarukuri viyafaarithakah sarukaaraai fathuruverikamuge sinaa'athun eheetherikan dheefaivaane\"",
+      "url": "https://sun.mv/232070",
+      "publishedAt": "2026-12-16T09:22:35Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Anna aharun feshigen, ihuthiraamu adhaa kurumuge mashroo'u ge logo sarukaaruge liyekiunthakugai jahan jehey goiy hadhanee",
+      "url": "https://sun.mv/232072",
+      "publishedAt": "2026-12-16T09:18:33Z"
     },
     {
       "source": "VOICE",
@@ -91,6 +120,12 @@
       "title": "މަގުތަކާއި ފްލެޓު ބޭރަށް ކުނި އަޅާ މީހުން ހޯދައި އެމީހުން ލައްވައި އެޗްޑީސީން ކުނި ނަގުވަނީ",
       "url": "https://dhuvas.mv/story/16-12-2026-1326-maguthakaai-flat-beyrah-kuni-alhaa-meehun-hoadhai-emeehun-lavvai-hdc-in-kuni",
       "publishedAt": "2026-12-16T08:26:42Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Ukraine ge mahsala hahluvaanee Zelensky isthiufaa dhehvaigen : Trump",
+      "url": "https://sun.mv/232069",
+      "publishedAt": "2026-12-16T08:20:32Z"
     },
     {
       "source": "Dhuvas",
