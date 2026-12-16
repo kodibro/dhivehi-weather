@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T17:37:32.978223Z",
-  "generatedAt": "2026-12-16T17:37:32.978223Z",
+  "checkedAt": "2026-12-16T17:41:59.626980Z",
+  "generatedAt": "2026-12-16T17:41:59.626980Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Thoofaanah hafuthaa eh nuvanees Thimarafuttai Laamu atholhu fenu adee gai",
+      "url": "https://dhauru.com/post/news/47427",
+      "publishedAt": "2026-12-16T17:39:58Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރިހިވެލި ރިސޯޓު ކައިރީ ދޯންޏެއް ބަންޑުންޖަހާލައި، ދަތުރުވެރިން ސަމާލުވުމަށް އެދެފި",
@@ -157,12 +163,6 @@
       "title": "Maavashugai thoofaan 'Kaani' ah vure bodah fenboduve; Ehbayaku canoe gai",
       "url": "https://dhauru.com/post/news/47421",
       "publishedAt": "2026-12-16T09:58:04Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Russia in hanguraama ninmaifi nama isthiufa dheyn thayyaru: Zelensky",
-      "url": "https://dhauru.com/post/world/47420",
-      "publishedAt": "2026-12-16T06:35:31Z"
     }
   ],
   "x": {
