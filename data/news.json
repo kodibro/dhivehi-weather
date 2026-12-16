@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T18:46:03.194049Z",
-  "generatedAt": "2026-12-16T18:46:03.194049Z",
+  "checkedAt": "2026-12-16T18:50:27.901076Z",
+  "generatedAt": "2026-12-16T18:50:27.901076Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މަސްވެރިންގެ ބަގީޗާ ސަރަހައްދުގައި އަލަށް ހެދި ޖެޓީތައް އާންމުންނަށް ހުޅުވާލައިފި",
+      "url": "https://voice.mv/story/16-12-2026-2340-masveringe-bageecha-sarahahduga-alah-hedhi-jetty-tah-aanmunah-hulhuvailaifi",
+      "publishedAt": "2026-12-16T18:40:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރިޕޯޓް ކާޑު ހިފައިގެން ދާ ކުދިންނަށް ޕްލޭޑެންއިން މާދަމާ ހިލޭ އައިސްކްރީމާއި ފެމިލީ ފޮޓޯ",
@@ -145,12 +151,6 @@
       "title": "މާލޭގެ ހަނި މަގުތަކުގައި ޕާކިން ސްލޮޓް ކުރެހުމުގެ މަސައްކަތް މާދަމާ ފަށަނީ",
       "url": "https://voice.mv/story/16-12-2026-1723-male-hani-maguthakuga-parking-slot-kurehumuge-masahkah-maadhan-fasany",
       "publishedAt": "2026-12-16T15:06:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބޮޑު ޗުއްޓީއާ ދިމާކޮށް ސްކޭމަރުންނަށް ސަމާލުވުމަށް އެދި ފުލުހުންގެ އިލްތިމާސެއް",
-      "url": "https://voice.mv/story/16-12-2026-1948-bodu-chutty-aa-dhimaakoh-scamarunah-samaalvumah-edhi-fulihunge-ilthimaaseh",
-      "publishedAt": "2026-12-16T14:48:00Z"
     },
     {
       "source": "Dhauru",
