@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T07:28:05.317680Z",
-  "generatedAt": "2026-12-16T07:28:05.317680Z",
+  "checkedAt": "2026-12-16T07:32:34.039498Z",
+  "generatedAt": "2026-12-16T07:32:34.039498Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މާލެސިޓީ ކައުންސިލުން އަނެއްކާވެސް ސިޔާސީ ޕޯސްޓެއް",
+      "url": "https://voice.mv/story/16-12-2026-1229-male-city-councilun-anehkkaaves-siyaasee-post-eh",
+      "publishedAt": "2026-12-16T07:29:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Russia in hanguraama ninmaifi nama isthiufa dheyn thayyaru: Zelensky",
@@ -145,12 +151,6 @@
       "title": "ކަންސެލޯގެ ތިން އެސިސްޓާއެކު ބާސެލޯނާ، ކޮޕާ ޑެލް ރޭގެ ގަދަ 16 އަށް",
       "url": "https://voice.mv/story/16-12-2026-0811-cancelo-ge-3-asisit-aaeku-barcelona-copa-del-rey-ge-gadha-16-ah",
       "publishedAt": "2026-12-16T03:11:38Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތޫފާނުގައި 32.6 މިލިއަން ރުފިޔާގެ ގެއްލުން ރަށްރަށަށް ލިބުނު، ފައިސާ ފޮނުވައިދީ: ރައީސް ނަޝީދު",
-      "url": "https://voice.mv/story/16-12-2026-0001-thoofaan-gai-32-6-million-rufiyaa-ge-gellun-rahrashaah-libunu-faisaa-fonuvaidhee",
-      "publishedAt": "2026-12-15T19:01:40Z"
     },
     {
       "source": "Dhauru",
