@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T18:00:31.510542Z",
-  "generatedAt": "2026-12-16T18:00:31.510542Z",
+  "checkedAt": "2026-12-16T18:05:01.896327Z",
+  "generatedAt": "2026-12-16T18:05:01.896327Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރިހިވެލި ރިސޯޓު ބޭރުން ދޯންޏެއް ބަންޑުންޖަހާލައި މުދާ އޮޔާދަނީ",
+      "url": "https://voice.mv/story/16-12-2026-2259-rihiveli-resort-beyrun-dhoanneh-bandun-jahaalai-mudhaa-tah-oyaadhanee",
+      "publishedAt": "2026-12-16T17:59:56Z"
+    },
     {
       "source": "Dhauru",
       "title": "Vazanhama mujuthama akah adhabee hunaraai ilmee hunaru hoadhan Raees edhivadaigenfi",
@@ -157,12 +163,6 @@
       "title": "Raajjeyn loi beyru kurun hifahataifi; Haasa hudha eh beynun vaane",
       "url": "https://dhauru.com/post/news/47424",
       "publishedAt": "2026-12-16T12:54:39Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރައީސް އޮފީހުން މިދިޔަ އަހަރު ކުރި ހޭދަ 229 މިލިއަން ރުފިޔާގައި",
-      "url": "https://voice.mv/story/16-12-2026-1739-raees-office-midhia-aharuge-haradhu-229-million-rufiyaaga",
-      "publishedAt": "2026-12-16T12:39:08Z"
     }
   ],
   "x": {
