@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-15T20:55:00.715108Z",
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-16T09:25:53.739076Z",
   "generatedAt": "2026-12-15T20:55:00.715108Z",
-  "error": null,
+  "error": "GDACS fetch failed: <urlopen error timed out>",
   "source": "IMD RSMC New Delhi bulletin + JTWC warning + GDACS RSS + GDACS geometry API",
   "cyclones": [
     {
