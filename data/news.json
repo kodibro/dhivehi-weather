@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T04:26:57.842457Z",
-  "generatedAt": "2026-12-16T04:26:57.842457Z",
+  "checkedAt": "2026-12-16T04:31:24.662021Z",
+  "generatedAt": "2026-12-16T04:31:24.662021Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "REPORT - Thoofaanah fahu fini kandeh; Masverikamah unmeedheh tha?",
+      "url": "https://dhauru.com/post/report/47417",
+      "publishedAt": "2026-12-16T04:30:25Z"
+    },
     {
       "source": "VOICE",
       "title": "ސަބްސިޑީއަށް ކުރި ހޭދަ 53 އިންސައްތަ އިތުރުވެއްޖެ",
@@ -157,12 +163,6 @@
       "title": "Rasmale mashroouah gaanoonee maaru dhey realsetate bill faas kohffi",
       "url": "https://dhauru.com/post/news/47396",
       "publishedAt": "2026-12-15T12:04:08Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Juva kulhun jinaee kushakah hadhan faaskohfil; 1 aharai 4 ahara dhemedhuge jalu adhabu thakeh",
-      "url": "https://dhauru.com/post/news/47411",
-      "publishedAt": "2026-12-15T10:29:02Z"
     }
   ],
   "x": {
