@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-16T16:47:52.813240Z",
-  "generatedAt": "2026-12-16T16:47:52.813240Z",
+  "checkedAt": "2026-12-16T16:52:23.758196Z",
+  "generatedAt": "2026-12-16T16:52:23.758196Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "މަސްވެރިންގެ ޕާކު ކައިރީގައި ތަރައްޤީކުރި ފިންގާ ޖެޓީތައް ހުޅުވައި ބޭނުންކުރަން ފަށައިފި",
+      "url": "https://dhuvas.mv/story/16-12-2026-2147-masveringe-park-kaireegai-mtcc-in-tharaggee-kuri-finger-jetty-thah-hulhuvai",
+      "publishedAt": "2026-12-16T16:47:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އައްޑޫގައި މޫސުމީ ރާޑަރެއް ބެހެއްޓުމަށް ތިން މިލިޔަން ޔޫރޯގެ އެއްބަސްވުމެއްގައި ސޮއިކޮށްފި",
@@ -145,12 +151,6 @@
       "title": "ރައީސް އޮފީހުން މިދިޔަ އަހަރު ކުރި ހޭދަ 229 މިލިއަން ރުފިޔާގައި",
       "url": "https://voice.mv/story/16-12-2026-1739-raees-office-midhia-aharuge-haradhu-229-million-rufiyaaga",
       "publishedAt": "2026-12-16T12:39:08Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "މޭޔަރު އާޒިމްގެ ސިޔާސީ ޕޯސްޓެއް މާލެ ސިޓީ ކައުންސިލްގެ ޕޭޖުގައި ޖެހުމަށްފަހު ޑިލީޓްކޮށްފި",
-      "url": "https://dhuvas.mv/story/16-12-2026-1640-mayor-azim-ge-siyaasee-post-eh-male-city-council-ge-page-gai-jehumah-fahu-delete",
-      "publishedAt": "2026-12-16T11:40:19Z"
     },
     {
       "source": "Dhauru",
