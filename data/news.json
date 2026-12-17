@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T14:50:32.791660Z",
-  "generatedAt": "2026-12-17T14:50:32.791660Z",
+  "checkedAt": "2026-12-17T14:54:55.927746Z",
+  "generatedAt": "2026-12-17T14:54:55.927746Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ބޯޓުގައި ހުއްޓާ މުދަލަށް ގެއްލުންވާ ހާލަތްތަކުގައި އަމަލުކުރާނެ އާ އުސޫލެއް އެމްޕީއެލް އިން ކަނޑައަޅައިފި",
+      "url": "https://voice.mv/story/17-12-2026-1950-boatga-huhta-mudhalah-gehlunvaa-haalathuga-amalukuraane-aa-usooleh-mpl-in-kanda",
+      "publishedAt": "2026-12-17T14:50:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ފިންގާ ޖެޓީތަކެއް ހަދަން ލޯކަލް މާރުކޭޓު ސަރަހައްދުގެ ފަޅުން އުޅަނދުތައް ނަގަން އަންގައިފި",
@@ -145,12 +151,6 @@
       "title": "Pakistan ge PM Raees Muizzu ah gulhuvvai thoofaanah fahu eheetherikan dhevvaane kamuge yageenkan",
       "url": "https://dhauru.com/post/news/47434",
       "publishedAt": "2026-12-17T10:32:06Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޕެންޝަން އޮފީހުގެ އައުޓްރީޗް ޕްލެޓްފޯމް ލޯންޗްކޮށްފި",
-      "url": "https://voice.mv/story/17-12-2026-1527-pension-office-ge-outreach-platform-launch-koffi",
-      "publishedAt": "2026-12-17T10:27:00Z"
     },
     {
       "source": "Dhauru",
