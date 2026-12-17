@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T16:47:28.307166Z",
-  "generatedAt": "2026-12-17T16:47:28.307166Z",
+  "checkedAt": "2026-12-17T16:52:14.267746Z",
+  "generatedAt": "2026-12-17T16:52:14.267746Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -19,7 +19,7 @@
     {
       "name": "The Edition",
       "status": "unavailable",
-      "error": "The read operation timed out",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
