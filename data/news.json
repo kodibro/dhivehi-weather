@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T08:23:41.522659Z",
-  "generatedAt": "2026-12-17T08:23:41.522659Z",
+  "checkedAt": "2026-12-17T08:28:07.929847Z",
+  "generatedAt": "2026-12-17T08:28:07.929847Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -55,6 +55,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ފުރިހަމަ އެހީތެރިކަމާއި އެއްބާރުލުން ރާއްޖެއަށް ލިބޭނެ: ޕާކިސްތާނުގެ ބޮޑުވަޒީރު",
+      "url": "https://voice.mv/story/17-12-2026-1324-furihama-eheetheri-kamaai-ebbaarulun-raajje-ah-libeyne-pakistan-ge-boduvazeeru",
+      "publishedAt": "2026-12-17T08:24:00Z"
+    },
     {
       "source": "Sun Online",
       "title": "19 aharuge khidhumathah fahu Gaazee Mohamed Isaafulhu retire kuravvaifi",
@@ -156,12 +162,6 @@
       "title": "އިންޑިއާގެ ހަރުކަށި ހިންދޫންގެ ބިރުދެއްކުންތަކެއް މުސްލިމުންނަށް",
       "url": "https://voice.mv/story/17-12-2026-1001-india-ge-harukashi-hindhoonge-birudehkuntheh-muslimunah",
       "publishedAt": "2026-12-17T05:01:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސަންޑަލޭންޑް ބަލިކޮށް، ކްރިސްޓަލް ޕެލަސް ކަރަބާއޯ ކަޕް ސެމީއަށް",
-      "url": "https://voice.mv/story/17-12-2026-0926-sunderland-balikoh-cristal-pales-carabao-cup-semi-ah",
-      "publishedAt": "2026-12-17T04:26:00Z"
     },
     {
       "source": "Dhuvas",
