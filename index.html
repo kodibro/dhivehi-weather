@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.20 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.21 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -224,7 +224,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.20</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.21</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -325,17 +325,17 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.20</p>
+    <p class="num">Dhivehi Weather v2.1.21</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.20 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.21 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.20";
+var VERSION="2.1.21";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -3447,14 +3447,18 @@ var CAMS=[
  {id:"fuv2",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",kind:"yt",url:"HMmVUTWDN3s"},
  {id:"fuv3",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",kind:"yt",url:"GW5qgbT80oA"}];
 var camState={};
-/* YouTube Error 153 ("Video player configuration error") happens when the
-   embed runs from a non-web origin — the EXE's app:// scheme or a local
-   file:// page — because YouTube rejects the missing/invalid referrer and
-   origin. All three Fuvahmulah streams are embeddable (verified via oEmbed),
-   so on http(s) we embed properly (www.youtube.com host, explicit origin,
-   referrer sent); anywhere else the tile is an honest thumbnail link that
-   opens the live stream on YouTube instead of an error player. */
-var YT_EMBED_OK=/^https?:$/.test(location.protocol);
+/* YouTube cameras PLAY INSIDE the tile in every context — web, EXE
+   (app://) and file:// alike; opening YouTube externally is not the fix
+   (Ahmed, v2.1.21). Error 153 comes from a missing/invalid referrer+origin
+   on non-web origins, so: on https we pass the real page origin; on any
+   non-https context we pass origin=https://kodibro.github.io and the EXE
+   shell rewrites Referer/Origin on youtube embed requests to
+   https://kodibro.github.io/ (and/or serves this page under that https
+   origin via intercept) so the player sees a valid web origin. All three
+   Fuvahmulah streams are embeddable (verified via oEmbed). The small
+   "Open on YouTube" link under the tile stays only as an extra. */
+var YT_ORIGIN=(location.protocol==="https:"&&location.origin&&location.origin!=="null")
+  ?location.origin:"https://kodibro.github.io";
 function ytWatch(c){return "https://www.youtube.com/watch?v="+c.url}
 function ytThumb(c){return "https://i.ytimg.com/vi/"+c.url+"/hqdefault.jpg"}
 function renderCams(){
@@ -3468,11 +3472,7 @@ function renderCams(){
     var poster="";
     if(st==="idle"||st==="off"){
       var thumb=c.kind==="yt"?'<img class="thumb" alt="" loading="lazy" src="'+ytThumb(c)+'">':"";
-      if(c.kind==="yt"&&!YT_EMBED_OK)
-        poster='<a class="poster" href="'+ytWatch(c)+'" target="_blank" rel="noopener noreferrer">'+thumb+
-          '<span class="play">▶</span><span>'+esc(t("ytApp"))+"</span></a>";
-      else
-        poster='<button class="poster" data-play="'+c.id+'">'+thumb+'<span class="play">▶</span><span>'+
+      poster='<button class="poster" data-play="'+c.id+'">'+thumb+'<span class="play">▶</span><span>'+
           esc(st==="off"?t("camOff"):t("tapPlay"))+'</span>'+(st==="off"?'<span>'+esc(t("camRetry"))+"</span>":"")+"</button>";
     }
     return '<div class="cam" data-cam="'+c.id+'"><div class="stage">'+badge+
@@ -3503,18 +3503,15 @@ function playCam(id){
     setInterval(function(){if(camState[id]==="photo")img.src=c.url+"?t="+Date.now()},30000);
     return;
   }
-  if(c.kind==="yt"&&!YT_EMBED_OK){ /* app:// EXE / file:// — never show Error 153 */
-    clearTimeout(timer);camState[id]="idle";renderCams();
-    window.open(ytWatch(c),"_blank","noopener");return;
-  }
   if(c.kind==="frame"||c.kind==="yt"){
     var f=document.createElement("iframe");
     f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
     f.allowFullscreen=true;f.title=c.name;
     f.referrerPolicy="strict-origin-when-cross-origin";
+    f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
     f.onload=function(){ok("live")};
     f.src=c.kind==="yt"
-      ?"https://www.youtube.com/embed/"+c.url+"?autoplay=1&mute=1&playsinline=1&rel=0&origin="+encodeURIComponent(location.origin)
+      ?"https://www.youtube.com/embed/"+c.url+"?autoplay=1&mute=1&playsinline=1&rel=0&origin="+encodeURIComponent(YT_ORIGIN)
       :c.url;
     tile.appendChild(f);return;
   }
