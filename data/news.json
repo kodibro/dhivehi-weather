@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T10:22:52.128846Z",
-  "generatedAt": "2026-12-17T10:22:52.128846Z",
+  "checkedAt": "2026-12-17T10:27:21.076949Z",
+  "generatedAt": "2026-12-17T10:27:21.076949Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "School thakuge report foiy dhee, mahegge chuttee ah",
+      "url": "https://dhauru.com/post/news/47433",
+      "publishedAt": "2026-12-17T10:24:54Z"
+    },
     {
       "source": "Dhauru",
       "title": "Book Review: Nasheed ge kuru vaahaka fothun siyaasathaai loaibaa eku 80ge aharu thakah",
@@ -157,12 +163,6 @@
       "title": "REPORT - Avas Primary: MDP ge baibaivumah oi maithiri",
       "url": "https://dhauru.com/post/report/47422",
       "publishedAt": "2026-12-17T05:28:36Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Vazanhama mujuthama akah adhabee hunaraai ilmee hunaru hoadhan Raees edhivadaigenfi",
-      "url": "https://dhauru.com/post/news/47428",
-      "publishedAt": "2026-12-16T17:55:20Z"
     }
   ],
   "x": {
