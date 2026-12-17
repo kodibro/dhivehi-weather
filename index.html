@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.25 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.26 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -227,7 +227,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.25</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.26</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -328,17 +328,17 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.25</p>
+    <p class="num">Dhivehi Weather v2.1.26</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.25 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.26 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.25";
+var VERSION="2.1.26";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -366,7 +366,7 @@ en:{brand:"Dhivehi Weather",search:"Search island or place…",gps:"📍 Use my 
 refresh:"↻ Refresh",lowOff:"📶 Low data: off",lowOn:"📶 Low data: ON",loading:"Loading live weather…",
 now:"Current conditions",feels:"Feels like",wind:"Wind",gust:"Gust",humidity:"Humidity",pressure:"Pressure",rainNow:"Rain now",cloud:"Cloud cover",
 updated:"Updated",mvt:"Maldives time",cached:"Showing saved weather from",srcDefault:"default place",srcSaved:"your saved place",srcGps:"your GPS location",srcSearch:"searched place",
-modelSrc:"Forecast model (Open-Meteo, ECMWF blend) for exact coordinates",obsSrc:"Observed — Velana Airport (VRMM) METAR",obsAt:"observed",stale:"stale — treat with care",
+modelSrc:"Forecast model (Open-Meteo, ECMWF blend) for exact coordinates",metSrc:"⚠️ Fallback forecast (MET Norway) — Open-Meteo daily limit reached, showing backup source",metModels:"Open-Meteo model comparison unavailable (daily limit) — backup source below, one model only, no spread invented.",obsSrc:"Observed — Velana Airport (VRMM) METAR",obsAt:"observed",stale:"stale — treat with care",
 verdict:"🌊 Sea verdict — boat & fishing",verdictSub:"A plain call from wind, gusts and wave height. Official MMS warnings always win.",
 safe:"SAFE",caution:"CAUTION",rough:"ROUGH",vSafe:"Fine for small boats and fishing trips.",vCaution:"Workable, but expect a bumpy ride. Small boats take care.",vRough:"Rough sea — small boats should stay in. Follow MMS.",
 rain4:"🌧️ Rain · next 4 hours",sea:"🌊 Sea & tide",wave:"Wave height",waveDir:"Wave direction",wavePeriod:"Wave period",sst:"Sea temperature",swell:"Swell",current:"Ocean current",tide:"Sea level (model)",
@@ -388,7 +388,7 @@ live:"● LIVE",photo:"◉ PHOTO",off:"○ OFFLINE",tapPlay:"Tap to play live",c
 sun:"☀️ Sun, moon & air",sunrise:"Sunrise",sunset:"Sunset",moon:"Moon",aqi:"Air quality (US AQI)",pm25:"PM2.5",
 fish:"🎣 Fishing conditions",fishBest:"Calmest window next 24h",fishNote:"From model wind + waves for this place. Check MMS before going out.",
 dlTitle:"Get Dhivehi Weather on your PC",dlWin:"⬇ Download for PC (EXE) · 71 MB",dlApk:"⬇ Download Android APK",dlPcNote:"Portable — no install. Download it, then double-click to open. First run Windows may show “Windows protected your PC” — tap More info → Run anyway.",
-foot:"Live in your browser: Open-Meteo forecast, marine & map grids, Rainbow rain nowcast, VRMM METAR observation, MMS official alerts, NASA GIBS Himawari satellite, Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0, Esri imagery base, darkened (no labels), Natural Earth land and outlines (no labels). No account, no server of ours.",
+foot:"Live in your browser: Open-Meteo forecast (MET Norway backup when its limit is hit), marine & map grids, Rainbow rain nowcast, VRMM METAR observation, MMS official alerts, NASA GIBS Himawari satellite, Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0, Esri imagery base, darkened (no labels), Natural Earth land and outlines (no labels). No account, no server of ours.",
 footWarn:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
 wxFail:"Weather could not be loaded. Check your connection and tap Refresh — no numbers are invented.",
 welcome:[["🌦️","Dhivehi Weather","Live weather for the Maldives, Dhivehi first — rain, sea, alerts, cameras and map in one clean page."],
@@ -401,7 +401,7 @@ dv:{brand:"ދިވެހި މޫސުން",search:"ރަށެއް ނުވަތަ ތަނެ
 refresh:"↻ އަޕްޑޭޓްކުރޭ",lowOff:"📶 ޑޭޓާ މަދުކުރުން: ބަންދު",lowOn:"📶 ޑޭޓާ މަދުކުރުން: ހުޅުވިފައި",loading:"މޫސުން ލޯޑުވަމުން…",
 now:"މިހާރުގެ މޫސުން",feels:"އިހްސާސްވާ ފިނިހޫނުމިން",wind:"ވައި",gust:"ވައި ބާރުވުން",humidity:"ތެތްކަން",pressure:"ޕްރެޝަރ",rainNow:"މިހާރުގެ ވާރޭ",cloud:"ވިލާ",
 updated:"އަޕްޑޭޓް",mvt:"ދިވެހި ވަގުތު",cached:"ރައްކާކޮށްފައިވާ މޫސުން ދައްކަނީ",srcDefault:"އަމިއްލަ ތަން",srcSaved:"ރައްކާކުރި ތަން",srcGps:"GPS ތަން",srcSearch:"ހޯދި ތަން",
-modelSrc:"ފޯރްކާސްޓް މޮޑެލް (Open-Meteo) — ހަގީގީ ކޯއޯޑިނޭޓަށް",obsSrc:"މަޝާހަދާ — ވެލާނާ އެއަރޕޯޓު (VRMM) METAR",obsAt:"މަޝާހަދާ ކުރެވުނީ",stale:"ހަމަނުޖެހޭ — އިހްތިޔާތުން",
+modelSrc:"ފޯރްކާސްޓް މޮޑެލް (Open-Meteo) — ހަގީގީ ކޯއޯޑިނޭޓަށް",metSrc:"⚠️ ބެކަޕް ފޯރްކާސްޓް (MET Norway) — Open-Meteo ދުވަހުގެ ލިމިޓް ހަމަވެފައި، ބެކަޕް ސޯސް ދައްކަނީ",metModels:"Open-Meteo މޮޑެލް މުގާބަލާ މިހާރު ނުލިބޭ (ދުވަހުގެ ލިމިޓް) — ބެކަޕް ސޯސް ތިރީގައި، އެއް މޮޑެލް އެކަނި.",obsSrc:"މަޝާހަދާ — ވެލާނާ އެއަރޕޯޓު (VRMM) METAR",obsAt:"މަޝާހަދާ ކުރެވުނީ",stale:"ހަމަނުޖެހޭ — އިހްތިޔާތުން",
 verdict:"🌊 ކަނޑުގެ ހާލަތު — ބޯޓު އަދި މަސްވެރިކަން",verdictSub:"ވައި، ވައި ބާރުވުން އަދި ރާޅުގެ މަތިން ކަނޑުގެ ހާލަތު. MMS އެލާޓަށް އެންމެ ފުރަތަމަ ތަބާވޭ.",
 safe:"ރައްކާތެރި",caution:"އިހްތިޔާތު",rough:"ބާރު ކަނޑު",vSafe:"ކުދި ބޯޓާއި މަސްވެރިކަމަށް ރަނގަޅު.",vCaution:"ދެވޭނެ، އެކަމަކު ކަނޑު ބާރުވާނެ. ކުދި ބޯޓު އިހްތިޔާތުން.",vRough:"ކަނޑު ބާރު — ކުދި ބޯޓު ނުނިކުމޭ. MMS އަށް ތަބާވޭ.",
 rain4:"🌧️ ވާރޭ · ކުރިޔަށް އޮތް 4 ގަޑިއިރު",sea:"🌊 ކަނޑު އަދި ދިޔަ",wave:"ރާޅުގެ މަތި",waveDir:"ރާޅުގެ ދިމާ",wavePeriod:"ރާޅުގެ ވަގުތު",sst:"ކަނޑުގެ ފިނިހޫނުމިން",swell:"ސްވެލް",current:"ކަނޑުގެ ކަރަންޓް",tide:"ދިޔަ ބާރު (މޮޑެލް)",
@@ -452,7 +452,7 @@ function fetchT(url,ms){return new Promise(function(res,rej){
     throw new Error("HTTP "+r.status+(reason?" — "+String(reason).slice(0,140):""))});return r}).then(function(r){if(!done){done=true;clearTimeout(to);res(r)}})
   .catch(function(e){if(!done){done=true;clearTimeout(to);rej(e)}});});}
 function jget(url,ms){return fetchT(url,ms).then(function(r){return r.json()})}
-function retry(fn,tries){return fn().catch(function(e){if(tries>1)return new Promise(function(r){setTimeout(r,1200)}).then(function(){return retry(fn,tries-1)});throw e})}
+function retry(fn,tries){return fn().catch(function(e){if(/HTTP 429/.test(e.message))throw e;if(tries>1)return new Promise(function(r){setTimeout(r,1200)}).then(function(){return retry(fn,tries-1)});throw e})}
 /* ---------- data: parallel, isolated failures, cache-first ---------- */
 function wxUrl(){return "https://api.open-meteo.com/v1/forecast?latitude="+place.lat+"&longitude="+place.lon+
  "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"+
@@ -464,6 +464,130 @@ function marineUrl(){return "https://marine-api.open-meteo.com/v1/marine?latitud
  "&hourly=wave_height,sea_level_height_msl&forecast_days=3&timezone=Indian%2FMaldives"}
 function modelsUrl(){return "https://api.open-meteo.com/v1/forecast?latitude="+place.lat+"&longitude="+place.lon+
  "&hourly=precipitation,temperature_2m&forecast_days=2&timezone=Indian%2FMaldives&models=ecmwf_ifs,gfs_seamless,icon_seamless,jma_seamless"}
+
+/* ---------- v2.1.26 fallback: Open-Meteo free quota is per-IP; Maldives
+   CGNAT means one shared IP can hit the daily 429 and a fresh install
+   (no cache) got empty hero/hourly/7-day/models. MET Norway compact is
+   keyless + CORS-open (verified live 2026-12-17: Access-Control-Allow-
+   Origin *). Transform it into the exact Open-Meteo shape every panel
+   already reads, labelled as fallback wherever shown. Fields MET does
+   not give (gust, rain probability) stay null — never invented. */
+function metCode(sym){
+  var k=String(sym||"").replace(/_(day|night|polartwilight)$/,"");
+  var map={clearsky:0,fair:1,partlycloudy:2,cloudy:3,fog:45,
+    lightrainshowers:80,rainshowers:81,heavyrainshowers:82,
+    lightrainshowersandthunder:95,rainshowersandthunder:95,heavyrainshowersandthunder:95,
+    lightrain:61,rain:63,heavyrain:65,lightrainandthunder:95,rainandthunder:95,heavyrainandthunder:95,
+    lightsleetshowers:80,sleetshowers:81,heavysleetshowers:82,lightsleet:61,sleet:63,heavysleet:65,
+    lightsnowshowers:71,snowshowers:73,heavysnowshowers:75,lightsnow:71,snow:73,heavysnow:75,
+    lightssleetshowersandthunder:95,sleetshowersandthunder:95,heavysleetshowersandthunder:95,
+    lightsnowshowersandthunder:95,snowshowersandthunder:95,heavysnowshowersandthunder:95,
+    lightsleetandthunder:95,sleetandthunder:95,heavysleetandthunder:95,
+    lightsnowandthunder:95,snowandthunder:95,heavysnowandthunder:95};
+  return map[k]!=null?map[k]:2;
+}
+function sunTimes(dateStr,lat,lon){
+  /* NOAA-style approximation, ±few minutes — only used on MET fallback
+     days (Open-Meteo normally supplies sunrise/sunset itself). */
+  var d=new Date(dateStr+"T12:00:00+05:00"),rad=Math.PI/180;
+  var N=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/86400e3);
+  var lngHour=lon/15,out={};
+  [["sunrise",6],["sunset",18]].forEach(function(pair){
+    var t=N+((pair[1]-lngHour)/24),M=(0.9856*t)-3.289;
+    var L=M+(1.916*Math.sin(M*rad))+(0.020*Math.sin(2*M*rad))+282.634;L=((L%360)+360)%360;
+    var RA=Math.atan(0.91764*Math.tan(L*rad))/rad;RA=((RA%360)+360)%360;
+    RA+=(Math.floor(L/90)*90-Math.floor(RA/90)*90);RA/=15;
+    var sinDec=0.39782*Math.sin(L*rad),cosDec=Math.cos(Math.asin(sinDec));
+    var cosH=(Math.cos(90.833*rad)-sinDec*Math.sin(lat*rad))/(cosDec*Math.cos(lat*rad));
+    cosH=Math.max(-1,Math.min(1,cosH));
+    var H=pair[0]==="sunrise"?(360-Math.acos(cosH)/rad):(Math.acos(cosH)/rad);H/=15;
+    var T=H+RA-(0.06571*t)-6.622,UT=T-lngHour;
+    var base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
+    out[pair[0]]=new Date(base+UT*3600e3).toISOString();
+  });
+  if(new Date(out.sunset)<=new Date(out.sunrise))
+    out.sunset=new Date(new Date(out.sunset).getTime()+86400e3).toISOString();
+  return out;
+}
+function metToWx(d){
+  var ts=d&&d.properties&&d.properties.timeseries;
+  if(!ts||!ts.length)throw new Error("MET empty");
+  var H={time:[],temperature_2m:[],precipitation:[],precipitation_probability:[],
+    weather_code:[],wind_speed_10m:[],wind_gusts_10m:[],cloud_cover:[],is_day:[]};
+  for(var i=0;i<ts.length;i++){
+    var a=ts[i],det=a.data.instant.details;
+    var t0=new Date(a.time).getTime();
+    var t1=i+1<ts.length?new Date(ts[i+1].time).getTime():t0+3600e3;
+    var steps=Math.max(1,Math.round((t1-t0)/3600e3));
+    var nb=steps>=6?(a.data.next_6_hours||a.data.next_1_hours):(a.data.next_1_hours||a.data.next_6_hours);
+    var sym=nb&&nb.summary?nb.summary.symbol_code:"";
+    var precip=nb&&nb.details&&nb.details.precipitation_amount!=null?nb.details.precipitation_amount/steps:0;
+    var nextDet=i+1<ts.length?ts[i+1].data.instant.details:det;
+    for(var k=0;k<steps;k++){
+      var f=steps>1?k/steps:0,when=new Date(t0+k*3600e3);
+      var lerp=function(x,y){return x==null?y:(y==null?x:x+(y-x)*f)};
+      H.time.push(when.toISOString());
+      H.temperature_2m.push(lerp(det.air_temperature,nextDet.air_temperature));
+      H.precipitation.push(precip);
+      H.precipitation_probability.push(null);
+      H.weather_code.push(metCode(sym));
+      H.wind_speed_10m.push(lerp(det.wind_speed,nextDet.wind_speed)*3.6);
+      H.wind_gusts_10m.push(null);
+      H.cloud_cover.push(lerp(det.cloud_area_fraction,nextDet.cloud_area_fraction));
+      var mvtH=(when.getUTCHours()+5)%24;
+      H.is_day.push(/_night$/.test(sym)?0:/_day$/.test(sym)?1:(mvtH>=6&&mvtH<18?1:0));
+    }
+  }
+  var first=ts[0].data.instant.details;
+  var nb0=ts[0].data.next_1_hours||ts[0].data.next_6_hours;
+  var sym0=nb0&&nb0.summary?nb0.summary.symbol_code:"";
+  var T0=first.air_temperature,rh=first.relative_humidity,ws=first.wind_speed;
+  var vap=rh/100*6.105*Math.exp(17.27*T0/(237.7+T0));
+  var current={temperature_2m:T0,relative_humidity_2m:rh,
+    apparent_temperature:T0+0.33*vap-0.70*ws-4.0,
+    is_day:H.is_day[0],precipitation:H.precipitation[0],
+    weather_code:metCode(sym0),cloud_cover:first.cloud_area_fraction,
+    pressure_msl:first.air_pressure_at_sea_level,
+    wind_speed_10m:ws*3.6,wind_direction_10m:first.wind_from_direction,
+    wind_gusts_10m:null};
+  /* daily aggregates by Maldives calendar day */
+  var byDay={},order=[];
+  H.time.forEach(function(iso,j){
+    var mv=new Date(new Date(iso).getTime()+5*3600e3);
+    var key=mv.toISOString().slice(0,10);
+    if(!byDay[key]){byDay[key]={t:[],p:0,w:0,codes:{}};order.push(key)}
+    var g=byDay[key];g.t.push(H.temperature_2m[j]);g.p+=H.precipitation[j]||0;
+    g.w=Math.max(g.w,H.wind_speed_10m[j]||0);
+    g.codes[H.weather_code[j]]=(g.codes[H.weather_code[j]]||0)+1;
+  });
+  var daily={time:[],weather_code:[],temperature_2m_max:[],temperature_2m_min:[],
+    precipitation_sum:[],precipitation_probability_max:[],wind_speed_10m_max:[],sunrise:[],sunset:[]};
+  order.slice(0,8).forEach(function(key){
+    var g=byDay[key],worst=0,bestN=-1;
+    Object.keys(g.codes).forEach(function(c){var sev=+c>=95?5:+c>=61?4:+c>=51?3:+c;
+      if(sev>worst||(sev===worst&&g.codes[c]>bestN)){worst=sev;bestN=g.codes[c];daily._c=+c}});
+    var st=sunTimes(key,place.lat,place.lon);
+    daily.time.push(key);daily.weather_code.push(daily._c||0);
+    daily.temperature_2m_max.push(Math.max.apply(null,g.t));
+    daily.temperature_2m_min.push(Math.min.apply(null,g.t));
+    daily.precipitation_sum.push(Math.round(g.p*10)/10);
+    daily.precipitation_probability_max.push(null);
+    daily.wind_speed_10m_max.push(g.w);
+    daily.sunrise.push(st.sunrise);daily.sunset.push(st.sunset);
+  });
+  delete daily._c;
+  return{current:current,hourly:H,daily:daily,_source:"met"};
+}
+function loadWx(){
+  return retry(function(){return jget(wxUrl(),18000)},2)
+    .then(function(d){d._source="openmeteo";return d})
+    .catch(function(omErr){
+      return jget("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat="+
+        Number(place.lat).toFixed(4)+"&lon="+Number(place.lon).toFixed(4),18000)
+        .then(metToWx)
+        .catch(function(){throw omErr});
+    });
+}
 var GOV_URL="https://kodibro.github.io/dhivehi-weather/data/gov.json";
 var govLastTry=0;
 function loadGov(){
@@ -477,7 +601,7 @@ function loadGov(){
 }
 function loadAll(){
   var jobs=[
-    retry(function(){return jget(wxUrl(),18000)},2).then(function(d){D.wx=d;delete D.errors.wx}).catch(function(e){D.errors.wx=e.message}),
+    loadWx().then(function(d){D.wx=d;D.wxFresh=true;D.cachedAt=null;delete D.errors.wx}).catch(function(e){D.errors.wx=e.message}),
     retry(function(){return jget(marineUrl(),18000)},2).then(function(d){D.marine=d;delete D.errors.marine}).catch(function(e){D.errors.marine=e.message}),
     jget(modelsUrl(),18000).then(function(d){D.models=d}).catch(function(){D.models=null}),
     jget("https://dhivehi-weather-rainbow.ahmedazmanego.workers.dev/?lat="+place.lat+"&lon="+place.lon,15000)
@@ -490,7 +614,7 @@ function loadAll(){
   ];
   return Promise.all(jobs).then(function(){
     D.at=Date.now();
-    if(D.wx){try{store("dw2-cache",JSON.stringify({place:place,wx:D.wx,marine:D.marine,at:D.at}))}catch(e){}}
+    if(D.wx&&D.wxFresh){try{store("dw2-cache",JSON.stringify({place:place,wx:D.wx,marine:D.marine,models:D.models,at:D.at}))}catch(e){}}
     renderAll();
   });
 }
@@ -543,7 +667,7 @@ function renderHero(){
       (m.qnh?' · <span class="num">Q'+m.qnh+'</span>':"")+(m.vis!=null?' · vis <span class="num">'+(m.vis>=9999?"10+ km":(m.vis/1000)+" km")+'</span>':"")+
       '<div class="raw">'+esc(m.raw)+'</div></div>';
   }
-  h+='<div class="srcline">'+esc(t("modelSrc"))+' · '+esc(t("updated"))+' <span class="num">'+fmtTime(new Date(D.at||Date.now()))+'</span> ('+esc(t("mvt"))+')'+
+  h+='<div class="srcline">'+esc(t(D.wx._source==="met"?"metSrc":"modelSrc"))+' · '+esc(t("updated"))+' <span class="num">'+fmtTime(new Date(D.at||Date.now()))+'</span> ('+esc(t("mvt"))+')'+
      (D.cachedAt?' · '+esc(t("cached"))+' <span class="num">'+fmtTime(new Date(D.cachedAt))+'</span>':"")+'</div>';
   el.innerHTML=h;
 }
@@ -735,7 +859,16 @@ function renderHourlyDays(){
 }
 function renderModels(){
   var el=$("#modelsBody"),d=D.models;
-  if(!d||!d.hourly){el.innerHTML='<p class="note">—</p>';return}
+  if(!d||!d.hourly){
+    if(D.wx&&D.wx.hourly){var mi=hourIndex(D.wx.hourly.time),ms=0;
+      for(var mj=mi;mj<Math.min(mi+24,D.wx.hourly.time.length);mj++)ms+=D.wx.hourly.precipitation[mj]||0;
+      el.innerHTML='<div class="models"><div class="model"><div class="k">'+
+        (D.wx._source==="met"?"MET Norway (backup)":"Open-Meteo")+'</div><div><span class="num">'+
+        tempC(D.wx.hourly.temperature_2m[mi])+'</span></div><div class="note">'+esc(t("rain24"))+
+        ': <span class="num">'+num(ms,1)+' mm</span></div></div></div>'+
+        '<p class="note" style="margin-top:10px">⚠️ '+esc(t("metModels"))+'</p>';
+    }else el.innerHTML='<p class="note">—</p>';
+    return}
   var names=[["ecmwf_ifs","ECMWF"],["gfs_seamless","GFS"],["icon_seamless","ICON"],["jma_seamless","JMA"]];
   var idx=hourIndex(d.hourly.time),rains=[];
   var cards=names.map(function(n){
@@ -3847,11 +3980,11 @@ $$("[data-collapse]").forEach(function(b){b.onclick=function(){
   try{
     var cache=JSON.parse(store("dw2-cache")||"null");
     if(cache&&cache.wx&&Math.abs(cache.place.lat-place.lat)<0.01&&Math.abs(cache.place.lon-place.lon)<0.01){
-      D.wx=cache.wx;D.marine=cache.marine;D.at=cache.at;D.cachedAt=cache.at;
+      D.wx=cache.wx;D.marine=cache.marine;D.models=cache.models||null;D.at=cache.at;D.cachedAt=cache.at;
     }
   }catch(e){}
   applyLang();
-  loadAll().then(function(){D.cachedAt=null;renderHero()});loadCyclones();
+  loadAll().then(function(){renderHero()});loadCyclones();
   setInterval(function(){if(!document.hidden){loadAll();loadCyclones()}},15*60*1000);
   setInterval(function(){if(!document.hidden)loadGov()},5*60*1000);
   document.addEventListener("visibilitychange",function(){
