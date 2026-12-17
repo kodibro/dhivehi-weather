@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T13:05:36.250180Z",
-  "generatedAt": "2026-12-17T13:05:36.250180Z",
+  "checkedAt": "2026-12-17T13:10:09.196295Z",
+  "generatedAt": "2026-12-17T13:10:09.196295Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "220 ah vure gina geyah gehlun; Enme bodu gehlun Thimarafuttah",
+      "url": "https://dhauru.com/post/news/47438",
+      "publishedAt": "2026-12-17T13:06:55Z"
+    },
     {
       "source": "Dhauru",
       "title": "Thoofaan Kaani ge ehee ge gothugai 4 million ah vure gina rufiyaa aai saamaanu",
@@ -145,12 +151,6 @@
       "title": "School thakuge report foiy dhee, mahegge chuttee ah",
       "url": "https://dhauru.com/post/news/47433",
       "publishedAt": "2026-12-17T10:24:54Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Book Review: Nasheed ge kuru vaahaka fothun siyaasathaai loaibaa eku 80ge aharu thakah",
-      "url": "https://dhauru.com/post/report/47432",
-      "publishedAt": "2026-12-17T10:18:02Z"
     },
     {
       "source": "Dhuvas",
