@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T04:24:18.039420Z",
-  "generatedAt": "2026-12-17T04:24:18.039420Z",
+  "checkedAt": "2026-12-17T04:29:09.370976Z",
+  "generatedAt": "2026-12-17T04:29:09.370976Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ސަންޑަލޭންޑް ބަލިކޮށް، ކްރިސްޓަލް ޕެލަސް ކަރަބާއޯ ކަޕް ސެމީއަށް",
+      "url": "https://voice.mv/story/17-12-2026-0926-sunderland-balikoh-cristal-pales-carabao-cup-semi-ah",
+      "publishedAt": "2026-12-17T04:26:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ކަރަބާއޯ ކަޕް ސެމީފައިނަލުގެ ޖާގައެއް ލިވަޕޫލް ހޯދައިފި",
@@ -139,12 +145,6 @@
       "title": "Sarukaarun sovereign guarantee dhin 127.5 million dollar ge loan Siyam dhakkavaifi",
       "url": "https://dhauru.com/post/news/47426",
       "publishedAt": "2026-12-16T15:41:01Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރާއްޖެއިން ލޮއި އެކްސްޕޯޓް ކުރުމަށް ހާއްސަ ހުއްދައެއް ނަގަން ޖެހޭ ގޮތަށް ހަމަޖައްސައިފި",
-      "url": "https://voice.mv/story/16-12-2026-2017-raajje-in-loi-export-kurumah-haassa-huhdhaeh-nagan-jehey-gothah-hamajassaifi",
-      "publishedAt": "2026-12-16T15:17:00Z"
     },
     {
       "source": "Dhauru",
