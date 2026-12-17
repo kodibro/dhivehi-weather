@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T10:31:48.990738Z",
-  "generatedAt": "2026-12-17T10:31:48.990738Z",
+  "checkedAt": "2026-12-17T10:36:16.403664Z",
+  "generatedAt": "2026-12-17T10:36:16.403664Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Pakistan ge PM Raees Muizzu ah gulhuvvai thoofaanah fahu eheetherikan dhevvaane kamuge yageenkan",
+      "url": "https://dhauru.com/post/news/47434",
+      "publishedAt": "2026-12-17T10:32:06Z"
+    },
     {
       "source": "VOICE",
       "title": "ޕެންޝަން އޮފީހުގެ އައުޓްރީޗް ޕްލެޓްފޯމް ލޯންޗްކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "Dholhu lakka libey promotion eh BML in fashaifi",
       "url": "https://dhauru.com/post/business/47429",
       "publishedAt": "2026-12-17T06:32:59Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "REPORT - Avas Primary: MDP ge baibaivumah oi maithiri",
-      "url": "https://dhauru.com/post/report/47422",
-      "publishedAt": "2026-12-17T05:28:36Z"
     }
   ],
   "x": {
