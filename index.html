@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.24 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.25 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -111,8 +111,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .modelrow{position:absolute;z-index:820;left:10px;top:10px;display:flex;gap:4px;direction:ltr;background:rgba(5,22,38,.78);border:1px solid rgba(170,210,240,.22);border-radius:999px;padding:3px}
 .modelrow .pill{padding:4px 11px;min-height:32px;font-size:.8em;font-weight:600;color:rgba(226,240,250,.85)}
 .modelrow .pill.on{background:#f4f8fb;color:#0b2438;font-weight:800}
-.layerrow{position:absolute;z-index:820;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;direction:ltr;max-width:calc(100% - 215px)}
-.layerrow .pill{background:rgba(5,22,38,.86);border:1px solid rgba(170,210,240,.28);color:#eaf4fb;padding:7px 14px;min-height:38px;font-size:.9em;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.layerrow{position:absolute;z-index:820;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;direction:ltr;max-width:calc(100% - 20px)}
+.layerrow .pill{flex:0 0 auto;white-space:nowrap;background:rgba(5,22,38,.86);border:1px solid rgba(170,210,240,.28);color:#eaf4fb;padding:7px 14px;min-height:38px;font-size:.9em;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .layerrow .pill.on{background:#f4f8fb;color:#0b2438;border-color:#f4f8fb;font-weight:800}
 .presetrow{display:flex;flex-wrap:nowrap;gap:6px;margin-bottom:8px;align-items:center}
 .presetrow .pill{flex:1;font-weight:700;min-height:44px;padding:8px 4px;white-space:normal;line-height:1.25;font-size:.95em}
@@ -227,7 +227,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.24</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.25</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -258,7 +258,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
         <div id="mapGuard"><button id="mapActivate" type="button"></button></div>
         <div class="modelrow" id="modelRow" role="group" aria-label="Forecast model"></div>
         <div class="legend" id="mapLegend"></div>
-        <div class="layerrow" id="layerRow"></div><div id="cycEdge"></div>
+        <div class="layerrow" id="layerRow"></div>
       </div>
       <div class="timeline" id="mapTimeline">
         <button id="mapPlay" type="button" aria-label="Play / pause">▶</button>
@@ -328,17 +328,17 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.24</p>
+    <p class="num">Dhivehi Weather v2.1.25</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.24 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.25 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.24";
+var VERSION="2.1.25";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -1489,10 +1489,10 @@ function buildLayerRow(){
   var row=$("#layerRow");
   row.innerHTML=LAYER_DEFS.map(function(l){
     return '<button type="button" class="pill'+(activeLayer===l.id?" on":"")+'" data-layer="'+l.id+'" aria-pressed="'+(activeLayer===l.id)+'">'+esc(t(l.key))+"</button>"}).join("")+
-    '<button type="button" class="pill'+(outlinesOn?" on":"")+
-    '" data-outlines="1" aria-pressed="'+outlinesOn+'">'+esc(t("outlinesL"))+"</button>"+
     '<button type="button" class="pill'+(cycloneOn?" on":"")+
-    '" data-cyclone="1" aria-pressed="'+cycloneOn+'">'+esc(t("cycloneL"))+"</button>";
+    '" data-cyclone="1" aria-pressed="'+cycloneOn+'">'+esc(t("cycloneL"))+"</button>"+
+    '<button type="button" class="pill'+(outlinesOn?" on":"")+
+    '" data-outlines="1" aria-pressed="'+outlinesOn+'">'+esc(t("outlinesL"))+"</button>";
   if(!row._bound){row._bound=true;row.addEventListener("click",function(e){
     if(e.target.closest("[data-outlines]")){setOutlines(!outlinesOn);return}
     if(e.target.closest("[data-cyclone]")){setCycloneOn(!cycloneOn);return}
@@ -1587,7 +1587,7 @@ function paintLegend(){
     el.innerHTML='<div class="ltitle">'+esc(t("legendWind"))+'</div>'+
       [[16,"10 km/h"],[30,"25 km/h"],[46,"40+ km/h"]].map(function(r){
         return '<div class="streakrow"><span class="streak" style="width:'+r[0]+'px"></span><span class="num">'+r[1]+"</span></div>"}).join("");
-    updateCycEdge();return;
+    return;
   }
   var sc=hasRain()?SCALES.rain:SCALES[activeLayer];
   if(!sc){el.innerHTML="";return}
@@ -1607,7 +1607,7 @@ function paintLegend(){
         return tickSpan(v,sc.ticks[i])}).join("")+"</span>"+
       '<div class="lsub">'+esc(t(libreState==="ok"?"legendObserved":"legendModel"))+
       (activeLayer==="windrain"?" · "+esc(t("legendWindSub")):"")+"</div>";
-    updateCycEdge();return;
+    return;
   }
   var stops=sc.stops.map(function(s){
     return "rgba("+s[1].join(",")+","+fa+") "+pos(s[0])+"%"}).join(",");
@@ -1617,7 +1617,6 @@ function paintLegend(){
     '<span class="ticks">'+(sc.tickVals||[]).map(function(v,i){
       var lbl=isTemp?(imperial?Math.round(v*9/5+32):v):sc.ticks[i];
       return tickSpan(v,lbl)}).join("")+"</span>";
-  updateCycEdge();
 }
 function initMap(){
   if(mapReady||typeof L==="undefined"){
@@ -1658,7 +1657,7 @@ function initMap(){
   map.on("zoomend moveend resize",function(){sizeCanvases(true);drawField();
     if(activeLayer==="sat")showSatFrame(frameIdx);
     if(hasRain()&&libreState==="ok"){libreAssertShown();librePreloadAll(true)}
-    refreshMapLabels();chooseGrid();applyOutlineStyle();updateCycEdge()});
+    refreshMapLabels();chooseGrid();applyOutlineStyle()});
   map.on("dragstart",function(){if(activePreset){activePreset=null;buildPresetRow()}});
   /* tap/click only for values: hover used to move the readout away from
      the tap marker, so coordinates and marker disagreed */
@@ -3086,7 +3085,6 @@ function refreshMapLabels(){
     className:"",iconSize:[150,30],iconAnchor:[75,compact?24:34],
     html:'<div class="place-pin'+(compact?" compact":"")+'">'+esc(placeName())+
       (pt!=null?' <span class="num">'+tempLabel(pt,1)+"</span>":"")+"</div>"})}).addTo(map);
-  updateCycEdge(); /* place pill moved: keep the cyclone pill clear of it */
 }
 /* ---------- tropical cyclones (GDACS, official) + early-watch lows ----------
    GDACS MAP feed (CORS-open, verified 2026-12-17): track segments with
@@ -3094,7 +3092,12 @@ function refreshMapLabels(){
    No per-point wind/pressure in the feed — the table says so honestly.
    Early-watch lows are MODEL guidance only, never official cyclones. */
 var cyclones=[],cycState="idle",cycAt=0,cycGroup=null,cycSelected=null,lowGroup=null,earlyLows=[];
-var cycloneOn=store("dw2-cyclone")==="1",cycPanelOpen=false; /* v2.1.23: cyclone OFF unless user selects it */
+/* v2.1.25 migration (Ahmed): cyclone forced OFF once, whatever an older
+   build stored under dw2-cyclone — the BERTRAND chip/track showed with no
+   pill in sight. Only a fresh tap on the 🌀 Cyclone pill turns it on;
+   that choice then sticks under the new key. */
+var cycloneOn=store("dw2-cyclone-2125")==="1",cycPanelOpen=false;
+if(store("dw2-cyclone-2125")==null)store("dw2-cyclone","0");
 function catOf(wind){
   if(wind==null||!isFinite(wind))return{label:"—",cls:"d"};
   if(wind<63)return{label:"D",cls:"d"};
@@ -3192,14 +3195,13 @@ function loadCyclones(){
   });
 }
 function setCycloneOn(on){
-  cycloneOn=!!on;store("dw2-cyclone",cycloneOn?"1":"0");
+  cycloneOn=!!on;store("dw2-cyclone-2125",cycloneOn?"1":"0");store("dw2-cyclone",cycloneOn?"1":"0");
   buildLayerRow();drawCyclones();drawLows();
 }
 function drawCyclones(){
-  var edge=$("#cycEdge");if(edge)edge.innerHTML=""; /* no edge pill, ever */
   if(!map||typeof L==="undefined")return;
   if(cycGroup){map.removeLayer(cycGroup);cycGroup=null}
-  if(!cycloneOn||!cyclones.length)return; /* name/marker/track/cone only when selected */
+  if(!cycloneOn||!cyclones.length)return; /* icon/track/cone only when 🌀 selected; name NEVER on map */
   var layers=[],renderer=L.canvas({pane:"cyclonePane",padding:0.5});
   cyclones.forEach(function(c){
     c.bands.forEach(function(f){
@@ -3235,18 +3237,17 @@ function drawCyclones(){
         color:isNow?"#ffffff":col,weight:isNow?2.4:1.6,
         fillColor:future?"rgba(6,30,48,.9)":col,fillOpacity:1}));
     });
-    /* small icon only on the map face — no name pill (Ahmed v2.1.23);
-       tap opens the details panel below */
+    /* small 🌀 icon only on the map face — name chip NEVER on the map,
+       even when selected (Ahmed v2.1.25); name lives in the panel below,
+       tap the icon to open it */
     var mk=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"",iconSize:[36,36],
-      iconAnchor:[18,18],html:'<div class="cyc-marker" title="'+esc(c.name)+'" aria-label="'+esc(c.name)+'">🌀</div>'})});
+      iconAnchor:[18,18],html:'<div class="cyc-marker" aria-label="'+esc(c.name)+'">🌀</div>'})});
     mk.on("click",function(){cycSelected=c.id;cycPanelOpen=true;renderCyclonePanel();
       var el=$("#cycPanel");if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"})});
     layers.push(mk);
   });
   cycGroup=L.layerGroup(layers).addTo(map);
-  updateCycEdge();
 }
-function updateCycEdge(){var el=$("#cycEdge");if(el)el.innerHTML=""} /* far cyclone: no edge pill/name overlay */
 function renderCyclonePanel(){
   var el=$("#cycPanel"),banner=$("#cycBanner");if(!el)return;
   var near=cyclones.filter(function(c){return c.distKm<=1000}); /* banner only if truly close */
