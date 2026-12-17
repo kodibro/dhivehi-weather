@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T21:17:02.459422Z",
-  "generatedAt": "2026-12-17T21:17:02.459422Z",
+  "checkedAt": "2026-12-17T21:21:34.348260Z",
+  "generatedAt": "2026-12-17T21:21:34.348260Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ލަންކާ ކައިރީގައި ހޯމަ ހާތާނގައި ލޯ ޕްރެޝަރެއް އުފެދިދާނެ ކަމަށް އައިއެމްޑީން ލަފާކޮށްފި",
+      "url": "https://dhuvas.mv/story/18-12-2026-0216-lanka-kaireegai-hoama-haa-thaangai-low-pressure-eh-ufedhidhaane-kamah-imd-in",
+      "publishedAt": "2026-12-17T21:16:30Z"
+    },
     {
       "source": "VOICE",
       "title": "ޒަމާނީ ފެންވަރުގެ ތެރަޕީގެ ޚިދުމަތްދެވޭ މަރުކަޒެއް ޤާއިމުކުރުމުގެ މަސައްކަތް ފަށައިފިން: ރައީސް",
@@ -157,12 +163,6 @@
       "title": "School thakuge report foiy dhee, mahegge chuttee ah",
       "url": "https://dhauru.com/post/news/47433",
       "publishedAt": "2026-12-17T10:24:54Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ޕެންޝަން އޮފީހުގެ އައުޓްރީޗް ޕްލެޓްފޯމް ލޯންޗްކޮށްފި",
-      "url": "https://dhuvas.mv/story/17-12-2026-1500-pension-ofeehuge-outreach-platform-launch-koffi",
-      "publishedAt": "2026-12-17T10:00:38Z"
     }
   ],
   "x": {
