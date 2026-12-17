@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T02:25:46.672602Z",
-  "generatedAt": "2026-12-17T02:25:46.672602Z",
+  "checkedAt": "2026-12-17T02:30:36.275752Z",
+  "generatedAt": "2026-12-17T02:30:36.275752Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އަންނަ މަހުން ފެށިގެން އިޙުތިރާމު އަދާކުރުމުގެ ލޯގޯ ސަރުކާރުގެ ލިޔެކިޔުންތަކުގައި ޖަހަން ފަށަނީ",
+      "url": "https://dhuvas.mv/story/17-12-2026-0711-anna-mahun-feshigen-ihuthiraamu-adhaakurumuge-logo-sarukaaruge-liyekiyunthakugai",
+      "publishedAt": "2026-12-17T02:11:10Z"
+    },
     {
       "source": "VOICE",
       "title": "މަސްވެރިންގެ ބަގީޗާ ސަރަހައްދުގައި އަލަށް ހެދި ޖެޓީތައް އާންމުންނަށް ހުޅުވާލައިފި",
@@ -115,12 +121,6 @@
       "title": "އައްޑޫގައި މޫސުމީ ރާޑަރެއް ބެހެއްޓުމަށް ތިން މިލިޔަން ޔޫރޯގެ އެއްބަސްވުމެއްގައި ސޮއިކޮށްފި",
       "url": "https://dhuvas.mv/story/16-12-2026-2141-addu-gai-moosumee-radar-eh-behettumah-3-million-euro-ge-ebbasvumehgai-soe-koffi",
       "publishedAt": "2026-12-16T16:41:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކާނި ތޫފާނުގައި ބޮޑު ގެއްލުމެއް ރިޕޯޓުކުރީ އެންމެ ރިސޯޓަކުން",
-      "url": "https://dhuvas.mv/story/16-12-2026-2137-kaani-thoofaanugai-bodu-gellumeh-reportukuree-enme-resortakun",
-      "publishedAt": "2026-12-16T16:37:00Z"
     },
     {
       "source": "Dhauru",
