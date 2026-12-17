@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-17T05:55:41.684706Z",
-  "generatedAt": "2026-12-17T05:55:41.684706Z",
+  "checkedAt": "2026-12-17T06:00:08.600018Z",
+  "generatedAt": "2026-12-17T06:00:08.600018Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -159,9 +159,9 @@
     }
   ],
   "bridge": {
-    "windKmh": 9.4,
-    "windMph": 5.84,
-    "gustKmh": 17.3,
+    "windKmh": 9.0,
+    "windMph": 5.59,
+    "gustKmh": 16.2,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -178,7 +178,7 @@
       "worstHour": "2026-12-17T16:00",
       "peakGustKmh": 17.3,
       "rain48mm": 0.3,
-      "cycloneTrackKm": 1711.0,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -187,10 +187,10 @@
       "lon": 73.0,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-17T06:00",
-      "peakGustKmh": 18.0,
+      "worstHour": "2026-12-19T04:00",
+      "peakGustKmh": 17.6,
       "rain48mm": 1.2,
-      "cycloneTrackKm": 1686.7,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -202,7 +202,7 @@
       "worstHour": "2026-12-17T07:00",
       "peakGustKmh": 20.2,
       "rain48mm": 1.1,
-      "cycloneTrackKm": 1645.9,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -214,7 +214,7 @@
       "worstHour": "2026-12-18T02:00",
       "peakGustKmh": 23.0,
       "rain48mm": 1.4,
-      "cycloneTrackKm": 1596.3,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -223,10 +223,10 @@
       "lon": 72.9,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-17T06:00",
-      "peakGustKmh": 25.9,
+      "worstHour": "2026-12-17T07:00",
+      "peakGustKmh": 24.8,
       "rain48mm": 0.2,
-      "cycloneTrackKm": 1599.7,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -238,7 +238,7 @@
       "worstHour": "2026-12-17T10:00",
       "peakGustKmh": 28.8,
       "rain48mm": 0.3,
-      "cycloneTrackKm": 1546.7,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -247,10 +247,10 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-17T06:00",
-      "peakGustKmh": 27.7,
-      "rain48mm": 2.2,
-      "cycloneTrackKm": 1546.7,
+      "worstHour": "2026-12-18T01:00",
+      "peakGustKmh": 25.6,
+      "rain48mm": 1.9,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -261,8 +261,8 @@
       "alertSource": null,
       "worstHour": "2026-12-17T08:00",
       "peakGustKmh": 33.1,
-      "rain48mm": 6.5,
-      "cycloneTrackKm": 1441.9,
+      "rain48mm": 5.0,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -273,8 +273,8 @@
       "alertSource": null,
       "worstHour": "2026-12-19T03:00",
       "peakGustKmh": 27.0,
-      "rain48mm": 2.8,
-      "cycloneTrackKm": 1450.9,
+      "rain48mm": 2.2,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -285,8 +285,8 @@
       "alertSource": null,
       "worstHour": "2026-12-17T19:00",
       "peakGustKmh": 27.0,
-      "rain48mm": 8.8,
-      "cycloneTrackKm": 1423.8,
+      "rain48mm": 7.6,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -297,8 +297,8 @@
       "alertSource": null,
       "worstHour": "2026-12-19T02:00",
       "peakGustKmh": 23.4,
-      "rain48mm": 9.2,
-      "cycloneTrackKm": 1358.2,
+      "rain48mm": 8.6,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -309,8 +309,8 @@
       "alertSource": null,
       "worstHour": "2026-12-17T07:00",
       "peakGustKmh": 23.0,
-      "rain48mm": 10.4,
-      "cycloneTrackKm": 1330.8,
+      "rain48mm": 10.2,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -321,8 +321,8 @@
       "alertSource": null,
       "worstHour": "2026-12-19T05:00",
       "peakGustKmh": 26.3,
-      "rain48mm": 10.3,
-      "cycloneTrackKm": 1363.5,
+      "rain48mm": 9.9,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -334,7 +334,7 @@
       "worstHour": "2026-12-18T23:00",
       "peakGustKmh": 24.8,
       "rain48mm": 11.8,
-      "cycloneTrackKm": 1345.9,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -345,8 +345,8 @@
       "alertSource": null,
       "worstHour": "2026-12-17T13:00",
       "peakGustKmh": 27.4,
-      "rain48mm": 15.4,
-      "cycloneTrackKm": 1288.4,
+      "rain48mm": 14.8,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -358,7 +358,7 @@
       "worstHour": "2026-12-17T14:00",
       "peakGustKmh": 29.5,
       "rain48mm": 19.7,
-      "cycloneTrackKm": 1239.7,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -369,8 +369,8 @@
       "alertSource": "Alert white",
       "worstHour": "2026-12-17T12:00",
       "peakGustKmh": 34.9,
-      "rain48mm": 25.1,
-      "cycloneTrackKm": 1118.2,
+      "rain48mm": 25.0,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -381,8 +381,8 @@
       "alertSource": "Alert white",
       "worstHour": "2026-12-17T17:00",
       "peakGustKmh": 35.3,
-      "rain48mm": 24.9,
-      "cycloneTrackKm": 1085.1,
+      "rain48mm": 24.6,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -393,8 +393,8 @@
       "alertSource": "Alert white",
       "worstHour": "2026-12-17T12:00",
       "peakGustKmh": 36.7,
-      "rain48mm": 33.4,
-      "cycloneTrackKm": 1014.9,
+      "rain48mm": 32.4,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
     {
@@ -405,8 +405,8 @@
       "alertSource": "Alert white",
       "worstHour": "2026-12-17T13:00",
       "peakGustKmh": 39.2,
-      "rain48mm": 43.1,
-      "cycloneTrackKm": 992.1,
+      "rain48mm": 40.1,
+      "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     }
   ],
@@ -425,11 +425,11 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 9.4,
-      "gustKmh": 17.3,
-      "directionDeg": 89,
-      "pressureHpa": 1013.6,
-      "tempC": 26.7,
+      "windKmh": 9.0,
+      "gustKmh": 16.2,
+      "directionDeg": 96,
+      "pressureHpa": 1013.4,
+      "tempC": 26.8,
       "table5day": [
         {
           "date": "2026-12-17",
@@ -468,10 +468,10 @@
       "atoll": "Haa Dhaalu Atoll",
       "lat": 6.62,
       "lon": 73.07,
-      "windKmh": 11.4,
+      "windKmh": 11.2,
       "gustKmh": 16.2,
       "directionDeg": 118,
-      "pressureHpa": 1013.7,
+      "pressureHpa": 1013.5,
       "tempC": 28.1,
       "table5day": [
         {
@@ -511,11 +511,11 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 12.2,
-      "gustKmh": 18.4,
-      "directionDeg": 314,
-      "pressureHpa": 1013.3,
-      "tempC": 27.9,
+      "windKmh": 12.8,
+      "gustKmh": 19.1,
+      "directionDeg": 312,
+      "pressureHpa": 1013.1,
+      "tempC": 27.8,
       "table5day": [
         {
           "date": "2026-12-17",
@@ -554,10 +554,10 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 17.8,
+      "windKmh": 17.0,
       "gustKmh": 29.2,
-      "directionDeg": 263,
-      "pressureHpa": 1013.5,
+      "directionDeg": 260,
+      "pressureHpa": 1013.3,
       "tempC": 26.8,
       "table5day": [
         {
@@ -597,11 +597,11 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 25.6,
+      "windKmh": 25.8,
       "gustKmh": 33.1,
-      "directionDeg": 271,
-      "pressureHpa": 1013.1,
-      "tempC": 27.5,
+      "directionDeg": 272,
+      "pressureHpa": 1013.0,
+      "tempC": 27.6,
       "table5day": [
         {
           "date": "2026-12-17",
@@ -640,10 +640,10 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 26.4,
-      "gustKmh": 35.3,
-      "directionDeg": 276,
-      "pressureHpa": 1013.2,
+      "windKmh": 26.9,
+      "gustKmh": 36.0,
+      "directionDeg": 275,
+      "pressureHpa": 1013.1,
       "tempC": 27.5,
       "table5day": [
         {
@@ -682,73 +682,73 @@
   "forecast3h": {
     "slots": [
       {
-        "time": "2026-12-17T06:00",
-        "tempC": 25.4,
-        "windKmh": 13.5,
-        "directionDeg": 60,
+        "time": "2026-12-17T07:00",
+        "tempC": 26.2,
+        "windKmh": 11.6,
+        "directionDeg": 68,
         "humidityPct": null,
-        "rainMm": 5.5,
-        "code": 81
+        "rainMm": 0.7,
+        "code": 53
       },
       {
-        "time": "2026-12-17T09:00",
-        "tempC": 25.9,
-        "windKmh": 14.9,
-        "directionDeg": 55,
+        "time": "2026-12-17T10:00",
+        "tempC": 26.5,
+        "windKmh": 10.7,
+        "directionDeg": 68,
         "humidityPct": null,
-        "rainMm": 0.2,
+        "rainMm": 0.1,
         "code": 51
       },
       {
-        "time": "2026-12-17T12:00",
-        "tempC": 27.0,
-        "windKmh": 5.7,
-        "directionDeg": 125,
+        "time": "2026-12-17T13:00",
+        "tempC": 27.2,
+        "windKmh": 9.7,
+        "directionDeg": 115,
         "humidityPct": null,
         "rainMm": 0.0,
-        "code": 0
+        "code": 2
       },
       {
-        "time": "2026-12-17T15:00",
-        "tempC": 27.3,
-        "windKmh": 10.5,
+        "time": "2026-12-17T16:00",
+        "tempC": 27.6,
+        "windKmh": 12.4,
+        "directionDeg": 133,
+        "humidityPct": null,
+        "rainMm": 0.1,
+        "code": 51
+      },
+      {
+        "time": "2026-12-17T19:00",
+        "tempC": 28.7,
+        "windKmh": 13.4,
+        "directionDeg": 121,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 3
+      },
+      {
+        "time": "2026-12-17T22:00",
+        "tempC": 27.9,
+        "windKmh": 16.9,
         "directionDeg": 110,
         "humidityPct": null,
         "rainMm": 0.1,
         "code": 51
       },
       {
-        "time": "2026-12-17T18:00",
-        "tempC": 28.6,
-        "windKmh": 11.2,
-        "directionDeg": 132,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 3
-      },
-      {
-        "time": "2026-12-17T21:00",
-        "tempC": 28.6,
-        "windKmh": 11.4,
-        "directionDeg": 131,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 3
-      },
-      {
-        "time": "2026-12-18T00:00",
-        "tempC": 27.5,
-        "windKmh": 15.5,
-        "directionDeg": 113,
+        "time": "2026-12-18T01:00",
+        "tempC": 27.4,
+        "windKmh": 14.9,
+        "directionDeg": 120,
         "humidityPct": null,
         "rainMm": 0.1,
         "code": 51
       },
       {
-        "time": "2026-12-18T03:00",
-        "tempC": 27.3,
-        "windKmh": 10.9,
-        "directionDeg": 135,
+        "time": "2026-12-18T04:00",
+        "tempC": 27.5,
+        "windKmh": 9.3,
+        "directionDeg": 137,
         "humidityPct": null,
         "rainMm": 0.0,
         "code": 3
@@ -828,7 +828,7 @@
       "rainMm": 3.6
     }
   ],
-  "rain24mm": 21.5,
+  "rain24mm": 26.9,
   "hotlines": [
     {
       "name": "NDMA (emergency)",
