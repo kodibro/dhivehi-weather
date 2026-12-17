@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.22 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.24 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -77,8 +77,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .vbadge{font-size:1.5em;font-weight:800;border-radius:16px;padding:12px 22px;color:#10222e}
 .vbadge.safe{background:var(--good)}.vbadge.caution{background:var(--warn)}.vbadge.rough{background:var(--bad);color:#fff}
 .vreasons{color:var(--muted);flex:1 1 240px}
-.bars{display:flex;align-items:flex-end;gap:2px;height:110px;direction:ltr;margin:8px 0 4px}
-.bars i{flex:1;border-radius:3px 3px 0 0;background:rgba(125,211,252,.25);min-height:3px}
+.bars{position:relative;display:flex;align-items:flex-end;gap:2px;height:110px;direction:ltr;margin:8px 0 4px;border-bottom:1px solid rgba(170,220,245,.35);background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),rgba(170,220,245,.14) calc(25% - 1px),rgba(170,220,245,.14) 25%)}
+.bars i{flex:1;border-radius:3px 3px 0 0;background:rgba(125,211,252,.45);min-height:3px}
+.bars i.miss{background:repeating-linear-gradient(45deg,rgba(170,220,245,.12) 0 3px,transparent 3px 6px)}
+.bars.dry{height:56px}
+.bars.dry::after{content:attr(data-note);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.92em;pointer-events:none}
+.barscale{display:flex;justify-content:space-between;color:var(--faint);font-size:.78em;direction:ltr;margin-top:6px}
 .bars i.w1{background:#38bdf8}.bars i.w2{background:#facc15}.bars i.w3{background:#fb923c}.bars i.w4{background:#f43f5e}
 .axis{display:flex;justify-content:space-between;color:var(--faint);font-size:.8em;direction:ltr}
 .rainhead{font-size:1.25em;font-weight:700}
@@ -134,7 +138,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .legend .ticks{display:flex;justify-content:space-between;margin-top:3px}
 .legend .ticks span{white-space:nowrap}
 .legend .streakrow{display:flex;align-items:center;gap:8px;margin:3px 0;color:rgba(226,240,250,.9)}
-.legend .streak{display:inline-block;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff)}#mapStatus .maperr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#mapStatus .err{display:block;flex:1 1 220px}.leaflet-tile-pane{filter:grayscale(1) sepia(.92) hue-rotate(175deg) saturate(2.1) brightness(.8) contrast(1.15)}.leaflet-sat-pane img{mix-blend-mode:screen;filter:saturate(.78) contrast(1.3) brightness(.94)}.libre-frame,.sat-frame{transition:none}.libre-frame .leaflet-tile,.sat-frame .leaflet-tile{transition:none!important}.legend .ticks{position:relative;height:1.15em}.legend .ticks span{position:absolute;transform:translateX(-50%)}
+.legend .streak{display:inline-block;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff)}#mapStatus .maperr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#mapStatus .err{display:block;flex:1 1 220px}.leaflet-tile-pane{filter:brightness(.56) saturate(.7) contrast(1.07)}.leaflet-sat-pane img{mix-blend-mode:screen;filter:saturate(.78) contrast(1.3) brightness(.94)}.libre-frame,.sat-frame{transition:none}.libre-frame .leaflet-tile,.sat-frame .leaflet-tile{transition:none!important}.legend .ticks{position:relative;height:1.15em}.legend .ticks span{position:absolute;transform:translateX(-50%)}
 .leaflet-container{font-family:inherit;background:#051426}
 .leaflet-bottom.leaflet-right{bottom:56px}
 .leaflet-control-attribution{opacity:.78}
@@ -151,7 +155,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .region-label.country{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff}
 .region-label .pillbg{display:inline-block;background:rgba(4,18,32,.76);border:1px solid rgba(170,205,235,.2);padding:2px 10px;border-radius:999px}
 .region-label.sea{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(148,182,210,.62);font-weight:600}
-.cyc-edge{position:absolute;z-index:830;transform:translate(-50%,-50%);background:rgba(90,26,18,.92);border:1.5px solid #ffb020;color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.86em;line-height:1.3;text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.55);direction:ltr;max-width:calc(100% - 16px)}
 .cyc-banner{display:none;margin-top:10px;background:rgba(180,60,40,.28);border:1px solid rgba(255,150,110,.65);border-radius:14px;padding:11px 15px;font-weight:700}
 .cyc-banner.show{display:block}
 .cyc-panel{margin-top:10px;background:rgba(4,22,38,.62);border:1px solid var(--line);border-radius:14px;padding:12px 15px}
@@ -164,7 +167,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .catbadge.d{background:#6db3f2}.catbadge.ts{background:#3ecf8e}.catbadge.c1{background:#a3e635}
 .catbadge.c2{background:#facc15}.catbadge.c3{background:#fb923c}.catbadge.c4{background:#f87171}.catbadge.c5{background:#e879f9}
 .newbadge{background:#dc2626;color:#fff;border-radius:6px;padding:1px 8px;font-weight:800;font-size:.82em}
-.cyc-marker{background:rgba(6,30,48,.92);border:2px solid #ffb020;color:#fff;border-radius:999px;padding:3px 11px;font-weight:800;font-size:12px;white-space:nowrap;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.cyc-marker{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(6,30,48,.92);border:2px solid #ffb020;border-radius:50%;font-size:19px;box-shadow:0 6px 18px rgba(0,0,0,.55);cursor:pointer}
 .low-marker{text-align:center}
 .low-marker .lc{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(205,55,45,.92);color:#fff;font-weight:900;font-size:15px;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .low-marker .ll{display:block;margin-top:2px;background:rgba(4,18,32,.78);color:#f2f8fc;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:700;white-space:nowrap}
@@ -224,7 +227,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.22</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.24</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -325,17 +328,17 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.22</p>
+    <p class="num">Dhivehi Weather v2.1.24</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.22 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.24 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.22";
+var VERSION="2.1.24";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -373,7 +376,7 @@ hourly:"🕐 Next 24 hours & rain · 48 hours",hourlySub:"Same model, same numbe
 days:"📅 7-day forecast",models:"🧭 Do the models agree?",modelsSub:"Tropical showers are small — models place them differently. Here is the honest spread for the next 24 hours, not one pretend number.",
 agree:"Models mostly agree.",disagree:"Models disagree on rain — trust the range, not one number.",rain24:"Rain 24h",tempNow:"Temp now",
 map:"🗺️ Live weather map",mapSub:"Our own animated Asia-region map — flowing wind, real satellite clouds, rain and temperature, so systems approaching the Maldives are visible. Same map on web and in the APK.",mapTap:"👆 Tap to use the map",
-windRainL:"Wind + rain",windL:"Wind",outlinesL:"Outlines",sat:"Satellite",rainL:"Rain",tempL:"Temperature",legendRain:"Rain (mm/h)",legendWindSub:"streaks = wind",legendWind:"Wind streaks — longer = stronger",
+windRainL:"Wind + rain",windL:"Wind",outlinesL:"Outlines",cycloneL:"🌀 Cyclone",sat:"Satellite",rainL:"Rain",tempL:"Temperature",legendRain:"Rain (mm/h)",legendWindSub:"streaks = wind",legendWind:"Wind streaks — longer = stronger",
 mapLock:"🔒 Lock map",mapAsia:"🌏 Asia",mapFit:"🇲🇻 Whole Maldives",mapExpand:"⛶ Bigger",mapShrink:"⛶ Smaller",mapLoading:"Loading map data…",
 mapFail:"This map layer could not load. Nothing is faked — tap Retry, or open Windy as a backup.",retry:"↻ Retry",openWindy:"Open in Windy ↗",
 srcWindRain:"Wind (Open-Meteo model) + observed rain (LibreWXR: NOAA RRQPE/ECMWF) — white streaks are wind, colour only where rain falls",srcWindRainModel:"Wind + model rain forecast (Open-Meteo) — blue where rain is light, dark red where severe; observed rain (LibreWXR) unreachable right now",srcWind:"Model wind (Open-Meteo) — white streaks only, longer and brighter where wind is stronger",srcSat:"Observed — Himawari satellite infrared (NASA GIBS), cloud tops coloured by temperature (scale approximate; far-western edge is beyond the satellite disk)",
@@ -385,7 +388,7 @@ live:"● LIVE",photo:"◉ PHOTO",off:"○ OFFLINE",tapPlay:"Tap to play live",c
 sun:"☀️ Sun, moon & air",sunrise:"Sunrise",sunset:"Sunset",moon:"Moon",aqi:"Air quality (US AQI)",pm25:"PM2.5",
 fish:"🎣 Fishing conditions",fishBest:"Calmest window next 24h",fishNote:"From model wind + waves for this place. Check MMS before going out.",
 dlTitle:"Get Dhivehi Weather on your PC",dlWin:"⬇ Download for PC (EXE) · 71 MB",dlApk:"⬇ Download Android APK",dlPcNote:"Portable — no install. Download it, then double-click to open. First run Windows may show “Windows protected your PC” — tap More info → Run anyway.",
-foot:"Live in your browser: Open-Meteo forecast, marine & map grids, Rainbow rain nowcast, VRMM METAR observation, MMS official alerts, NASA GIBS Himawari satellite, Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0, Esri dark base tinted navy, Natural Earth land and outlines (no labels). No account, no server of ours.",
+foot:"Live in your browser: Open-Meteo forecast, marine & map grids, Rainbow rain nowcast, VRMM METAR observation, MMS official alerts, NASA GIBS Himawari satellite, Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0, Esri imagery base, darkened (no labels), Natural Earth land and outlines (no labels). No account, no server of ours.",
 footWarn:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
 wxFail:"Weather could not be loaded. Check your connection and tap Refresh — no numbers are invented.",
 welcome:[["🌦️","Dhivehi Weather","Live weather for the Maldives, Dhivehi first — rain, sea, alerts, cameras and map in one clean page."],
@@ -408,7 +411,7 @@ hourly:"🕐 ކުރިޔަށް އޮތް 24 ގަޑިއިރު އަދި ވާރޭ · 
 days:"📅 ކުރިޔަށް އޮތް 7 ދުވަސް",models:"🧭 މޮޑެލްތައް އެއްބަސްވޭތޯ؟",modelsSub:"ޓްރޮޕިކަލް ވާރޭ ކުދި — މޮޑެލްތަކުން ތަފާތު ތަނެއްގައި ދައްކައި. 24 ގަޑިއިރުގެ ހަގީގީ ތަފާތު މިތާ، އެއް ނަންބަރެއް ނޫން.",
 agree:"މޮޑެލްތައް ގިނަ ގޮތުން އެއްބަސްވޭ.",disagree:"ވާރޭގައި މޮޑެލްތައް ތަފާތު — ރޭންޖަށް އިތުބާރު ކުރޭ، އެއް ނަންބަރަކަށް ނޫން.",rain24:"24 ގަޑިއިރުގެ ވާރޭ",tempNow:"މިހާރުގެ ފިނިހޫނުމިން",
 map:"🗺️ ލައިވް މޫސުން މެޕް",mapSub:"އަހަރެމެންގެ އަމިއްލަ އޭޝިއާ ސަރަހައްދު މެޕް — ވައި، ސެޓެލައިޓް ވިލާ، ވާރޭ، ފިނިހޫނުމިން. ދިވެހިރާއްޖެއަށް އަންނަ މޫސުން ދެކޭނެ. ވެބާއި APK ގައި އެއްގޮތް.",mapTap:"👆 މެޕް ބޭނުންކުރުމަށް ޖަހާ",
-windRainL:"ވައި + ވާރޭ",windL:"ވައި",outlinesL:"ސަރަހައްދު",sat:"ސެޓެލައިޓް",rainL:"ވާރޭ",tempL:"ފިނިހޫނުމިން",legendRain:"ވާރޭ (mm/h)",legendWindSub:"ރޮނގު = ވައި",legendWind:"ވައި — ދިގު ރޮނގު = ބާރު ވައި",
+windRainL:"ވައި + ވާރޭ",windL:"ވައި",outlinesL:"ސަރަހައްދު",cycloneL:"🌀 ސައިކްލޯން",sat:"ސެޓެލައިޓް",rainL:"ވާރޭ",tempL:"ފިނިހޫނުމިން",legendRain:"ވާރޭ (mm/h)",legendWindSub:"ރޮނގު = ވައި",legendWind:"ވައި — ދިގު ރޮނގު = ބާރު ވައި",
 mapLock:"🔒 މެޕް ބަންދުކުރޭ",mapAsia:"🌏 އޭޝިއާ",mapFit:"🇲🇻 ރާއްޖެ ފުރިހަމަ",mapExpand:"⛶ ބޮޑުކުރޭ",mapShrink:"⛶ ކުޑަކުރޭ",mapLoading:"މެޕް ޑޭޓާ ލޯޑުވަމުން…",
 mapFail:"މި މެޕް ލޭޔަރު ލޯޑުނުވި. އެއްޗެއް ހަދާފައެއް ނުވާނެ — އަލުން ބަލާ އަށް ޖަހާ، ނުވަތަ Windy ހުޅުވާ.",retry:"↻ އަލުން ބަލާ",openWindy:"Windy ހުޅުވާ ↗",
 srcWindRain:"ވައި (Open-Meteo މޮޑެލް) + މަޝާހަދާ ވާރޭ (LibreWXR) — ހުދު ރޮނގު ވައި، ވާރޭ އޮތް ތަނެއްގައި އެކަނި ކުލަ",srcWindRainModel:"ވައި + މޮޑެލް ވާރޭ ފޯރްކާސްޓް (Open-Meteo) — ވާރޭ ލިބޭނެ ތަނެއްގައި ކުލަ؛ މަޝާހަދާ ވާރޭ މިހާރު ނުލިބޭ",srcWind:"މޮޑެލް ވައި (Open-Meteo) — ހުދު ރޮނގު އެކަނި، ބާރު ވައިގައި ދިގު އަދި އަލި",srcSat:"މަޝާހަދާ — Himawari ސެޓެލައިޓް އިންފްރާރެޑް (NASA GIBS)",
@@ -420,7 +423,7 @@ live:"● ލައިވް",photo:"◉ ފޮޓޯ",off:"○ ނުހިނގޭ",tapPlay:"�
 sun:"☀️ އިރު، ހަނދު އަދި ހަވާ",sunrise:"އިރު އަރާ ވަގުތު",sunset:"އިރު އޮއްސޭ ވަގުތު",moon:"ހަނދު",aqi:"ހަވާގެ ސިއްހަތު (US AQI)",pm25:"PM2.5",
 fish:"🎣 މަސްވެރިކަމުގެ ހާލަތު",fishBest:"24 ގަޑިއިރުގެ އެންމެ މަޑު ވަގުތު",fishNote:"މި ތަނުގެ މޮޑެލް ވައި + ރާޅުން. ނިކުތުމުގެ ކުރިން MMS ބަލާ.",
 dlTitle:"ތިބާގެ PC ގައި ދިވެހި މޫސުން",dlWin:"⬇ PC އަށް ޑައުންލޯޑްކުރޭ (EXE) · 71 MB",dlApk:"⬇ Android APK ޑައުންލޯޑްކުރޭ",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑްކޮށް ދެފަހަރު ޖަހައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway ޖަހާ.",
-foot:"ބްރައުޒަރުގައި ލައިވް: Open-Meteo ފޯރްކާސްޓް + މެރިން، Rainbow ވާރޭ، VRMM METAR މަޝާހަދާ، MMS ރަސްމީ އެލާޓް، NASA GIBS Himawari ސެޓެލައިޓް، Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0، Natural Earth ސަރަހައްދު، Esri ޑާކް މެޕް. އެކައުންޓެއް ނެތް.",
+foot:"ބްރައުޒަރުގައި ލައިވް: Open-Meteo ފޯރްކާސްޓް + މެރިން، Rainbow ވާރޭ، VRMM METAR މަޝާހަދާ، MMS ރަސްމީ އެލާޓް، NASA GIBS Himawari ސެޓެލައިޓް، Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0، Natural Earth ސަރަހައްދު، Esri ލޭބަލެއް ނެތް މެޕް. އެކައުންޓެއް ނެތް.",
 footWarn:"ފޯރްކާސްޓަށްވުރެ އޮފިޝަލް ވޯނިންގަށް އިތުބާރު ކުރައްވާ. MMS އަދި NDMA ގެ އިރުޝާދަށް ތަބާވެ ވަޑައިގަންނަވާ.",
 wxFail:"މޫސުން ލޯޑުނުވި. ކަނެކްޝަން ބަލައި އަޕްޑޭޓްކުރޭ އަށް ޖަހާ — ނަންބަރެއް ހަދާފައެއް ނުވާނެ.",
 welcome:[["🌦️","ދިވެހި މޫސުން","ދިވެހިރާއްޖޭގެ ލައިވް މޫސުން، ދިވެހި ފުރަތަމަ — ވާރޭ، ކަނޑު، އެލާޓް، ކެމެރާ އަދި މެޕް އެއް ސާފު ޕޭޖެއްގައި."],
@@ -564,23 +567,34 @@ function renderVerdict(){
 }
 function renderRain4(){
   var el=$("#rain4Body"),rows=D.rainbow&&D.rainbow.forecast;
-  if(rows&&rows.length){
-    var nowS=Date.now()/1000,buckets=[],i;
+  /* Freshness gate (v2.1.24, verified live: worker returns ~236 one-minute
+     rows starting at the fetch minute + fetchedAt ms). A stale cached
+     nowcast must never wear a fresh "Updated" time — if the rows do not
+     cover now, fall through to the labelled model fallback. */
+  var nowS=Date.now()/1000,fetchedAt=D.rainbow&&D.rainbow.fetchedAt;
+  var fresh=rows&&rows.length>=60&&rows[0].t>=nowS-1200&&rows[0].t<=nowS+900&&
+    rows[rows.length-1].t>=nowS+3600&&(!fetchedAt||Date.now()-fetchedAt<20*60e3);
+  if(fresh){
+    var buckets=[],i;
     for(i=0;i<48;i++){var t0=Math.floor(nowS/300)*300+i*300,sum=0,n=0;
       for(var j=0;j<rows.length;j++){if(rows[j].t>=t0&&rows[j].t<t0+300){sum+=rows[j].rate;n++}}
-      buckets.push(n?sum/n:0)}
+      buckets.push(n?sum/n:null)} /* null = no data, never drawn as 0 */
     var total=0,peak=0,firstWet=-1;
-    buckets.forEach(function(v,i){total+=v*(5/60);peak=Math.max(peak,v);if(v>=0.1&&firstWet<0)firstWet=i});
+    buckets.forEach(function(v,i){if(v==null)return;total+=v*(5/60);peak=Math.max(peak,v);if(v>=0.1&&firstWet<0)firstWet=i});
     var head;
     if(firstWet===0)head=lang==="dv"?"މިހާރު ވާރޭ ވެހޭ":"Raining now";
     else if(firstWet>0)head=(lang==="dv"?"ވާރޭ ފަށާނީ ":"Rain starts in ")+'<span class="num">'+(firstWet*5)+'</span> '+(lang==="dv"?"މިނެޓުން":"min");
     else head=lang==="dv"?"4 ގަޑިއިރުގައި ވާރޭ ނެތް":"No rain in the next 4 hours";
-    var scale=Math.max(10,peak);
-    el.innerHTML='<div class="rainhead">'+head+'</div><div class="bars">'+buckets.map(function(v){
+    var scale=Math.max(10,peak),dry=peak<0.1;
+    var upd=new Date(fetchedAt||rows[0].t*1000);
+    el.innerHTML='<div class="rainhead">'+head+'</div>'+
+      '<div class="barscale"><span>mm/h</span><span class="num">'+num(scale,0)+'+</span></div>'+
+      '<div class="bars'+(dry?" dry":"")+'"'+(dry?' data-note="'+(lang==="dv"?"0.0 mm/h · 4 ގަޑިއިރު ހުސް":"0.0 mm/h · dry all 4 hours")+'"':"")+'>'+buckets.map(function(v){
+      if(v==null)return '<i class="miss" style="height:16%" title="no data"></i>';
       var cls=v>=15?"w4":v>=7.6?"w3":v>=2.5?"w2":v>=0.1?"w1":"";
-      return '<i class="'+cls+'" style="height:'+Math.max(3,Math.round(100*Math.sqrt(v/scale)))+'%" title="'+num(v,1)+' mm/h"></i>'}).join("")+
-      '</div><div class="axis"><span>'+fmtTime(new Date())+'</span><span>+2h</span><span>+4h</span></div>'+
-      '<p class="note"><span class="num">'+(lang==="dv"?"ޖުމްލަ ":"Total ")+num(total,1)+" mm · "+(lang==="dv"?"އެންމެ ބާރު ":"Peak ")+num(peak,1)+' mm/h</span> · Rainbow.ai nowcast · '+esc(t("updated"))+' <span class="num">'+fmtTime(new Date())+'</span></p>';
+      return '<i class="'+cls+'" style="height:'+(dry?10:Math.max(3,Math.round(100*Math.sqrt(v/scale))))+'%" title="'+num(v,1)+' mm/h"></i>'}).join("")+
+      '</div><div class="axis"><span>'+fmtTime(new Date())+'</span><span>+1h</span><span>+2h</span><span>+3h</span><span>+4h</span></div>'+
+      '<p class="note"><span class="num">'+(lang==="dv"?"ޖުމްލަ ":"Total ")+num(total,1)+" mm · "+(lang==="dv"?"އެންމެ ބާރު ":"Peak ")+num(peak,1)+' mm/h</span> · Rainbow.ai nowcast · '+esc(t("updated"))+' <span class="num">'+fmtTime(upd)+'</span></p>';
     return;
   }
   /* honest fallback: same model hourly, labelled as model */
@@ -816,7 +830,7 @@ function applyLang(){
   buildPresetRow();buildLayerRow();buildModelRow();updateTimeline();renderCams();renderCyclonePanel();renderAll();paintMapStatus();refreshMapLabels();
 }
 /* ---------- map: OUR OWN animated weather map — one code path for web + APK.
-   Canvas particles/fields over a dark labelled basemap. Data: Open-Meteo grid
+   Canvas particles/fields over a dark no-label basemap. Data: Open-Meteo grid
    (wind/temp/rain, model), NASA GIBS Himawari IR (observed satellite),
    LibreWXR observed-rain tiles. No iframe, no API keys, plain HTTPS — identical
    in a browser and in the Android WebView wrap. Windy is only a fallback link. */
@@ -1476,9 +1490,12 @@ function buildLayerRow(){
   row.innerHTML=LAYER_DEFS.map(function(l){
     return '<button type="button" class="pill'+(activeLayer===l.id?" on":"")+'" data-layer="'+l.id+'" aria-pressed="'+(activeLayer===l.id)+'">'+esc(t(l.key))+"</button>"}).join("")+
     '<button type="button" class="pill'+(outlinesOn?" on":"")+
-    '" data-outlines="1" aria-pressed="'+outlinesOn+'">'+esc(t("outlinesL"))+"</button>";
+    '" data-outlines="1" aria-pressed="'+outlinesOn+'">'+esc(t("outlinesL"))+"</button>"+
+    '<button type="button" class="pill'+(cycloneOn?" on":"")+
+    '" data-cyclone="1" aria-pressed="'+cycloneOn+'">'+esc(t("cycloneL"))+"</button>";
   if(!row._bound){row._bound=true;row.addEventListener("click",function(e){
     if(e.target.closest("[data-outlines]")){setOutlines(!outlinesOn);return}
+    if(e.target.closest("[data-cyclone]")){setCycloneOn(!cycloneOn);return}
     var b=e.target.closest("[data-layer]");if(b)setLayer(b.dataset.layer)});}
   paintLegend();
 }
@@ -1618,11 +1635,14 @@ function initMap(){
   map.createPane("outlinePane");map.getPane("outlinePane").style.zIndex=420;map.getPane("outlinePane").style.pointerEvents="none";
   map.createPane("cyclonePane");map.getPane("cyclonePane").style.zIndex=425;map.getPane("cyclonePane").style.pointerEvents="none";
   map.createPane("labelPane");map.getPane("labelPane").style.zIndex=430;map.getPane("labelPane").style.pointerEvents="none";
-  /* Esri dark-grey base tinted navy by CSS filter: very dark navy ocean,
-     flat slate-blue land, no labels — our own tiered labels only. A soft
-     Natural Earth land fill (closed rings only) lifts the slate tone. */
-  baseTile=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-    {maxZoom:17,maxNativeZoom:16,attribution:"Esri · Land/outlines © Natural Earth"}).addTo(map);
+  /* Esri World Imagery, darkened by CSS filter (v2.1.24): CARTO dark
+     tiles started serving an API KEY REQUIRED watermark live, and Esri
+     Dark Gray Base has baked-in place labels that duplicate our own
+     pills (both verified by eye on real tiles). Imagery has NO labels
+     and NO watermark at any zoom — our own tiered labels + Natural
+     Earth outlines only. */
+  baseTile=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {maxZoom:17,maxNativeZoom:17,attribution:"Imagery © Esri, Maxar, Earthstar Geographics · Land/outlines © Natural Earth"}).addTo(map);
   buildOutlines(); /* country/coast outlines ABOVE every weather layer */
   fitAsia(false); /* Asia region is the opening view, visible immediately */
   fieldCv=document.createElement("canvas");fieldCv.className="wxcanvas";fieldCv.style.zIndex=1;
@@ -3074,6 +3094,7 @@ function refreshMapLabels(){
    No per-point wind/pressure in the feed — the table says so honestly.
    Early-watch lows are MODEL guidance only, never official cyclones. */
 var cyclones=[],cycState="idle",cycAt=0,cycGroup=null,cycSelected=null,lowGroup=null,earlyLows=[];
+var cycloneOn=store("dw2-cyclone")==="1",cycPanelOpen=false; /* v2.1.23: cyclone OFF unless user selects it */
 function catOf(wind){
   if(wind==null||!isFinite(wind))return{label:"—",cls:"d"};
   if(wind<63)return{label:"D",cls:"d"};
@@ -3170,10 +3191,15 @@ function loadCyclones(){
     cycState="fail";cycAt=Date.now();renderCyclonePanel();
   });
 }
+function setCycloneOn(on){
+  cycloneOn=!!on;store("dw2-cyclone",cycloneOn?"1":"0");
+  buildLayerRow();drawCyclones();drawLows();
+}
 function drawCyclones(){
+  var edge=$("#cycEdge");if(edge)edge.innerHTML=""; /* no edge pill, ever */
   if(!map||typeof L==="undefined")return;
   if(cycGroup){map.removeLayer(cycGroup);cycGroup=null}
-  if(!cyclones.length)return;
+  if(!cycloneOn||!cyclones.length)return; /* name/marker/track/cone only when selected */
   var layers=[],renderer=L.canvas({pane:"cyclonePane",padding:0.5});
   cyclones.forEach(function(c){
     c.bands.forEach(function(f){
@@ -3209,91 +3235,21 @@ function drawCyclones(){
         color:isNow?"#ffffff":col,weight:isNow?2.4:1.6,
         fillColor:future?"rgba(6,30,48,.9)":col,fillOpacity:1}));
     });
-    var cat=catOf(c.wind);
-    var mk=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"",iconSize:[190,30],
-      iconAnchor:[95,15],html:'<div class="cyc-marker">🌀 '+esc(c.name)+" · "+esc(cycClassText(c))+
-      (c.wind!=null?' · <span class="num">'+esc(cycWindText(c))+"</span>":"")+"</div>"})});
-    mk.on("click",function(){cycSelected=c.id;renderCyclonePanel();
+    /* small icon only on the map face — no name pill (Ahmed v2.1.23);
+       tap opens the details panel below */
+    var mk=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"",iconSize:[36,36],
+      iconAnchor:[18,18],html:'<div class="cyc-marker" title="'+esc(c.name)+'" aria-label="'+esc(c.name)+'">🌀</div>'})});
+    mk.on("click",function(){cycSelected=c.id;cycPanelOpen=true;renderCyclonePanel();
       var el=$("#cycPanel");if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"})});
     layers.push(mk);
   });
   cycGroup=L.layerGroup(layers).addTo(map);
   updateCycEdge();
 }
-function updateCycEdge(){
-  var el=$("#cycEdge");if(!el)return;
-  el.innerHTML="";
-  if(!map||!cyclones.length)return;
-  var sz=map.getSize(),box=map.getContainer().getBoundingClientRect();
-  /* legend (bottom-left), layer pills (bottom-right) and the place/temp
-     pill (e.g. Hulhumalé) are obstacles: an off-view cyclone pill must sit
-     fully inside the map and clear of all of them */
-  var obstacles=["#mapLegend","#layerRow",".place-pin","#modelRow",
-    ".mapctl.tr",".leaflet-control-attribution",".leaflet-control-zoom"]
-    .map(function(sel){
-    var o=$(sel);if(!o||!o.offsetWidth)return null;
-    var r=o.getBoundingClientRect();
-    return{left:r.left-box.left,top:r.top-box.top,right:r.right-box.left,bottom:r.bottom-box.top};
-  }).filter(Boolean);
-  cyclones.forEach(function(c){
-    var pt=map.latLngToContainerPoint([c.lat,c.lon]);
-    if(pt.x>=0&&pt.x<=sz.x&&pt.y>=0&&pt.y<=sz.y)return;
-    var ang=Math.atan2(pt.y-sz.y/2,pt.x-sz.x/2);
-    var arrow=["→","↘","↓","↙","←","↖","↑","↗"][Math.round(((ang*180/Math.PI)+360)%360/45)%8];
-    var b=document.createElement("button");b.type="button";b.className="cyc-edge";
-    b.textContent="🌀 "+c.name+" · "+cycClassText(c)+" · "+Math.round(c.distKm)+" km "+compass(c.bearing)+" "+arrow;
-    b.onclick=function(){cycSelected=c.id;renderCyclonePanel();
-      if(map)map.setView([c.lat,c.lon],Math.max(map.getZoom(),4),{animate:true});
-      var pp=$("#cycPanel");if(pp)setTimeout(function(){pp.scrollIntoView({behavior:"smooth",block:"nearest"})},700)};
-    el.appendChild(b);
-    /* clamp by the pill's real measured size — a fixed margin clipped
-       long names (BERTRAND) off the left edge */
-    var hw=b.offsetWidth/2,hh=b.offsetHeight/2;
-    var x=Math.max(hw+8,Math.min(sz.x-hw-8,pt.x));
-    var y=Math.max(hh+8,Math.min(sz.y-hh-8,pt.y));
-    function overlap(cx,cy){
-      var area=0;
-      obstacles.forEach(function(o){
-        var ox=Math.min(cx+hw,o.right+6)-Math.max(cx-hw,o.left-6);
-        var oy=Math.min(cy+hh,o.bottom+6)-Math.max(cy-hh,o.top-6);
-        if(ox>0&&oy>0)area+=ox*oy;
-      });
-      return area;
-    }
-    var ox0=x,oy0=y;
-    for(var pass=0;pass<8&&overlap(x,y)>0;pass++){
-      var o=obstacles.filter(function(q){
-        return x+hw>q.left-6&&x-hw<q.right+6&&y+hh>q.top-6&&y-hh<q.bottom+6})[0];
-      if(!o)break;
-      /* try above / below / left / right of the obstacle, keep the
-         in-map candidate with the least remaining overlap */
-      var cands=[[x,o.top-hh-10],[x,o.bottom+hh+10],
-                 [o.left-hw-10,y],[o.right+hw+10,y]].map(function(c){
-        return[Math.max(hw+8,Math.min(sz.x-hw-8,c[0])),
-               Math.max(hh+8,Math.min(sz.y-hh-8,c[1]))]});
-      cands.sort(function(a,b){
-        return overlap(a[0],a[1])-overlap(b[0],b[1])||
-          Math.hypot(a[0]-x,a[1]-y)-Math.hypot(b[0]-x,b[1]-y)});
-      x=cands[0][0];y=cands[0][1];
-    }
-    if(overlap(x,y)>0){
-      /* last resort: scan the map edges for a genuinely clear spot */
-      var best=null,bestScore=1e18;
-      for(var sx=hw+8;sx<=sz.x-hw-8;sx+=24){
-        [hh+10,sz.y-hh-10,sz.y/2].forEach(function(sy){
-          var sc2=overlap(sx,sy)*1000+Math.hypot(sx-ox0,sy-oy0);
-          if(sc2<bestScore){bestScore=sc2;best=[sx,sy]}
-        });
-      }
-      if(best){x=best[0];y=best[1]}
-    }
-    b.style.left=x+"px";b.style.top=y+"px";
-    obstacles.push({left:x-hw,top:y-hh,right:x+hw,bottom:y+hh});
-  });
-}
+function updateCycEdge(){var el=$("#cycEdge");if(el)el.innerHTML=""} /* far cyclone: no edge pill/name overlay */
 function renderCyclonePanel(){
   var el=$("#cycPanel"),banner=$("#cycBanner");if(!el)return;
-  var near=cyclones.filter(function(c){return c.distKm<=1500});
+  var near=cyclones.filter(function(c){return c.distKm<=1000}); /* banner only if truly close */
   if(banner){
     if(near.length){
       var n=near[0],ncat=catOf(n.wind);
@@ -3304,7 +3260,8 @@ function renderCyclonePanel(){
       banner.className="cyc-banner show";
     }else banner.className="cyc-banner";
   }
-  var h='<h3>'+esc(t("cycTitle"))+'</h3>';
+  var h='<h3><button type="button" id="cycToggle" aria-expanded="'+cycPanelOpen+'" style="font:inherit;font-weight:700;padding:2px 0;min-height:36px">'+esc(t("cycTitle"))+" "+(cycPanelOpen?"▾":"▸")+"</button></h3>";
+  if(!cycPanelOpen){el.innerHTML=h;var tg=$("#cycToggle");if(tg)tg.onclick=function(){cycPanelOpen=true;renderCyclonePanel()};return}
   if(cycState==="fail"){
     h+='<p class="note">'+esc(t("cycFail"))+'</p>';
   }else if(!cyclones.length){
@@ -3353,6 +3310,7 @@ function renderCyclonePanel(){
       :esc(t("lowNone")))+"<br>"+esc(t("lowNote"))+
     ' <a href="https://rsmcnewdelhi.imd.gov.in/genesis-forecast.php" target="_blank" rel="noopener">IMD RSMC TC Genesis outlook ↗</a></p>';
   el.innerHTML=h;
+  var tg2=$("#cycToggle");if(tg2)tg2.onclick=function(){cycPanelOpen=false;renderCyclonePanel()};
   $$("#cycPanel [data-cyc]").forEach(function(b){
     b.onclick=function(){cycSelected=+b.dataset.cyc;renderCyclonePanel()}});
 }
@@ -3420,7 +3378,7 @@ function refreshEarlyLows(){
 function drawLows(){
   if(!map||typeof L==="undefined")return;
   if(lowGroup){map.removeLayer(lowGroup);lowGroup=null}
-  if(!earlyLows.length)return;
+  if(!cycloneOn||!earlyLows.length)return; /* lows show only when 🌀 selected */
   var layers=[];
   earlyLows.forEach(function(l){
     if(l.path.length>1)layers.push(L.polyline(
@@ -3466,47 +3424,104 @@ var camState={};
 var YT_ORIGIN=(location.protocol==="https:"&&location.origin&&location.origin!=="null")
   ?location.origin:"https://kodibro.github.io";
 function ytThumb(c){return "https://i.ytimg.com/vi/"+c.url+"/hqdefault.jpg"}
-function renderCams(){
-  var grid=$("#camGrid");
-  grid.innerHTML=CAMS.map(function(c){
-    var st=camState[c.id]||"idle";
-    var badge=st==="live"?'<span class="badge live">'+esc(t("live"))+"</span>":
-      st==="photo"?'<span class="badge photo">'+esc(t("photo"))+"</span>":
-      st==="off"?'<span class="badge off">'+esc(t("off"))+"</span>":
-      st==="connecting"?'<span class="badge">'+esc(t("connecting"))+"</span>":"";
-    var poster="";
-    if(st==="idle"||st==="off"){
-      var thumb=c.kind==="yt"?'<img class="thumb" alt="" loading="lazy" src="'+ytThumb(c)+'">':"";
-      poster='<button class="poster" data-play="'+c.id+'">'+thumb+'<span class="play">▶</span><span>'+
-          esc(st==="off"?t("camOff"):t("tapPlay"))+'</span>'+(st==="off"?'<span>'+esc(t("camRetry"))+"</span>":"")+"</button>";
-    }
-    var guard=(c.kind==="yt"&&(st==="connecting"||st==="live"))
-      ?'<div class="ytguard ytguard-top" aria-hidden="true"></div><div class="ytguard ytguard-logo" aria-hidden="true"></div>':"";
-    return '<div class="cam" data-cam="'+c.id+'"><div class="stage">'+badge+
-      '<button class="fsbtn" data-fs="'+c.id+'" aria-label="Fullscreen">⛶</button>'+
-      '<div class="media"></div>'+guard+poster+
-      '</div><div class="meta"><b>'+esc(lang==="dv"?c.dv:c.name)+'</b><small>'+esc(c.name)+"</small>"+
-      "</div></div>";
-  }).join("");
-  $$("#camGrid [data-play]").forEach(function(b){b.onclick=function(){playCam(b.dataset.play)}});
-  $$("#camGrid [data-fs]").forEach(function(b){b.onclick=function(){
-    var stage=b.closest(".stage");
+var camTimers={},camHls={},camIntervals={};
+function camTileHTML(c){
+  var st=camState[c.id]||"idle";
+  var badge=st==="live"?'<span class="badge live">'+esc(t("live"))+"</span>":
+    st==="photo"?'<span class="badge photo">'+esc(t("photo"))+"</span>":
+    st==="off"?'<span class="badge off">'+esc(t("off"))+"</span>":
+    st==="connecting"?'<span class="badge">'+esc(t("connecting"))+"</span>":"";
+  var poster="";
+  if(st==="idle"||st==="off"){
+    var thumb=c.kind==="yt"?'<img class="thumb" alt="" loading="lazy" src="'+ytThumb(c)+'">':"";
+    poster='<button class="poster" data-play="'+c.id+'">'+thumb+'<span class="play">▶</span><span>'+
+        esc(st==="off"?t("camOff"):t("tapPlay"))+'</span>'+(st==="off"?'<span>'+esc(t("camRetry"))+"</span>":"")+"</button>";
+  }
+  var guard=(c.kind==="yt"&&(st==="connecting"||st==="live"))
+    ?'<div class="ytguard ytguard-top" aria-hidden="true"></div><div class="ytguard ytguard-logo" aria-hidden="true"></div>':"";
+  return '<div class="cam" data-cam="'+c.id+'"><div class="stage">'+badge+
+    '<button class="fsbtn" data-fs="'+c.id+'" aria-label="Fullscreen">⛶</button>'+
+    '<div class="media"></div>'+guard+poster+
+    '</div><div class="meta"><b>'+esc(lang==="dv"?c.dv:c.name)+'</b><small>'+esc(c.name)+"</small>"+
+    "</div></div>";
+}
+function bindCamTile(tile){
+  if(!tile)return;
+  var b=tile.querySelector("[data-play]");
+  if(b)b.onclick=function(){playCam(b.dataset.play)};
+  var f=tile.querySelector("[data-fs]");
+  if(f)f.onclick=function(){
+    var stage=f.closest(".stage");
     if(document.fullscreenElement)document.exitFullscreen();
     else if(stage.requestFullscreen)stage.requestFullscreen();
-  }});
+  };
 }
-function camFail(id){camState[id]="off";renderCams()}
+/* Stop one camera honestly: kill its timer/interval/HLS, pause and drop
+   its media, and set a truthful state. A tile whose media is gone must
+   never keep a LIVE badge over black (v2.1.23). */
+function stopCam(id,state){
+  if(camTimers[id]){clearTimeout(camTimers[id]);delete camTimers[id]}
+  if(camIntervals[id]){clearInterval(camIntervals[id]);delete camIntervals[id]}
+  if(camHls[id]){try{camHls[id].destroy()}catch(e){}delete camHls[id]}
+  var tile=document.querySelector('[data-cam="'+id+'"] .media');
+  if(tile){
+    var v=tile.querySelector("video");
+    if(v){try{v.pause();v.removeAttribute("src");v.load()}catch(e){}}
+    tile.innerHTML="";tile.oncontextmenu=null;
+  }
+  camState[id]=state||"idle";
+}
+function resetCamTile(id){
+  var c=CAMS.filter(function(x){return x.id===id})[0];if(!c)return;
+  var old=document.querySelector('[data-cam="'+id+'"]');if(!old)return;
+  var tmp=document.createElement("div");tmp.innerHTML=camTileHTML(c);
+  var fresh=tmp.firstChild;old.replaceWith(fresh);bindCamTile(fresh);
+}
+function renderCams(){
+  /* Full rebuild (e.g. language switch) destroys every tile's media, so
+     any playing/connecting camera is stopped and reset to idle first —
+     never black with a LIVE badge. */
+  CAMS.forEach(function(c){
+    var st=camState[c.id];
+    if(st==="live"||st==="photo"||st==="connecting")stopCam(c.id,"idle");
+    else if(camTimers[c.id]||camHls[c.id]||camIntervals[c.id])stopCam(c.id,st||"idle");
+  });
+  var grid=$("#camGrid");
+  grid.innerHTML=CAMS.map(camTileHTML).join("");
+  $$("#camGrid .cam").forEach(bindCamTile);
+}
+function camFail(id){
+  /* Only this tile resets (OFFLINE + retry poster); other tiles and any
+     playing camera are untouched. */
+  stopCam(id,"off");resetCamTile(id);
+}
 function playCam(id){
   var c=CAMS.filter(function(x){return x.id===id})[0];if(!c)return;
-  camState[id]="connecting";renderCams();
+  /* One camera at a time: previous tiles are stopped and reset to their
+     tap-to-play poster instead of going black under a LIVE badge. */
+  CAMS.forEach(function(o){
+    if(o.id!==id&&(camState[o.id]==="live"||camState[o.id]==="photo"||camState[o.id]==="connecting")){
+      stopCam(o.id,"idle");resetCamTile(o.id);
+    }
+  });
+  stopCam(id,"connecting");resetCamTile(id);
   var tile=document.querySelector('[data-cam="'+id+'"] .media');
-  var timer=setTimeout(function(){if(camState[id]==="connecting")camFail(id)},12000);
-  function ok(kind){clearTimeout(timer);camState[id]=kind;renderCamsKeep(id)}
+  if(!tile)return;
+  camTimers[id]=setTimeout(function(){
+    if(camState[id]==="connecting")camFail(id);
+  },12000);
+  function ok(kind){
+    if(camTimers[id]){clearTimeout(camTimers[id]);delete camTimers[id]}
+    if(camState[id]==="connecting"){camState[id]=kind;renderCamsKeep(id)}
+  }
   if(c.kind==="snap"){
     var img=document.createElement("img");img.className="snap";img.alt=c.name;
-    img.onload=function(){ok("photo")};img.onerror=function(){clearTimeout(timer);camFail(id)};
+    img.onload=function(){ok("photo")};
+    img.onerror=function(){if(camState[id]==="connecting"||camState[id]==="photo")camFail(id)};
     img.src=c.url+"?t="+Date.now();tile.appendChild(img);
-    setInterval(function(){if(camState[id]==="photo")img.src=c.url+"?t="+Date.now()},30000);
+    camIntervals[id]=setInterval(function(){
+      if(camState[id]==="photo")img.src=c.url+"?t="+Date.now();
+    },30000);
     return;
   }
   if(c.kind==="frame"||c.kind==="yt"){
@@ -3515,7 +3530,11 @@ function playCam(id){
     f.allowFullscreen=true;f.title=c.name;
     f.referrerPolicy="strict-origin-when-cross-origin";
     f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-    f.onload=function(){ok("live")};
+    /* YouTube embed load = player up (verified playing in-tile). The
+       AtollCam frame load proves nothing — it can sit black buffering —
+       so it is never marked LIVE on load; if it cannot confirm within
+       the timeout it goes OFFLINE with retry instead of black+LIVE. */
+    if(c.kind==="yt")f.onload=function(){ok("live")};
     if(c.kind==="yt")tile.oncontextmenu=function(e){e.preventDefault();return false};
     f.src=c.kind==="yt"
       ?"https://www.youtube.com/embed/"+c.url+"?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&origin="+encodeURIComponent(YT_ORIGIN)
@@ -3526,15 +3545,18 @@ function playCam(id){
   var v=document.createElement("video");
   v.muted=true;v.playsInline=true;v.autoplay=true;v.controls=true;
   v.onplaying=function(){ok("live")};
-  v.onerror=function(){clearTimeout(timer);camFail(id)};
+  v.onerror=function(){if(camState[id]==="connecting"||camState[id]==="live")camFail(id)};
+  v.onended=function(){if(camState[id]==="live")camFail(id)};
   tile.appendChild(v);
   if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=c.url;v.play().catch(function(){})}
   else loadHlsJs().then(function(Hls){
-    if(!Hls){clearTimeout(timer);camFail(id);return}
-    var hls=new Hls({maxBufferLength:12});
+    if(camState[id]!=="connecting")return; /* stopped meanwhile */
+    if(!Hls){camFail(id);return}
+    var hls=new Hls({maxBufferLength:12});camHls[id]=hls;
     hls.loadSource(c.url);hls.attachMedia(v);
     hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){})});
-    hls.on(Hls.Events.ERROR,function(ev,data){if(data&&data.fatal){clearTimeout(timer);camFail(id)}});
+    hls.on(Hls.Events.ERROR,function(ev,data){
+      if(data&&data.fatal&&(camState[id]==="connecting"||camState[id]==="live"))camFail(id)});
   });
 }
 function renderCamsKeep(id){
