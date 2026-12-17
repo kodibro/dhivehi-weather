@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.21 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.22 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -179,7 +179,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .cam video,.cam iframe,.cam img.snap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .cam .poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(120% 120% at 50% 20%,rgba(20,90,130,.55),rgba(4,24,42,.92));text-align:center;padding:14px;width:100%}
 .cam .poster .play{font-size:2.2em;width:76px;height:76px;border-radius:50%;background:var(--accent);color:#20303c;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 36px rgba(0,0,0,.5)}
-.cam .poster img.thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}.cam .poster>*{position:relative;z-index:1}.cam .poster>span:last-child{text-shadow:0 1px 8px #000,0 0 14px rgba(0,0,0,.8);font-weight:700}a.poster{color:var(--ink);text-decoration:none}.cam .meta{padding:12px 14px}.cam .meta a.ytlink{display:inline-block;margin-top:4px;font-weight:700}
+.cam .poster img.thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}.cam .poster>*{position:relative;z-index:1}.cam .poster>span:last-child{text-shadow:0 1px 8px #000,0 0 14px rgba(0,0,0,.8);font-weight:700}a.poster{color:var(--ink);text-decoration:none}.cam .meta{padding:12px 14px}.cam .ytguard{position:absolute;z-index:2;background:transparent}.cam .ytguard-top{top:0;left:0;right:0;height:54px}.cam .ytguard-logo{bottom:0;right:40px;width:76px;height:42px}
 .cam .meta small{display:block;color:var(--muted)}
 .badge{position:absolute;top:10px;inset-inline-start:10px;z-index:3;border-radius:999px;padding:3px 12px;font-size:.8em;font-weight:800;background:rgba(6,36,56,.85);color:var(--muted)}
 .badge.live{background:#dc2626;color:#fff}.badge.photo{background:#0e7490;color:#fff}.badge.off{background:#334155;color:#cbd5e1}
@@ -224,7 +224,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.21</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.22</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -325,17 +325,17 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.21</p>
+    <p class="num">Dhivehi Weather v2.1.22</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.21 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.22 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.21";
+var VERSION="2.1.22";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -381,7 +381,7 @@ srcRain:"Observed rain (LibreWXR: NOAA RRQPE satellite + ECMWF fill, CC-BY-4.0) 
 srcTemp:"Model temperature (Open-Meteo) — hourly forecast; press play to watch it change",
 frameAt:"Frame",agoMin:"min ago",nowWord:"now",tapHint:"Tap the map for values there.",
 cams:"📷 Live cameras",camsSub:"Tap a camera to play. If a feed is down it says OFFLINE — old footage is never shown.",
-live:"● LIVE",photo:"◉ PHOTO",off:"○ OFFLINE",tapPlay:"Tap to play live",connecting:"… connecting",camOff:"This camera is offline right now.",camRetry:"↻ Retry",openYt:"Open on YouTube ↗",ytApp:"Tap to watch live on YouTube ↗",
+live:"● LIVE",photo:"◉ PHOTO",off:"○ OFFLINE",tapPlay:"Tap to play live",connecting:"… connecting",camOff:"This camera is offline right now.",camRetry:"↻ Retry",
 sun:"☀️ Sun, moon & air",sunrise:"Sunrise",sunset:"Sunset",moon:"Moon",aqi:"Air quality (US AQI)",pm25:"PM2.5",
 fish:"🎣 Fishing conditions",fishBest:"Calmest window next 24h",fishNote:"From model wind + waves for this place. Check MMS before going out.",
 dlTitle:"Get Dhivehi Weather on your PC",dlWin:"⬇ Download for PC (EXE) · 71 MB",dlApk:"⬇ Download Android APK",dlPcNote:"Portable — no install. Download it, then double-click to open. First run Windows may show “Windows protected your PC” — tap More info → Run anyway.",
@@ -416,7 +416,7 @@ srcRain:"މަޝާހަދާ ވާރޭ (LibreWXR: NOAA RRQPE + ECMWF) — ވާރޭ �
 srcTemp:"މޮޑެލް ފިނިހޫނުމިން (Open-Meteo) — ގަޑިއިރުގެ ފޯރްކާސްޓް؛ ބަދަލުވާ ގޮތް ބެލުމަށް ކުޅުވާ",
 frameAt:"ފްރޭމް",agoMin:"މިނެޓް ކުރިން",nowWord:"މިހާރު",tapHint:"އެ ތަނުގެ ނަންބަރު ބެލުމަށް މެޕަށް ޖަހާ.",
 cams:"📷 ލައިވް ކެމެރާތައް",camsSub:"ކުޅުވުމަށް ކެމެރާއަށް ޖަހާ. ފީޑު ބަންދުނަމަ OFFLINE ދައްކާނެ — ދާދި ވީޑިއޯ ނުދައްކާނެ.",
-live:"● ލައިވް",photo:"◉ ފޮޓޯ",off:"○ ނުހިނގޭ",tapPlay:"ލައިވް ކުޅުވުމަށް ޖަހާ",connecting:"… ގުޅެމުން",camOff:"މި ކެމެރާ މިހާރު ނުހިނގޭ.",camRetry:"↻ އަލުން ބަލާ",openYt:"YouTube ގައި ހުޅުވާ ↗",ytApp:"YouTube ގައި ލައިވް ބެލުމަށް ޖަހާ ↗",
+live:"● ލައިވް",photo:"◉ ފޮޓޯ",off:"○ ނުހިނގޭ",tapPlay:"ލައިވް ކުޅުވުމަށް ޖަހާ",connecting:"… ގުޅެމުން",camOff:"މި ކެމެރާ މިހާރު ނުހިނގޭ.",camRetry:"↻ އަލުން ބަލާ",
 sun:"☀️ އިރު، ހަނދު އަދި ހަވާ",sunrise:"އިރު އަރާ ވަގުތު",sunset:"އިރު އޮއްސޭ ވަގުތު",moon:"ހަނދު",aqi:"ހަވާގެ ސިއްހަތު (US AQI)",pm25:"PM2.5",
 fish:"🎣 މަސްވެރިކަމުގެ ހާލަތު",fishBest:"24 ގަޑިއިރުގެ އެންމެ މަޑު ވަގުތު",fishNote:"މި ތަނުގެ މޮޑެލް ވައި + ރާޅުން. ނިކުތުމުގެ ކުރިން MMS ބަލާ.",
 dlTitle:"ތިބާގެ PC ގައި ދިވެހި މޫސުން",dlWin:"⬇ PC އަށް ޑައުންލޯޑްކުރޭ (EXE) · 71 MB",dlApk:"⬇ Android APK ޑައުންލޯޑްކުރޭ",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑްކޮށް ދެފަހަރު ޖަހައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway ޖަހާ.",
@@ -3455,11 +3455,16 @@ var camState={};
    shell rewrites Referer/Origin on youtube embed requests to
    https://kodibro.github.io/ (and/or serves this page under that https
    origin via intercept) so the player sees a valid web origin. All three
-   Fuvahmulah streams are embeddable (verified via oEmbed). The small
-   "Open on YouTube" link under the tile stays only as an extra. */
+   Fuvahmulah streams are embeddable (verified via oEmbed).
+   v2.1.22 (Ahmed): users must not get the main video link — there is NO
+   watch/open-externally link anywhere, no watch URL is ever put in the
+   DOM, and the player only ever plays inside the tile. Transparent
+   guards over the player's title bar (top) and logo (bottom-right)
+   swallow clicks that would navigate away; play/pause, seek, volume,
+   settings and fullscreen stay reachable, as does our own fullscreen
+   button. Right-click menu on the tile is suppressed too. */
 var YT_ORIGIN=(location.protocol==="https:"&&location.origin&&location.origin!=="null")
   ?location.origin:"https://kodibro.github.io";
-function ytWatch(c){return "https://www.youtube.com/watch?v="+c.url}
 function ytThumb(c){return "https://i.ytimg.com/vi/"+c.url+"/hqdefault.jpg"}
 function renderCams(){
   var grid=$("#camGrid");
@@ -3475,11 +3480,12 @@ function renderCams(){
       poster='<button class="poster" data-play="'+c.id+'">'+thumb+'<span class="play">▶</span><span>'+
           esc(st==="off"?t("camOff"):t("tapPlay"))+'</span>'+(st==="off"?'<span>'+esc(t("camRetry"))+"</span>":"")+"</button>";
     }
+    var guard=(c.kind==="yt"&&(st==="connecting"||st==="live"))
+      ?'<div class="ytguard ytguard-top" aria-hidden="true"></div><div class="ytguard ytguard-logo" aria-hidden="true"></div>':"";
     return '<div class="cam" data-cam="'+c.id+'"><div class="stage">'+badge+
       '<button class="fsbtn" data-fs="'+c.id+'" aria-label="Fullscreen">⛶</button>'+
-      '<div class="media"></div>'+poster+
+      '<div class="media"></div>'+guard+poster+
       '</div><div class="meta"><b>'+esc(lang==="dv"?c.dv:c.name)+'</b><small>'+esc(c.name)+"</small>"+
-      (c.kind==="yt"?'<a class="ytlink" href="'+ytWatch(c)+'" target="_blank" rel="noopener noreferrer">'+esc(t("openYt"))+"</a>":"")+
       "</div></div>";
   }).join("");
   $$("#camGrid [data-play]").forEach(function(b){b.onclick=function(){playCam(b.dataset.play)}});
@@ -3505,13 +3511,14 @@ function playCam(id){
   }
   if(c.kind==="frame"||c.kind==="yt"){
     var f=document.createElement("iframe");
-    f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+    f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
     f.allowFullscreen=true;f.title=c.name;
     f.referrerPolicy="strict-origin-when-cross-origin";
     f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
     f.onload=function(){ok("live")};
+    if(c.kind==="yt")tile.oncontextmenu=function(e){e.preventDefault();return false};
     f.src=c.kind==="yt"
-      ?"https://www.youtube.com/embed/"+c.url+"?autoplay=1&mute=1&playsinline=1&rel=0&origin="+encodeURIComponent(YT_ORIGIN)
+      ?"https://www.youtube.com/embed/"+c.url+"?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&origin="+encodeURIComponent(YT_ORIGIN)
       :c.url;
     tile.appendChild(f);return;
   }
