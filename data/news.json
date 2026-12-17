@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T06:49:06.982793Z",
-  "generatedAt": "2026-12-17T06:49:06.982793Z",
+  "checkedAt": "2026-12-17T06:53:32.360539Z",
+  "generatedAt": "2026-12-17T06:53:32.360539Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "OPINION - Dhivehi kandumahakee nakalu nukurevey ufeddhumeh",
+      "url": "https://dhauru.com/post/opinion/47431",
+      "publishedAt": "2026-12-17T06:52:03Z"
+    },
     {
       "source": "Dhauru",
       "title": "Moosun lafaa kurun siyaasee nukuran govaalumeh",
@@ -157,12 +163,6 @@
       "title": "Thoofaanah hafuthaa eh nuvanees Thimarafuttai Laamu atholhu fenu adee gai",
       "url": "https://dhauru.com/post/news/47427",
       "publishedAt": "2026-12-16T17:39:58Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Sarukaarun sovereign guarantee dhin 127.5 million dollar ge loan Siyam dhakkavaifi",
-      "url": "https://dhauru.com/post/news/47426",
-      "publishedAt": "2026-12-16T15:41:01Z"
     }
   ],
   "x": {
