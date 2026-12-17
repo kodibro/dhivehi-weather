@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T10:49:41.253716Z",
-  "generatedAt": "2026-12-17T10:49:41.253716Z",
+  "checkedAt": "2026-12-17T10:54:12.013897Z",
+  "generatedAt": "2026-12-17T10:54:12.013897Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Askoi Group ge veriyaa ah 42 aharuge jalu hukum annavaruge dhauvaakoffi",
+      "url": "https://dhauru.com/post/news/47435",
+      "publishedAt": "2026-12-17T10:49:53Z"
+    },
     {
       "source": "VOICE",
       "title": "ޢުމްރާއަށް ގެންދަން މަކަރުހެދި އަސްކޮއި ގްރޫޕްގެ އެމްޑީގެ މައްޗަށް 30 ދަޢުވާއެއް އުފުލައިފި",
@@ -157,12 +163,6 @@
       "title": "Moosun lafaa kurun siyaasee nukuran govaalumeh",
       "url": "https://dhauru.com/post/news/47430",
       "publishedAt": "2026-12-17T06:42:31Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Dholhu lakka libey promotion eh BML in fashaifi",
-      "url": "https://dhauru.com/post/business/47429",
-      "publishedAt": "2026-12-17T06:32:59Z"
     }
   ],
   "x": {
