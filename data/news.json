@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T11:21:07.181648Z",
-  "generatedAt": "2026-12-17T11:21:07.181648Z",
+  "checkedAt": "2026-12-17T11:25:35.257697Z",
+  "generatedAt": "2026-12-17T11:25:35.257697Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މާލޭ އުތުރު ފަރާތު ޖެޓީ ތަރައްޤީކުރުމަށް އުޅަނދުތައް ނެގުމަށް އަންގައިފި",
+      "url": "https://voice.mv/story/17-12-2026-1622-male-ge-uthuru-faraathu-jetty-tharahgee-kuran-ulhandhuthah-negumah-angaifi",
+      "publishedAt": "2026-12-17T11:22:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޝިއާއު މަރާލި މައްސަލައިގައި ޝާހިލްގެ މައްޗަށް ކުށް ސާބިތުވެއްޖެ",
@@ -145,12 +151,6 @@
       "title": "ރަސްމާލެއާ ދެކޮޅު އެމްޑީޕީން ކޮމިޓީން މައުރޫފް އިސްތިއުފާ ދެއްވައިފި",
       "url": "https://dhuvas.mv/story/17-12-2026-1342-rasmale-aai-dhekolhu-mdp-committee-in-mauroof-isthiufaa-dhevvaifi",
       "publishedAt": "2026-12-17T08:42:47Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މާލޭގެ ހަނި މަގުތަކުގައި ޕާކުކުރުން ތަރުތީބުކުރުމުގެ ހާއްސަ ޕްރޮގްރާމް ފަށައިފި",
-      "url": "https://voice.mv/story/17-12-2026-1327-male-ge-hani-magu-thakugai-park-kurun-tharutheebu-kurumuge-haassa-program",
-      "publishedAt": "2026-12-17T08:27:00Z"
     },
     {
       "source": "Dhuvas",
