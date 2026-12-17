@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T09:17:29.804291Z",
-  "generatedAt": "2026-12-17T09:17:29.804291Z",
+  "checkedAt": "2026-12-17T09:21:57.252362Z",
+  "generatedAt": "2026-12-17T09:21:57.252362Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ރަސްމާލެއާ ދެކޮޅު އެމްޑީޕީން ކޮމިޓީން މައުރޫފް އިސްތިއުފާ ދެއްވައިފި",
+      "url": "https://dhuvas.mv/story/17-12-2026-1342-rasmale-aai-dhekolhu-mdp-committee-in-mauroof-isthiufaa-dhevvaifi",
+      "publishedAt": "2026-12-17T08:42:47Z"
+    },
     {
       "source": "VOICE",
       "title": "މާލޭގެ ހަނި މަގުތަކުގައި ޕާކުކުރުން ތަރުތީބުކުރުމުގެ ހާއްސަ ޕްރޮގްރާމް ފަށައިފި",
@@ -145,12 +151,6 @@
       "title": "އެމެރިކާގެ ކަނޑުގެ ހުރަސްތައް ހުއްޓާނުލާނަމަ ޙަމަލާދޭނެ ކަމުގެ އިންޒާރު އީރާނުން ދީފި",
       "url": "https://dhuvas.mv/story/17-12-2026-0806-america-ge-kanduge-hurasthah-huttaanulaa-nama-hamalaa-dheyne-kamuge-inzaaru-iran",
       "publishedAt": "2026-12-17T03:06:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އިންޑިއާ ސަރުކާރުން މަނާކޮށްފައި ވަނިކޮށް ޕާކިސްތާނުގެ ޑްރާމާ \"ދަރެ ނިޖާތު\" ދީޕިކާ ބަލަނީ!",
-      "url": "https://dhuvas.mv/story/17-12-2026-0731-india-sarukaarun-manaakoffa-vanikoh-pakistan-ge-darama-dar-e-nijaat-deepika",
-      "publishedAt": "2026-12-17T02:31:44Z"
     },
     {
       "source": "Dhauru",
