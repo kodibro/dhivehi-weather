@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T05:28:13.482304Z",
-  "generatedAt": "2026-12-17T05:28:13.482304Z",
+  "checkedAt": "2026-12-17T05:32:35.968942Z",
+  "generatedAt": "2026-12-17T05:32:35.968942Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "REPORT - Avas Primary: MDP ge baibaivumah oi maithiri",
+      "url": "https://dhauru.com/post/report/47422",
+      "publishedAt": "2026-12-17T05:28:36Z"
+    },
     {
       "source": "VOICE",
       "title": "އިންޑިއާގެ ހަރުކަށި ހިންދޫންގެ ބިރުދެއްކުންތަކެއް މުސްލިމުންނަށް",
@@ -157,12 +163,6 @@
       "title": "Male' gai kula bokithakun gethah zeenaiy koh, avashu fenvarugai Roadha ah thayaaru vanee",
       "url": "https://dhauru.com/post/news/47423",
       "publishedAt": "2026-12-16T14:27:29Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Raajjeyn loi beyru kurun hifahataifi; Haasa hudha eh beynun vaane",
-      "url": "https://dhauru.com/post/news/47424",
-      "publishedAt": "2026-12-16T12:54:39Z"
     }
   ],
   "x": {
