@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T02:44:02.619376Z",
-  "generatedAt": "2026-12-17T02:44:02.619376Z",
+  "checkedAt": "2026-12-17T02:48:25.312048Z",
+  "generatedAt": "2026-12-17T02:48:25.312048Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އިންޑިއާގެ ސްކޫލްތައް ކައިރީގައި ޖަންކް ފުޑް މަނާކުރާތީ ވިޔަފާރިތަކުން އިހުތިޖާޖަށް",
+      "url": "https://voice.mv/story/17-12-2026-0743-india-ge-school-thah-kaary-junk-food-manaakuraatyhee-viyaafaarithakun",
+      "publishedAt": "2026-12-17T02:43:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އިންޑިއާ ސަރުކާރުން މަނާކޮށްފައި ވަނިކޮށް ޕާކިސްތާނުގެ ޑްރާމާ \"ދަރެ ނިޖާތު\" ދީޕިކާ ބަލަނީ!",
@@ -145,12 +151,6 @@
       "title": "AI beynun kohgen dhey cyber hamalaathah Raajje gai ves ithuru vaathee fuluhun kanboduvehjje",
       "url": "https://dhauru.com/post/news/47425",
       "publishedAt": "2026-12-16T15:13:13Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މާލޭގެ ހަނި މަގުތަކުގައި ޕާކިން ސްލޮޓް ކުރެހުމުގެ މަސައްކަތް މާދަމާ ފަށަނީ",
-      "url": "https://voice.mv/story/16-12-2026-1723-male-hani-maguthakuga-parking-slot-kurehumuge-masahkah-maadhan-fasany",
-      "publishedAt": "2026-12-16T15:06:00Z"
     },
     {
       "source": "Dhauru",
