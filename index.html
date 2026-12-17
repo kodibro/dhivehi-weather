@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.17 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.19 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -190,7 +190,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .err{background:rgba(220,38,38,.16);border:1px solid rgba(255,107,94,.5);border-radius:14px;padding:12px 16px}
 footer{color:var(--muted);font-size:.9em;text-align:center;padding:10px 6px 4px}
 footer .dl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
-footer .dl a{background:var(--glass2);border:1px solid var(--line);border-radius:14px;padding:12px 22px;color:var(--ink);text-decoration:none;font-weight:700;min-height:48px;display:inline-flex;align-items:center}
+footer .dl a{background:var(--glass2);border:1px solid var(--line);border-radius:14px;padding:12px 22px;color:var(--ink);text-decoration:none;font-weight:700;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+footer .dl a.pc{background:var(--accent);border-color:var(--accent);color:#20303c;font-size:1.08em;padding:14px 28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+footer .dl a.pc:hover{filter:brightness(1.06)}
+footer .dltitle{font-weight:800;font-size:1.12em;color:var(--ink);margin:6px 0 2px}
+footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size:.92em;line-height:1.5}
 #welcome{position:fixed;inset:0;z-index:60;background:rgba(3,18,30,.82);display:none;align-items:center;justify-content:center;padding:18px}
 #welcome.show{display:flex}
 .wcard{background:rgba(8,44,68,.97);border:1px solid var(--line);border-radius:24px;max-width:520px;width:100%;padding:28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -220,7 +224,7 @@ footer .dl a{background:var(--glass2);border:1px solid var(--line);border-radius
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.17</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.19</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -313,23 +317,25 @@ footer .dl a{background:var(--glass2);border:1px solid var(--line);border-radius
     </section>
   </div>
   <footer>
+    <p class="dltitle" id="dlTitle"></p>
     <div class="dl">
-      <a href="https://github.com/kodibro/dhivehi-weather/releases/latest" target="_blank" rel="noopener" id="dlWin"></a>
+      <a class="pc" href="https://github.com/kodibro/dhivehi-weather/releases/download/v2.1.17/DhivehiWeather.exe" id="dlWin"></a>
       <a href="DhivehiWeather.apk" id="dlApk"></a>
     </div>
+    <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.17</p>
+    <p class="num">Dhivehi Weather v2.1.19</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.17 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.19 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.17";
+var VERSION="2.1.19";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -378,7 +384,7 @@ cams:"📷 Live cameras",camsSub:"Tap a camera to play. If a feed is down it say
 live:"● LIVE",photo:"◉ PHOTO",off:"○ OFFLINE",tapPlay:"Tap to play live",connecting:"… connecting",camOff:"This camera is offline right now.",camRetry:"↻ Retry",
 sun:"☀️ Sun, moon & air",sunrise:"Sunrise",sunset:"Sunset",moon:"Moon",aqi:"Air quality (US AQI)",pm25:"PM2.5",
 fish:"🎣 Fishing conditions",fishBest:"Calmest window next 24h",fishNote:"From model wind + waves for this place. Check MMS before going out.",
-dlWin:"⬇ Download for Windows",dlApk:"⬇ Download Android APK",
+dlTitle:"Get Dhivehi Weather on your PC",dlWin:"⬇ Download for PC (EXE) · 71 MB",dlApk:"⬇ Download Android APK",dlPcNote:"Portable — no install. Download it, then double-click to open. First run Windows may show “Windows protected your PC” — tap More info → Run anyway.",
 foot:"Live in your browser: Open-Meteo forecast, marine & map grids, Rainbow rain nowcast, VRMM METAR observation, MMS official alerts, NASA GIBS Himawari satellite, Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0, Esri dark base tinted navy, Natural Earth land and outlines (no labels). No account, no server of ours.",
 footWarn:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
 wxFail:"Weather could not be loaded. Check your connection and tap Refresh — no numbers are invented.",
@@ -413,7 +419,7 @@ cams:"📷 ލައިވް ކެމެރާތައް",camsSub:"ކުޅުވުމަށް ކެ
 live:"● ލައިވް",photo:"◉ ފޮޓޯ",off:"○ ނުހިނގޭ",tapPlay:"ލައިވް ކުޅުވުމަށް ޖަހާ",connecting:"… ގުޅެމުން",camOff:"މި ކެމެރާ މިހާރު ނުހިނގޭ.",camRetry:"↻ އަލުން ބަލާ",
 sun:"☀️ އިރު، ހަނދު އަދި ހަވާ",sunrise:"އިރު އަރާ ވަގުތު",sunset:"އިރު އޮއްސޭ ވަގުތު",moon:"ހަނދު",aqi:"ހަވާގެ ސިއްހަތު (US AQI)",pm25:"PM2.5",
 fish:"🎣 މަސްވެރިކަމުގެ ހާލަތު",fishBest:"24 ގަޑިއިރުގެ އެންމެ މަޑު ވަގުތު",fishNote:"މި ތަނުގެ މޮޑެލް ވައި + ރާޅުން. ނިކުތުމުގެ ކުރިން MMS ބަލާ.",
-dlWin:"⬇ Windows އަށް ޑައުންލޯޑްކުރޭ",dlApk:"⬇ Android APK ޑައުންލޯޑްކުރޭ",
+dlTitle:"ތިބާގެ PC ގައި ދިވެހި މޫސުން",dlWin:"⬇ PC އަށް ޑައުންލޯޑްކުރޭ (EXE) · 71 MB",dlApk:"⬇ Android APK ޑައުންލޯޑްކުރޭ",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑްކޮށް ދެފަހަރު ޖަހައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway ޖަހާ.",
 foot:"ބްރައުޒަރުގައި ލައިވް: Open-Meteo ފޯރްކާސްޓް + މެރިން، Rainbow ވާރޭ، VRMM METAR މަޝާހަދާ، MMS ރަސްމީ އެލާޓް، NASA GIBS Himawari ސެޓެލައިޓް، Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0، Natural Earth ސަރަހައްދު، Esri ޑާކް މެޕް. އެކައުންޓެއް ނެތް.",
 footWarn:"ފޯރްކާސްޓަށްވުރެ އޮފިޝަލް ވޯނިންގަށް އިތުބާރު ކުރައްވާ. MMS އަދި NDMA ގެ އިރުޝާދަށް ތަބާވެ ވަޑައިގަންނަވާ.",
 wxFail:"މޫސުން ލޯޑުނުވި. ކަނެކްޝަން ބަލައި އަޕްޑޭޓްކުރޭ އަށް ޖަހާ — ނަންބަރެއް ހަދާފައެއް ނުވާނެ.",
@@ -803,7 +809,7 @@ function applyLang(){
   $("#mapLoading").textContent=t("mapLoading");
   $("#camsTitle").textContent=t("cams");$("#camsSub").textContent=t("camsSub");
   $("#sunTitle").textContent=t("sun");$("#fishTitle").textContent=t("fish");
-  $("#dlWin").textContent=t("dlWin");$("#dlApk").textContent=t("dlApk");
+  $("#dlTitle").textContent=t("dlTitle");$("#dlWin").textContent=t("dlWin");$("#dlApk").textContent=t("dlApk");$("#dlPcNote").textContent=t("dlPcNote");
   $("#footNote").textContent=t("foot");$("#footWarn").textContent=t("footWarn");
   $$("[data-collapse]").forEach(function(b){
     var p=b.closest(".panel");b.textContent=p.classList.contains("closed")?"＋":"－";});
@@ -821,7 +827,7 @@ var libreLayers=[],libreFrames=[],libreState="idle",libreLastFail=0; /* observed
 var libreShown=-1,libreWanted=-1,libreReady={},libreRevealTimer=null; /* double-buffer state */
 var libreStats={},libreBad={},libreWait=0,libreWaitOk=0,libreFadeTimer=null; /* per-frame tile ok/err, failed frames, play hold count/progress */
 var libreHoldIdx=-1,libreHoldTicks=0,libreHoldProg=-1,librePreloadTimers=[],libreForceReveal=false; /* play hold tracking + staggered preload-all */
-var libreSig=[]; /* per-frame tile content signatures, for duplicate-frame skipping */
+var librePat=[]; /* per-frame RENDERED tile patterns, for duplicate-frame skipping */
 var frameIdx=0,frameTimer=null,framePlaying=false,placeMarker=null,isleMarkers=[],tapMarker=null;
 var outlinesOn=store("dw2-outlines")!=="0",outlineGroup=null,outlineLayers=[],landLayers=[],baseTile=null; /* default ON */
 var fieldCv=null,fadeCv=null,partCv=null,particles=[],partRaf=null,lastPartT=0;
@@ -2130,11 +2136,15 @@ function loadLibre(){
     if(!libreFrames.some(function(f){return f.kind==="past"}))
       throw new Error("no rain frames");
     libreLayers.forEach(function(l){if(map&&map.hasLayer(l))map.removeLayer(l)});
-    libreShown=-1;libreWanted=-1;libreReady={};libreStats={};libreBad={};libreWait=0;libreSig=[];libreHoldIdx=-1;libreHoldTicks=0;
+    libreShown=-1;libreWanted=-1;libreReady={};libreStats={};libreBad={};libreWait=0;librePat=[];libreHoldIdx=-1;libreHoldTicks=0;
     /* scheme 0 = grayscale intensity; canvas-recolour each tile through the
        blue -> purple -> dark-red LUT (table lookup, no per-pixel maths) */
     var Recolor=L.GridLayer.extend({createTile:function(coords,done){
       var frameI=this.options.frameI;
+      var tileKey=coords.z+"/"+coords.x+"/"+coords.y;
+      /* a tile being recreated has no pattern until it paints again —
+         a stale pattern from an earlier load must never vouch for it */
+      if(librePat[frameI])delete librePat[frameI][tileKey];
       var tile=document.createElement("canvas");tile.width=tile.height=256;
       var img=new Image();img.crossOrigin="anonymous";
       img.onload=function(){
@@ -2147,17 +2157,6 @@ function loadLibre(){
             px[i]=c[0];px[i+1]=c[1];px[i+2]=c[2];
             px[i+3]=Math.round(a*c[3]);
           }
-          /* content signature of this tile (sampled): the feed repeats
-             some 10-min frames byte-identically around Malé (verified
-             2026-12-17: 5 of 17 steps identical on the Malé z7 tile,
-             0 of 17 on the Asia z4 tile), so duplicates are a viewport
-             fact, not a timeline fact — playback skips a frame whose
-             visible tiles match the frame already showing. */
-          var sh=2166136261;
-          for(var si=0;si<px.length;si+=28){
-            sh^=(px[si+3]<8?0:px[si]+px[si+3]*257);sh=Math.imul(sh,16777619)}
-          var sig=libreSig[frameI]||(libreSig[frameI]={});
-          sig[coords.z+"/"+coords.x+"/"+coords.y]=sh>>>0;
           ctx.putImageData(im,0,0);
           /* soften speckle: downscale then upscale with smoothing, so light
              rain reads as a wash, not saturated dots (edges mix only with
@@ -2170,10 +2169,38 @@ function loadLibre(){
           ctx.clearRect(0,0,256,256);
           ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
           ctx.drawImage(small,0,0,256,256);
+          /* RENDERED pattern of this tile, captured from the final
+             smoothed canvas the user actually sees (v2.1.19): every
+             pixel contributes — each 128x128 cell is the average
+             premultiplied colour of its 2x2 rendered pixels, packed
+             5 bits per channel. The old sampled pre-smoothing
+             signature missed the real duplicate shape: measured on
+             live LibreWXR tiles 2026-12-17, the Maldives-core z6
+             tiles are byte-identical every third 10-min step
+             (0->1, 3->4, 6->7, 9->10), but far-edge tiles in a wide
+             viewport differ a little, so an exact signature called
+             those frames "different" while the Maldives pattern the
+             user watches never changed. libreCompare therefore
+             measures how much of the visible rendered pattern
+             actually changed (see thresholds there). */
+          var fim=ctx.getImageData(0,0,256,256).data;
+          var pat=new Uint16Array(128*128);
+          for(var cy=0;cy<128;cy++)for(var cx=0;cx<128;cx++){
+            var pr=0,pg=0,pb=0;
+            for(var dy=0;dy<2;dy++){var base=((cy*2+dy)*256+cx*2)*4;
+              for(var dx=0;dx<2;dx++){var pp=base+dx*4,pa=fim[pp+3];
+                pr+=(fim[pp]*pa)>>8;pg+=(fim[pp+1]*pa)>>8;pb+=(fim[pp+2]*pa)>>8}}
+            pat[cy*128+cx]=((pr>992?31:pr>>5)<<10)|((pg>992?31:pg>>5)<<5)|(pb>992?31:pb>>5);
+          }
+          var patMap=librePat[frameI]||(librePat[frameI]={});
+          patMap[tileKey]=pat;
+          librePatPrune(coords.z);
           done(null,tile);
         }catch(e){done(e,tile)}
       };
-      img.onerror=function(e){done(e,tile)};
+      img.onerror=function(e){
+        if(librePat[frameI])delete librePat[frameI][tileKey];
+        done(e,tile)};
       /* options 1_0 = smooth, snow OFF (v2.1.13): 1_1 painted northern
          snow as grayscale v101-186, i.e. fake severe rain over Asia;
          tropical rain tiles are byte-identical either way */
@@ -2191,10 +2218,10 @@ function loadLibre(){
         var st=libreStats[i]||(libreStats[i]={ok:0,err:0});st.err++});
       l.on("load",function(){
         /* Leaflet fires load even when tiles errored — that was the blank
-           frame. Ready only when every VISIBLE tile's content signature
+           frame. Ready only when every VISIBLE tile's rendered pattern
            is in hand; anything less is failed/skipped, never revealed. */
         if(!map||!map.hasLayer(l))return;
-        if(libreSigComplete(i)){
+        if(librePatComplete(i)){
           libreReady[i]=true;delete libreBad[i];
           if(libreWanted===i&&libreShown!==i)revealLibre(i);
           else if(libreShown===-1&&hasRain()&&!framePlaying&&
@@ -2220,7 +2247,7 @@ function loadLibre(){
     paintMapStatus();
   });
 }
-/* Playback NEVER blank, NEVER duplicate (v2.1.17). Root causes of the
+/* Playback NEVER blank, NEVER duplicate (v2.1.19). Root causes of the
    blank flashes sampled live in v2.1.16: (1) the .45s opacity crossfade
    dipped whenever the old frame was not truly full underneath; (2) a
    "ready" flag from before a pan/zoom revealed frames whose tiles for
@@ -2229,20 +2256,52 @@ function loadLibre(){
    next-frame scan could jump backward or over loading frames.
    Now: ALL frames preload (mounted, opacity 0, keepBuffer 0); play
    advances only forward, only to a frame whose visible tiles are all
-   painted AND whose visible-tile signatures prove it differs from the
-   frame showing; duplicates and failed frames are skipped, loading
+   painted AND whose visible rendered pattern proves it differs from
+   the frame showing; duplicates and failed frames are skipped, loading
    frames HOLD the current frame at full opacity; the swap itself is
    instant — new frame full first, old frame off in the same tick, no
-   transition, so opacity can never dip. Failed frames retry after 45s. */
+   transition, so opacity can never dip. Exactly ONE rain frame is
+   ever visible: every non-showing frame is opacity 0 AND
+   visibility:hidden, re-asserted on every play tick and at the wrap,
+   so two frames can never stack into a doubled rain pattern.
+   Failed frames retry after 45s. */
 function libreIsBad(i){
   return !!(libreBad[i]&&Date.now()-libreBad[i]<45000);
 }
 function libreTarget(){return activeLayer==="windrain"?0.85:0.92}
+function libreEnforceShown(){
+  /* exactly one rain frame visible, ever: the shown frame at target
+     opacity and visibility:visible, every other mounted frame at
+     opacity 0 AND visibility:hidden — even if some other path reset
+     an opacity, a hidden frame cannot paint a doubled pattern */
+  libreLayers.forEach(function(l,j){
+    if(!map||!map.hasLayer(l))return;
+    var on=j===libreShown;
+    l.setOpacity(on?libreTarget():0);
+    var c=l.getContainer&&l.getContainer();
+    if(c)c.style.visibility=on?"visible":"hidden";
+  });
+}
 function libreAssertShown(){
-  /* rain must be visible on EVERY playing frame: re-assert the shown
-     frame's opacity whenever playback holds, waits or pauses */
-  if(libreShown>=0&&libreLayers[libreShown]&&map&&map.hasLayer(libreLayers[libreShown]))
-    libreLayers[libreShown].setOpacity(libreTarget());
+  /* rain must be visible on EVERY playing frame: re-assert the single
+     shown frame whenever playback holds, waits, wraps or pauses */
+  if(libreShown>=0)libreEnforceShown();
+}
+function librePatPrune(keepZ){
+  /* bound pattern memory while panning/zooming: keep the current
+     zoom's patterns (the ones playback compares), drop the rest */
+  var total=0;
+  librePat.forEach(function(m){if(m)total+=Object.keys(m).length});
+  if(total<=420)return;
+  librePat.forEach(function(m){if(!m)return;
+    Object.keys(m).forEach(function(k){
+      if(+k.split("/")[0]!==keepZ)delete m[k]})});
+  total=0;
+  librePat.forEach(function(m){if(m)total+=Object.keys(m).length});
+  if(total<=420)return;
+  var keep={};libreVisibleKeys().forEach(function(k){keep[k]=1});
+  librePat.forEach(function(m){if(!m)return;
+    Object.keys(m).forEach(function(k){if(!keep[k])delete m[k]})});
 }
 function libreVisibleKeys(){
   /* tile keys covering the CURRENT viewport at the tile zoom Leaflet is
@@ -2250,17 +2309,17 @@ function libreVisibleKeys(){
   if(!map)return[];
   var z=Math.min(7,Math.round(map.getZoom())),n=Math.pow(2,z),b=map.getBounds();
   var nw=map.project(b.getNorthWest(),z),se=map.project(b.getSouthEast(),z);
-  var x0=Math.floor(nw.x/256),x1=Math.floor(se.x/256);
-  var y0=Math.max(0,Math.floor(nw.y/256)),y1=Math.min(n-1,Math.floor(se.y/256));
+  var x0=Math.floor(nw.x/256),x1=Math.ceil(se.x/256)-1;
+  var y0=Math.max(0,Math.floor(nw.y/256)),y1=Math.min(n-1,Math.ceil(se.y/256)-1);
   var keys=[];
   for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)
     keys.push(z+"/"+(((x%n)+n)%n)+"/"+y);
   return keys;
 }
-function libreSigComplete(i){
-  var sig=libreSig[i];if(!sig)return false;
+function librePatComplete(i){
+  var pat=librePat[i];if(!pat)return false;
   var keys=libreVisibleKeys();if(!keys.length)return false;
-  for(var k=0;k<keys.length;k++)if(sig[keys[k]]==null)return false;
+  for(var k=0;k<keys.length;k++)if(pat[keys[k]]==null)return false;
   return true;
 }
 function libreTilesPainted(i){
@@ -2274,32 +2333,59 @@ function libreTilesPainted(i){
   return seen>0;
 }
 function libreFrameReady(i){
-  return libreTilesPainted(i)&&libreSigComplete(i);
+  return libreTilesPainted(i)&&librePatComplete(i);
 }
 function libreCompare(i,force){
-  /* "dup" / "diff" / "unknown" on VISIBLE tiles only, complete evidence
-     required: any missing signature is unknown, never a guess. Force is
-     the escape hatch if the SHOWING frame has a permanently missing tile
-     signature: then compare the visible tiles both frames do have. */
+  /* "dup" / "diff" / "unknown" from the ACTUAL visible rendered
+     pattern: every visible tile, every pattern cell (each cell the
+     average of 4 rendered pixels). A cell counts as changed when its
+     premultiplied colour moves by more than 16/255 in any channel.
+     Duplicate = the change is negligible against BOTH the visible
+     rain area and the whole viewport. Thresholds calibrated on live
+     LibreWXR tiles 2026-12-17 (Maldives z6 wide viewport): the
+     byte-identical Maldives-core steps changed 0.66-1.28% of the
+     rain area and 0.12-0.25% of visible cells, while every real
+     step changed 37-56% of the rain area; at Asia z4 the smallest
+     real change was 4.2% of rain / 0.76% of cells and stays shown.
+     Complete evidence required: any missing pattern is unknown,
+     never a guess. Force is the escape hatch if the SHOWING frame
+     has a permanently missing tile pattern: then compare the
+     visible tiles both frames do have. */
   if(i===libreShown)return"dup";
-  if(!libreSigComplete(i))return"unknown";
+  if(!librePatComplete(i))return"unknown";
   if(libreShown<0)return"diff";
-  var a=libreSig[libreShown],b=libreSig[i];
+  var a=librePat[libreShown],b=librePat[i];
   if(!a)return"unknown";
-  var keys=libreVisibleKeys(),common=0;
+  var keys=libreVisibleKeys(),common=0,changed=0,rainU=0;
+  var early=Math.max(48,0.005*keys.length*16384);
   for(var k=0;k<keys.length;k++){
-    if(a[keys[k]]==null){if(force)continue;return"unknown"}
+    var ta=a[keys[k]],tb=b[keys[k]];
+    if(ta==null){if(force)continue;return"unknown"}
+    if(tb==null)return"unknown";
     common++;
-    if(a[keys[k]]!==b[keys[k]])return"diff";
+    for(var c=0;c<16384;c++){
+      var pa=ta[c],pb=tb[c];
+      if(pa===pb){
+        if(((pa>>10)&31)>=2||((pa>>5)&31)>=2||(pa&31)>=2)rainU++;
+        continue;
+      }
+      var dr=((pa>>10)&31)-((pb>>10)&31);if(dr<0)dr=-dr;
+      var dg=((pa>>5)&31)-((pb>>5)&31);if(dg<0)dg=-dg;
+      var db=(pa&31)-(pb&31);if(db<0)db=-db;
+      if(dr>2||dg>2||db>2){changed++;if(changed>early)return"diff"}
+      if(((pa>>10)&31)>=2||((pa>>5)&31)>=2||(pa&31)>=2||
+         ((pb>>10)&31)>=2||((pb>>5)&31)>=2||(pb&31)>=2)rainU++;
+    }
   }
-  return common?"dup":(force?"diff":"unknown"); /* force + no common tiles: candidate is painted+complete, advancing cannot blank */
+  if(!common)return force?"diff":"unknown"; /* force + no common tiles: candidate is painted+complete, advancing cannot blank */
+  return(changed<=48||(changed<=0.03*rainU&&changed<=0.005*common*16384))?"dup":"diff";
 }
 function librePreload(from,count){
   var n=libreLayers.length;if(!n)return;
   for(var k=0;k<count;k++)mountLibre(((from+k)%n+n)%n);
 }
 function librePreloadAll(stagger){
-  /* every frame mounted at opacity 0 so its tiles + signatures are ready
+  /* every frame mounted hidden at opacity 0 so its tiles + patterns are ready
      before play reaches it; staggered on open to spread the recolour
      cost, immediate when play is pressed. Low-data keeps neighbours only. */
   librePreloadTimers.forEach(clearTimeout);librePreloadTimers=[];
@@ -2314,9 +2400,9 @@ function librePreloadAll(stagger){
   });
 }
 function librePlayCandidate(from,force){
-  /* showing frame's own signatures still loading after a zoom/pan:
+  /* showing frame's own patterns still loading after a zoom/pan:
      wait for them (hold -2) instead of condemning the candidate */
-  if(!force&&libreShown>=0&&!libreSigComplete(libreShown))
+  if(!force&&libreShown>=0&&!librePatComplete(libreShown))
     return{idx:-1,hold:-2};
   /* Forward only, in timeline order: failed and proven-duplicate frames
      are skipped; the first frame still loading HOLDS playback (never
@@ -2352,6 +2438,8 @@ function mountLibre(j){
   }
   libreStats[j]={ok:0,err:0};libreReady[j]=false;
   l.setOpacity(0);l.addTo(map);
+  if(j!==libreShown){var c=l.getContainer&&l.getContainer();
+    if(c)c.style.visibility="hidden"}
 }
 function revealLibre(i){
   if(!hasRain()||!map||libreWanted!==i)return;
@@ -2367,11 +2455,11 @@ function revealLibre(i){
   libreShown=i;libreWait=0;libreWaitOk=0;libreHoldIdx=-1;libreHoldTicks=0;
   if(libreRevealTimer){clearTimeout(libreRevealTimer);libreRevealTimer=null}
   if(libreFadeTimer){clearTimeout(libreFadeTimer);libreFadeTimer=null}
-  /* instant swap, no transition: new frame FULL first, then every other
-     frame off in the same tick — combined opacity never dips */
-  libreLayers[i].setOpacity(libreTarget());
-  libreLayers.forEach(function(l,j){
-    if(j!==i&&map.hasLayer(l))l.setOpacity(0)});
+  /* instant swap, no transition, same tick: new frame FULL and
+     visible, every other frame opacity 0 and visibility:hidden —
+     combined opacity never dips and two frames never stack, at the
+     loop wrap included */
+  libreEnforceShown();
   librePreloadAll(true);
 }
 function libreFrameFailed(i){
@@ -2735,7 +2823,7 @@ function startFramePlay(){
         frameIdx=c.idx;applyFrame();return}
       if(c.hold===-1){stopFramePlay();return} /* all failed/identical: honestly nothing to play */
       if(c.hold===-2){
-        /* waiting on the showing frame's signatures after zoom/pan;
+        /* waiting on the showing frame's patterns after zoom/pan;
            after ~9s compare on the tiles both frames have */
         if(libreHoldIdx!==-2){libreHoldIdx=-2;libreHoldTicks=0;return}
         if(++libreHoldTicks<6)return;
@@ -2750,7 +2838,7 @@ function startFramePlay(){
          and playback moves on — never blank, never frozen forever */
       var prog=((libreStats[c.hold]||{}).ok||0)+
         libreVisibleKeys().filter(function(k){
-          return libreSig[c.hold]&&libreSig[c.hold][k]!=null}).length;
+          return librePat[c.hold]&&librePat[c.hold][k]!=null}).length;
       if(c.hold!==libreHoldIdx||prog>libreHoldProg){
         libreHoldIdx=c.hold;libreHoldProg=prog;libreHoldTicks=0;return}
       if(++libreHoldTicks<4)return;
@@ -2771,8 +2859,7 @@ function stopFramePlay(){
   if(hasRain()&&libreState==="ok"&&libreShown>=0&&map){
     if(libreFadeTimer){clearTimeout(libreFadeTimer);libreFadeTimer=null}
     libreWanted=libreShown;frameIdx=libreShown;
-    libreLayers.forEach(function(l,j){
-      if(map.hasLayer(l))l.setOpacity(j===libreShown?libreTarget():0)});
+    libreEnforceShown();
     var sc=$("#mapScrub");if(sc)sc.value=frameIdx;
     paintFrameTime();
   }
