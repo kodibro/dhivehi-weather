@@ -2,9 +2,9 @@
   "version": 1,
   "status": "error",
   "updateFailed": true,
-  "checkedAt": "2026-12-17T17:51:27.533991Z",
-  "generatedAt": "2026-12-17T17:51:27.533991Z",
-  "error": "atoll Lhaviyani forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "checkedAt": "2026-12-17T17:56:23.989011Z",
+  "generatedAt": "2026-12-17T17:56:23.989011Z",
+  "error": "atoll Vaavu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Laamu Gan failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -65,13 +65,11 @@
       "description": "Heavy rain and thunderstorms with gusts of 40 mph expected.",
       "issuedAt": "2026-12-16T10:10:30Z",
       "url": "https://cap.meteorology.gov.mv/rss/alerts/3524",
-      "area": "From Laamu Atoll to Addu City",
-      "onset": "2026-12-16T10:25:00Z",
-      "expires": "2026-12-16T16:00:00Z",
-      "event": "Thunderstorms, Gust, Heavy rain",
-      "severity": "Minor",
-      "latMin": -0.885151,
-      "latMax": 2.21073
+      "area": null,
+      "onset": null,
+      "expires": null,
+      "event": null,
+      "severity": null
     },
     {
       "headline": "Alert Green",
@@ -247,9 +245,9 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-19T13:00",
+      "peakGustKmh": 27.0,
+      "rain48mm": 1.1,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -295,9 +293,9 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-19T13:00",
-      "peakGustKmh": 37.8,
-      "rain48mm": 12.7,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -511,43 +509,8 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 11.1,
-      "gustKmh": 19.8,
-      "directionDeg": 60,
-      "pressureHpa": 1013.4,
-      "tempC": 26.3,
-      "table5day": [
-        {
-          "date": "2026-12-17",
-          "maxGustKmh": 24.5,
-          "rainMm": 24.3
-        },
-        {
-          "date": "2026-12-18",
-          "maxGustKmh": 17.7,
-          "rainMm": 28.7
-        },
-        {
-          "date": "2026-12-19",
-          "maxGustKmh": 23.5,
-          "rainMm": 0.2
-        },
-        {
-          "date": "2026-12-20",
-          "maxGustKmh": 23.3,
-          "rainMm": 0.1
-        },
-        {
-          "date": "2026-12-21",
-          "maxGustKmh": 22.3,
-          "rainMm": 6.4
-        },
-        {
-          "date": "2026-12-22",
-          "maxGustKmh": 20.8,
-          "rainMm": 6.0
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Thinadhoo",
