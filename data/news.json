@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T11:03:10.069654Z",
-  "generatedAt": "2026-12-17T11:03:10.069654Z",
+  "checkedAt": "2026-12-17T11:07:46.270888Z",
+  "generatedAt": "2026-12-17T11:07:46.270888Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -36,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Shiaau maraalee Shaahil kan saabithu vehjje; Adhabu kada elhun 28 December gai",
+      "url": "https://dhauru.com/post/news/47436",
+      "publishedAt": "2026-12-17T11:04:30Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ބަލި ޖެހިދާނެތީ ރަށްފުށު ޓޭސްޓް ގެ އުފެއްދުންތައް ބޭނުން ނުކުރަން އަންގައިފި",
+      "url": "https://voice.mv/story/17-12-2026-1558-bali-jehidhaanethee-rahfushu-taste-ge-ufedhuntah-beynun-nukuran-angaifi",
+      "publishedAt": "2026-12-17T10:58:47Z"
+    },
     {
       "source": "Dhauru",
       "title": "Askoi Group ge veriyaa ah 42 aharuge jalu hukum annavaruge dhauvaakoffi",
@@ -147,22 +159,10 @@
       "publishedAt": "2026-12-17T08:22:23Z"
     },
     {
-      "source": "VOICE",
-      "title": "ކުދިން ދަންވަރު ބޭރުގައި އުޅޭނަމަ ބެލެނިވެރިންނަށްވެސް ފިޔަވަޅު އަޅަންޖެހިދާނެ: ތިމަރަފުށި ކައުންސިލް",
-      "url": "https://voice.mv/story/17-12-2026-1257-kudhin-dhanvaru-beyrugaa-ulheynama-beleniverinnah-ves-fiyavalhu-alhan-jehidhaane",
-      "publishedAt": "2026-12-17T07:57:00Z"
-    },
-    {
       "source": "Dhauru",
       "title": "OPINION - Dhivehi kandumahakee nakalu nukurevey ufeddhumeh",
       "url": "https://dhauru.com/post/opinion/47431",
       "publishedAt": "2026-12-17T06:52:03Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Moosun lafaa kurun siyaasee nukuran govaalumeh",
-      "url": "https://dhauru.com/post/news/47430",
-      "publishedAt": "2026-12-17T06:42:31Z"
     }
   ],
   "x": {
