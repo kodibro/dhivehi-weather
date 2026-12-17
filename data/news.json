@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T10:40:48.659952Z",
-  "generatedAt": "2026-12-17T10:40:48.659952Z",
+  "checkedAt": "2026-12-17T10:45:13.427125Z",
+  "generatedAt": "2026-12-17T10:45:13.427125Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޢުމްރާއަށް ގެންދަން މަކަރުހެދި އަސްކޮއި ގްރޫޕްގެ އެމްޑީގެ މައްޗަށް 30 ދަޢުވާއެއް އުފުލައިފި",
+      "url": "https://voice.mv/story/17-12-2026-1537-umra-ah-gendhan-makaruhedhi-askoi-group-ge-md-ge-macha-ah-30-dhauvaeh-ufulaifi",
+      "publishedAt": "2026-12-17T10:37:11Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ބީއެމްއެލްގެ \"ރަން ފުރުސަތު\" ޕްރޮމޯޝަން ފަށައިފި",
+      "url": "https://dhuvas.mv/story/17-12-2026-1536-bml-ge-ran-furusathu-promotion-fashaifi",
+      "publishedAt": "2026-12-17T10:36:29Z"
+    },
     {
       "source": "Dhauru",
       "title": "Pakistan ge PM Raees Muizzu ah gulhuvvai thoofaanah fahu eheetherikan dhevvaane kamuge yageenkan",
@@ -129,22 +141,10 @@
       "publishedAt": "2026-12-17T08:22:23Z"
     },
     {
-      "source": "Dhuvas",
-      "title": "ދިރާސީ އަހަރު ނިމި ދަރިވަރުން މަސް ދުވަހުގެ ޗުއްޓީއަށް",
-      "url": "https://dhuvas.mv/story/17-12-2026-1257-dhiraasee-aharu-nimi-dharivarun-mas-dhuvahuge-chuttee-ah",
-      "publishedAt": "2026-12-17T07:57:16Z"
-    },
-    {
       "source": "VOICE",
       "title": "ކުދިން ދަންވަރު ބޭރުގައި އުޅޭނަމަ ބެލެނިވެރިންނަށްވެސް ފިޔަވަޅު އަޅަންޖެހިދާނެ: ތިމަރަފުށި ކައުންސިލް",
       "url": "https://voice.mv/story/17-12-2026-1257-kudhin-dhanvaru-beyrugaa-ulheynama-beleniverinnah-ves-fiyavalhu-alhan-jehidhaane",
       "publishedAt": "2026-12-17T07:57:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ފިނިކުރި ކާބޯތަކެތި ހިފައިގެން އައި ބޯޓަކުން ކަރަންޓް ކެނޑި މުދާ ނުބޭލިފައި",
-      "url": "https://voice.mv/story/17-12-2026-1144-finikuri-kaaboathakethi-hifaigen-ai-boatakun-karantu-kendi-mudhaa-nubeylifai",
-      "publishedAt": "2026-12-17T07:30:00Z"
     },
     {
       "source": "Dhauru",
