@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T09:35:41.608932Z",
-  "generatedAt": "2026-12-17T09:35:41.608932Z",
+  "checkedAt": "2026-12-17T09:40:09.214440Z",
+  "generatedAt": "2026-12-17T09:40:09.214440Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ކާނި ތޫފާނާ ގުޅިގެން ރާއްޖެއަށް އެހީވާނެ ކަމުގެ ޔަގީންކަން ޕާކިސްތާނުގެ ބޮޑުވަޒީރު ދެއްވައިފި",
+      "url": "https://dhuvas.mv/story/17-12-2026-1424-kaani-thoofaanaai-gulhigen-raajje-ah-eheevaane-kamuge-yageenkan-pakistanuge",
+      "publishedAt": "2026-12-17T09:24:16Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރަސްމާލެއާ ދެކޮޅު އެމްޑީޕީން ކޮމިޓީން މައުރޫފް އިސްތިއުފާ ދެއްވައިފި",
@@ -145,12 +151,6 @@
       "title": "އިޒްރޭލުގެ ހަމަލާއެއްގައި އދ.ގެ ސަލާމަތީ ފައުޖުގައި ހިމެނޭ ނޭޕާލް ސިފައިންތަކެއް މަރުވެއްޖެ",
       "url": "https://dhuvas.mv/story/17-12-2026-0807-israel-ge-hamalaa-eggai-un-ge-salaamathy-faujugai-himeney-nepal-sifainthakeh",
       "publishedAt": "2026-12-17T03:07:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އެމެރިކާގެ ކަނޑުގެ ހުރަސްތައް ހުއްޓާނުލާނަމަ ޙަމަލާދޭނެ ކަމުގެ އިންޒާރު އީރާނުން ދީފި",
-      "url": "https://dhuvas.mv/story/17-12-2026-0806-america-ge-kanduge-hurasthah-huttaanulaa-nama-hamalaa-dheyne-kamuge-inzaaru-iran",
-      "publishedAt": "2026-12-17T03:06:00Z"
     },
     {
       "source": "Dhauru",
