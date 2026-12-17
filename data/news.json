@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T06:40:13.602082Z",
-  "generatedAt": "2026-12-17T06:40:13.602082Z",
+  "checkedAt": "2026-12-17T06:44:41.353639Z",
+  "generatedAt": "2026-12-17T06:44:41.353639Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Moosun lafaa kurun siyaasee nukuran govaalumeh",
+      "url": "https://dhauru.com/post/news/47430",
+      "publishedAt": "2026-12-17T06:42:31Z"
+    },
     {
       "source": "VOICE",
       "title": "ރިޕޯޓްފޮތް ދީ ދަރިވަރުން ބޮޑުޗުއްޓީއަށް",
@@ -157,12 +163,6 @@
       "title": "Sarukaarun sovereign guarantee dhin 127.5 million dollar ge loan Siyam dhakkavaifi",
       "url": "https://dhauru.com/post/news/47426",
       "publishedAt": "2026-12-16T15:41:01Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "AI beynun kohgen dhey cyber hamalaathah Raajje gai ves ithuru vaathee fuluhun kanboduvehjje",
-      "url": "https://dhauru.com/post/news/47425",
-      "publishedAt": "2026-12-16T15:13:13Z"
     }
   ],
   "x": {
