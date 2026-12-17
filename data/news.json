@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T10:14:04.650561Z",
-  "generatedAt": "2026-12-17T10:14:04.650561Z",
+  "checkedAt": "2026-12-17T10:18:28.643671Z",
+  "generatedAt": "2026-12-17T10:18:28.643671Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,10 +57,22 @@
   ],
   "items": [
     {
+      "source": "Dhauru",
+      "title": "Book Review: Nasheed ge kuru vaahaka fothun siyaasathaai loaibaa eku 80ge aharu thakah",
+      "url": "https://dhauru.com/post/report/47432",
+      "publishedAt": "2026-12-17T10:18:02Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ޕެންޝަން އޮފީހުގެ އައުޓްރީޗް ޕްލެޓްފޯމް ލޯންޗްކޮށްފި",
       "url": "https://dhuvas.mv/story/17-12-2026-1500-pension-ofeehuge-outreach-platform-launch-koffi",
       "publishedAt": "2026-12-17T10:00:38Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ނޫޑުލްސް ފަދަ ކެއުންތަކުން ފުރާވަރު އަންހެން ކުދިންގެ ހެދިބޮޑުވުމަށް އަސަރުކުރޭ!",
+      "url": "https://dhuvas.mv/story/17-12-2026-1443-noodles-fadha-keunthakun-furaavaru-anhen-kudhinge-hedhi-boguvumah-asaru-kurey",
+      "publishedAt": "2026-12-17T09:43:06Z"
     },
     {
       "source": "Dhuvas",
@@ -141,12 +153,6 @@
       "publishedAt": "2026-12-17T06:32:59Z"
     },
     {
-      "source": "Dhuvas",
-      "title": "ބޫޓާނުގެ ޤައުމީ ދުވަހުގެ ތަހުނިޔާ ރައީސް ފޮނުއްވައިފި",
-      "url": "https://dhuvas.mv/story/17-12-2026-1037-bhutan-ge-gaumee-dhuvahuge-thahuniyaa-raees-fonuvvaifi",
-      "publishedAt": "2026-12-17T05:37:00Z"
-    },
-    {
       "source": "Dhauru",
       "title": "REPORT - Avas Primary: MDP ge baibaivumah oi maithiri",
       "url": "https://dhauru.com/post/report/47422",
@@ -157,12 +163,6 @@
       "title": "Vazanhama mujuthama akah adhabee hunaraai ilmee hunaru hoadhan Raees edhivadaigenfi",
       "url": "https://dhauru.com/post/news/47428",
       "publishedAt": "2026-12-16T17:55:20Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Thoofaanah hafuthaa eh nuvanees Thimarafuttai Laamu atholhu fenu adee gai",
-      "url": "https://dhauru.com/post/news/47427",
-      "publishedAt": "2026-12-16T17:39:58Z"
     }
   ],
   "x": {
