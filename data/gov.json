@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-17T14:08:21.629731Z",
-  "generatedAt": "2026-12-17T14:08:21.629731Z",
-  "error": "atoll Noonu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Thinadhoo failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-17T14:13:47.432030Z",
+  "generatedAt": "2026-12-17T14:13:47.432030Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -211,9 +211,9 @@
       "lon": 73.3,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-19T13:00",
+      "peakGustKmh": 25.6,
+      "rain48mm": 1.2,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -554,8 +554,43 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": null,
-      "table5day": []
+      "windKmh": 21.3,
+      "gustKmh": 28.1,
+      "directionDeg": 274,
+      "pressureHpa": 1011.1,
+      "tempC": 28.0,
+      "table5day": [
+        {
+          "date": "2026-12-17",
+          "maxGustKmh": 29.4,
+          "rainMm": 26.3
+        },
+        {
+          "date": "2026-12-18",
+          "maxGustKmh": 17.4,
+          "rainMm": 11.8
+        },
+        {
+          "date": "2026-12-19",
+          "maxGustKmh": 18.0,
+          "rainMm": 1.2
+        },
+        {
+          "date": "2026-12-20",
+          "maxGustKmh": 16.3,
+          "rainMm": 13.9
+        },
+        {
+          "date": "2026-12-21",
+          "maxGustKmh": 14.0,
+          "rainMm": 0.4
+        },
+        {
+          "date": "2026-12-22",
+          "maxGustKmh": 12.7,
+          "rainMm": 5.4
+        }
+      ]
     },
     {
       "name": "Fuvahmulah",
