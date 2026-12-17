@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T07:56:48.309891Z",
-  "generatedAt": "2026-12-17T07:56:48.309891Z",
+  "checkedAt": "2026-12-17T08:01:12.762583Z",
+  "generatedAt": "2026-12-17T08:01:12.762583Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކުދިން ދަންވަރު ބޭރުގައި އުޅޭނަމަ ބެލެނިވެރިންނަށްވެސް ފިޔަވަޅު އަޅަންޖެހިދާނެ: ތިމަރަފުށި ކައުންސިލް",
+      "url": "https://voice.mv/story/17-12-2026-1257-kudhin-dhanvaru-beyrugaa-ulheynama-beleniverinnah-ves-fiyavalhu-alhan-jehidhaane",
+      "publishedAt": "2026-12-17T07:57:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ފިނިކުރި ކާބޯތަކެތި ހިފައިގެން އައި ބޯޓަކުން ކަރަންޓް ކެނޑި މުދާ ނުބޭލިފައި",
@@ -115,12 +121,6 @@
       "title": "ސަންޑަލޭންޑް ބަލިކޮށް، ކްރިސްޓަލް ޕެލަސް ކަރަބާއޯ ކަޕް ސެމީއަށް",
       "url": "https://voice.mv/story/17-12-2026-0926-sunderland-balikoh-cristal-pales-carabao-cup-semi-ah",
       "publishedAt": "2026-12-17T04:26:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކަރަބާއޯ ކަޕް ސެމީފައިނަލުގެ ޖާގައެއް ލިވަޕޫލް ހޯދައިފި",
-      "url": "https://voice.mv/story/17-12-2026-0837-carabao-cup-semi-final-ge-jaaga-eh-liverpool-hoadhaifi",
-      "publishedAt": "2026-12-17T03:37:15Z"
     },
     {
       "source": "Dhuvas",
