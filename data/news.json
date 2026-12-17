@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T17:05:56.908008Z",
-  "generatedAt": "2026-12-17T17:05:56.908008Z",
+  "checkedAt": "2026-12-17T17:10:22.947560Z",
+  "generatedAt": "2026-12-17T17:10:22.947560Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެހެން ރަށެއްގައި ދިރިއުޅުނަސް، ގެދޮރު ބިނާކުރުމަށް އެހީ ދޭ ސްކީމަށް މިހާރު ހުށަހެޅޭނެ",
+      "url": "https://voice.mv/story/17-12-2026-2152-ehen-raseh-gai-dhiri-ulhunas-gedhoru-binaakurumah-ehee-dhey-schem-ah-mihaaru",
+      "publishedAt": "2026-12-17T16:52:53Z"
+    },
     {
       "source": "VOICE",
       "title": "ޤައުމީ ކެޑޭޓްކޭމްޕް ގިރިފުށީގައި މިއަދު ފަށައިފި",
@@ -127,12 +133,6 @@
       "title": "ހުޅުމާލެ ސެންޓްރަލް ޕާކުގެ ވޯޓާ ފައުންޓެއިން އަލުން ހަދަނީ",
       "url": "https://dhuvas.mv/story/17-12-2026-1603-hulhumale-central-park-ge-water-fountain-alun-hadhany",
       "publishedAt": "2026-12-17T11:03:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބަލި ޖެހިދާނެތީ ރަށްފުށު ޓޭސްޓް ގެ އުފެއްދުންތައް ބޭނުން ނުކުރަން އަންގައިފި",
-      "url": "https://voice.mv/story/17-12-2026-1558-bali-jehidhaanethee-rahfushu-taste-ge-ufedhuntah-beynun-nukuran-angaifi",
-      "publishedAt": "2026-12-17T10:58:47Z"
     },
     {
       "source": "Dhauru",
