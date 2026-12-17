@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T11:07:46.270888Z",
-  "generatedAt": "2026-12-17T11:07:46.270888Z",
+  "checkedAt": "2026-12-17T11:12:16.750467Z",
+  "generatedAt": "2026-12-17T11:12:16.750467Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޝިއާއު މަރާލި މައްސަލައިގައި ޝާހިލްގެ މައްޗަށް ކުށް ސާބިތުވެއްޖެ",
+      "url": "https://voice.mv/story/17-12-2026-1611-shiaau-maraali-massalaagai-shaahil-ge-mahchah-kuh-saabithu-vejje",
+      "publishedAt": "2026-12-17T11:11:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Shiaau maraalee Shaahil kan saabithu vehjje; Adhabu kada elhun 28 December gai",
@@ -145,12 +151,6 @@
       "title": "މާލޭގެ ހަނި މަގުތަކުގައި ޕާކުކުރުން ތަރުތީބުކުރުމުގެ ހާއްސަ ޕްރޮގްރާމް ފަށައިފި",
       "url": "https://voice.mv/story/17-12-2026-1327-male-ge-hani-magu-thakugai-park-kurun-tharutheebu-kurumuge-haassa-program",
       "publishedAt": "2026-12-17T08:27:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ފުރިހަމަ އެހީތެރިކަމާއި އެއްބާރުލުން ރާއްޖެއަށް ލިބޭނެ: ޕާކިސްތާނުގެ ބޮޑުވަޒީރު",
-      "url": "https://voice.mv/story/17-12-2026-1324-furihama-eheetheri-kamaai-ebbaarulun-raajje-ah-libeyne-pakistan-ge-boduvazeeru",
-      "publishedAt": "2026-12-17T08:24:00Z"
     },
     {
       "source": "Dhuvas",
