@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-16T19:33:23.956274Z",
-  "generatedAt": "2026-12-16T19:33:23.956274Z",
+  "checkedAt": "2026-12-17T01:05:10.220599Z",
+  "generatedAt": "2026-12-17T01:05:10.220599Z",
   "error": null,
   "source": "IMD RSMC New Delhi bulletin + JTWC warning + GDACS RSS + GDACS geometry API",
   "cyclones": [
@@ -12,10 +12,10 @@
       "name": "Bertrand",
       "named": true,
       "category": "Post-tropical Depression",
-      "peakWindKmh": 242.78,
+      "peakWindKmh": 106.0,
       "alertLevel": "Green",
-      "lat": -21.376,
-      "lon": 68.509,
+      "lat": -21.325,
+      "lon": 68.79,
       "positionSource": "gdacs-track",
       "advisoryTime": "2026-12-16T06:00:00Z",
       "updatedAt": "2026-12-16T13:51:00Z",
@@ -625,11 +625,11 @@
           "lat": -21.913
         }
       ],
-      "gdacsLat": -21.376,
-      "gdacsLon": 68.509,
+      "gdacsLat": -21.325,
+      "gdacsLon": 68.79,
       "travelSpeedKmh": 5.36,
       "travelSpeedSource": "gdacs-track",
-      "distanceKmToHulhumale": 2897.2,
+      "distanceKmToHulhumale": 2886.0,
       "closestApproachKm": 1431.6,
       "closestApproachTime": "2026-12-08T18:00:00Z"
     }
