@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.16 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.17 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .legend .ticks{display:flex;justify-content:space-between;margin-top:3px}
 .legend .ticks span{white-space:nowrap}
 .legend .streakrow{display:flex;align-items:center;gap:8px;margin:3px 0;color:rgba(226,240,250,.9)}
-.legend .streak{display:inline-block;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff)}#mapStatus .maperr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#mapStatus .err{display:block;flex:1 1 220px}.leaflet-tile-pane{filter:grayscale(1) sepia(.92) hue-rotate(175deg) saturate(2.1) brightness(.8) contrast(1.15)}.leaflet-sat-pane img{mix-blend-mode:screen;filter:saturate(.78) contrast(1.3) brightness(.94)}.libre-frame,.sat-frame{transition:opacity .45s ease-in-out}.legend .ticks{position:relative;height:1.15em}.legend .ticks span{position:absolute;transform:translateX(-50%)}
+.legend .streak{display:inline-block;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff)}#mapStatus .maperr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#mapStatus .err{display:block;flex:1 1 220px}.leaflet-tile-pane{filter:grayscale(1) sepia(.92) hue-rotate(175deg) saturate(2.1) brightness(.8) contrast(1.15)}.leaflet-sat-pane img{mix-blend-mode:screen;filter:saturate(.78) contrast(1.3) brightness(.94)}.libre-frame,.sat-frame{transition:none}.libre-frame .leaflet-tile,.sat-frame .leaflet-tile{transition:none!important}.legend .ticks{position:relative;height:1.15em}.legend .ticks span{position:absolute;transform:translateX(-50%)}
 .leaflet-container{font-family:inherit;background:#051426}
 .leaflet-bottom.leaflet-right{bottom:56px}
 .leaflet-control-attribution{opacity:.78}
@@ -220,7 +220,7 @@ footer .dl a{background:var(--glass2);border:1px solid var(--line);border-radius
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.16</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.17</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -319,17 +319,17 @@ footer .dl a{background:var(--glass2);border:1px solid var(--line);border-radius
     </div>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.16</p>
+    <p class="num">Dhivehi Weather v2.1.17</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.16 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.17 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.16";
+var VERSION="2.1.17";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -456,6 +456,16 @@ function marineUrl(){return "https://marine-api.open-meteo.com/v1/marine?latitud
 function modelsUrl(){return "https://api.open-meteo.com/v1/forecast?latitude="+place.lat+"&longitude="+place.lon+
  "&hourly=precipitation,temperature_2m&forecast_days=2&timezone=Indian%2FMaldives&models=ecmwf_ifs,gfs_seamless,icon_seamless,jma_seamless"}
 var GOV_URL="https://kodibro.github.io/dhivehi-weather/data/gov.json";
+var govLastTry=0;
+function loadGov(){
+  /* MMS alert feed on its own ~5-min cycle (v2.1.17): the checked time
+     went stale when it only rode the 15-min full refresh. A failed
+     re-check keeps the last good feed instead of blanking the strip. */
+  govLastTry=Date.now();
+  return jget(GOV_URL+"?t="+Math.floor(Date.now()/60000),12000)
+    .then(function(d){D.gov=d;D.govTried=true;renderAlerts()})
+    .catch(function(){if(!D.gov)D.gov=null;D.govTried=true;renderAlerts()});
+}
 function loadAll(){
   var jobs=[
     retry(function(){return jget(wxUrl(),18000)},2).then(function(d){D.wx=d;delete D.errors.wx}).catch(function(e){D.errors.wx=e.message}),
@@ -465,7 +475,7 @@ function loadAll(){
       .then(function(d){D.rainbow=d}).catch(function(){D.rainbow=null}),
     fetchT("https://metar.vatsim.net/VRMM",12000).then(function(r){return r.text()})
       .then(function(s){D.metar=parseMetar(s.trim())}).catch(function(){D.metar=null}),
-    jget(GOV_URL+"?t="+Math.floor(Date.now()/300000),12000).then(function(d){D.gov=d;D.govTried=true}).catch(function(){D.gov=null;D.govTried=true}),
+    loadGov(),
     jget("https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+place.lat+"&longitude="+place.lon+"&current=us_aqi,pm2_5",12000)
       .then(function(d){D.aq=d}).catch(function(){D.aq=null})
   ];
@@ -809,7 +819,8 @@ var GRID=null,GRIDKEY="asia",activePreset="asia",refLayer=null;
 var satLayers=[],satFrames=[],satState="idle",satReady={},satWait=0;
 var libreLayers=[],libreFrames=[],libreState="idle",libreLastFail=0; /* observed rain */
 var libreShown=-1,libreWanted=-1,libreReady={},libreRevealTimer=null; /* double-buffer state */
-var libreStats={},libreBad={},libreWait=0,libreWaitOk=0,libreFadeTimer=null; /* per-frame tile ok/err, failed frames, play hold count/progress, crossfade hold */
+var libreStats={},libreBad={},libreWait=0,libreWaitOk=0,libreFadeTimer=null; /* per-frame tile ok/err, failed frames, play hold count/progress */
+var libreHoldIdx=-1,libreHoldTicks=0,libreHoldProg=-1,librePreloadTimers=[],libreForceReveal=false; /* play hold tracking + staggered preload-all */
 var libreSig=[]; /* per-frame tile content signatures, for duplicate-frame skipping */
 var frameIdx=0,frameTimer=null,framePlaying=false,placeMarker=null,isleMarkers=[],tapMarker=null;
 var outlinesOn=store("dw2-outlines")!=="0",outlineGroup=null,outlineLayers=[],landLayers=[],baseTile=null; /* default ON */
@@ -1618,7 +1629,10 @@ function initMap(){
      offset moves. Zoom/resize re-anchor on end. */
   map.on("move",function(){updateCvOffset()});
   map.on("zoom resize",function(){sizeCanvases(true);drawField()});
-  map.on("zoomend moveend resize",function(){sizeCanvases(true);drawField();if(activeLayer==="sat")showSatFrame(frameIdx);refreshMapLabels();chooseGrid();applyOutlineStyle();updateCycEdge()});
+  map.on("zoomend moveend resize",function(){sizeCanvases(true);drawField();
+    if(activeLayer==="sat")showSatFrame(frameIdx);
+    if(hasRain()&&libreState==="ok"){libreAssertShown();librePreloadAll(true)}
+    refreshMapLabels();chooseGrid();applyOutlineStyle();updateCycEdge()});
   map.on("dragstart",function(){if(activePreset){activePreset=null;buildPresetRow()}});
   /* tap/click only for values: hover used to move the readout away from
      the tap marker, so coordinates and marker disagreed */
@@ -2030,7 +2044,7 @@ function loadSatellite(){
     var iso=tm.toISOString().replace(/\.\d+Z$/,"Z");
     var l=L.tileLayer("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/Himawari_AHI_Band13_Clean_Infrared/default/"+
       iso+"/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png",
-      {pane:"satPane",maxNativeZoom:6,maxZoom:17,opacity:0,className:"sat-frame"});
+      {pane:"satPane",maxNativeZoom:6,maxZoom:17,opacity:0,keepBuffer:0,className:"sat-frame"});
     var st={ok:0,err:0};
     l.on("tileload",function(){loaded++;st.ok++;
       if(satState!=="ok"){satState="ok";paintMapStatus();updateTimeline()}});
@@ -2049,6 +2063,16 @@ function loadSatellite(){
     updateTimeline();startFramePlay();
   }
 }
+function satFrameReady(i){
+  /* ready means THIS viewport's tiles are actually painted: a load flag
+     from before a pan/zoom revealed blank frames (v2.1.17) */
+  var l=satLayers[i];
+  if(!l||!map||!map.hasLayer(l)||!satReady[i])return false;
+  var tiles=l._tiles||{},seen=0;
+  for(var k in tiles){var tl=tiles[k];
+    if(tl.current&&tl.coords.z===l._tileZoom){seen++;if(!tl.loaded)return false}}
+  return seen>0;
+}
 function satDefaultIdx(){
   for(var i=satFrames.length-1;i>=0;i--)if(satReady[i])return i;
   return Math.max(0,satFrames.length-1);
@@ -2059,9 +2083,12 @@ function showSatFrame(i){
      out so geography reads through it instead of plain grey */
   var z=map.getZoom();
   var alpha=z<=6.5?FIELD_ALPHA.sat:Math.max(0.46,FIELD_ALPHA.sat-(z-6.5)*0.06);
+  if(activeLayer==="sat"&&satLayers[i]){ /* new frame FULL first, then others off: no dip */
+    if(!map.hasLayer(satLayers[i]))satLayers[i].addTo(map);satLayers[i].setOpacity(alpha)}
   satLayers.forEach(function(l,j){
     if(activeLayer==="sat"){
-      if(!map.hasLayer(l))l.addTo(map);l.setOpacity(j===i?alpha:0);
+      if(j===i)return;
+      if(!map.hasLayer(l))l.addTo(map);l.setOpacity(0);
     }else if(j===satLayers.length-1&&!lowData){
       /* preload only the newest frame, so opening Satellite never
          starts on a blank frame; the rest mount on entry */
@@ -2103,7 +2130,7 @@ function loadLibre(){
     if(!libreFrames.some(function(f){return f.kind==="past"}))
       throw new Error("no rain frames");
     libreLayers.forEach(function(l){if(map&&map.hasLayer(l))map.removeLayer(l)});
-    libreShown=-1;libreWanted=-1;libreReady={};libreStats={};libreBad={};libreWait=0;libreSig=[];
+    libreShown=-1;libreWanted=-1;libreReady={};libreStats={};libreBad={};libreWait=0;libreSig=[];libreHoldIdx=-1;libreHoldTicks=0;
     /* scheme 0 = grayscale intensity; canvas-recolour each tile through the
        blue -> purple -> dark-red LUT (table lookup, no per-pixel maths) */
     var Recolor=L.GridLayer.extend({createTile:function(coords,done){
@@ -2155,18 +2182,28 @@ function loadLibre(){
       return tile;
     }});
     libreLayers=libreFrames.map(function(f,i){
-      var l=new Recolor({pane:"wxPane",maxNativeZoom:7,maxZoom:17,opacity:0,path:f.path,frameI:i,
+      var l=new Recolor({pane:"wxPane",maxNativeZoom:7,maxZoom:17,opacity:0,keepBuffer:0,path:f.path,frameI:i,
          className:"libre-frame",
          attribution:"Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0"});
-      l.on("tileload",function(){var st=libreStats[i]||(libreStats[i]={ok:0,err:0});st.ok++});
-      l.on("tileerror",function(){var st=libreStats[i]||(libreStats[i]={ok:0,err:0});st.err++});
+      l.on("tileload",function(){if(!map||!map.hasLayer(l))return;
+        var st=libreStats[i]||(libreStats[i]={ok:0,err:0});st.ok++});
+      l.on("tileerror",function(){if(!map||!map.hasLayer(l))return;
+        var st=libreStats[i]||(libreStats[i]={ok:0,err:0});st.err++});
       l.on("load",function(){
-        /* Leaflet fires load even when every tile errored — that was the
-           blank frame. A frame is ready only if its tiles mostly arrived. */
-        var st=libreStats[i]||{ok:0,err:0};
-        if(st.err===0||st.ok>st.err){
+        /* Leaflet fires load even when tiles errored — that was the blank
+           frame. Ready only when every VISIBLE tile's content signature
+           is in hand; anything less is failed/skipped, never revealed. */
+        if(!map||!map.hasLayer(l))return;
+        if(libreSigComplete(i)){
           libreReady[i]=true;delete libreBad[i];
           if(libreWanted===i&&libreShown!==i)revealLibre(i);
+          else if(libreShown===-1&&hasRain()&&!framePlaying&&
+                  libreWanted===libreDefaultIdx()&&i!==libreWanted){
+            /* first paint: show the first frame that is actually ready
+               (timeline names it honestly) instead of blank rain */
+            frameIdx=i;libreWanted=i;revealLibre(i);
+            var sc=$("#mapScrub");if(sc)sc.value=frameIdx;paintFrameTime();
+          }
         }else{
           libreReady[i]=false;libreBad[i]=Date.now();
           if(libreWanted===i&&libreShown!==i)libreFrameFailed(i);
@@ -2175,7 +2212,7 @@ function loadLibre(){
       return l;
     });
     libreState="ok";
-    if(hasRain()){frameIdx=libreDefaultIdx();showLibreFrame(frameIdx)}
+    if(hasRain()){frameIdx=libreDefaultIdx();showLibreFrame(frameIdx);librePreloadAll(true)}
     drawField();updateTimeline();paintLegend();paintMapStatus();
   }).catch(function(){
     libreState="fail";libreLastFail=Date.now();
@@ -2183,13 +2220,20 @@ function loadLibre(){
     paintMapStatus();
   });
 }
-/* Playback without flicker and NEVER blank (v2.1.12): the current frame
-   stays fully visible until the next frame's tiles have actually loaded
-   successfully, then the two crossfade (CSS opacity). Neighbour frames —
-   including the loop-start frame while the last nowcast frame shows — stay
-   mounted at opacity 0, preloading ahead of play. A frame whose tiles fail
-   or time out is skipped (playback) or reverted from (scrub); it is never
-   revealed over a good frame. Failed frames are retried after 45s. */
+/* Playback NEVER blank, NEVER duplicate (v2.1.17). Root causes of the
+   blank flashes sampled live in v2.1.16: (1) the .45s opacity crossfade
+   dipped whenever the old frame was not truly full underneath; (2) a
+   "ready" flag from before a pan/zoom revealed frames whose tiles for
+   the new viewport had not painted yet; (3) duplicate detection compared
+   every tile ever loaded at that zoom, not the visible ones, and the
+   next-frame scan could jump backward or over loading frames.
+   Now: ALL frames preload (mounted, opacity 0, keepBuffer 0); play
+   advances only forward, only to a frame whose visible tiles are all
+   painted AND whose visible-tile signatures prove it differs from the
+   frame showing; duplicates and failed frames are skipped, loading
+   frames HOLD the current frame at full opacity; the swap itself is
+   instant — new frame full first, old frame off in the same tick, no
+   transition, so opacity can never dip. Failed frames retry after 45s. */
 function libreIsBad(i){
   return !!(libreBad[i]&&Date.now()-libreBad[i]<45000);
 }
@@ -2200,51 +2244,103 @@ function libreAssertShown(){
   if(libreShown>=0&&libreLayers[libreShown]&&map&&map.hasLayer(libreLayers[libreShown]))
     libreLayers[libreShown].setOpacity(libreTarget());
 }
-function libreSigCount(sig,z){
-  var n=0,prefix=z+"/";for(var k in sig)if(k.indexOf(prefix)===0)n++;return n;
+function libreVisibleKeys(){
+  /* tile keys covering the CURRENT viewport at the tile zoom Leaflet is
+     actually requesting (native cap z7) */
+  if(!map)return[];
+  var z=Math.min(7,Math.round(map.getZoom())),n=Math.pow(2,z),b=map.getBounds();
+  var nw=map.project(b.getNorthWest(),z),se=map.project(b.getSouthEast(),z);
+  var x0=Math.floor(nw.x/256),x1=Math.floor(se.x/256);
+  var y0=Math.max(0,Math.floor(nw.y/256)),y1=Math.min(n-1,Math.floor(se.y/256));
+  var keys=[];
+  for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)
+    keys.push(z+"/"+(((x%n)+n)%n)+"/"+y);
+  return keys;
 }
-function libreDupOfShown(i){
-  /* Duplicate only on COMPLETE evidence at the current tile zoom: both
-     frames must have (nearly) every visible tile loaded and identical.
-     v2.1.15 compared whatever tiles happened to be common — a partly
-     loaded frame whose few loaded tiles were empty ocean counted as a
-     duplicate, playback jumped past the preloaded frames to unmounted
-     ones, and rain was mostly absent while playing (back on pause). */
-  if(i===libreShown||libreShown<0||!map)return false;
+function libreSigComplete(i){
+  var sig=libreSig[i];if(!sig)return false;
+  var keys=libreVisibleKeys();if(!keys.length)return false;
+  for(var k=0;k<keys.length;k++)if(sig[keys[k]]==null)return false;
+  return true;
+}
+function libreTilesPainted(i){
+  /* every current-viewport tile element of this frame has finished
+     loading in Leaflet (not merely loaded sometime before a pan/zoom) */
+  var l=libreLayers[i];
+  if(!l||!map||!map.hasLayer(l))return false;
+  var tiles=l._tiles||{},seen=0;
+  for(var k in tiles){var tl=tiles[k];
+    if(tl.current&&tl.coords.z===l._tileZoom){seen++;if(!tl.loaded)return false}}
+  return seen>0;
+}
+function libreFrameReady(i){
+  return libreTilesPainted(i)&&libreSigComplete(i);
+}
+function libreCompare(i,force){
+  /* "dup" / "diff" / "unknown" on VISIBLE tiles only, complete evidence
+     required: any missing signature is unknown, never a guess. Force is
+     the escape hatch if the SHOWING frame has a permanently missing tile
+     signature: then compare the visible tiles both frames do have. */
+  if(i===libreShown)return"dup";
+  if(!libreSigComplete(i))return"unknown";
+  if(libreShown<0)return"diff";
   var a=libreSig[libreShown],b=libreSig[i];
-  if(!a||!b)return false;
-  var z=Math.min(7,Math.round(map.getZoom())),prefix=z+"/";
-  var ca=libreSigCount(a,z),cb=libreSigCount(b,z);
-  if(ca<3||cb<ca*0.9)return false;
-  var common=0,k;
-  for(k in b){
-    if(k.indexOf(prefix)!==0||a[k]==null)continue;
-    common++;if(a[k]!==b[k])return false;
+  if(!a)return"unknown";
+  var keys=libreVisibleKeys(),common=0;
+  for(var k=0;k<keys.length;k++){
+    if(a[keys[k]]==null){if(force)continue;return"unknown"}
+    common++;
+    if(a[keys[k]]!==b[keys[k]])return"diff";
   }
-  return common>=ca*0.9;
+  return common?"dup":(force?"diff":"unknown"); /* force + no common tiles: candidate is painted+complete, advancing cannot blank */
 }
 function librePreload(from,count){
   var n=libreLayers.length;if(!n)return;
   for(var k=0;k<count;k++)mountLibre(((from+k)%n+n)%n);
 }
-function libreNextGood(from){
-  /* only a frame that is mounted AND fully loaded AND genuinely
-     different may become the next playing frame; anything else holds
-     the current frame on screen while it preloads */
+function librePreloadAll(stagger){
+  /* every frame mounted at opacity 0 so its tiles + signatures are ready
+     before play reaches it; staggered on open to spread the recolour
+     cost, immediate when play is pressed. Low-data keeps neighbours only. */
+  librePreloadTimers.forEach(clearTimeout);librePreloadTimers=[];
+  if(!map||!libreLayers.length)return;
+  if(lowData){librePreload(frameIdx,4);return}
+  var order=[],n=libreLayers.length;
+  for(var k=0;k<n;k++)order.push(((frameIdx+k)%n+n)%n);
+  order.forEach(function(j,idx){
+    if(!stagger||idx<2){mountLibre(j);return}
+    librePreloadTimers.push(setTimeout(function(){
+      if(hasRain())mountLibre(j)},(idx-1)*110));
+  });
+}
+function librePlayCandidate(from,force){
+  /* showing frame's own signatures still loading after a zoom/pan:
+     wait for them (hold -2) instead of condemning the candidate */
+  if(!force&&libreShown>=0&&!libreSigComplete(libreShown))
+    return{idx:-1,hold:-2};
+  /* Forward only, in timeline order: failed and proven-duplicate frames
+     are skipped; the first frame still loading HOLDS playback (never
+     jump over it to a later or earlier frame); the first ready frame
+     proven different from the one showing is the next step. */
   var n=libreLayers.length;
-  librePreload(from,3);
   for(var k=0;k<n;k++){var j=((from+k)%n+n)%n;
-    if(j!==libreShown&&!libreIsBad(j)&&libreReady[j]&&map&&map.hasLayer(libreLayers[j])&&
-       !libreDupOfShown(j))return j}
-  return -1;
+    if(j===libreShown)continue;
+    if(libreIsBad(j))continue;
+    mountLibre(j);
+    if(!libreFrameReady(j))return{idx:-1,hold:j};
+    var cmp=libreCompare(j,force);
+    if(cmp==="dup")continue;
+    if(cmp==="unknown")return{idx:-1,hold:j};
+    return{idx:j,hold:-1};
+  }
+  return{idx:-1,hold:-1}; /* every other frame failed or identical */
+}
+function libreNextGood(from){
+  var c=librePlayCandidate(from);return c.idx;
 }
 function libreAllSettledDup(){
-  /* true only when every other frame is failed or loaded-and-identical:
-     then there is honestly nothing different to play. Frames still
-     loading mean hold, never stop and never blank. */
-  return libreLayers.every(function(l,j){
-    return j===libreShown||libreIsBad(j)||
-      (libreReady[j]&&map&&map.hasLayer(l)&&libreDupOfShown(j))});
+  var c=librePlayCandidate(libreShown+1);
+  return c.idx===-1&&c.hold===-1;
 }
 function mountLibre(j){
   var l=libreLayers[j];if(!l||!map)return;
@@ -2259,56 +2355,36 @@ function mountLibre(j){
 }
 function revealLibre(i){
   if(!hasRain()||!map||libreWanted!==i)return;
-  if(i!==libreShown&&!libreReady[i]){libreAssertShown();return} /* never reveal an unloaded frame */
-  if(framePlaying&&libreDupOfShown(i)){
-    /* identical to what is showing at this zoom: not a playback step */
-    var nxt=libreNextGood(i+1);
-    if(nxt!==-1){frameIdx=nxt;applyFrame();return}
+  if(i!==libreShown&&!libreFrameReady(i)){libreAssertShown();return} /* never reveal an unpainted frame */
+  if(framePlaying&&i!==libreShown&&!libreForceReveal&&libreCompare(i)!=="diff"){
+    /* duplicate (or unproven) at this zoom: not a playback step — hold
+       the showing frame; the play tick picks the next proven frame */
     frameIdx=libreShown;libreWanted=libreShown;
     $("#mapScrub").value=frameIdx;paintFrameTime();libreAssertShown();
-    if(libreAllSettledDup())stopFramePlay();
     return;
   }
-  var prev=libreShown;
-  libreShown=i;libreWait=0;libreWaitOk=0;
+  var prev=libreShown;libreForceReveal=false;
+  libreShown=i;libreWait=0;libreWaitOk=0;libreHoldIdx=-1;libreHoldTicks=0;
   if(libreRevealTimer){clearTimeout(libreRevealTimer);libreRevealTimer=null}
   if(libreFadeTimer){clearTimeout(libreFadeTimer);libreFadeTimer=null}
-  var target=libreTarget();
+  /* instant swap, no transition: new frame FULL first, then every other
+     frame off in the same tick — combined opacity never dips */
+  libreLayers[i].setOpacity(libreTarget());
   libreLayers.forEach(function(l,j){
-    if(!map.hasLayer(l))return;
-    if(j===i||j===prev)l.setOpacity(target); /* old frame holds full while new fades in */
-    else l.setOpacity(0)});
-  if(prev>=0&&prev!==i){
-    libreFadeTimer=setTimeout(function(){
-      libreFadeTimer=null;
-      if(prev!==libreShown&&prev!==libreWanted&&map&&map.hasLayer(libreLayers[prev]))
-        libreLayers[prev].setOpacity(0);
-    },550);
-  }
-  var n=libreLayers.length;
-  /* preload three ahead (wrap included) plus one behind for scrubbing */
-  librePreload(i+1,3);mountLibre((i-1+n)%n);
-  setTimeout(function(){
-    libreLayers.forEach(function(l,j){
-      var near=j===libreShown||j===libreWanted;
-      for(var d=-1;d<=3&&!near;d++)near=j===((libreShown+d)%n+n)%n;
-      if(!near&&map&&map.hasLayer(l)){map.removeLayer(l);libreReady[j]=false}});
-  },900);
+    if(j!==i&&map.hasLayer(l))l.setOpacity(0)});
+  librePreloadAll(true);
 }
-/* the wanted frame failed/timed out: keep the shown frame on screen.
-   Playing -> skip to the next loaded different frame, or hold while
-   frames preload; scrubbing -> revert to the frame still showing. */
 function libreFrameFailed(i){
   if(!hasRain()||libreWanted!==i)return;
   if(framePlaying||libreShown===-1){
-    var nxt=libreNextGood(i+1);
-    if(nxt===-1){
+    var c=librePlayCandidate(i+1);
+    if(c.idx===-1){
       if(libreShown>=0){frameIdx=libreShown;libreWanted=libreShown;
         $("#mapScrub").value=frameIdx;paintFrameTime();libreAssertShown()}
-      librePreload(i+1,3);
+      else if(c.hold>=0){libreWanted=c.hold;frameIdx=c.hold}
       return;
     }
-    frameIdx=nxt;applyFrame();return;
+    frameIdx=c.idx;applyFrame();return;
   }
   frameIdx=libreShown;libreWanted=libreShown;
   $("#mapScrub").value=frameIdx;paintFrameTime();libreAssertShown();
@@ -2317,6 +2393,7 @@ function showLibreFrame(i){
   if(!map)return;
   if(!hasRain()){
     libreWanted=-1;libreShown=-1;libreWait=0;
+    librePreloadTimers.forEach(clearTimeout);librePreloadTimers=[];
     if(libreRevealTimer){clearTimeout(libreRevealTimer);libreRevealTimer=null}
     if(libreFadeTimer){clearTimeout(libreFadeTimer);libreFadeTimer=null}
     libreLayers.forEach(function(l){if(map.hasLayer(l))map.removeLayer(l)});
@@ -2324,15 +2401,15 @@ function showLibreFrame(i){
   }
   if(libreIsBad(i)&&i!==libreShown){libreWanted=i;libreFrameFailed(i);return}
   libreWanted=i;
-  mountLibre(i);librePreload(i+1,3); /* preload ahead, wrap-safe */
-  if(libreShown===i||libreReady[i]){revealLibre(i);return}
+  mountLibre(i);librePreloadAll(true);
+  if(libreShown===i||libreFrameReady(i)){revealLibre(i);return}
   /* not ready: HOLD the current frame at full opacity. Only the load
      handler reveals. If tiles neither arrive nor error within 6s,
      treat as failed. */
   libreAssertShown();
   if(libreRevealTimer)clearTimeout(libreRevealTimer);
   libreRevealTimer=setTimeout(function(){
-    if(libreWanted===i&&libreShown!==i&&!libreReady[i]){
+    if(libreWanted===i&&libreShown!==i&&!libreFrameReady(i)){
       libreBad[i]=Date.now();libreFrameFailed(i);
     }},6000);
 }
@@ -2631,44 +2708,57 @@ function applyFrame(){
 function startFramePlay(){
   if(frameCount()<=1)return;
   stopFramePlay();framePlaying=true;$("#mapPlay").textContent="⏸";
-  libreWait=0;libreWaitOk=0;libreAssertShown();
+  libreWait=0;libreWaitOk=0;libreHoldIdx=-1;libreHoldTicks=0;libreAssertShown();
   if(hasRain()&&libreState==="ok"&&libreLayers.length)
-    librePreload(frameIdx+1,3); /* preload ahead, wrap-safe, before first tick */
+    librePreloadAll(false); /* ALL frames preload before play advances */
   frameTimer=setInterval(function(){
     if(document.hidden||!mapVisible)return;
     if(activeLayer==="sat"){
       var sn=(frameIdx+1)%Math.max(1,frameCount());
-      if(satReady[sn]){satWait=0;frameIdx=sn;applyFrame();return}
-      if(++satWait<5)return; /* hold: never crossfade into a blank frame */
+      if(satFrameReady(sn)){satWait=0;frameIdx=sn;applyFrame();return}
+      if(++satWait<5)return; /* hold: never swap into a blank frame */
       satWait=0;
       var cand=-1,nn=frameCount();
       for(var kk=1;kk<nn;kk++){var jj=(frameIdx+kk)%nn;
-        if(satReady[jj]){cand=jj;break}}
+        if(satFrameReady(jj)){cand=jj;break}}
       if(cand===-1||cand===frameIdx){stopFramePlay();return}
       frameIdx=cand;applyFrame();return;
     }
     if(hasRain()&&libreState==="ok"&&libreLayers.length){
       libreAssertShown(); /* rain visible on every playing frame */
-      /* wanted frame still loading: hold the shown frame (timeline too).
-         Tile progress resets the wait — a slow recolour is not a failure. */
-      if(libreWanted>=0&&libreWanted!==libreShown&&!libreReady[libreWanted]){
-        var okSoFar=(libreStats[libreWanted]||{}).ok||0;
-        if(okSoFar>libreWaitOk){libreWaitOk=okSoFar;libreWait=0;return}
-        if(++libreWait<5)return;
-        libreWait=0;libreWaitOk=0;libreBad[libreWanted]=Date.now();
-        libreFrameFailed(libreWanted);return;
+      if(libreShown>=0&&(frameIdx!==libreShown||libreWanted!==libreShown)){
+        frameIdx=libreShown;libreWanted=libreShown;
+        $("#mapScrub").value=frameIdx;paintFrameTime();
       }
-      var nxt=libreNextGood(frameIdx+1);
-      if(nxt===-1){
-        /* no loaded different frame yet: hold this frame and preload.
-           Stop only when every other frame is loaded-and-identical
-           (e.g. a dry day) — never "play" one frozen picture, and
-           never blank while frames are still loading. */
-        librePreload(frameIdx+1,4);
-        if(libreAllSettledDup())stopFramePlay();
+      var c=librePlayCandidate((libreShown>=0?libreShown:frameIdx)+1);
+      if(c.idx!==-1){libreHoldIdx=-1;libreHoldTicks=0;
+        frameIdx=c.idx;applyFrame();return}
+      if(c.hold===-1){stopFramePlay();return} /* all failed/identical: honestly nothing to play */
+      if(c.hold===-2){
+        /* waiting on the showing frame's signatures after zoom/pan;
+           after ~9s compare on the tiles both frames have */
+        if(libreHoldIdx!==-2){libreHoldIdx=-2;libreHoldTicks=0;return}
+        if(++libreHoldTicks<6)return;
+        libreHoldIdx=-1;libreHoldTicks=0;
+        var cf=librePlayCandidate(libreShown+1,true);
+        if(cf.idx!==-1){libreForceReveal=true;frameIdx=cf.idx;applyFrame()}
+        else if(cf.hold===-1)stopFramePlay();
         return;
       }
-      frameIdx=nxt;applyFrame();return;
+      /* hold the showing frame while the next frame preloads; tile
+         progress resets the wait, no progress for ~6s marks it failed
+         and playback moves on — never blank, never frozen forever */
+      var prog=((libreStats[c.hold]||{}).ok||0)+
+        libreVisibleKeys().filter(function(k){
+          return libreSig[c.hold]&&libreSig[c.hold][k]!=null}).length;
+      if(c.hold!==libreHoldIdx||prog>libreHoldProg){
+        libreHoldIdx=c.hold;libreHoldProg=prog;libreHoldTicks=0;return}
+      if(++libreHoldTicks<4)return;
+      libreBad[c.hold]=Date.now();libreHoldIdx=-1;libreHoldTicks=0;
+      var c2=librePlayCandidate(c.hold+1);
+      if(c2.idx!==-1){frameIdx=c2.idx;applyFrame()}
+      else if(c2.hold===-1)stopFramePlay();
+      return;
     }
     frameIdx=(frameIdx+1)%Math.max(1,frameCount());applyFrame();
   },activeLayer==="sat"?950:hasRain()&&libreState==="ok"?1500:1600);
@@ -3622,7 +3712,9 @@ $$("[data-collapse]").forEach(function(b){b.onclick=function(){
   applyLang();
   loadAll().then(function(){D.cachedAt=null;renderHero()});loadCyclones();
   setInterval(function(){if(!document.hidden){loadAll();loadCyclones()}},15*60*1000);
+  setInterval(function(){if(!document.hidden)loadGov()},5*60*1000);
   document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&Date.now()-govLastTry>5*60*1000)loadGov();
     if(!document.hidden&&Date.now()-D.at>10*60*1000)loadAll();
   });
   /* Leaflet fallback CDN: if unpkg failed, load the same pinned version
