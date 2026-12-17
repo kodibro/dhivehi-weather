@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T05:01:14.119929Z",
-  "generatedAt": "2026-12-17T05:01:14.119929Z",
+  "checkedAt": "2026-12-17T05:05:44.096934Z",
+  "generatedAt": "2026-12-17T05:05:44.096934Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "އިންޑިއާގެ ހަރުކަށި ހިންދޫންގެ ބިރުދެއްކުންތަކެއް މުސްލިމުންނަށް",
+      "url": "https://voice.mv/story/17-12-2026-1001-india-ge-harukashi-hindhoonge-birudehkuntheh-muslimunah",
+      "publishedAt": "2026-12-17T05:01:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ސަންޑަލޭންޑް ބަލިކޮށް، ކްރިސްޓަލް ޕެލަސް ކަރަބާއޯ ކަޕް ސެމީއަށް",
       "url": "https://voice.mv/story/17-12-2026-0926-sunderland-balikoh-cristal-pales-carabao-cup-semi-ah",
       "publishedAt": "2026-12-17T04:26:00Z"
@@ -109,12 +115,6 @@
       "title": "ހުނަރުވެރި ރައްޔިތުން ބިނާކުރުމުން ޤައުމުގެ ސިޔާދަތު ކަށަވަރުވާނެ: ރައީސް",
       "url": "https://dhuvas.mv/story/16-12-2026-2310-hunaruveri-raiyyithun-binaa-kurumun-qaumu-ge-siyaadhathu-kashavaru-vaane-raees",
       "publishedAt": "2026-12-16T18:10:29Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރިހިވެލި ރިސޯޓު ބޭރުން ދޯންޏެއް ބަންޑުންޖަހާލައި މުދާތައް އޮޔާދަނީ",
-      "url": "https://voice.mv/story/16-12-2026-2259-rihiveli-resort-beyrun-dhoanneh-bandun-jahaalai-mudhaa-tah-oyaadhanee",
-      "publishedAt": "2026-12-16T17:59:56Z"
     },
     {
       "source": "Dhauru",
