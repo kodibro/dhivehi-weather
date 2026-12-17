@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T03:16:49.622147Z",
-  "generatedAt": "2026-12-17T03:16:49.622147Z",
+  "checkedAt": "2026-12-17T03:21:37.196526Z",
+  "generatedAt": "2026-12-17T03:21:37.196526Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -87,6 +86,30 @@
       "publishedAt": "2026-12-16T18:38:51Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Kuda kujjakah jinsee goanaa kurikan sirru kuri muvazzafu vazeefa in vakikuree rangalhah",
+      "url": "https://sun.mv/232093",
+      "publishedAt": "2026-12-16T18:37:28Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Brazil ge raees Trump ah varah bodah faadu vidhaalhu vehjje",
+      "url": "https://sun.mv/232079",
+      "publishedAt": "2026-12-16T18:33:32Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Vazeefa gai gengulhunu kuda kujjakaa behunu meehaa ah kuri 15 aharuge hukumah High Court in thaaeedhu",
+      "url": "https://sun.mv/232091",
+      "publishedAt": "2026-12-16T18:29:58Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Indiage khaarijee vuzaaraage is vafudheh rajjeyge defense ministry aai foreign secretary aa badhdhalukoffi",
+      "url": "https://sun.mv/232102",
+      "publishedAt": "2026-12-16T18:28:57Z"
+    },
+    {
       "source": "VOICE",
       "title": "އަދަބީ ޙަރަކާތްތަކަކީ ޤައުމު ތަރައްޤީކުރުމުގައި މާނަވީ ބިނާކުރުމުގެ މުހިންމު އެއް ބައި: ރައީސް",
       "url": "https://voice.mv/story/16-12-2026-2320-adhabee-harakaatthakakee-qaumu-tharaggee-kurumugai-maanavee-binaakurumuge",
@@ -105,6 +128,12 @@
       "publishedAt": "2026-12-16T17:59:56Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Rihiveli resort beyrun mudha ufula dhoangneh bandun jahalai baeh thakethi oyaa dhaathee samaaluvaan ilthimaas kohfi",
+      "url": "https://sun.mv/232095",
+      "publishedAt": "2026-12-16T17:55:45Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Vazanhama mujuthama akah adhabee hunaraai ilmee hunaru hoadhan Raees edhivadaigenfi",
       "url": "https://dhauru.com/post/news/47428",
@@ -115,6 +144,12 @@
       "title": "Thoofaanah hafuthaa eh nuvanees Thimarafuttai Laamu atholhu fenu adee gai",
       "url": "https://dhauru.com/post/news/47427",
       "publishedAt": "2026-12-16T17:39:58Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "'Vuzaaraa thakah kiyaane dhivehi nan dhinumun ves baeh thanthanun adhi ves iskan dhenee ingireysi nanthah'",
+      "url": "https://sun.mv/232094",
+      "publishedAt": "2026-12-16T17:15:08Z"
     },
     {
       "source": "Dhuvas",
