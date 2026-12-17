@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T15:03:59.856491Z",
-  "generatedAt": "2026-12-17T15:03:59.856491Z",
+  "checkedAt": "2026-12-17T15:08:27.715568Z",
+  "generatedAt": "2026-12-17T15:08:27.715568Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޤައުމީ ކެޑޭޓްކޭމްޕް ގިރިފުށީގައި މިއަދު ފަށައިފި",
+      "url": "https://voice.mv/story/17-12-2026-2003-qaumee-cadet-camp-girifusheegai-miadhu-fashaifi",
+      "publishedAt": "2026-12-17T15:03:36Z"
+    },
     {
       "source": "VOICE",
       "title": "ބޯޓުގައި ހުއްޓާ މުދަލަށް ގެއްލުންވާ ހާލަތްތަކުގައި އަމަލުކުރާނެ އާ އުސޫލެއް އެމްޕީއެލް އިން ކަނޑައަޅައިފި",
@@ -133,12 +139,6 @@
       "title": "Askoi Group ge veriyaa ah 42 aharuge jalu hukum annavaruge dhauvaakoffi",
       "url": "https://dhauru.com/post/news/47435",
       "publishedAt": "2026-12-17T10:49:53Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޢުމްރާއަށް ގެންދަން މަކަރުހެދި އަސްކޮއި ގްރޫޕްގެ އެމްޑީގެ މައްޗަށް 30 ދަޢުވާއެއް އުފުލައިފި",
-      "url": "https://voice.mv/story/17-12-2026-1537-umra-ah-gendhan-makaruhedhi-askoi-group-ge-md-ge-macha-ah-30-dhauvaeh-ufulaifi",
-      "publishedAt": "2026-12-17T10:37:11Z"
     },
     {
       "source": "Dhuvas",
