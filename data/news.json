@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-17T03:39:38.251655Z",
-  "generatedAt": "2026-12-17T03:39:38.251655Z",
+  "checkedAt": "2026-12-17T03:44:11.980657Z",
+  "generatedAt": "2026-12-17T03:44:11.980657Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކަރަބާއޯ ކަޕް ސެމީފައިނަލުގެ ޖާގައެއް ލިވަޕޫލް ހޯދައިފި",
+      "url": "https://voice.mv/story/17-12-2026-0837-carabao-cup-semi-final-ge-jaaga-eh-liverpool-hoadhaifi",
+      "publishedAt": "2026-12-17T03:37:15Z"
+    },
     {
       "source": "VOICE",
       "title": "އިންޑިއާގެ ސްކޫލްތައް ކައިރީގައި ޖަންކް ފުޑް މަނާކުރާތީ ވިޔަފާރިތަކުން އިހުތިޖާޖަށް",
@@ -139,12 +145,6 @@
       "title": "ރާއްޖެއިން ލޮއި އެކްސްޕޯޓް ކުރުމަށް ހާއްސަ ހުއްދައެއް ނަގަން ޖެހޭ ގޮތަށް ހަމަޖައްސައިފި",
       "url": "https://voice.mv/story/16-12-2026-2017-raajje-in-loi-export-kurumah-haassa-huhdhaeh-nagan-jehey-gothah-hamajassaifi",
       "publishedAt": "2026-12-16T15:17:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މާވަށަށް ބޯކޮށް ވާރޭވެހި 50 އަށް ވުރެ ގިނަ ގެއަށް ފެންވަދެ ބޮޑެތި ގެއްލުންތަކެއް",
-      "url": "https://voice.mv/story/16-12-2026-2015-maavashah-bokoh-vaarey-vehi-50-ah-vure-gina-geah-fenvade-bodethi-gehlun-thakeh",
-      "publishedAt": "2026-12-16T15:15:00Z"
     },
     {
       "source": "Dhauru",
