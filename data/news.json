@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T05:32:22.224600Z",
-  "generatedAt": "2026-12-18T05:32:22.224600Z",
+  "checkedAt": "2026-12-18T05:36:57.039477Z",
+  "generatedAt": "2026-12-18T05:36:57.039477Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -69,6 +69,12 @@
       "publishedAt": "2026-12-18T03:57:00Z"
     },
     {
+      "source": "VOICE",
+      "title": "އިންޑިއާގެ ކަނޑުދަތުރުފަތުރުގެ އާ ގަވާއިދަކާއެކު ރާއްޖެއަށް މުދާ އެތެރެކުރުމަށް ބޮޑެތި ގޮންޖެހުންތަކެއް ކުރިމަތި ވެދާނެތަ؟",
+      "url": "https://voice.mv/story/18-12-2026-0302-india-ge-kandudhathurufathuruge-aa-qavaaidhaa-eku-raajje-ah-mudhaa-etherekurumah",
+      "publishedAt": "2026-12-17T22:02:00Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ލަންކާ ކައިރީގައި ހޯމަ ހާތާނގައި ލޯ ޕްރެޝަރެއް އުފެދިދާނެ ކަމަށް އައިއެމްޑީން ލަފާކޮށްފި",
       "url": "https://dhuvas.mv/story/18-12-2026-0216-lanka-kaireegai-hoama-haa-thaangai-low-pressure-eh-ufedhidhaane-kamah-imd-in",
@@ -91,12 +97,6 @@
       "title": "ޤައުމީ ކެޑޭޓްކޭމްޕް ގިރިފުށީގައި މިއަދު ފަށައިފި",
       "url": "https://voice.mv/story/17-12-2026-2003-qaumee-cadet-camp-girifusheegai-miadhu-fashaifi",
       "publishedAt": "2026-12-17T15:03:36Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބޯޓުގައި ހުއްޓާ މުދަލަށް ގެއްލުންވާ ހާލަތްތަކުގައި އަމަލުކުރާނެ އާ އުސޫލެއް އެމްޕީއެލް އިން ކަނޑައަޅައިފި",
-      "url": "https://voice.mv/story/17-12-2026-1950-boatga-huhta-mudhalah-gehlunvaa-haalathuga-amalukuraane-aa-usooleh-mpl-in-kanda",
-      "publishedAt": "2026-12-17T14:50:00Z"
     },
     {
       "source": "Dhuvas",
