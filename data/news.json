@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T17:39:37.366770Z",
-  "generatedAt": "2026-12-18T17:39:37.366770Z",
+  "checkedAt": "2026-12-18T17:44:14.419642Z",
+  "generatedAt": "2026-12-18T17:44:14.419642Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކުރިއަށް އޮތް 5 ދުވަހު ރާއްޖެއަށް ދުންފުހުގެ އަސަރު ފޯރާނެ: މެޓް",
+      "url": "https://voice.mv/story/18-12-2026-2219-kuriah-oh-5-dhuvahu-rajje-ah-dhunfuhuge-asaru-foraane-met",
+      "publishedAt": "2026-12-18T17:19:10Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ކުރިއަށް އޮތް ފަސް ދުވަހު މުޅި ރާއްޖެއަށް ދުންފުހުގެ އަސަރު ކުރާނެ ކަމަށް ލަފާކޮށްފި",
@@ -139,12 +145,6 @@
       "title": "ހައުސް އޮފް ލޯޑްސް އުވާލައި އިންތިހާބީ ސެނެޓަކަށް ބަދަލުކުރުމުގެ ޕްލޭން ބާންހަމް އިއުލާނުކުރައްވައިފި",
       "url": "https://voice.mv/story/18-12-2026-1158-house-of-loard-uvaalaa-inthihaabee-center-akah-badhalukurumuge-plane-burnham",
       "publishedAt": "2026-12-18T06:58:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކުޑަކުދިންގެ ރައްކާތެރިކަމަށްޓަކައި އީޔޫ އިން ޓިކްޓޮކް 2 ބިލިއަން ޑޮލަރުން ޖޫރިމަނާކޮށްފި",
-      "url": "https://voice.mv/story/18-12-2026-1100-kudakudhinge-rahkaatherikamah-eu-in-tik-tok-2-billion-doller-ah-joorimanaa-kohfi",
-      "publishedAt": "2026-12-18T06:00:00Z"
     },
     {
       "source": "Dhauru",
