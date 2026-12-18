@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T05:51:26.662440Z",
-  "generatedAt": "2026-12-18T05:51:26.662440Z",
+  "checkedAt": "2026-12-18T05:55:59.504594Z",
+  "generatedAt": "2026-12-18T05:55:59.504594Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,16 +56,58 @@
   ],
   "items": [
     {
+      "source": "Dhauru",
+      "title": "PEOPLE - Niyaazu ge dhivehi vehtaai akuru thakuge vadaan; Vaanvee mikahala zuvaanakah",
+      "url": "https://dhauru.com/post/people/47439",
+      "publishedAt": "2026-12-18T05:55:59Z"
+    },
+    {
       "source": "VOICE",
       "title": "ކާބޯތަކެތި ވިއްކާ 64 ތަނެއް ބަލައި ފާސްކޮށްފި، 6 ތަނެއްގެ ހާލަތު ވަރަށް ގޯސް",
       "url": "https://voice.mv/story/18-12-2026-1047-kaabothakethi-vihka-64-thaneh-balaa-faskohfi-6-thanehge-haalathu-varah-gos",
       "publishedAt": "2026-12-18T05:47:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Beyhakaa nulai adhi amilla ikhthiyaaraa nulai, madhun keveyne aa gotheh science verin hoadhaifi",
+      "url": "https://sun.mv/232163",
+      "publishedAt": "2026-12-18T05:41:16Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Hurmath 5",
+      "url": "https://sun.mv/231474",
+      "publishedAt": "2026-12-18T05:39:24Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ރާއްޖެއިން އެތެރެކޮށް ލަންކާގަ ވިއްކަމުންދިޔަ ހިކިމަސްތަކެއް ހިފަހައްޓައިފި: ބުނީ އިންސާނުން އެ ކާން ހެޔޮނުވާނެ ކަމަށް",
       "url": "https://dhuvas.mv/story/18-12-2026-1039-raajje-in-etherekoh-lanka-gai-vikkamun-dhiya-himimasthakeh-hifahattaifi-buny",
       "publishedAt": "2026-12-18T05:39:20Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "MDP ge 2 sarukaarun ves harumudhaa vikki, mi sarukaarun ves amalu kuranee ehen: Yameen",
+      "url": "https://sun.mv/232162",
+      "publishedAt": "2026-12-18T05:23:41Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "CEO Huang ge loabeege kulhiganduge sababun Nvidia ge board ves Senate ah haazirukuranee",
+      "url": "https://sun.mv/232155",
+      "publishedAt": "2026-12-18T05:10:02Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "EU in TItok 2 billion dollar in joorimanaakoh, record eh gaaimukoffi",
+      "url": "https://sun.mv/232158",
+      "publishedAt": "2026-12-18T05:08:11Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Doomsday: Critics ge bodu faadukiymakaa eku enmme dhah rating libunu 'Avengers' film ah",
+      "url": "https://sun.mv/232156",
+      "publishedAt": "2026-12-18T05:06:31Z"
     },
     {
       "source": "VOICE",
@@ -157,12 +198,6 @@
       "title": "Pakistan ge PM Raees Muizzu ah gulhuvvai thoofaanah fahu eheetherikan dhevvaane kamuge yageenkan",
       "url": "https://dhauru.com/post/news/47434",
       "publishedAt": "2026-12-17T10:32:06Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "School thakuge report foiy dhee, mahegge chuttee ah",
-      "url": "https://dhauru.com/post/news/47433",
-      "publishedAt": "2026-12-17T10:24:54Z"
     }
   ],
   "x": {
