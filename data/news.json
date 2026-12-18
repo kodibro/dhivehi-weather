@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T14:03:05.919321Z",
-  "generatedAt": "2026-12-18T14:03:05.919321Z",
+  "checkedAt": "2026-12-18T14:08:14.758033Z",
+  "generatedAt": "2026-12-18T14:08:14.758033Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -63,6 +62,24 @@
       "publishedAt": "2026-12-18T13:55:31Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Hithuhisaabu hedhumuge bainal'agvaamee mubaaraathakun UCMAS Maldives ge dharivarunnah fakhuruveri award thakeh",
+      "url": "https://sun.mv/232184",
+      "publishedAt": "2026-12-18T13:38:39Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Dhiraasee aa aharuge rasmee calendar nerefi, kiyevun fesheynee January 17 gai",
+      "url": "https://sun.mv/232183",
+      "publishedAt": "2026-12-18T13:27:39Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kaaboathakethi vikka 24 thanakun 24 thanakun massala thakeh faahagavi iru, 6 thanegga haalathu serious",
+      "url": "https://sun.mv/232182",
+      "publishedAt": "2026-12-18T12:14:38Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "އަންނަ މަހުން ފެށިގެން މީރާގެ ރީޖަނަލް އޮފީސްތަކުން ނަގުދު ފައިސާ ބަލައިގަތުން ހުއްޓާލަނީ",
       "url": "https://dhuvas.mv/story/18-12-2026-1647-anna-mahun-feshigen-mira-ge-regional-office-thakun-nagudhu-faisaa-balaigathun",
@@ -79,6 +96,24 @@
       "title": "BBM in House of Colours showroom Male ga hulhuvaifi",
       "url": "https://dhauru.com/post/business/47443",
       "publishedAt": "2026-12-18T10:42:52Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Rey huvaakuri vakeelunnaa eku Raajje ge qaanoonee vakeelun ge adadhu 2,000 ah!",
+      "url": "https://sun.mv/232181",
+      "publishedAt": "2026-12-18T10:26:12Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Mi aharu boating awards baahvai, anna aharuge award thah iulaanukoffi",
+      "url": "https://sun.mv/232179",
+      "publishedAt": "2026-12-18T10:16:24Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Dhuniyeyge furathama dhanbu ranuge faisaafothi Saudi valeeahudhah aruvaifi",
+      "url": "https://sun.mv/232180",
+      "publishedAt": "2026-12-18T10:13:50Z"
     },
     {
       "source": "Dhauru",
