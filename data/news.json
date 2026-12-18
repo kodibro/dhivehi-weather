@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T10:48:05.605235Z",
-  "generatedAt": "2026-12-18T10:48:05.605235Z",
+  "checkedAt": "2026-12-18T10:52:46.272214Z",
+  "generatedAt": "2026-12-18T10:52:46.272214Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -61,6 +60,42 @@
       "title": "BBM in House of Colours showroom Male ga hulhuvaifi",
       "url": "https://dhauru.com/post/business/47443",
       "publishedAt": "2026-12-18T10:42:52Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Rey huvaakuri vakeelunnaa eku Raajje ge qaanoonee vakeelun ge adadhu 2,000 ah!",
+      "url": "https://sun.mv/232181",
+      "publishedAt": "2026-12-18T10:26:12Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Mi aharu boating awards baahvai, anna aharuge award thah iulaanukoffi",
+      "url": "https://sun.mv/232179",
+      "publishedAt": "2026-12-18T10:16:24Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Dhuniyeyge furathama dhanbu ranuge faisaafothi Saudi valeeahudhah aruvaifi",
+      "url": "https://sun.mv/232180",
+      "publishedAt": "2026-12-18T10:13:50Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "MIRA ge regional office thakun nagudhu faisaa balaigathun huhtaalanee",
+      "url": "https://sun.mv/232178",
+      "publishedAt": "2026-12-18T09:57:35Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Masthuvaathakecchaai money laundering ge bainalagvaamee viugaeh UAE in roolhaalaifi",
+      "url": "https://sun.mv/232177",
+      "publishedAt": "2026-12-18T09:42:02Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Moosumee dhoonithah hifaigen gengulhey kamuge shakuvaathah libey, thahugeegukoh gaanoonee fiyavalu alhaanan: ERA",
+      "url": "https://sun.mv/232176",
+      "publishedAt": "2026-12-18T09:35:09Z"
     },
     {
       "source": "Dhauru",
