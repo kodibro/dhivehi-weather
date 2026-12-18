@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T05:41:28.088933Z",
-  "generatedAt": "2026-12-18T05:41:28.088933Z",
+  "checkedAt": "2026-12-18T05:45:54.053731Z",
+  "generatedAt": "2026-12-18T05:45:54.053731Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ރާއްޖެއިން އެތެރެކޮށް ލަންކާގަ ވިއްކަމުންދިޔަ ހިކިމަސްތަކެއް ހިފަހައްޓައިފި: ބުނީ އިންސާނުން އެ ކާން ހެޔޮނުވާނެ ކަމަށް",
+      "url": "https://dhuvas.mv/story/18-12-2026-1039-raajje-in-etherekoh-lanka-gai-vikkamun-dhiya-himimasthakeh-hifahattaifi-buny",
+      "publishedAt": "2026-12-18T05:39:20Z"
+    },
     {
       "source": "VOICE",
       "title": "އިންޑިއާގެ ބޯޓުދެލި ނަގާ މައިނެއްގައި އެއްޗެއް ގޮވައި 36 މީހުން މަރު",
@@ -145,12 +151,6 @@
       "title": "Askoi Group ge veriyaa ah 42 aharuge jalu hukum annavaruge dhauvaakoffi",
       "url": "https://dhauru.com/post/news/47435",
       "publishedAt": "2026-12-17T10:49:53Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ބީއެމްއެލްގެ \"ރަން ފުރުސަތު\" ޕްރޮމޯޝަން ފަށައިފި",
-      "url": "https://dhuvas.mv/story/17-12-2026-1536-bml-ge-ran-furusathu-promotion-fashaifi",
-      "publishedAt": "2026-12-17T10:36:29Z"
     },
     {
       "source": "Dhauru",
