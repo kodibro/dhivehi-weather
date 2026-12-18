@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T11:38:49.455368Z",
-  "generatedAt": "2026-12-18T11:38:49.455368Z",
+  "checkedAt": "2026-12-18T11:44:49.941860Z",
+  "generatedAt": "2026-12-18T11:44:49.941860Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މެރިޓައިމް ދާއިރާއިން ސްރީލަންކާ އާއި ޗައިނާ ގުޅުން ވަރުގަދަކުރަނީ",
+      "url": "https://voice.mv/story/18-12-2026-1639-maritime-dhaairaa-in-srilanka-aai-china-gulhun-varugadhakuranee",
+      "publishedAt": "2026-12-18T11:39:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "BBM in House of Colours showroom Male ga hulhuvaifi",
@@ -139,12 +145,6 @@
       "title": "ލަންކާގައި މޯލްޑިވް ފިޝްގެ ގޮތުގައި ލޭބަލްކޮށްފައިވާ ހިކިމަސްތަކެއް ހިފަަހައްޓައިފި: ބުނީ އިންސާނުން އެ ކާން ހެޔޮނުވާނެ ކަމަށް",
       "url": "https://dhuvas.mv/story/18-12-2026-1039-raajje-in-etherekoh-lanka-gai-vikkamun-dhiya-himimasthakeh-hifahattaifi-buny",
       "publishedAt": "2026-12-18T05:39:20Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އިންޑިއާގެ ބޯޓުދެލި ނަގާ މައިނެއްގައި އެއްޗެއް ގޮވައި 36 މީހުން މަރު",
-      "url": "https://voice.mv/story/18-12-2026-1005-india-ga-boat-dheli-mainehga-ehch-govaa-36-meehun-maru",
-      "publishedAt": "2026-12-18T05:05:00Z"
     },
     {
       "source": "Dhuvas",
