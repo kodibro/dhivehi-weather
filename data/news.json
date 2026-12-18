@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T17:53:18.970425Z",
-  "generatedAt": "2026-12-18T17:53:18.970425Z",
+  "checkedAt": "2026-12-18T17:58:10.322652Z",
+  "generatedAt": "2026-12-18T17:58:10.322652Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ލަންކާގައި ވިއްކަން އުޅުނު ފޫޖަހާފައިވާ ރާއްޖޭގެ ވަޅޯމަސްތަކެއް އަތުލައިގެންފި",
+      "url": "https://voice.mv/story/18-12-2026-2253-lanka-gai-vikkan-ulhunu-foojahaafaivaa-raajjey-ge-valhomasthakeh-athulaiganefi",
+      "publishedAt": "2026-12-18T17:53:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ކުރިއަށް އޮތް 5 ދުވަހު ރާއްޖެއަށް ދުންފުހުގެ އަސަރު ފޯރާނެ: މެޓް",
@@ -121,12 +127,6 @@
       "title": "EhbasveDhebasvamaa - Noo udu fuskohlaa dhunfus: Heekuraa varah vure massala viha",
       "url": "https://dhauru.com/post/report/47440",
       "publishedAt": "2026-12-18T08:40:35Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ނިޢުމަތްތައް ދެމެހެއްޓުމާއި އިތުރުކުރުމަށް އޮތް އެންމެ މަތިވެރި ވަސީލަތަކީ ޝުކުރުވެރިވުން",
-      "url": "https://voice.mv/story/18-12-2026-1317-niumahthah-dhemehtumaai-ithurkurumah-oh-enme-mathiveri-vaseelathakee",
-      "publishedAt": "2026-12-18T08:17:00Z"
     },
     {
       "source": "Dhuvas",
