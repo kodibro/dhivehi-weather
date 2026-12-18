@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T17:58:10.322652Z",
-  "generatedAt": "2026-12-18T17:58:10.322652Z",
+  "checkedAt": "2026-12-18T18:02:45.233207Z",
+  "generatedAt": "2026-12-18T18:02:45.233207Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -64,6 +64,12 @@
     },
     {
       "source": "VOICE",
+      "title": "ޖަޕާނުގެ ސަރަޙައްދަށް ބާރުގަދަ ބިންހެލުމެއް، ރާއްޖެއަށް ނުރައްކަލެއް ނެތް: މެޓް އޮފީސް",
+      "url": "https://voice.mv/story/18-12-2026-2244-japan-sarahahdhah-baarugadha-binhelumeh-rajjeah-nurahkaleh-neh-met",
+      "publishedAt": "2026-12-18T17:44:12Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ކުރިއަށް އޮތް 5 ދުވަހު ރާއްޖެއަށް ދުންފުހުގެ އަސަރު ފޯރާނެ: މެޓް",
       "url": "https://voice.mv/story/18-12-2026-2219-kuriah-oh-5-dhuvahu-rajje-ah-dhunfuhuge-asaru-foraane-met",
       "publishedAt": "2026-12-18T17:19:10Z"
@@ -109,12 +115,6 @@
       "title": "އަންނަ މަހުން ފެށިގެން މީރާގެ ރީޖަނަލް އޮފީސްތަކުން ނަގުދު ފައިސާ ބަލައިގަތުން ހުއްޓާލަނީ",
       "url": "https://dhuvas.mv/story/18-12-2026-1647-anna-mahun-feshigen-mira-ge-regional-office-thakun-nagudhu-faisaa-balaigathun",
       "publishedAt": "2026-12-18T11:47:35Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މެރިޓައިމް ދާއިރާއިން ސްރީލަންކާ އާއި ޗައިނާ ގުޅުން ވަރުގަދަކުރަނީ",
-      "url": "https://voice.mv/story/18-12-2026-1639-maritime-dhaairaa-in-srilanka-aai-china-gulhun-varugadhakuranee",
-      "publishedAt": "2026-12-18T11:39:00Z"
     },
     {
       "source": "Dhauru",
