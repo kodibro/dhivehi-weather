@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T12:26:25.677837Z",
-  "generatedAt": "2026-12-18T12:26:25.677837Z",
+  "checkedAt": "2026-12-18T12:30:58.240817Z",
+  "generatedAt": "2026-12-18T12:30:58.240817Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އަންނަ މަހުން ފެށިގެން މީރާގެ ރީޖަނަލް އޮފީސްތަކުން ނަގުދު ފައިސާ ބަލައިގަތުން ހުއްޓާލަނީ",
+      "url": "https://dhuvas.mv/story/18-12-2026-1647-anna-mahun-feshigen-mira-ge-regional-office-thakun-nagudhu-faisaa-balaigathun",
+      "publishedAt": "2026-12-18T11:47:35Z"
+    },
     {
       "source": "VOICE",
       "title": "މެރިޓައިމް ދާއިރާއިން ސްރީލަންކާ އާއި ޗައިނާ ގުޅުން ވަރުގަދަކުރަނީ",
@@ -145,12 +151,6 @@
       "title": "ލަންކާގައި މޯލްޑިވް ފިޝްގެ ގޮތުގައި ލޭބަލްކޮށްފައިވާ ހިކިމަސްތަކެއް ހިފަަހައްޓައިފި: ބުނީ އިންސާނުން އެ ކާން ހެޔޮނުވާނެ ކަމަށް",
       "url": "https://dhuvas.mv/story/18-12-2026-1039-raajje-in-etherekoh-lanka-gai-vikkamun-dhiya-himimasthakeh-hifahattaifi-buny",
       "publishedAt": "2026-12-18T05:39:20Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ލަންކާ ކައިރީގައި ހޯމަ ހާތާނގައި ލޯ ޕްރެޝަރެއް އުފެދިދާނެ ކަމަށް އައިއެމްޑީން ލަފާކޮށްފި",
-      "url": "https://dhuvas.mv/story/18-12-2026-0216-lanka-kaireegai-hoama-haa-thaangai-low-pressure-eh-ufedhidhaane-kamah-imd-in",
-      "publishedAt": "2026-12-17T21:16:30Z"
     },
     {
       "source": "Dhauru",
