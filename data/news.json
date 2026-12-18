@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T05:55:59.504594Z",
-  "generatedAt": "2026-12-18T05:55:59.504594Z",
+  "checkedAt": "2026-12-18T06:00:32.563872Z",
+  "generatedAt": "2026-12-18T06:00:32.563872Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,10 +57,28 @@
   ],
   "items": [
     {
+      "source": "VOICE",
+      "title": "ކުޑަކުދިންގެ ރައްކާތެރިކަމަށްޓަކައި އީޔޫ އިން ޓިކްޓޮކް 2 ބިލިއަން ޑޮލަރުން ޖޫރިމަނާކޮށްފި",
+      "url": "https://voice.mv/story/18-12-2026-1100-kudakudhinge-rahkaatherikamah-eu-in-tik-tok-2-billion-doller-ah-joorimanaa-kohfi",
+      "publishedAt": "2026-12-18T06:00:00Z"
+    },
+    {
       "source": "Dhauru",
       "title": "PEOPLE - Niyaazu ge dhivehi vehtaai akuru thakuge vadaan; Vaanvee mikahala zuvaanakah",
       "url": "https://dhauru.com/post/people/47439",
       "publishedAt": "2026-12-18T05:55:59Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ޓްރޭޑިއަން މެދުވެރިކޮށް ކެމިކަލް އެތެރެކުރުމުގެ ހުއްދައަށް އެދުމުގެ ފުރުޞަތު ހުޅުވާލަނީ",
+      "url": "https://voice.mv/story/18-12-2026-1055-tradian-medhuverikoh-chemical-etherkurumuge-huhdhayah-annna-edhumuge-furusathu",
+      "publishedAt": "2026-12-18T05:55:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ސްކޫލު ބަންދާ ދިމާކޮށް ކަނޑުދަތުރުތަކުގެ ރައްކާތެރިކަމަށް ކޯސްޓްގާޑުން އިލްތިމާސްކޮށްފި",
+      "url": "https://dhuvas.mv/story/18-12-2026-1050-schoolu-bandhaa-dhimaakoh-kandudhathuruthakuge-rakkaatherikamah-coast-guard-in",
+      "publishedAt": "2026-12-18T05:50:00Z"
     },
     {
       "source": "VOICE",
@@ -68,46 +87,10 @@
       "publishedAt": "2026-12-18T05:47:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Beyhakaa nulai adhi amilla ikhthiyaaraa nulai, madhun keveyne aa gotheh science verin hoadhaifi",
-      "url": "https://sun.mv/232163",
-      "publishedAt": "2026-12-18T05:41:16Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Hurmath 5",
-      "url": "https://sun.mv/231474",
-      "publishedAt": "2026-12-18T05:39:24Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ރާއްޖެއިން އެތެރެކޮށް ލަންކާގަ ވިއްކަމުންދިޔަ ހިކިމަސްތަކެއް ހިފަހައްޓައިފި: ބުނީ އިންސާނުން އެ ކާން ހެޔޮނުވާނެ ކަމަށް",
       "url": "https://dhuvas.mv/story/18-12-2026-1039-raajje-in-etherekoh-lanka-gai-vikkamun-dhiya-himimasthakeh-hifahattaifi-buny",
       "publishedAt": "2026-12-18T05:39:20Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "MDP ge 2 sarukaarun ves harumudhaa vikki, mi sarukaarun ves amalu kuranee ehen: Yameen",
-      "url": "https://sun.mv/232162",
-      "publishedAt": "2026-12-18T05:23:41Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "CEO Huang ge loabeege kulhiganduge sababun Nvidia ge board ves Senate ah haazirukuranee",
-      "url": "https://sun.mv/232155",
-      "publishedAt": "2026-12-18T05:10:02Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "EU in TItok 2 billion dollar in joorimanaakoh, record eh gaaimukoffi",
-      "url": "https://sun.mv/232158",
-      "publishedAt": "2026-12-18T05:08:11Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Doomsday: Critics ge bodu faadukiymakaa eku enmme dhah rating libunu 'Avengers' film ah",
-      "url": "https://sun.mv/232156",
-      "publishedAt": "2026-12-18T05:06:31Z"
     },
     {
       "source": "VOICE",
@@ -132,18 +115,6 @@
       "title": "ލަންކާ ކައިރީގައި ހޯމަ ހާތާނގައި ލޯ ޕްރެޝަރެއް އުފެދިދާނެ ކަމަށް އައިއެމްޑީން ލަފާކޮށްފި",
       "url": "https://dhuvas.mv/story/18-12-2026-0216-lanka-kaireegai-hoama-haa-thaangai-low-pressure-eh-ufedhidhaane-kamah-imd-in",
       "publishedAt": "2026-12-17T21:16:30Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޒަމާނީ ފެންވަރުގެ ތެރަޕީގެ ޚިދުމަތްދެވޭ މަރުކަޒެއް ޤާއިމުކުރުމުގެ މަސައްކަތް ފަށައިފިން: ރައީސް",
-      "url": "https://voice.mv/story/17-12-2026-2248-zamaanee-fenvaruge-therapy-ge-khidhumayy-dhevey-marukazeh-qaaim-kurumuge",
-      "publishedAt": "2026-12-17T17:47:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެހެން ރަށެއްގައި ދިރިއުޅުނަސް، ގެދޮރު ބިނާކުރުމަށް އެހީ ދޭ ސްކީމަށް މިހާރު ހުށަހެޅޭނެ",
-      "url": "https://voice.mv/story/17-12-2026-2152-ehen-raseh-gai-dhiri-ulhunas-gedhoru-binaakurumah-ehee-dhey-schem-ah-mihaaru",
-      "publishedAt": "2026-12-17T16:52:53Z"
     },
     {
       "source": "Dhuvas",
@@ -180,12 +151,6 @@
       "title": "Shiaau maraalee Shaahil kan saabithu vehjje; Adhabu kada elhun 28 December gai",
       "url": "https://dhauru.com/post/news/47436",
       "publishedAt": "2026-12-17T11:04:30Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ހުޅުމާލެ ސެންޓްރަލް ޕާކުގެ ވޯޓާ ފައުންޓެއިން އަލުން ހަދަނީ",
-      "url": "https://dhuvas.mv/story/17-12-2026-1603-hulhumale-central-park-ge-water-fountain-alun-hadhany",
-      "publishedAt": "2026-12-17T11:03:00Z"
     },
     {
       "source": "Dhauru",
