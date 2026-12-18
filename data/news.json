@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T06:05:08.536163Z",
-  "generatedAt": "2026-12-18T06:05:08.536163Z",
+  "checkedAt": "2026-12-18T06:10:02.093824Z",
+  "generatedAt": "2026-12-18T06:10:02.093824Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -56,6 +55,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Sun Online",
+      "title": "School bandhuge dhathuruthah feshijje: kandudhathurukuraairu rahkaatheri kamah samaaluvey",
+      "url": "https://sun.mv/232165",
+      "publishedAt": "2026-12-18T06:05:33Z"
+    },
     {
       "source": "VOICE",
       "title": "ކުޑަކުދިންގެ ރައްކާތެރިކަމަށްޓަކައި އީޔޫ އިން ޓިކްޓޮކް 2 ބިލިއަން ޑޮލަރުން ޖޫރިމަނާކޮށްފި",
@@ -87,10 +92,40 @@
       "publishedAt": "2026-12-18T05:47:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Beyhakaa nulai adhi amilla ikhthiyaaraa nulai, madhun keveyne aa gotheh science verin hoadhaifi",
+      "url": "https://sun.mv/232163",
+      "publishedAt": "2026-12-18T05:41:16Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Hurmath 5",
+      "url": "https://sun.mv/231474",
+      "publishedAt": "2026-12-18T05:39:24Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ރާއްޖެއިން އެތެރެކޮށް ލަންކާގަ ވިއްކަމުންދިޔަ ހިކިމަސްތަކެއް ހިފަހައްޓައިފި: ބުނީ އިންސާނުން އެ ކާން ހެޔޮނުވާނެ ކަމަށް",
       "url": "https://dhuvas.mv/story/18-12-2026-1039-raajje-in-etherekoh-lanka-gai-vikkamun-dhiya-himimasthakeh-hifahattaifi-buny",
       "publishedAt": "2026-12-18T05:39:20Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "MDP ge 2 sarukaarun ves harumudhaa vikki, mi sarukaarun ves amalu kuranee ehen: Yameen",
+      "url": "https://sun.mv/232162",
+      "publishedAt": "2026-12-18T05:23:41Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "CEO Huang ge loabeege kulhiganduge sababun Nvidia ge board ves Senate ah haazirukuranee",
+      "url": "https://sun.mv/232155",
+      "publishedAt": "2026-12-18T05:10:02Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "EU in TItok 2 billion dollar in joorimanaakoh, record eh gaaimukoffi",
+      "url": "https://sun.mv/232158",
+      "publishedAt": "2026-12-18T05:08:11Z"
     },
     {
       "source": "VOICE",
