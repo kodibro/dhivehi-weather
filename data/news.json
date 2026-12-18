@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T06:37:57.100004Z",
-  "generatedAt": "2026-12-18T06:37:57.100004Z",
+  "checkedAt": "2026-12-18T06:42:28.484719Z",
+  "generatedAt": "2026-12-18T06:42:28.484719Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,24 +57,6 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "Safari thakah haassa rakkaatheri bandhareh gaaimu kohdhinumah NBAM in govaalavvaifi",
-      "url": "https://sun.mv/232168",
-      "publishedAt": "2026-12-18T06:29:04Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Raajje ah chemical ethere kurumuge huddha tradian in dheyn fashanee",
-      "url": "https://sun.mv/232166",
-      "publishedAt": "2026-12-18T06:16:56Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "School bandhuge dhathuruthah feshijje: kandudhathurukuraairu rahkaatheri kamah samaaluvey",
-      "url": "https://sun.mv/232165",
-      "publishedAt": "2026-12-18T06:05:33Z"
-    },
-    {
       "source": "VOICE",
       "title": "ކުޑަކުދިންގެ ރައްކާތެރިކަމަށްޓަކައި އީޔޫ އިން ޓިކްޓޮކް 2 ބިލިއަން ޑޮލަރުން ޖޫރިމަނާކޮށްފި",
       "url": "https://voice.mv/story/18-12-2026-1100-kudakudhinge-rahkaatherikamah-eu-in-tik-tok-2-billion-doller-ah-joorimanaa-kohfi",
@@ -93,6 +76,12 @@
     },
     {
       "source": "Dhuvas",
+      "title": "އިންޑިއާގެ ބޯޓުދެލި މައިނެއް ގޮވުން: މަރުވި މީހުންގެ އަދަދު 33 އަށް.",
+      "url": "https://dhuvas.mv/story/18-12-2026-1050-india-ge-boat-dheli-maineh-govun-maruvi-meehunge-adhadhu-33-ah",
+      "publishedAt": "2026-12-18T05:50:40Z"
+    },
+    {
+      "source": "Dhuvas",
       "title": "ސްކޫލު ބަންދާ ދިމާކޮށް ކަނޑުދަތުރުތަކުގެ ރައްކާތެރިކަމަށް ކޯސްޓްގާޑުން އިލްތިމާސްކޮށްފި",
       "url": "https://dhuvas.mv/story/18-12-2026-1050-schoolu-bandhaa-dhimaakoh-kandudhathuruthakuge-rakkaatherikamah-coast-guard-in",
       "publishedAt": "2026-12-18T05:50:00Z"
@@ -104,28 +93,10 @@
       "publishedAt": "2026-12-18T05:47:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Beyhakaa nulai adhi amilla ikhthiyaaraa nulai, madhun keveyne aa gotheh science verin hoadhaifi",
-      "url": "https://sun.mv/232163",
-      "publishedAt": "2026-12-18T05:41:16Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Hurmath 5",
-      "url": "https://sun.mv/231474",
-      "publishedAt": "2026-12-18T05:39:24Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ރާއްޖެއިން އެތެރެކޮށް ލަންކާގަ ވިއްކަމުންދިޔަ ހިކިމަސްތަކެއް ހިފަހައްޓައިފި: ބުނީ އިންސާނުން އެ ކާން ހެޔޮނުވާނެ ކަމަށް",
       "url": "https://dhuvas.mv/story/18-12-2026-1039-raajje-in-etherekoh-lanka-gai-vikkamun-dhiya-himimasthakeh-hifahattaifi-buny",
       "publishedAt": "2026-12-18T05:39:20Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "MDP ge 2 sarukaarun ves harumudhaa vikki, mi sarukaarun ves amalu kuranee ehen: Yameen",
-      "url": "https://sun.mv/232162",
-      "publishedAt": "2026-12-18T05:23:41Z"
     },
     {
       "source": "VOICE",
@@ -174,12 +145,6 @@
       "title": "ޝިއާއު މެރުމުގެ ކުށް ސާހިލްގެ މައްޗަށް ސާބިތުވެއްޖެ",
       "url": "https://dhuvas.mv/story/17-12-2026-1640-shiaau-merumuge-kuh-sahil-ge-mahchah-saabithu-vejje",
       "publishedAt": "2026-12-17T11:40:33Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރަށްފުށު ޓޭސްޓު ބްރޭންޑުގެ ތަކެތިން ބަލި ފެތުރިދާނެތީ ނުގަންނަން އެމްއެފްޑީއޭއިން އަންގައިފި",
-      "url": "https://dhuvas.mv/story/17-12-2026-1621-rahfushu-taste-brand-ge-thakethin-bali-fethuridhaanethy-nugannan-mfda-in-angaifi",
-      "publishedAt": "2026-12-17T11:21:23Z"
     },
     {
       "source": "Dhauru",
