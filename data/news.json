@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T14:54:31.137202Z",
-  "generatedAt": "2026-12-18T14:54:31.137202Z",
+  "checkedAt": "2026-12-18T14:59:03.519499Z",
+  "generatedAt": "2026-12-18T14:59:03.519499Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޑާކާގެ ވައިގެ ނުސާފުކަން ނުރައްކާތެރި ދަރަޖައަކަށް",
+      "url": "https://voice.mv/story/18-12-2026-1954-daka-ge-vai-nusaafukan-nurahkatheri-dharaja-akah",
+      "publishedAt": "2026-12-18T14:54:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރަޝިޔާގެ ކުރިލް ޖަޒީރާތަކަށް ބާރުގަދަ ބިންހެލުމެއް، ރާއްޖެއަށް ނުރައްކަލެއް ނެތް",
@@ -145,12 +151,6 @@
       "title": "ސްކޫލު ބަންދާ ދިމާކޮށް ކަނޑުދަތުރުތަކުގެ ރައްކާތެރިކަމަށް ކޯސްޓްގާޑުން އިލްތިމާސްކޮށްފި",
       "url": "https://dhuvas.mv/story/18-12-2026-1050-schoolu-bandhaa-dhimaakoh-kandudhathuruthakuge-rakkaatherikamah-coast-guard-in",
       "publishedAt": "2026-12-18T05:50:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކާބޯތަކެތި ވިއްކާ 64 ތަނެއް ބަލައި ފާސްކޮށްފި، 6 ތަނެއްގެ ހާލަތު ވަރަށް ގޯސް",
-      "url": "https://voice.mv/story/18-12-2026-1047-kaabothakethi-vihka-64-thaneh-balaa-faskohfi-6-thanehge-haalathu-varah-gos",
-      "publishedAt": "2026-12-18T05:47:00Z"
     },
     {
       "source": "Dhauru",
