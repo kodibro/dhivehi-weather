@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T09:29:34.382038Z",
-  "generatedAt": "2026-12-18T09:29:34.382038Z",
+  "checkedAt": "2026-12-18T09:34:08.368722Z",
+  "generatedAt": "2026-12-18T09:34:08.368722Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,12 +57,6 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "Burger kithanme meeras, process koffaivaa mahakee muskulhivun avaskuruvaa ehcheh: Dhiraasaa",
-      "url": "https://sun.mv/232164",
-      "publishedAt": "2026-12-18T08:42:44Z"
-    },
-    {
       "source": "Dhauru",
       "title": "EhbasveDhebasvamaa - Noo udu fuskohlaa dhunfus: Heekuraa varah vure massala viha",
       "url": "https://dhauru.com/post/report/47440",
@@ -72,12 +67,6 @@
       "title": "ނިޢުމަތްތައް ދެމެހެއްޓުމާއި އިތުރުކުރުމަށް އޮތް އެންމެ މަތިވެރި ވަސީލަތަކީ ޝުކުރުވެރިވުން",
       "url": "https://voice.mv/story/18-12-2026-1317-niumahthah-dhemehtumaai-ithurkurumah-oh-enme-mathiveri-vaseelathakee",
       "publishedAt": "2026-12-18T08:17:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Ehen dheen thakuge eid thah faahagakurumakee Allah ge niumathah kufuruvun: Khuthubaa",
-      "url": "https://sun.mv/232167",
-      "publishedAt": "2026-12-18T08:08:55Z"
     },
     {
       "source": "Dhauru",
@@ -92,34 +81,10 @@
       "publishedAt": "2026-12-18T07:59:56Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Liyan kiyan neyngeythee Down syndrome hunna kujjakah thamreenuge dhoru bandhu; hallakah edhi Raeesge arihah",
-      "url": "https://sun.mv/232169",
-      "publishedAt": "2026-12-18T07:25:20Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "China ge ulhandhuthah 2042 aa hama ah manaakuraa bill eh America ge House in faaskoffi",
-      "url": "https://sun.mv/232172",
-      "publishedAt": "2026-12-18T07:24:06Z"
-    },
-    {
       "source": "VOICE",
       "title": "ހައުސް އޮފް ލޯޑްސް އުވާލައި އިންތިހާބީ ސެނެޓަކަށް ބަދަލުކުރުމުގެ ޕްލޭން ބާންހަމް އިއުލާނުކުރައްވައިފި",
       "url": "https://voice.mv/story/18-12-2026-1158-house-of-loard-uvaalaa-inthihaabee-center-akah-badhalukurumuge-plane-burnham",
       "publishedAt": "2026-12-18T06:58:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "2 million ah vure gina AI chip foorukohdheyn Huawei in amaazu hifaifi",
-      "url": "https://sun.mv/232171",
-      "publishedAt": "2026-12-18T06:57:05Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Epstein ge file thakaa gulhey bill Trump veto kurevvumun Congress in e nimmun baathilukoffi",
-      "url": "https://sun.mv/232170",
-      "publishedAt": "2026-12-18T06:42:33Z"
     },
     {
       "source": "VOICE",
