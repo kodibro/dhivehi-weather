@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T03:55:23.232515Z",
-  "generatedAt": "2026-12-18T03:55:23.232515Z",
+  "checkedAt": "2026-12-18T04:00:08.901811Z",
+  "generatedAt": "2026-12-18T04:00:08.901811Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ގދ. އިން އައްޑޫ ސިޓީއަށް ހުދު ސަމާލު ނެރެފި",
+      "url": "https://voice.mv/story/18-12-2026-0857-gdh-in-addu-city-ah-hudhu-samaalu-nerefi",
+      "publishedAt": "2026-12-18T03:57:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ލަންކާ ކައިރީގައި ހޯމަ ހާތާނގައި ލޯ ޕްރެޝަރެއް އުފެދިދާނެ ކަމަށް އައިއެމްޑީން ލަފާކޮށްފި",
@@ -115,12 +121,6 @@
       "title": "ޝިއާއު މެރުމުގެ ކުށް ސާހިލްގެ މައްޗަށް ސާބިތުވެއްޖެ",
       "url": "https://dhuvas.mv/story/17-12-2026-1640-shiaau-merumuge-kuh-sahil-ge-mahchah-saabithu-vejje",
       "publishedAt": "2026-12-17T11:40:33Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މާލޭ އުތުރު ފަރާތު ޖެޓީ ތަރައްޤީކުރުމަށް އުޅަނދުތައް ނެގުމަށް އަންގައިފި",
-      "url": "https://voice.mv/story/17-12-2026-1622-male-ge-uthuru-faraathu-jetty-tharahgee-kuran-ulhandhuthah-negumah-angaifi",
-      "publishedAt": "2026-12-17T11:22:00Z"
     },
     {
       "source": "Dhuvas",
