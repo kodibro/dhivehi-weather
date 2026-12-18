@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-18T15:12:49.962341Z",
-  "generatedAt": "2026-12-18T15:12:49.962341Z",
+  "checkedAt": "2026-12-18T15:17:28.656304Z",
+  "generatedAt": "2026-12-18T15:17:28.656304Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ދިއްފުށީ ކައުންސިލަށް ނުލިބިވާ ފައިސާގެ އަދަދު 4.7 މިލިއަނަށް އަރައިފި: އޮޑިޓް",
+      "url": "https://voice.mv/story/18-12-2026-2009-dhiffushee-councilah-nulibivaa-faisaage-adhadhu-4-7-million-rufiyaa-ah-araifi",
+      "publishedAt": "2026-12-18T15:09:23Z"
+    },
     {
       "source": "VOICE",
       "title": "ޑާކާގެ ވައިގެ ނުސާފުކަން ނުރައްކާތެރި ދަރަޖައަކަށް",
@@ -133,12 +139,6 @@
       "title": "PEOPLE - Niyaazu ge dhivehi vehtaai akuru thakuge vadaan; Vaanvee mikahala zuvaanakah",
       "url": "https://dhauru.com/post/people/47439",
       "publishedAt": "2026-12-18T05:55:59Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޓްރޭޑިއަން މެދުވެރިކޮށް ކެމިކަލް އެތެރެކުރުމުގެ ހުއްދައަށް އެދުމުގެ ފުރުޞަތު ހުޅުވާލަނީ",
-      "url": "https://voice.mv/story/18-12-2026-1055-tradian-medhuverikoh-chemical-etherkurumuge-huhdhayah-annna-edhumuge-furusathu",
-      "publishedAt": "2026-12-18T05:55:00Z"
     },
     {
       "source": "Dhuvas",
