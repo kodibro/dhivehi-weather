@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-18T19:14:42.365103Z",
-  "generatedAt": "2026-12-18T19:14:42.365103Z",
-  "error": "atoll Meemu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-18T19:19:49.690573Z",
+  "generatedAt": "2026-12-18T19:19:49.690573Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -159,8 +159,8 @@
     }
   ],
   "bridge": {
-    "windKmh": 19.6,
-    "windMph": 12.18,
+    "windKmh": 19.4,
+    "windMph": 12.05,
     "gustKmh": 25.6,
     "limitMph": 40.0,
     "limitKmh": 64.37,
@@ -307,9 +307,9 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-20T17:00",
+      "peakGustKmh": 34.2,
+      "rain48mm": 0.1,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
