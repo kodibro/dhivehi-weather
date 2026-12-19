@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T19:55:09.565841Z",
-  "generatedAt": "2026-12-19T19:55:09.565841Z",
+  "checkedAt": "2026-12-19T19:59:53.000145Z",
+  "generatedAt": "2026-12-19T19:59:53.000145Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -63,10 +62,46 @@
       "publishedAt": "2026-12-19T19:13:23Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Sharuthu hama nuvaa bayakah flat dhinumuge thuhumathugai Vishan vazeefa in vakikuree rangalhah kamah kanda alhaifi",
+      "url": "https://sun.mv/232223",
+      "publishedAt": "2026-12-19T18:56:48Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kamadhoo ge miskiy thalhailai alhan feshi aa miskiy nunimeythee, jamaa'athugai namaadhu kuranee pre-school gai: Council",
+      "url": "https://sun.mv/232226",
+      "publishedAt": "2026-12-19T18:21:10Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "100 container ge kaaboathakethi huri boat ge massala: Baazaarah neren rakkaatheritho balan adhi neydhey",
+      "url": "https://sun.mv/232227",
+      "publishedAt": "2026-12-19T17:50:40Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "iPhone 18 ge camera bump nagai, mulhin aa design eh tha'aarafu kuran ulhey kamuge report thakeh",
+      "url": "https://sun.mv/232222",
+      "publishedAt": "2026-12-19T16:33:57Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Addu gai geyakun huhdha nethi banbukeyo kendi kamah bunaa massala saabithu nuvi",
+      "url": "https://sun.mv/232221",
+      "publishedAt": "2026-12-19T16:25:58Z"
+    },
+    {
       "source": "VOICE",
       "title": "އާންމު ފިހާރަތަކުގައި ވިޓަމިންސް ހިމެނޭ ބުއިންތައް ވިއްކާ މައްސަލަ އެމްއެފްޑީއޭއިން ފާހަގަކޮށްފި",
       "url": "https://voice.mv/story/19-12-2026-2044-aanmmu-fihaara-thakugai-vitamins-himeney-buintah-vikkaa-massala-mfda-in-faahaga",
       "publishedAt": "2026-12-19T15:44:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Vitamin gina buinthakaa gulhuvai anekkaaves MFDA ge samaaleh: ''Maa ginain beynun kurumun sihhathah gellun vedhaane''",
+      "url": "https://sun.mv/232220",
+      "publishedAt": "2026-12-19T15:34:50Z"
     },
     {
       "source": "VOICE",
