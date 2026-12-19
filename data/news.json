@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T05:31:10.769550Z",
-  "generatedAt": "2026-12-19T05:31:10.769550Z",
+  "checkedAt": "2026-12-19T05:35:50.075053Z",
+  "generatedAt": "2026-12-19T05:35:50.075053Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
   ],
   "items": [
     {
+      "source": "VOICE",
+      "title": "މިދިޔަ ހަފްތާގައި ކުއްލި ނުރައްކަލުގެ 19 ހާދިސާ",
+      "url": "https://voice.mv/story/19-12-2026-1031-midhiya-hafthaagai-kuhlli-nurakkaluge-19-haadhisaa-eh-mndf-ah-report-kuri",
+      "publishedAt": "2026-12-19T05:31:00Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Maafushi Council ah hedhi aa office imaaraaiy DIP in havaalukoffi",
       "url": "https://dhauru.com/post/business/47445",
@@ -103,12 +109,6 @@
       "title": "ޖަޕާނުގެ ސަރަޙައްދަށް ބާރުގަދަ ބިންހެލުމެއް، ރާއްޖެއަށް ނުރައްކަލެއް ނެތް: މެޓް އޮފީސް",
       "url": "https://voice.mv/story/18-12-2026-2244-japan-sarahahdhah-baarugadha-binhelumeh-rajjeah-nurahkaleh-neh-met",
       "publishedAt": "2026-12-18T17:44:12Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކުރިއަށް އޮތް 5 ދުވަހު ރާއްޖެއަށް ދުންފުހުގެ އަސަރު ފޯރާނެ: މެޓް",
-      "url": "https://voice.mv/story/18-12-2026-2219-kuriah-oh-5-dhuvahu-rajje-ah-dhunfuhuge-asaru-foraane-met",
-      "publishedAt": "2026-12-18T17:19:10Z"
     },
     {
       "source": "Dhuvas",
