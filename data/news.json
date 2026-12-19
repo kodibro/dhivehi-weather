@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T18:06:55.212568Z",
-  "generatedAt": "2026-12-19T18:06:55.212568Z",
+  "checkedAt": "2026-12-19T18:11:37.241464Z",
+  "generatedAt": "2026-12-19T18:11:37.241464Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,10 +56,40 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "100 container ge kaaboathakethi huri boat ge massala: Baazaarah neren rakkaatheritho balan adhi neydhey",
+      "url": "https://sun.mv/232227",
+      "publishedAt": "2026-12-19T17:50:40Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "iPhone 18 ge camera bump nagai, mulhin aa design eh tha'aarafu kuran ulhey kamuge report thakeh",
+      "url": "https://sun.mv/232222",
+      "publishedAt": "2026-12-19T16:33:57Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Addu gai geyakun huhdha nethi banbukeyo kendi kamah bunaa massala saabithu nuvi",
+      "url": "https://sun.mv/232221",
+      "publishedAt": "2026-12-19T16:25:58Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "BREAKING: Addu Flying School ge flight eh moodhah vehtijje",
+      "url": "https://sun.mv/232218",
+      "publishedAt": "2026-12-19T15:44:10Z"
+    },
+    {
       "source": "VOICE",
       "title": "އާންމު ފިހާރަތަކުގައި ވިޓަމިންސް ހިމެނޭ ބުއިންތައް ވިއްކާ މައްސަލަ އެމްއެފްޑީއޭއިން ފާހަގަކޮށްފި",
       "url": "https://voice.mv/story/19-12-2026-2044-aanmmu-fihaara-thakugai-vitamins-himeney-buintah-vikkaa-massala-mfda-in-faahaga",
       "publishedAt": "2026-12-19T15:44:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Vitamin gina buinthakaa gulhuvai anekkaaves MFDA ge samaaleh: ''Maa ginain beynun kurumun sihhathah gellun vedhaane''",
+      "url": "https://sun.mv/232220",
+      "publishedAt": "2026-12-19T15:34:50Z"
     },
     {
       "source": "VOICE",
@@ -79,6 +108,12 @@
       "title": "Addu flying school ge boat eh moodhah vehttijje; Dharivaru salaamai vehjje",
       "url": "https://dhauru.com/post/news/47448",
       "publishedAt": "2026-12-19T15:03:37Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kudafari balikoh D Two Sports Club ah Molhakaa eku Mubarathuge thinvana",
+      "url": "https://sun.mv/232219",
+      "publishedAt": "2026-12-19T14:42:08Z"
     },
     {
       "source": "VOICE",
