@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T06:31:49.351927Z",
-  "generatedAt": "2026-12-19T06:31:49.351927Z",
+  "checkedAt": "2026-12-19T06:36:21.767033Z",
+  "generatedAt": "2026-12-19T06:36:21.767033Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ޕާކިސްތާނުން ރާއްޖެއަށް އެހީގެ ޝިޕްމަންޓް ފޮނުވައިފި",
+      "url": "https://voice.mv/story/19-12-2026-1126-pakistan-in-raajje-ah-eheege-thakethi-fonuvaifi",
+      "publishedAt": "2026-12-19T06:26:18Z"
+    },
+    {
+      "source": "VOICE",
       "title": "މިދިޔަ ހަފްތާގައި ކުއްލި ނުރައްކަލުގެ 19 ހާދިސާ",
       "url": "https://voice.mv/story/19-12-2026-1031-midhiya-hafthaagai-kuhlli-nurakkaluge-19-haadhisaa-eh-mndf-ah-report-kuri",
       "publishedAt": "2026-12-19T05:31:00Z"
@@ -109,12 +115,6 @@
       "title": "ލަންކާގައި ވިއްކަން އުޅުނު ފޫޖަހާފައިވާ ރާއްޖޭގެ ވަޅޯމަސްތަކެއް އަތުލައިގެންފި",
       "url": "https://voice.mv/story/18-12-2026-2253-lanka-gai-vikkan-ulhunu-foojahaafaivaa-raajjey-ge-valhomasthakeh-athulaiganefi",
       "publishedAt": "2026-12-18T17:53:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޖަޕާނުގެ ސަރަޙައްދަށް ބާރުގަދަ ބިންހެލުމެއް، ރާއްޖެއަށް ނުރައްކަލެއް ނެތް: މެޓް އޮފީސް",
-      "url": "https://voice.mv/story/18-12-2026-2244-japan-sarahahdhah-baarugadha-binhelumeh-rajjeah-nurahkaleh-neh-met",
-      "publishedAt": "2026-12-18T17:44:12Z"
     },
     {
       "source": "Dhuvas",
