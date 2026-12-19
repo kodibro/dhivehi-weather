@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.27 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.28 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -34,6 +34,18 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 #alertStrip.white .lvl{background:#0b2a3f;color:#fff}#alertStrip.yellow .lvl{background:rgba(58,44,0,.85);color:#facc15}
 #alertStrip .lastlvl{display:inline-block;border-radius:6px;padding:0 7px;background:rgba(248,250,252,.16);color:#e2e8f0;font-weight:700}
 #alertStrip a{color:inherit;font-weight:900;text-decoration:underline}
+.nowstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:linear-gradient(135deg,rgba(13,110,130,.62),rgba(8,52,84,.78));border:1px solid rgba(45,212,191,.55);border-radius:16px;padding:10px 14px;margin:0 0 8px;box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nowstrip .nowmain{display:flex;align-items:center;gap:12px;flex:1 1 240px;min-width:0}
+.nowstrip .nowtemp{font-size:2.15em;font-weight:800;line-height:1.05;white-space:nowrap;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.nowstrip .nowtemp .nowicon{font-size:.82em}
+.nowstrip .nowplace{font-size:1.12em;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.nowstrip .nowcond{color:#ffe9a8;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.nowstrip .nowfeels{color:var(--muted);font-size:.9em;line-height:1.35}
+.nowstrip .nowstats{display:flex;flex-wrap:wrap;gap:6px;flex:2 1 300px;min-width:0}
+.nowstrip .nowchip{background:rgba(255,255,255,.09);border:1px solid rgba(170,220,245,.2);border-radius:999px;padding:5px 12px;font-size:.92em;line-height:1.4;white-space:nowrap}
+.nowstrip .nowchip b{font-weight:800}
+.nowstrip .nowmeta{flex:1 1 100%;color:rgba(220,238,248,.82);font-size:.83em;line-height:1.4;border-top:1px solid rgba(170,220,245,.18);padding-top:6px;overflow-wrap:anywhere}
+@media(max-width:560px){.nowstrip{gap:6px 10px;padding:9px 12px}.nowstrip .nowmain{flex-basis:100%}.nowstrip .nowtemp{font-size:1.95em}.nowstrip .nowstats{flex-basis:100%}.nowstrip .nowchip{white-space:normal}}
 .topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .brand{font-size:1.35em;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.5)}
 .brand .ver{font-size:.55em;color:var(--accent);font-weight:700;vertical-align:super}
@@ -235,7 +247,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.27</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.28</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -258,6 +270,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
     <div class="pbody">
       <div class="presetrow" id="presetRow" role="group" aria-label="Map region"></div>
       <div id="alertStrip" class="show none" role="alert">MMS alert: checking… · <a href="tel:115">NDMA 115</a></div>
+      <div id="nowStrip" class="nowstrip" aria-live="polite"><div class="nowmain"><div class="nowtemp num">—°</div><div><div class="nowplace">—</div><div class="nowcond">—</div></div></div></div>
       <div class="mapwrap" id="mapWrap">
         <div id="map"></div>
         <div class="mapctl tr"><button id="mapExpand" type="button" aria-pressed="false"></button><button id="mapLock" type="button" style="display:none"></button></div>
@@ -341,17 +354,17 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.27</p>
+    <p class="num">Dhivehi Weather v2.1.28</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.27 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.28 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.27";
+var VERSION="2.1.28";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -363,6 +376,7 @@ var place=DEFAULT_PLACE;
 try{var saved=JSON.parse(store("dw2-place")||"null");if(saved&&isFinite(saved.lat)&&isFinite(saved.lon)){place=saved;place.src="saved"}}catch(e){}
 var D={wx:null,marine:null,models:null,rainbow:null,metar:null,gov:null,aq:null,at:0,errors:{}};
 var heroTempShown=null; /* exact temp the hero is displaying; the map pin reads this */
+var nowStale=false; /* place just changed: strip shows loading dashes, never the old place's numbers under the new name */
 var ISLANDS=[
 ["Hulhumalé","ހުޅުމާލެ",4.218,73.542],["Malé","މާލެ",4.175,73.509],["Villingili","ވިލިނގިލި",4.173,73.484],
 ["Thulusdhoo","ތުލުސްދޫ",4.374,73.653],["Maafushi","މާފުށި",3.938,73.487],["Dhiffushi","ދިއްފުށި",4.44,73.71],
@@ -613,6 +627,7 @@ function loadGov(){
     .catch(function(){if(!D.gov)D.gov=null;D.govTried=true;renderAlerts()});
 }
 function loadAll(){
+  D.wxFresh=false;
   var jobs=[
     loadWx().then(function(d){D.wx=d;D.wxFresh=true;D.cachedAt=null;delete D.errors.wx}).catch(function(e){D.errors.wx=e.message}),
     retry(function(){return jget(marineUrl(),18000)},2).then(function(d){D.marine=d;delete D.errors.marine}).catch(function(e){D.errors.marine=e.message}),
@@ -626,6 +641,7 @@ function loadAll(){
       .then(function(d){D.aq=d}).catch(function(){D.aq=null})
   ];
   return Promise.all(jobs).then(function(){
+    if(!D.errors.wx)nowStale=false; /* failed fetch for a new place keeps dashes, not the old place's numbers */
     D.at=Date.now();
     if(D.wx&&D.wxFresh){try{store("dw2-cache",JSON.stringify({place:place,wx:D.wx,marine:D.marine,models:D.models,at:D.at}))}catch(e){}}
     renderAll();
@@ -654,7 +670,44 @@ function hourIndex(times){
 function placeName(){return lang==="dv"?(place.dv||place.name):place.name}
 function srcLabel(){return t(place.src==="gps"?"srcGps":place.src==="saved"?"srcSaved":place.src==="search"?"srcSearch":"srcDefault")}
 /* ---------- renders ---------- */
+/* Compact current conditions immediately above the map (below the MMS alert
+   tile), so opening the page shows conditions before the map — not an overlay,
+   so it never blocks map controls. Reads the exact same D.wx.current object,
+   place, units and language as the hero below, so the two cannot disagree. */
+function renderNowStrip(){
+  var el=$("#nowStrip");if(!el)return;
+  var chip=function(label,val){return '<span class="nowchip">'+esc(label)+' <b class="num">'+val+"</b></span>"};
+  if(nowStale||!D.wx||!D.wx.current){
+    var failed=!!(D.errors&&D.errors.wx);
+    el.innerHTML='<div class="nowmain"><div class="nowtemp num">—°</div><div>'+
+      '<div class="nowplace">'+esc(placeName())+'</div>'+
+      '<div class="nowcond">'+esc(t("now"))+" · "+(failed?"—":esc(t("loading")))+"</div>"+
+      '<div class="nowfeels">'+esc(t("feels"))+' <span class="num">—</span></div></div></div>'+
+      '<div class="nowstats">'+chip(t("wind"),"—")+chip(t("gust"),"—")+
+      chip(t("rainNow"),"—")+chip(t("humidity"),"—")+"</div>"+
+      '<div class="nowmeta">'+(failed?esc(t("wxFail")):esc(t("loading")))+"</div>";
+    return;
+  }
+  var c=D.wx.current,isDay=c.is_day===1;
+  var dir=dirName(c.wind_direction_10m);
+  el.innerHTML='<div class="nowmain"><div class="nowtemp num"><span class="nowicon" aria-hidden="true">'+
+      condIcon(c.weather_code,isDay)+"</span> "+tempC(c.temperature_2m)+"</div><div>"+
+      '<div class="nowplace">'+esc(placeName())+"</div>"+
+      '<div class="nowcond">'+esc(t("now"))+" · "+esc(condText(c.weather_code))+"</div>"+
+      '<div class="nowfeels">'+esc(t("feels"))+' <span class="num">'+tempC(c.apparent_temperature)+"</span></div></div></div>"+
+    '<div class="nowstats">'+
+      chip(t("wind"),windK(c.wind_speed_10m)+(dir?" "+esc(dir):""))+
+      chip(t("gust"),windK(c.wind_gusts_10m))+
+      chip(t("rainNow"),num(c.precipitation,1)+" mm")+
+      chip(t("humidity"),num(c.relative_humidity_2m)+"%")+
+    "</div>"+
+    '<div class="nowmeta">'+esc(t("updated"))+' <span class="num">'+fmtTime(new Date(D.at||Date.now()))+"</span> ("+
+      esc(t("mvt"))+") · "+(D.wx._source==="met"?"MET Norway (backup)":"Open-Meteo")+
+      (D.cachedAt?" · "+esc(t("cached"))+' <span class="num">'+fmtTime(new Date(D.cachedAt))+"</span>":"")+
+    "</div>";
+}
 function renderHero(){
+  renderNowStrip();
   var el=$("#hero");
   if(!D.wx){heroTempShown=null;el.innerHTML='<p class="err">'+esc(t("wxFail"))+'</p>';return}
   var c=D.wx.current,isDay=c.is_day===1;
@@ -3867,6 +3920,7 @@ function updateSkyTarget(){
 function setPlace(p,src){
   place={name:p.name,dv:p.dv||p.name,lat:p.lat,lon:p.lon,src:src};
   store("dw2-place",JSON.stringify(place));
+  nowStale=true;delete D.errors.wx;renderNowStrip();
   D.cachedAt=null;loadAll();activePreset=null;buildPresetRow();syncGridToHero();
   if(map){loadGrid("local");map.setView([place.lat,place.lon],Math.max(map.getZoom(),7),{animate:true});
     setTimeout(chooseGrid,650);refreshMapLabels();paintMapStatus()}
