@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T08:12:53.662871Z",
-  "generatedAt": "2026-12-19T08:12:53.662871Z",
+  "checkedAt": "2026-12-19T08:17:36.530196Z",
+  "generatedAt": "2026-12-19T08:17:36.530196Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ތޫފާން ކާނީގެ ގެއްލުންތަކާ ގުޅިގެން ޕާކިސްތާނުން 100 ޓަނުގެ އެހީ ރާއްޖެއަށް ފޮނުވައިފި",
+      "url": "https://dhuvas.mv/story/19-12-2026-1311-thoofaan-kaaneege-gellunthakaa-gulhigen-pakistan-in-100-ton-ge-ehee-raajjeah",
+      "publishedAt": "2026-12-19T08:11:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އޮކްޓޫބަރު މަހު ގްރީން ފަންޑަށް 156 މިލިޔަން ރުފިޔާ ލިބިއްޖެ. ޚަރަދުކުރީ 4.94 މިލިޔަން ރުފިޔާ",
@@ -139,12 +145,6 @@
       "title": "ރަޝިޔާގެ ކުރިލް ޖަޒީރާތަކަށް ބާރުގަދަ ބިންހެލުމެއް، ރާއްޖެއަށް ނުރައްކަލެއް ނެތް",
       "url": "https://dhuvas.mv/story/18-12-2026-1855-russia-ge-kuril-islands-ah-baarugadha-binhelumeh-raajjeah-nurakkaleh-neiy",
       "publishedAt": "2026-12-18T13:55:31Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އަންނަ މަހުން ފެށިގެން މީރާގެ ރީޖަނަލް އޮފީސްތަކުން ނަގުދު ފައިސާ ބަލައިގަތުން ހުއްޓާލަނީ",
-      "url": "https://dhuvas.mv/story/18-12-2026-1647-anna-mahun-feshigen-mira-ge-regional-office-thakun-nagudhu-faisaa-balaigathun",
-      "publishedAt": "2026-12-18T11:47:35Z"
     },
     {
       "source": "Dhauru",
