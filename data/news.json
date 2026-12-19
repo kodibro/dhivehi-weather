@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T08:03:05.817223Z",
-  "generatedAt": "2026-12-19T08:03:05.817223Z",
+  "checkedAt": "2026-12-19T08:08:08.970591Z",
+  "generatedAt": "2026-12-19T08:08:08.970591Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,18 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "އޮކްޓޫބަރު މަހު ގްރީން ފަންޑަށް 156 މިލިޔަން ރުފިޔާ ލިބިއްޖެ. ޚަރަދުކުރީ 4.94 މިލިޔަން ރުފިޔާ",
+      "url": "https://voice.mv/story/19-12-2026-0100-october-mahu-green-fund-ah-156-million-rufiyaa-libijje-haradhu-kuree-4-94",
+      "publishedAt": "2026-12-19T08:05:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ކަރެކްޝަންސް އޮފިސަރުންނަށް ރޭންކް ދިނުމުގެ އައު ގަވާއިދު ތަންފީޒުކޮށްފި",
+      "url": "https://dhuvas.mv/story/19-12-2026-1300-corrections-offisarunnah-rank-dhinumuge-au-gavaaidhu-thanfeez-koffi",
+      "publishedAt": "2026-12-19T08:00:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ކެންސަރު ޖެހިފައިވާ ފަލަސްތީނު އަންހެނަކު ހެޑްފޯނެއް ގެންގުޅުނު ކަމަށް ބުނެ އިސްރާއީލުން އޭނާ ބަންދުކޮށްފި",
       "url": "https://voice.mv/story/19-12-2026-1240-cancer-jehifaivaa-palestine-anhenaku-headphone-eh-gengulhunu-kamah-bune-israel",
       "publishedAt": "2026-12-19T07:40:00Z"
@@ -97,12 +109,6 @@
       "title": "Kuriyah oi 5 dhuvahu ves dhunfuhu ge asaru Raajje ah bodu vaane",
       "url": "https://dhauru.com/post/news/47444",
       "publishedAt": "2026-12-19T05:20:33Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކޮންމެ ހާލަތެއްގައި އޮތަސް ޔުނައިޓެޑް ބަލިކުރަން ފަސޭހައެއް ނުވާނެ: އަޓޭޓާ",
-      "url": "https://voice.mv/story/19-12-2026-0956-konme-haalateh-gai-othas-united-balikuran-fasheyha-eh-nuvaane-arteta",
-      "publishedAt": "2026-12-19T04:56:39Z"
     },
     {
       "source": "Dhuvas",
@@ -151,12 +157,6 @@
       "title": "EhbasveDhebasvamaa - Noo udu fuskohlaa dhunfus: Heekuraa varah vure massala viha",
       "url": "https://dhauru.com/post/report/47440",
       "publishedAt": "2026-12-18T08:40:35Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ހަމަލާތަކުން ނުކުޅެދުންތެރިންނަށްވާ ގައްޒާ މީހުންގެ މަސްނޫއީ ގުނަވަންތައް ބޭނުން ނުކުރެވޭ ގޮތް އިޒްރޭލުން ހަދަނީ",
-      "url": "https://dhuvas.mv/story/18-12-2026-1312-hamalaathakugai-nukulhedhuntherinnah-vaa-gaza-meehunge-masnooee-gunavanthah",
-      "publishedAt": "2026-12-18T08:12:20Z"
     },
     {
       "source": "Dhauru",
