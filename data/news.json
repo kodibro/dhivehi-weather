@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T15:43:56.827823Z",
-  "generatedAt": "2026-12-19T15:43:56.827823Z",
+  "checkedAt": "2026-12-19T15:48:45.047467Z",
+  "generatedAt": "2026-12-19T15:48:45.047467Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އާންމު ފިހާރަތަކުގައި ވިޓަމިންސް ހިމެނޭ ބުއިންތައް ވިއްކާ މައްސަލަ އެމްއެފްޑީއޭއިން ފާހަގަކޮށްފި",
+      "url": "https://voice.mv/story/19-12-2026-2044-aanmmu-fihaara-thakugai-vitamins-himeney-buintah-vikkaa-massala-mfda-in-faahaga",
+      "publishedAt": "2026-12-19T15:44:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އައްޑޫ ފްލައިން ސްކޫލުގެ ފްލައިޓެއް މޫދަށް ވެއްޓިއްޖެ",
@@ -127,12 +133,6 @@
       "title": "ކެންސަރު ޖެހިފައިވާ ފަލަސްތީނު އަންހެނަކު ހެޑްފޯނެއް ގެންގުޅުނު ކަމަށް ބުނެ އިސްރާއީލުން އޭނާ ބަންދުކޮށްފި",
       "url": "https://voice.mv/story/19-12-2026-1240-cancer-jehifaivaa-palestine-anhenaku-headphone-eh-gengulhunu-kamah-bune-israel",
       "publishedAt": "2026-12-19T07:40:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެއާ ފްރާންސްގެ ދަތުރުތައް ރާއްޖެއަށް އަލުން ފަށައިފި",
-      "url": "https://voice.mv/story/19-12-2026-1204-air-france-ge-dhathuru-thah-raajje-ah-alun-fashaifi",
-      "publishedAt": "2026-12-19T07:04:00Z"
     },
     {
       "source": "Dhauru",
