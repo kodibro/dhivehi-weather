@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T07:39:27.476910Z",
-  "generatedAt": "2026-12-19T07:39:27.476910Z",
+  "checkedAt": "2026-12-19T07:44:15.510801Z",
+  "generatedAt": "2026-12-19T07:44:15.510801Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ކެންސަރު ޖެހިފައިވާ ފަލަސްތީނު އަންހެނަކު ހެޑްފޯނެއް ގެންގުޅުނު ކަމަށް ބުނެ އިސްރާއީލުން އޭނާ ބަންދުކޮށްފި",
+      "url": "https://voice.mv/story/19-12-2026-1240-cancer-jehifaivaa-palestine-anhenaku-headphone-eh-gengulhunu-kamah-bune-israel",
+      "publishedAt": "2026-12-19T07:40:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "އެއާ ފްރާންސްގެ ދަތުރުތައް ރާއްޖެއަށް އަލުން ފަށައިފި",
       "url": "https://voice.mv/story/19-12-2026-1204-air-france-ge-dhathuru-thah-raajje-ah-alun-fashaifi",
       "publishedAt": "2026-12-19T07:04:00Z"
@@ -97,12 +103,6 @@
       "title": "ކޮންމެ ހާލަތެއްގައި އޮތަސް ޔުނައިޓެޑް ބަލިކުރަން ފަސޭހައެއް ނުވާނެ: އަޓޭޓާ",
       "url": "https://voice.mv/story/19-12-2026-0956-konme-haalateh-gai-othas-united-balikuran-fasheyha-eh-nuvaane-arteta",
       "publishedAt": "2026-12-19T04:56:39Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރެއާލް މެޑްރިޑުން ޔުނައިޓެޑްގެ ޒުވާން ތަރި ގެބްރިއަލް ހޯދުމާ ގާތަށް",
-      "url": "https://voice.mv/story/19-12-2026-0947-real-madrid-in-united-ge-zuvaan-thari-gabriel-hoadhumaa-gaatah",
-      "publishedAt": "2026-12-19T04:47:08Z"
     },
     {
       "source": "Dhuvas",
