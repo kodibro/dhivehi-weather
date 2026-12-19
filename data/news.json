@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T03:40:10.676662Z",
-  "generatedAt": "2026-12-19T03:40:10.676662Z",
+  "checkedAt": "2026-12-19T03:45:06.455299Z",
+  "generatedAt": "2026-12-19T03:45:06.455299Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Khaleel ge Interview - Manta Air mi uduhsaalee aa misraabakah; Keehve?",
+      "url": "https://dhauru.com/post/report/47441",
+      "publishedAt": "2026-12-19T03:42:28Z"
+    },
     {
       "source": "VOICE",
       "title": "ލަންކާގައި ވިއްކަން އުޅުނު ފޫޖަހާފައިވާ ރާއްޖޭގެ ވަޅޯމަސްތަކެއް އަތުލައިގެންފި",
@@ -157,12 +163,6 @@
       "title": "220 ah vure gina geyah gehlun; Enme bodu gehlun Thimarafuttah",
       "url": "https://dhauru.com/post/news/47438",
       "publishedAt": "2026-12-17T13:06:55Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Thoofaan Kaani ge ehee ge gothugai 4 million ah vure gina rufiyaa aai saamaanu",
-      "url": "https://dhauru.com/post/news/47437",
-      "publishedAt": "2026-12-17T12:36:18Z"
     }
   ],
   "x": {
