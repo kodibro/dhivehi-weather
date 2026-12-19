@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T01:59:37.156221Z",
-  "generatedAt": "2026-12-19T01:59:37.156221Z",
+  "checkedAt": "2026-12-19T02:04:27.942824Z",
+  "generatedAt": "2026-12-19T02:04:27.942824Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,6 +56,24 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "Gen Z ge shaugaaku alun magubooluvefaivaa vinyl aai CD, rakkaakuraane goiythah archival idhaaraathakun haamakohfi",
+      "url": "https://sun.mv/232194",
+      "publishedAt": "2026-12-18T18:59:41Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Raajje ai cargo boat eggai huri 100 container ge mudhaa halaakuve, millionun gellunvumuge kanboduvun",
+      "url": "https://sun.mv/232192",
+      "publishedAt": "2026-12-18T18:52:55Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Raajje in ves vakaalaathu kuraa Chagos: UK aaeku 2 mas therey ebbasvumakah aadheveyne kamah Mauritius in bunefi",
+      "url": "https://sun.mv/232195",
+      "publishedAt": "2026-12-18T18:31:52Z"
+    },
+    {
       "source": "VOICE",
       "title": "ލަންކާގައި ވިއްކަން އުޅުނު ފޫޖަހާފައިވާ ރާއްޖޭގެ ވަޅޯމަސްތަކެއް އަތުލައިގެންފި",
       "url": "https://voice.mv/story/18-12-2026-2253-lanka-gai-vikkan-ulhunu-foojahaafaivaa-raajjey-ge-valhomasthakeh-athulaiganefi",
@@ -75,10 +92,28 @@
       "publishedAt": "2026-12-18T17:19:10Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Sahthain Sahtha Molhuvumuge Record aaeku Chester Academy in League buru Nimmalaifi",
+      "url": "https://sun.mv/232191",
+      "publishedAt": "2026-12-18T17:01:25Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Raajjeyge valhoa mas, foojahaifai huttaa Lanka gai vikkanikoh athulaigenfi",
+      "url": "https://sun.mv/232187",
+      "publishedAt": "2026-12-18T16:59:08Z"
+    },
+    {
       "source": "VOICE",
       "title": "މަސްތުގެ ހާލަތުގައި ހުރެ މާރަމާރީ ހިންގި ދެ ބިދޭސީއަކު މިރޭ ހައްޔަރުކޮށްފި",
       "url": "https://voice.mv/story/18-12-2026-2144-masthuge-haalathuga-hure-maaraamaree-hingi-dhe-bidheyseeaku-mirey-hahyarukohfi",
       "publishedAt": "2026-12-18T16:44:09Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Faisal ge badhalugai, Solih reyhah neren MDP activistunge campaign eh",
+      "url": "https://sun.mv/232190",
+      "publishedAt": "2026-12-18T16:33:34Z"
     },
     {
       "source": "Dhuvas",
