@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T16:07:15.924314Z",
-  "generatedAt": "2026-12-19T16:07:15.924314Z",
+  "checkedAt": "2026-12-19T16:11:59.833412Z",
+  "generatedAt": "2026-12-19T16:11:59.833412Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,10 +56,22 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "BREAKING: Addu Flying School ge flight eh moodhah vehtijje",
+      "url": "https://sun.mv/232218",
+      "publishedAt": "2026-12-19T15:44:10Z"
+    },
+    {
       "source": "VOICE",
       "title": "އާންމު ފިހާރަތަކުގައި ވިޓަމިންސް ހިމެނޭ ބުއިންތައް ވިއްކާ މައްސަލަ އެމްއެފްޑީއޭއިން ފާހަގަކޮށްފި",
       "url": "https://voice.mv/story/19-12-2026-2044-aanmmu-fihaara-thakugai-vitamins-himeney-buintah-vikkaa-massala-mfda-in-faahaga",
       "publishedAt": "2026-12-19T15:44:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Vitamin gina buinthakaa gulhuvai anekkaaves MFDA ge samaaleh: ''Maa ginain beynun kurumun sihhathah gellun vedhaane''",
+      "url": "https://sun.mv/232220",
+      "publishedAt": "2026-12-19T15:34:50Z"
     },
     {
       "source": "VOICE",
@@ -79,6 +90,30 @@
       "title": "Addu flying school ge boat eh moodhah vehttijje; Dharivaru salaamai vehjje",
       "url": "https://dhauru.com/post/news/47448",
       "publishedAt": "2026-12-19T15:03:37Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kudafari balikoh D Two Sports Club ah Molhakaa eku Mubarathuge thinvana",
+      "url": "https://sun.mv/232219",
+      "publishedAt": "2026-12-19T14:42:08Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Scam kurumuge thuhumathugai 4 meehaku 30 dhuvahah bandhukoffi",
+      "url": "https://sun.mv/232216",
+      "publishedAt": "2026-12-19T13:52:56Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "''Solih ge thaaeedhu adhives othee Faisal ah, primary gai vaadha kurevvumaa medhu mashwaraa eh nukuravvaa\"",
+      "url": "https://sun.mv/232217",
+      "publishedAt": "2026-12-19T13:40:50Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Dhunfuhun kudakudhinnah nurakkaa maa bodu: Rakkaatherikamah HPA ge muhimmu irushaadhu thakeh",
+      "url": "https://sun.mv/232215",
+      "publishedAt": "2026-12-19T12:41:54Z"
     },
     {
       "source": "VOICE",
