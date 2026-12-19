@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T08:17:36.530196Z",
-  "generatedAt": "2026-12-19T08:17:36.530196Z",
+  "checkedAt": "2026-12-19T08:22:26.117489Z",
+  "generatedAt": "2026-12-19T08:22:26.117489Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -58,9 +57,21 @@
   "items": [
     {
       "source": "Dhuvas",
+      "title": "އޮކްޓޫބަރު މަހު ގްރީން ފަންޑަށް 156 މިލިޔަން ރުފިޔާ — ރިސޯޓުތަކުން އެކަނި 142 މިލިޔަން",
+      "url": "https://dhuvas.mv/story/19-12-2026-1317-october-mahu-green-fund-ah-156-million-rufiyaa-resort-thakun-ekani-142-million",
+      "publishedAt": "2026-12-19T08:17:50Z"
+    },
+    {
+      "source": "Dhuvas",
       "title": "ތޫފާން ކާނީގެ ގެއްލުންތަކާ ގުޅިގެން ޕާކިސްތާނުން 100 ޓަނުގެ އެހީ ރާއްޖެއަށް ފޮނުވައިފި",
       "url": "https://dhuvas.mv/story/19-12-2026-1311-thoofaan-kaaneege-gellunthakaa-gulhigen-pakistan-in-100-ton-ge-ehee-raajjeah",
       "publishedAt": "2026-12-19T08:11:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Ecuador ah boakoh vaarey vehi fenboduvumuge sababun kudakudhinthakeh maruve, bodethi gellunthakeh vejje",
+      "url": "https://sun.mv/232213",
+      "publishedAt": "2026-12-19T08:05:17Z"
     },
     {
       "source": "VOICE",
@@ -81,6 +92,30 @@
       "publishedAt": "2026-12-19T07:40:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Court gai 7 aharuvee massala in libunee 419 rufiyaa!",
+      "url": "https://sun.mv/232212",
+      "publishedAt": "2026-12-19T07:29:07Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "United ge Jersey aaeku Anwar ge Message eh: \"Vafaatheri kamakee Aguhuri Ehcheh\"",
+      "url": "https://sun.mv/232199",
+      "publishedAt": "2026-12-19T07:28:55Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Jalu officerunnah promotion dhinun harudhanaa koh au gavaaidhah amalukuran fashaifi",
+      "url": "https://sun.mv/232211",
+      "publishedAt": "2026-12-19T07:25:22Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Naazuku faraaiithakah nurahkaatheri minvarah raajjeyge uthurah vaige quality dhah: MET Office",
+      "url": "https://sun.mv/232208",
+      "publishedAt": "2026-12-19T07:22:42Z"
+    },
+    {
       "source": "VOICE",
       "title": "އެއާ ފްރާންސްގެ ދަތުރުތައް ރާއްޖެއަށް އަލުން ފަށައިފި",
       "url": "https://voice.mv/story/19-12-2026-1204-air-france-ge-dhathuru-thah-raajje-ah-alun-fashaifi",
@@ -91,6 +126,12 @@
       "title": "މެންޗެސްޓަރ ޔުނައިޓެޑްގެ ކޯޗިން ސްޓާފަކަށް އެންމެފަހުން އަންހެނަކު",
       "url": "https://voice.mv/story/19-12-2026-1157-manchester-united-ge-coachin-staff-akah-enmefahun-anheneh",
       "publishedAt": "2026-12-19T06:57:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Fuluhunge belumuge dhashugai oih car akah eri meehaku 15 dhuvahah bandhah",
+      "url": "https://sun.mv/232207",
+      "publishedAt": "2026-12-19T06:32:54Z"
     },
     {
       "source": "VOICE",
@@ -139,12 +180,6 @@
       "title": "މަތިވެރީގައި އައިޑީ ކާޑު ޕްރިންޓް ކުރުމުގެ ޚިދުމަތް ދޭން ފަށައިފި",
       "url": "https://dhuvas.mv/story/18-12-2026-2047-mathivereegai-id-card-print-kurumuge-khidhumaiy-dheyn-fashaifi",
       "publishedAt": "2026-12-18T15:47:25Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރަޝިޔާގެ ކުރިލް ޖަޒީރާތަކަށް ބާރުގަދަ ބިންހެލުމެއް، ރާއްޖެއަށް ނުރައްކަލެއް ނެތް",
-      "url": "https://dhuvas.mv/story/18-12-2026-1855-russia-ge-kuril-islands-ah-baarugadha-binhelumeh-raajjeah-nurakkaleh-neiy",
-      "publishedAt": "2026-12-18T13:55:31Z"
     },
     {
       "source": "Dhauru",
