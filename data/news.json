@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T15:30:53.817556Z",
-  "generatedAt": "2026-12-19T15:30:53.817556Z",
+  "checkedAt": "2026-12-19T15:35:25.749256Z",
+  "generatedAt": "2026-12-19T15:35:25.749256Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,12 +57,6 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "BREAKING: Addu Flying School ge flight eh moodhah vehtijje",
-      "url": "https://sun.mv/232218",
-      "publishedAt": "2026-12-19T15:23:35Z"
-    },
-    {
       "source": "VOICE",
       "title": "އައްޑޫ ފްލައިން ސްކޫލުގެ ފްލައިޓެއް މޫދަށް ވެއްޓިއްޖެ",
       "url": "https://voice.mv/story/19-12-2026-2009-addu-flying-school-ge-flight-eh-vettijje",
@@ -80,30 +75,6 @@
       "publishedAt": "2026-12-19T15:03:37Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Kudafari balikoh D Two Sports Club ah Molhakaa eku Mubarathuge thinvana",
-      "url": "https://sun.mv/232219",
-      "publishedAt": "2026-12-19T14:42:08Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Scam kurumuge thuhumathugai 4 meehaku 30 dhuvahah bandhukoffi",
-      "url": "https://sun.mv/232216",
-      "publishedAt": "2026-12-19T13:52:56Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "''Solih ge thaaeedhu adhives othee Faisal ah, primary gai vaadha kurevvumaa medhu mashwaraa eh nukuravvaa\"",
-      "url": "https://sun.mv/232217",
-      "publishedAt": "2026-12-19T13:40:50Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Dhunfuhun kudakudhinnah nurakkaa maa bodu: Rakkaatherikamah HPA ge muhimmu irushaadhu thakeh",
-      "url": "https://sun.mv/232215",
-      "publishedAt": "2026-12-19T12:41:54Z"
-    },
-    {
       "source": "VOICE",
       "title": "އައި.ޖީ.އެމް.އެޗާއި ދަރުމަވަންތަ ހޮސްޕިޓަލުގެ އަހަރީ ޚިތާނީ ކޭމްޕް ފަށައިފި",
       "url": "https://voice.mv/story/19-12-2026-1702-igmh-aai-dharumavantha-hospital-ge-aharee-hithaanee-camp-fashaifi",
@@ -120,12 +91,6 @@
       "title": "Aa aharaai Roadha mahaa dhimaakoh Raajje geani gina asaasee mudhaa thakeh halaakuvumuge biru",
       "url": "https://dhauru.com/post/news/47446",
       "publishedAt": "2026-12-19T10:10:47Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Ha. Muraidhoo gai football adhi futsal referee course eh kuriyah gendhanee",
-      "url": "https://sun.mv/232214",
-      "publishedAt": "2026-12-19T10:00:06Z"
     },
     {
       "source": "VOICE",
