@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T04:49:17.009188Z",
-  "generatedAt": "2026-12-19T04:49:17.009188Z",
+  "checkedAt": "2026-12-19T04:53:47.391145Z",
+  "generatedAt": "2026-12-19T04:53:47.391145Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ރެއާލް މެޑްރިޑުން ޔުނައިޓެޑްގެ ޒުވާން ތަރި ގެބްރިއަލް ހޯދުމާ ގާތަށް",
+      "url": "https://voice.mv/story/19-12-2026-0947-real-madrid-in-united-ge-zuvaan-thari-gabriel-hoadhumaa-gaatah",
+      "publishedAt": "2026-12-19T04:47:08Z"
+    },
+    {
+      "source": "VOICE",
       "title": "އަހަރުގެ މިހާތަނަށް 400 މިލިއަނަށްވުރެ ގިނަ ލީޓަރުގެ ތެޔޮ ފޯރުކޮށްދެވިއްޖެ: އެފްއެސްއެމް",
       "url": "https://voice.mv/story/19-12-2026-0924-aharuge-mihaathanah-400-millionah-vure-gina-liter-ge-theyo-foarukohdhevijje-fsm",
       "publishedAt": "2026-12-19T04:24:00Z"
@@ -103,12 +109,6 @@
       "title": "މަތިވެރީގައި އައިޑީ ކާޑު ޕްރިންޓް ކުރުމުގެ ޚިދުމަތް ދޭން ފަށައިފި",
       "url": "https://dhuvas.mv/story/18-12-2026-2047-mathivereegai-id-card-print-kurumuge-khidhumaiy-dheyn-fashaifi",
       "publishedAt": "2026-12-18T15:47:25Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ދިއްފުށީ ކައުންސިލަށް ނުލިބިވާ ފައިސާގެ އަދަދު 4.7 މިލިއަނަށް އަރައިފި: އޮޑިޓް",
-      "url": "https://voice.mv/story/18-12-2026-2009-dhiffushee-councilah-nulibivaa-faisaage-adhadhu-4-7-million-rufiyaa-ah-araifi",
-      "publishedAt": "2026-12-18T15:09:23Z"
     },
     {
       "source": "Dhuvas",
