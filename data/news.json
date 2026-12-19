@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T07:12:08.728135Z",
-  "generatedAt": "2026-12-19T07:12:08.728135Z",
+  "checkedAt": "2026-12-19T07:16:50.910895Z",
+  "generatedAt": "2026-12-19T07:16:50.910895Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -63,10 +62,22 @@
       "publishedAt": "2026-12-19T07:04:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Naazuku faraaiithakah nurahkaatheri minvarah raajjeyge uthurah vaige quality dhah: MET Office",
+      "url": "https://sun.mv/232208",
+      "publishedAt": "2026-12-19T07:00:49Z"
+    },
+    {
       "source": "VOICE",
       "title": "މެންޗެސްޓަރ ޔުނައިޓެޑްގެ ކޯޗިން ސްޓާފަކަށް އެންމެފަހުން އަންހެނަކު",
       "url": "https://voice.mv/story/19-12-2026-1157-manchester-united-ge-coachin-staff-akah-enmefahun-anheneh",
       "publishedAt": "2026-12-19T06:57:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Fuluhunge belumuge dhashugai oih car akah eri meehaku 15 dhuvahah bandhah",
+      "url": "https://sun.mv/232207",
+      "publishedAt": "2026-12-19T06:32:54Z"
     },
     {
       "source": "VOICE",
@@ -75,10 +86,34 @@
       "publishedAt": "2026-12-19T06:26:18Z"
     },
     {
+      "source": "Sun Online",
+      "title": "CAVA Womens league 2026: Raajjeyge Police Club aa eh Group ehgai Nepal Police Club Himenijje",
+      "url": "https://sun.mv/232193",
+      "publishedAt": "2026-12-19T06:19:06Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Ais alamaari eh vagah negi kamah thuhumathu kurevey meehaku hayyaru koffi",
+      "url": "https://sun.mv/232197",
+      "publishedAt": "2026-12-19T05:46:57Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Thoofaan Kaani aa gulhigen Pakistan in Rajjeah, 100 Tonn ge zarooree ehee fonuvaifi",
+      "url": "https://sun.mv/232206",
+      "publishedAt": "2026-12-19T05:38:06Z"
+    },
+    {
       "source": "VOICE",
       "title": "މިދިޔަ ހަފްތާގައި ކުއްލި ނުރައްކަލުގެ 19 ހާދިސާ",
       "url": "https://voice.mv/story/19-12-2026-1031-midhiya-hafthaagai-kuhlli-nurakkaluge-19-haadhisaa-eh-mndf-ah-report-kuri",
       "publishedAt": "2026-12-19T05:31:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "User ge huhdha aai nulai iPhone ge camera beynunkurevey gothah huri security massala eh Apple in hallukohfi",
+      "url": "https://sun.mv/232202",
+      "publishedAt": "2026-12-19T05:28:13Z"
     },
     {
       "source": "Dhauru",
