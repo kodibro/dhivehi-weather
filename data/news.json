@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T04:58:19.583458Z",
-  "generatedAt": "2026-12-19T04:58:19.583458Z",
+  "checkedAt": "2026-12-19T05:02:56.143164Z",
+  "generatedAt": "2026-12-19T05:02:56.143164Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ކޮންމެ ހާލަތެއްގައި އޮތަސް ޔުނައިޓެޑް ބަލިކުރަން ފަސޭހައެއް ނުވާނެ: އަޓޭޓާ",
+      "url": "https://voice.mv/story/19-12-2026-0956-konme-haalateh-gai-othas-united-balikuran-fasheyha-eh-nuvaane-arteta",
+      "publishedAt": "2026-12-19T04:56:39Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ރެއާލް މެޑްރިޑުން ޔުނައިޓެޑްގެ ޒުވާން ތަރި ގެބްރިއަލް ހޯދުމާ ގާތަށް",
       "url": "https://voice.mv/story/19-12-2026-0947-real-madrid-in-united-ge-zuvaan-thari-gabriel-hoadhumaa-gaatah",
       "publishedAt": "2026-12-19T04:47:08Z"
@@ -91,12 +97,6 @@
       "title": "ކުރިއަށް އޮތް 5 ދުވަހު ރާއްޖެއަށް ދުންފުހުގެ އަސަރު ފޯރާނެ: މެޓް",
       "url": "https://voice.mv/story/18-12-2026-2219-kuriah-oh-5-dhuvahu-rajje-ah-dhunfuhuge-asaru-foraane-met",
       "publishedAt": "2026-12-18T17:19:10Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މަސްތުގެ ހާލަތުގައި ހުރެ މާރަމާރީ ހިންގި ދެ ބިދޭސީއަކު މިރޭ ހައްޔަރުކޮށްފި",
-      "url": "https://voice.mv/story/18-12-2026-2144-masthuge-haalathuga-hure-maaraamaree-hingi-dhe-bidheyseeaku-mirey-hahyarukohfi",
-      "publishedAt": "2026-12-18T16:44:09Z"
     },
     {
       "source": "Dhuvas",
