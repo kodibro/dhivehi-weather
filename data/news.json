@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T19:21:36.503055Z",
-  "generatedAt": "2026-12-19T19:21:36.503055Z",
+  "checkedAt": "2026-12-19T19:26:21.473967Z",
+  "generatedAt": "2026-12-19T19:26:21.473967Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ގައްދޫ ބަލިކޮށް އީގަލްސް ދެވަނަ ބުރުގެ ފެށުން ރަނގަޅުކޮށްފި",
+      "url": "https://voice.mv/story/20-12-2026-0013-gaddhoo-balikoh-eagles-dhevana-buruge-feshun-rangalhu-kohffi",
+      "publishedAt": "2026-12-19T19:13:23Z"
+    },
     {
       "source": "VOICE",
       "title": "އާންމު ފިހާރަތަކުގައި ވިޓަމިންސް ހިމެނޭ ބުއިންތައް ވިއްކާ މައްސަލަ އެމްއެފްޑީއޭއިން ފާހަގަކޮށްފި",
@@ -127,12 +133,6 @@
       "title": "ކަރެކްޝަންސް އޮފިސަރުންނަށް ރޭންކް ދިނުމުގެ އައު ގަވާއިދު ތަންފީޒުކޮށްފި",
       "url": "https://dhuvas.mv/story/19-12-2026-1300-corrections-offisarunnah-rank-dhinumuge-au-gavaaidhu-thanfeez-koffi",
       "publishedAt": "2026-12-19T08:00:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކެންސަރު ޖެހިފައިވާ ފަލަސްތީނު އަންހެނަކު ހެޑްފޯނެއް ގެންގުޅުނު ކަމަށް ބުނެ އިސްރާއީލުން އޭނާ ބަންދުކޮށްފި",
-      "url": "https://voice.mv/story/19-12-2026-1240-cancer-jehifaivaa-palestine-anhenaku-headphone-eh-gengulhunu-kamah-bune-israel",
-      "publishedAt": "2026-12-19T07:40:00Z"
     },
     {
       "source": "Dhauru",
