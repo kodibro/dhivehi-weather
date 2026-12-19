@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T09:00:46.972847Z",
-  "generatedAt": "2026-12-19T09:00:46.972847Z",
+  "checkedAt": "2026-12-19T09:05:17.811192Z",
+  "generatedAt": "2026-12-19T09:05:17.811192Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -74,12 +75,6 @@
       "publishedAt": "2026-12-19T08:11:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Ecuador ah boakoh vaarey vehi fenboduvumuge sababun kudakudhinthakeh maruve, bodethi gellunthakeh vejje",
-      "url": "https://sun.mv/232213",
-      "publishedAt": "2026-12-19T08:05:17Z"
-    },
-    {
       "source": "VOICE",
       "title": "އޮކްޓޫބަރު މަހު ގްރީން ފަންޑަށް 156 މިލިޔަން ރުފިޔާ ލިބިއްޖެ. ޚަރަދުކުރީ 4.94 މިލިޔަން ރުފިޔާ",
       "url": "https://voice.mv/story/19-12-2026-0100-october-mahu-green-fund-ah-156-million-rufiyaa-libijje-haradhu-kuree-4-94",
@@ -98,30 +93,6 @@
       "publishedAt": "2026-12-19T07:40:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Court gai 7 aharuvee massala in libunee 419 rufiyaa!",
-      "url": "https://sun.mv/232212",
-      "publishedAt": "2026-12-19T07:29:07Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "United ge Jersey aaeku Anwar ge Message eh: \"Vafaatheri kamakee Aguhuri Ehcheh\"",
-      "url": "https://sun.mv/232199",
-      "publishedAt": "2026-12-19T07:28:55Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Jalu officerunnah promotion dhinun harudhanaa koh au gavaaidhah amalukuran fashaifi",
-      "url": "https://sun.mv/232211",
-      "publishedAt": "2026-12-19T07:25:22Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Naazuku faraaiithakah nurahkaatheri minvarah raajjeyge uthurah vaige quality dhah: MET Office",
-      "url": "https://sun.mv/232208",
-      "publishedAt": "2026-12-19T07:22:42Z"
-    },
-    {
       "source": "VOICE",
       "title": "އެއާ ފްރާންސްގެ ދަތުރުތައް ރާއްޖެއަށް އަލުން ފަށައިފި",
       "url": "https://voice.mv/story/19-12-2026-1204-air-france-ge-dhathuru-thah-raajje-ah-alun-fashaifi",
@@ -132,12 +103,6 @@
       "title": "މެންޗެސްޓަރ ޔުނައިޓެޑްގެ ކޯޗިން ސްޓާފަކަށް އެންމެފަހުން އަންހެނަކު",
       "url": "https://voice.mv/story/19-12-2026-1157-manchester-united-ge-coachin-staff-akah-enmefahun-anheneh",
       "publishedAt": "2026-12-19T06:57:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Fuluhunge belumuge dhashugai oih car akah eri meehaku 15 dhuvahah bandhah",
-      "url": "https://sun.mv/232207",
-      "publishedAt": "2026-12-19T06:32:54Z"
     },
     {
       "source": "VOICE",
