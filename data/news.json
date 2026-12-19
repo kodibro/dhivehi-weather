@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-19T05:16:29.238685Z",
-  "generatedAt": "2026-12-19T05:16:29.238685Z",
+  "checkedAt": "2026-12-19T05:21:50.096317Z",
+  "generatedAt": "2026-12-19T05:21:50.096317Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Kuriyah oi 5 dhuvahu ves dhunfuhu ge asaru Raajje ah bodu vaane",
+      "url": "https://dhauru.com/post/news/47444",
+      "publishedAt": "2026-12-19T05:20:33Z"
+    },
     {
       "source": "VOICE",
       "title": "ކޮންމެ ހާލަތެއްގައި އޮތަސް ޔުނައިޓެޑް ބަލިކުރަން ފަސޭހައެއް ނުވާނެ: އަޓޭޓާ",
@@ -157,12 +163,6 @@
       "title": "PEOPLE - Niyaazu ge dhivehi vehtaai akuru thakuge vadaan; Vaanvee mikahala zuvaanakah",
       "url": "https://dhauru.com/post/people/47439",
       "publishedAt": "2026-12-18T05:55:59Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "220 ah vure gina geyah gehlun; Enme bodu gehlun Thimarafuttah",
-      "url": "https://dhauru.com/post/news/47438",
-      "publishedAt": "2026-12-17T13:06:55Z"
     }
   ],
   "x": {
