@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T05:42:30.707644Z",
-  "generatedAt": "2026-12-20T05:42:30.707644Z",
+  "checkedAt": "2026-12-20T05:47:01.390376Z",
+  "generatedAt": "2026-12-20T05:47:01.390376Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ގައްޒާގެ ޔަތީމު ހާލުގައި ތިބި 250 ކުއްޖަކު ކީރިތި ޤުރުއާން ހިތުދަސްކޮށްފި",
+      "url": "https://dhuvas.mv/story/20-12-2026-1035-gaza-gai-yatheem-haalugai-thibi-250-kujjalu-keerithi-quran-hithudhaskoffi",
+      "publishedAt": "2026-12-20T05:35:33Z"
+    },
     {
       "source": "VOICE",
       "title": "ތޫފާން ކާނި ލައިގަތް ހުކުރުގައި ރާއްޖެއަށް ޒިޔާރަތްކުރި ފަތުރުވެރިންގެ އަދަދު އިނގޭތަ؟",
@@ -139,12 +145,6 @@
       "title": "ތޫފާން ކާނީގެ ގެއްލުންތަކާ ގުޅިގެން ޕާކިސްތާނުން 100 ޓަނުގެ އެހީ ރާއްޖެއަށް ފޮނުވައިފި",
       "url": "https://dhuvas.mv/story/19-12-2026-1311-thoofaan-kaaneege-gellunthakaa-gulhigen-pakistan-in-100-ton-ge-ehee-raajjeah",
       "publishedAt": "2026-12-19T08:11:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކަރެކްޝަންސް އޮފިސަރުންނަށް ރޭންކް ދިނުމުގެ އައު ގަވާއިދު ތަންފީޒުކޮށްފި",
-      "url": "https://dhuvas.mv/story/19-12-2026-1300-corrections-offisarunnah-rank-dhinumuge-au-gavaaidhu-thanfeez-koffi",
-      "publishedAt": "2026-12-19T08:00:00Z"
     },
     {
       "source": "Dhauru",
