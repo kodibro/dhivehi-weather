@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T09:19:52.436323Z",
-  "generatedAt": "2026-12-20T09:19:52.436323Z",
+  "checkedAt": "2026-12-20T09:24:23.428700Z",
+  "generatedAt": "2026-12-20T09:24:23.428700Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,16 +57,10 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "Kolhigandaa gulhigen Lanka ah Red Alert nerefi",
-      "url": "https://sun.mv/232253",
-      "publishedAt": "2026-12-20T08:49:15Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Amilla rashugai noolhey faraaiythakah 'Help-to-build- scheme ah miadhun feshigen kurimathi leveyne",
-      "url": "https://sun.mv/232252",
-      "publishedAt": "2026-12-20T08:35:22Z"
+      "source": "VOICE",
+      "title": "ސްޓޭޓްފާމާގެ ވައިބަރ ހިދުމަތް މެދުކެނޑި، ވަޓްސްއެޕަށް ބަދަލުކޮށްފި",
+      "url": "https://voice.mv/story/20-12-2026-1421-statepharma-ge-viber-hidhumaiy-medhukendi-whatsapp-ah-badhalu-koffi",
+      "publishedAt": "2026-12-20T09:21:00Z"
     },
     {
       "source": "Dhuvas",
@@ -74,22 +69,10 @@
       "publishedAt": "2026-12-20T08:20:12Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Tel Aviv ge muzaaharaa hoonuve, 43 fuluhunnah aniyaavejje",
-      "url": "https://sun.mv/232251",
-      "publishedAt": "2026-12-20T08:14:34Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ޖާސޫސް ކުރުމުގެ ތުހުމަތުގަ ހަސީނާއަށް ތާއީދު ކުރާ ކަމަށް ބެލެވޭ ބަޔަކު ބަންގްލަދޭޝްއިން ހައްޔަރުކޮށްފި",
       "url": "https://dhuvas.mv/story/20-12-2026-1258-jaasoos-kurumuge-thuhumathugai-hasina-ah-thaaeedhu-kuraa-kamah-belevey-bayaku",
       "publishedAt": "2026-12-20T07:58:24Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Inzaaraaeku, kudhin dhanvaru beyruga ulhey minvaru madhu, ithurah ulheynama fiyavalhu alhaanan: Thimarafushi Council",
-      "url": "https://sun.mv/232249",
-      "publishedAt": "2026-12-20T07:54:20Z"
     },
     {
       "source": "VOICE",
@@ -146,22 +129,10 @@
       "publishedAt": "2026-12-20T06:59:13Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Addu flying school ge flight moodhah vettunu haadhisaa thahugeegu kuran fashaifi",
-      "url": "https://sun.mv/232248",
-      "publishedAt": "2026-12-20T06:57:04Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Foalhavahi 2 mastherey Mauritius ah dheyn UK in reyvumun Raajje in adu gadha kohlaifi",
       "url": "https://dhauru.com/post/news/47451",
       "publishedAt": "2026-12-20T06:51:13Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Boat in karantu ken'dunu massala: ''Supply chain ah massala dhimaanuvaane, aguthakah badhaleh naannaane''",
-      "url": "https://sun.mv/232246",
-      "publishedAt": "2026-12-20T06:46:42Z"
     },
     {
       "source": "VOICE",
@@ -180,12 +151,6 @@
       "title": "Israel ge aa sarukaara dhekolhah varugadha muzaaharathakeh",
       "url": "https://dhauru.com/post/world/47449",
       "publishedAt": "2026-12-20T05:51:22Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ލައިސަންސް ނެތި އުޅަނދު ދުއްވާ ބިދޭސީން ޑީޕޯޓްކުރަނީ",
-      "url": "https://voice.mv/story/20-12-2026-1048-license-nethi-ulhandhu-dhuvvaa-bidheyseen-deport-kuranee",
-      "publishedAt": "2026-12-20T05:48:00Z"
     },
     {
       "source": "Dhauru",
