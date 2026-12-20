@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T14:19:02.121388Z",
-  "generatedAt": "2026-12-20T14:19:02.121388Z",
+  "checkedAt": "2026-12-20T14:23:52.547271Z",
+  "generatedAt": "2026-12-20T14:23:52.547271Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -81,6 +80,12 @@
       "publishedAt": "2026-12-20T12:59:36Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Lanka matheegai ufedhey depression ge sababun Raajje ah vaarey vehun ithuruvedhaane: MET",
+      "url": "https://sun.mv/232261",
+      "publishedAt": "2026-12-20T12:41:08Z"
+    },
+    {
       "source": "Dhauru",
       "title": "'Addu flying school boat mooadhah \"jehsee\", belevenee dhoonyeh jehunee kamah'",
       "url": "https://dhauru.com/post/news/47460",
@@ -97,6 +102,12 @@
       "title": "ދެއްވަދޫ ކައުންސިލުން 4.7 މިލިއަން ރުފިޔާގެ ކަރަންޓު ބިލުތައް ނުދައްކާ އެބައޮތް: އޮޑިޓް",
       "url": "https://voice.mv/story/20-12-2026-1733-dhevvadhoo-council-in-2019-vana-aharun-feshigen-4-7-million-rufiyaage-karantu",
       "publishedAt": "2026-12-20T12:33:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "'Keehve'ge vadhaaee showthah mi hafthaa fahukolhu alhuvanee!",
+      "url": "https://sun.mv/232263",
+      "publishedAt": "2026-12-20T12:31:03Z"
     },
     {
       "source": "Dhuvas",
@@ -135,10 +146,34 @@
       "publishedAt": "2026-12-20T11:40:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Stelco in fenakaige rahthakaa havaaluvumun muvahzafunge adhadhu 8,000 in macchah",
+      "url": "https://sun.mv/232262",
+      "publishedAt": "2026-12-20T11:37:34Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Gedhoru imaaraaiy kurumaai gathumuge scheme thakah 2,000 eh haa form libihje: Housing Ministry",
+      "url": "https://sun.mv/232260",
+      "publishedAt": "2026-12-20T11:15:36Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Breaking news: Education Minister issthiufaa dhehvaifi",
+      "url": "https://sun.mv/232259",
+      "publishedAt": "2026-12-20T11:07:11Z"
+    },
+    {
       "source": "Dhauru",
       "title": "BREAKING - Thauleemaa behey vazeeru Shafeeu isthiufaa dhehvaifi",
       "url": "https://dhauru.com/post/news/47456",
       "publishedAt": "2026-12-20T10:56:50Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ފެނަކަ ސްޓެލްކޯގެ ދަށަށް ބަދަލުކުރުމަކީ ހިދުމަތްތައް އެހެން ހަރުފަތަކަށް ގެންދިއުމަށް ލިބުނު ފުރުސަތެއް: ޑރ. އަޒުވަރު",
+      "url": "https://voice.mv/story/20-12-2026-1552-fenaka-stelco-ge-dhashah-badhalu-kurumakee-hidhumaiythah-ehen-harufathakah",
+      "publishedAt": "2026-12-20T10:52:53Z"
     },
     {
       "source": "VOICE",
@@ -153,16 +188,16 @@
       "publishedAt": "2026-12-20T10:47:39Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Highway in Hulhumale' ah araa magu ge ehfalhi, masakkathakah bandhu kuranee",
+      "url": "https://sun.mv/232258",
+      "publishedAt": "2026-12-20T10:44:22Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Houthinge drone akun Jeddah ge gas facility akah hamalaadheefi",
       "url": "https://dhauru.com/post/world/47453",
       "publishedAt": "2026-12-20T09:50:38Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސްޓޭޓްފާމާގެ ވައިބަރ ހިދުމަތް މެދުކެނޑި، ވަޓްސްއެޕަށް ބަދަލުކޮށްފި",
-      "url": "https://voice.mv/story/20-12-2026-1421-statepharma-ge-viber-hidhumaiy-medhukendi-whatsapp-ah-badhalu-koffi",
-      "publishedAt": "2026-12-20T09:21:00Z"
     }
   ],
   "x": {
