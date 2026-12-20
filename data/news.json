@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T06:46:25.479244Z",
-  "generatedAt": "2026-12-20T06:46:25.479244Z",
+  "checkedAt": "2026-12-20T06:51:20.296975Z",
+  "generatedAt": "2026-12-20T06:51:20.296975Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Foalhavahi 2 mastherey Mauritius ah dheyn UK in reyvumun Raajje in adu gadha kohlaifi",
+      "url": "https://dhauru.com/post/news/47451",
+      "publishedAt": "2026-12-20T06:51:13Z"
+    },
     {
       "source": "VOICE",
       "title": "ފޯޅަވަހީގެ މިލްކުވެރިކަމަށް ރާއްޖެއިން ވަރުގަދަ ތާރީޚީ ހެކިތަކެއް",
@@ -157,12 +163,6 @@
       "title": "Aa aharaai Roadha mahaa dhimaakoh Raajje geani gina asaasee mudhaa thakeh halaakuvumuge biru",
       "url": "https://dhauru.com/post/news/47446",
       "publishedAt": "2026-12-19T10:10:47Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Maafushi Council ah hedhi aa office imaaraaiy DIP in havaalukoffi",
-      "url": "https://dhauru.com/post/business/47445",
-      "publishedAt": "2026-12-19T05:22:57Z"
     }
   ],
   "x": {
