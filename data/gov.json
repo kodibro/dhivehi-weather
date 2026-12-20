@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-20T21:02:44.214054Z",
-  "generatedAt": "2026-12-20T21:02:44.214054Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-20T21:07:16.297373Z",
+  "generatedAt": "2026-12-20T21:07:16.297373Z",
+  "error": "Open-Meteo home failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -159,9 +159,9 @@
     }
   ],
   "bridge": {
-    "windKmh": 17.6,
-    "windMph": 10.94,
-    "gustKmh": 25.9,
+    "windKmh": null,
+    "windMph": null,
+    "gustKmh": null,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -672,155 +672,11 @@
     }
   ],
   "forecast3h": {
-    "slots": [
-      {
-        "time": "2026-12-20T22:00",
-        "tempC": 28.2,
-        "windKmh": 22.3,
-        "directionDeg": 74,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 3
-      },
-      {
-        "time": "2026-12-21T01:00",
-        "tempC": 28.1,
-        "windKmh": 19.9,
-        "directionDeg": 61,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 3
-      },
-      {
-        "time": "2026-12-21T04:00",
-        "tempC": 28.4,
-        "windKmh": 18.0,
-        "directionDeg": 63,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 2
-      },
-      {
-        "time": "2026-12-21T07:00",
-        "tempC": 28.4,
-        "windKmh": 17.4,
-        "directionDeg": 41,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 0
-      },
-      {
-        "time": "2026-12-21T10:00",
-        "tempC": 28.3,
-        "windKmh": 21.2,
-        "directionDeg": 40,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 0
-      },
-      {
-        "time": "2026-12-21T13:00",
-        "tempC": 28.3,
-        "windKmh": 16.3,
-        "directionDeg": 26,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 0
-      },
-      {
-        "time": "2026-12-21T16:00",
-        "tempC": 28.3,
-        "windKmh": 16.3,
-        "directionDeg": 32,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 0
-      },
-      {
-        "time": "2026-12-21T19:00",
-        "tempC": 28.3,
-        "windKmh": 17.3,
-        "directionDeg": 46,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 0
-      }
-    ],
+    "slots": [],
     "note": "Open-Meteo forecast — MMS publishes no structured 3-hourly feed."
   },
-  "outlook": [
-    {
-      "date": "2026-12-18",
-      "tmaxC": 28.9,
-      "tminC": 26.6,
-      "windMaxKmh": 21.2,
-      "rainMm": 2.6
-    },
-    {
-      "date": "2026-12-19",
-      "tmaxC": 28.8,
-      "tminC": 27.8,
-      "windMaxKmh": 21.6,
-      "rainMm": 0.0
-    },
-    {
-      "date": "2026-12-20",
-      "tmaxC": 28.6,
-      "tminC": 28.0,
-      "windMaxKmh": 23.8,
-      "rainMm": 0.1
-    },
-    {
-      "date": "2026-12-21",
-      "tmaxC": 28.4,
-      "tminC": 27.9,
-      "windMaxKmh": 21.2,
-      "rainMm": 0.0
-    },
-    {
-      "date": "2026-12-22",
-      "tmaxC": 28.6,
-      "tminC": 27.6,
-      "windMaxKmh": 19.6,
-      "rainMm": 0.0
-    },
-    {
-      "date": "2026-12-23",
-      "tmaxC": 28.1,
-      "tminC": 26.9,
-      "windMaxKmh": 21.6,
-      "rainMm": 0.6
-    },
-    {
-      "date": "2026-12-24",
-      "tmaxC": 28.4,
-      "tminC": 27.4,
-      "windMaxKmh": 18.6,
-      "rainMm": 0.0
-    },
-    {
-      "date": "2026-12-25",
-      "tmaxC": 28.3,
-      "tminC": 27.0,
-      "windMaxKmh": 17.3,
-      "rainMm": 0.3
-    },
-    {
-      "date": "2026-12-26",
-      "tmaxC": 28.4,
-      "tminC": 27.1,
-      "windMaxKmh": 18.3,
-      "rainMm": 0.0
-    },
-    {
-      "date": "2026-12-27",
-      "tmaxC": 28.1,
-      "tminC": 26.7,
-      "windMaxKmh": 21.8,
-      "rainMm": 3.0
-    }
-  ],
-  "rain24mm": 0.1,
+  "outlook": [],
+  "rain24mm": null,
   "hotlines": [
     {
       "name": "NDMA (emergency)",
