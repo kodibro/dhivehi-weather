@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T10:51:57.256753Z",
-  "generatedAt": "2026-12-20T10:51:57.256753Z",
+  "checkedAt": "2026-12-20T10:56:45.419791Z",
+  "generatedAt": "2026-12-20T10:56:45.419791Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -58,9 +57,51 @@
   "items": [
     {
       "source": "Dhauru",
+      "title": "BREAKING - Thauleemaa behey vazeeru Shafeeu isthiufaa dhehvaifi",
+      "url": "https://dhauru.com/post/news/47456",
+      "publishedAt": "2026-12-20T10:56:50Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ޑރ. އިސްމާއީލް ޝަފީއު ތައުލީމީ ވަޒީރުކަމުން އިސްތިއުފާ ދެއްވައިފި",
+      "url": "https://dhuvas.mv/story/20-12-2026-1553-dr-ismail-shafeeu-thauleemee-vazeerukamun-isthiufaa-dhevvaifi",
+      "publishedAt": "2026-12-20T10:53:00Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "އެޑިއުކޭޝަން މިނިސްޓަރު އިސްމާއީލް ޝަފީއު އިސްތިއުފާ ދެއްވައިފި",
+      "url": "https://voice.mv/story/20-12-2026-1550-minister-ismail-shafeeu-isthiufaa-dhehvaifi",
+      "publishedAt": "2026-12-20T10:50:38Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Breaking news: Education Minister issthiufaa dhehvaifi",
+      "url": "https://sun.mv/232259",
+      "publishedAt": "2026-12-20T10:50:01Z"
+    },
+    {
+      "source": "Dhauru",
       "title": "Israel in sulha balahatta sifainge 4 meehun maraali massala UN in thahugeegukuran Syria aa Nepal in balaalaifi",
       "url": "https://dhauru.com/post/world/47455",
       "publishedAt": "2026-12-20T10:47:39Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Highway in Hulhumale' ah araa magu ge ehfalhi, masakkathakah bandhu kuranee",
+      "url": "https://sun.mv/232258",
+      "publishedAt": "2026-12-20T10:44:22Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Dhigu dhathuruthakah khaassa ''French Bee'' ge dhathuruthah Raajje ah fashaifi",
+      "url": "https://sun.mv/232257",
+      "publishedAt": "2026-12-20T10:41:10Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Midhiya mahu kudakudhinah kuraa aniyaage 125 massala reportkuri iru, ginaee ihumaalu vumuge massalathah",
+      "url": "https://sun.mv/232256",
+      "publishedAt": "2026-12-20T10:04:07Z"
     },
     {
       "source": "Dhauru",
@@ -69,10 +110,22 @@
       "publishedAt": "2026-12-20T09:50:38Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Raajjeyge vai thagayyaruvun: hissaavanee hamaekani avatteri gaumuthakeh noon",
+      "url": "https://sun.mv/232254",
+      "publishedAt": "2026-12-20T09:46:07Z"
+    },
+    {
       "source": "VOICE",
       "title": "ސްޓޭޓްފާމާގެ ވައިބަރ ހިދުމަތް މެދުކެނޑި، ވަޓްސްއެޕަށް ބަދަލުކޮށްފި",
       "url": "https://voice.mv/story/20-12-2026-1421-statepharma-ge-viber-hidhumaiy-medhukendi-whatsapp-ah-badhalu-koffi",
       "publishedAt": "2026-12-20T09:21:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kolhigandaa gulhigen Lanka ah Red Alert nerefi",
+      "url": "https://sun.mv/232253",
+      "publishedAt": "2026-12-20T08:49:15Z"
     },
     {
       "source": "Dhuvas",
@@ -135,34 +188,16 @@
       "publishedAt": "2026-12-20T07:00:06Z"
     },
     {
-      "source": "Dhuvas",
-      "title": "ޗާގޯސްގެ މައްޗަށް ދިވެހި ސިޔާދަތު އޮތްކަން އަންގައިދޭ 1560 ވަނަ އަހަރުގެ ޝާހީ ސިޓީ އާންމުކޮށްފި",
-      "url": "https://dhuvas.mv/story/20-12-2026-1159-chargos-mahchah-dhivehi-siyaadhathu-oiykan-angaidhey-1560-vana-aharuge-shaahee",
-      "publishedAt": "2026-12-20T06:59:13Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Foalhavahi 2 mastherey Mauritius ah dheyn UK in reyvumun Raajje in adu gadha kohlaifi",
       "url": "https://dhauru.com/post/news/47451",
       "publishedAt": "2026-12-20T06:51:13Z"
     },
     {
-      "source": "VOICE",
-      "title": "ފޯޅަވަހީގެ މިލްކުވެރިކަމަށް ރާއްޖެއިން ވަރުގަދަ ތާރީޚީ ހެކިތަކެއް",
-      "url": "https://voice.mv/story/20-12-2026-1127-foalhavaheege-milkuverikamah-raajjein-varugadha-thaareehee-hekithakeh",
-      "publishedAt": "2026-12-20T06:27:37Z"
-    },
-    {
       "source": "Dhauru",
       "title": "License nethi ulhadhu thah dhuhvaa bidheyseen vaguthun deport kuranee",
       "url": "https://dhauru.com/post/news/47450",
       "publishedAt": "2026-12-20T06:03:16Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Israel ge aa sarukaara dhekolhah varugadha muzaaharathakeh",
-      "url": "https://dhauru.com/post/world/47449",
-      "publishedAt": "2026-12-20T05:51:22Z"
     }
   ],
   "x": {
