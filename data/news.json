@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T14:12:42.122644Z",
-  "generatedAt": "2026-12-20T14:12:42.122644Z",
+  "checkedAt": "2026-12-20T14:19:02.121388Z",
+  "generatedAt": "2026-12-20T14:19:02.121388Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެޕޯލޯ ޓަވަރެއްގެ ބެލްކަންޏެއްގައި އަނެއްކާވެސް އަލިފާނުގެ ހާދިސާއެއް",
+      "url": "https://voice.mv/story/20-12-2026-1910-apolo-tower-eh-ge-belconneh-gai-anehkkaaves-alifaanuge-haadisaa-eh",
+      "publishedAt": "2026-12-20T14:10:09Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ހުޅުމާލޭ އެޕޯލޯ ޓަވަރުގެ އެޕާޓްމެންޓެއްގަ އަލިފާނުގެ ހާދިސާއެއް ހިނގައިފި",
@@ -157,12 +163,6 @@
       "title": "ސްޓޭޓްފާމާގެ ވައިބަރ ހިދުމަތް މެދުކެނޑި، ވަޓްސްއެޕަށް ބަދަލުކޮށްފި",
       "url": "https://voice.mv/story/20-12-2026-1421-statepharma-ge-viber-hidhumaiy-medhukendi-whatsapp-ah-badhalu-koffi",
       "publishedAt": "2026-12-20T09:21:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އައްޑޫ ފްލައިން ސްކޫލްގެ މަތިންދާބޯޓު ކުއްލި ހާލަތުގައި ޖެއްސި ސަބަބު ތަހްގީގްކުރަނީ",
-      "url": "https://voice.mv/story/20-12-2026-1251-addu-flying-school-ge-mathindhaa-boatkuhlli-haalathugai-jessi-sababu-thahuqeeq",
-      "publishedAt": "2026-12-20T07:51:00Z"
     }
   ],
   "x": {
