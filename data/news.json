@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T17:52:39.634936Z",
-  "generatedAt": "2026-12-20T17:52:39.634936Z",
+  "checkedAt": "2026-12-20T17:57:10.009578Z",
+  "generatedAt": "2026-12-20T17:57:10.009578Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Ehbasvun baathil kuriyas vaki hamathakehge mathin masakathuge hama agu dheyn jeheyne: HC",
+      "url": "https://dhauru.com/post/news/47463",
+      "publishedAt": "2026-12-20T17:53:37Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މައިންޑްސެޓް މާސްޓަރީ 2027 — އަފީފާއި އެކު ޖެނުއަރީގައި ބާއްވަނީ",
@@ -157,12 +163,6 @@
       "title": "Lanka ge irudhekunun anehkaves kolhigandeh; Hukuru dhuvahun feshigen Raajje ah moosun gosvedhane",
       "url": "https://dhauru.com/post/news/47458",
       "publishedAt": "2026-12-20T12:12:31Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "BREAKING - Thauleemaa behey vazeeru Shafeeu isthiufaa dhehvaifi",
-      "url": "https://dhauru.com/post/news/47456",
-      "publishedAt": "2026-12-20T10:56:50Z"
     }
   ],
   "x": {
