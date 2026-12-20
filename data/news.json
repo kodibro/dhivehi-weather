@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T13:40:28.892088Z",
-  "generatedAt": "2026-12-20T13:40:28.892088Z",
+  "checkedAt": "2026-12-20T13:45:01.724626Z",
+  "generatedAt": "2026-12-20T13:45:01.724626Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ޓެކްނިކަލް މައްސަލައެއް ދިމާވެ، ސްޓޭޓް ފާމާގެ ވައިބާ ހިދުމަތް މެދުކެނޑި ވަޓްސްއެޕަށް ބަދަލުކޮށްފި",
+      "url": "https://dhuvas.mv/story/20-12-2026-1835-technical-massala-eh-dhimaave-state-phrama-ge-viber-hidhumaiy-medhukendi",
+      "publishedAt": "2026-12-20T13:35:35Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ގެދޮރު ގަތުމަށާއި އިމާރާތް ކުރުމުގެ ސްކީމަށް 2000 އެއްހާ ފޯމު ހުށަހަޅައިފި",
@@ -151,12 +157,6 @@
       "title": "ސްޓޭޓްފާމާގެ ވައިބަރ ހިދުމަތް މެދުކެނޑި، ވަޓްސްއެޕަށް ބަދަލުކޮށްފި",
       "url": "https://voice.mv/story/20-12-2026-1421-statepharma-ge-viber-hidhumaiy-medhukendi-whatsapp-ah-badhalu-koffi",
       "publishedAt": "2026-12-20T09:21:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ވެރިކަން ވެއްޓުމުން ނަތަންޔާހޫ ދިޔައީ ކޮމްޕިއުޓަރުތައް ފޯމެޓްކޮށް، ލިޔެކިޔުންތައް ނައްތާލާފައި",
-      "url": "https://dhuvas.mv/story/20-12-2026-1320-verikan-vettumun-netanyahu-dhiyaee-computer-thah-format-koh-liyekiyunthah",
-      "publishedAt": "2026-12-20T08:20:12Z"
     },
     {
       "source": "VOICE",
