@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T15:35:00.385470Z",
-  "generatedAt": "2026-12-20T15:35:00.385470Z",
+  "checkedAt": "2026-12-20T15:39:32.523039Z",
+  "generatedAt": "2026-12-20T15:39:32.523039Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Accident ehgai meehaku maruvi mahsalaehge kuh 8 aharu fahun saabithu vejje",
+      "url": "https://dhauru.com/post/news/47462",
+      "publishedAt": "2026-12-20T15:36:26Z"
+    },
     {
       "source": "VOICE",
       "title": "އާ އަހަރުގެ ކާމިޔާބީގެ ފުރަތަމަ ފިޔަވަޅު، އަފީފާ އެކު އަޅަން މުހިއްމު ފުރުސަތެއް",
@@ -157,12 +163,6 @@
       "title": "Israel in sulha balahatta sifainge 4 meehun maraali massala UN in thahugeegukuran Syria aa Nepal in balaalaifi",
       "url": "https://dhauru.com/post/world/47455",
       "publishedAt": "2026-12-20T10:47:39Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Houthinge drone akun Jeddah ge gas facility akah hamalaadheefi",
-      "url": "https://dhauru.com/post/world/47453",
-      "publishedAt": "2026-12-20T09:50:38Z"
     }
   ],
   "x": {
