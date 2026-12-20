@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T07:06:13.172286Z",
-  "generatedAt": "2026-12-20T07:06:13.172286Z",
+  "checkedAt": "2026-12-20T07:10:44.225351Z",
+  "generatedAt": "2026-12-20T07:10:44.225351Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -68,28 +69,10 @@
       "publishedAt": "2026-12-20T06:59:13Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Addu flying school ge flight moodhah vettunu haadhisaa thahugeegu kuran fashaifi",
-      "url": "https://sun.mv/232248",
-      "publishedAt": "2026-12-20T06:57:04Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Foalhavahi 2 mastherey Mauritius ah dheyn UK in reyvumun Raajje in adu gadha kohlaifi",
       "url": "https://dhauru.com/post/news/47451",
       "publishedAt": "2026-12-20T06:51:13Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Boat in karantu ken'dunu massala: ''Supply chain ah massala dhimaanuvaane, aguthakah badhaleh naannaane''",
-      "url": "https://sun.mv/232246",
-      "publishedAt": "2026-12-20T06:46:42Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Saudi ge Rahkanduge bandharuthakah hamalaadheyne kamuge inzaaru Houthiin dheefi",
-      "url": "https://sun.mv/232247",
-      "publishedAt": "2026-12-20T06:38:27Z"
     },
     {
       "source": "VOICE",
@@ -108,12 +91,6 @@
       "title": "އެއާ އިންޑިއާގެ ގުދަންތަކުން 2.5 ކުރޯޑް ރުޕީސްގެ މަތިންދާބޯޓުގެ ބައިތައް ވަގަށް ނަގައިފި",
       "url": "https://dhuvas.mv/story/20-12-2026-1057-air-india-ge-gudhanthakun-2-5-crore-rupees-ge-mathindhaa-boatuge-baithah-vagah",
       "publishedAt": "2026-12-20T05:57:58Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Fuluhunge inzaareh: License nethi ulhan'dhu dhuvvaa bidheyseen deport kuran fashanee",
-      "url": "https://sun.mv/232245",
-      "publishedAt": "2026-12-20T05:56:40Z"
     },
     {
       "source": "Dhauru",
@@ -140,22 +117,10 @@
       "publishedAt": "2026-12-20T05:35:33Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Midhiya hafuthaagai kuhli nurahkaluge 15 haadhisaa eh!",
-      "url": "https://sun.mv/232242",
-      "publishedAt": "2026-12-20T05:29:28Z"
-    },
-    {
       "source": "VOICE",
       "title": "ތޫފާން ކާނި ލައިގަތް ހުކުރުގައި ރާއްޖެއަށް ޒިޔާރަތްކުރި ފަތުރުވެރިންގެ އަދަދު އިނގޭތަ؟",
       "url": "https://voice.mv/story/20-12-2026-1027-thoofaan-kaani-laigath-hukurugai-raajje-ah-ziyaarath-kuri-fathuruveringe-adhadhu",
       "publishedAt": "2026-12-20T05:27:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Miadhuves nurakkaatheri minvarah vai nusaafu; Samaaluvey!",
-      "url": "https://sun.mv/232244",
-      "publishedAt": "2026-12-20T05:14:33Z"
     },
     {
       "source": "Dhuvas",
