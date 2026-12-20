@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T08:47:02.193422Z",
-  "generatedAt": "2026-12-20T08:47:02.193422Z",
+  "checkedAt": "2026-12-20T08:51:49.993767Z",
+  "generatedAt": "2026-12-20T08:51:49.993767Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -55,6 +55,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Sun Online",
+      "title": "Kolhigandaa gulhigen Lanka ah Red Alert nerefi",
+      "url": "https://sun.mv/232253",
+      "publishedAt": "2026-12-20T08:49:15Z"
+    },
     {
       "source": "Sun Online",
       "title": "Amilla rashugai noolhey faraaiythakah 'Help-to-build- scheme ah miadhun feshigen kurimathi leveyne",
@@ -156,12 +162,6 @@
       "title": "Boat in karantu ken'dunu massala: ''Supply chain ah massala dhimaanuvaane, aguthakah badhaleh naannaane''",
       "url": "https://sun.mv/232246",
       "publishedAt": "2026-12-20T06:46:42Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Saudi ge Rahkanduge bandharuthakah hamalaadheyne kamuge inzaaru Houthiin dheefi",
-      "url": "https://sun.mv/232247",
-      "publishedAt": "2026-12-20T06:38:27Z"
     },
     {
       "source": "VOICE",
