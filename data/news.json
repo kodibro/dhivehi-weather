@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T07:24:50.700662Z",
-  "generatedAt": "2026-12-20T07:24:50.700662Z",
+  "checkedAt": "2026-12-20T07:29:21.879794Z",
+  "generatedAt": "2026-12-20T07:29:21.879794Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Umra Tourism: Ethas haas Dhivehin; Ethah million dollar eh",
+      "url": "https://dhauru.com/post/report/47452",
+      "publishedAt": "2026-12-20T07:27:12Z"
+    },
     {
       "source": "VOICE",
       "title": "ރާއްޖޭގައި ކުރެވޭ އެކި މަސައްކަތްތަކުގެ ސަބަބުންވެސް ވައިގެ ސާފުމިނަށް ނުރަނގަޅު އަސަރުތައް ކުރޭ",
@@ -157,12 +163,6 @@
       "title": "Sonu aai Eva ge Nalandhoo huvafen: Iruohsey iru aailaa gaathah dheveyne resort eh",
       "url": "https://dhauru.com/post/news/47447",
       "publishedAt": "2026-12-19T11:07:46Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Aa aharaai Roadha mahaa dhimaakoh Raajje geani gina asaasee mudhaa thakeh halaakuvumuge biru",
-      "url": "https://dhauru.com/post/news/47446",
-      "publishedAt": "2026-12-19T10:10:47Z"
     }
   ],
   "x": {
