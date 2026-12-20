@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T14:38:11.996898Z",
-  "generatedAt": "2026-12-20T14:38:11.996898Z",
+  "checkedAt": "2026-12-20T14:42:55.500136Z",
+  "generatedAt": "2026-12-20T14:42:55.500136Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ސައިކަލަކުން ޖެހި މީހަކު ނިޔާވި މައްސަލަ: ކުށް ސާބިތުވެއްޖެ، ހަ އަހަރުގެ ޖަލު ހުކުމެއް އަތުވެދާނެ",
+      "url": "https://voice.mv/story/20-12-2026-1932-cycle-akun-jehi-meehaku-maruvi-massala-eh-kuh-saabithuvejje",
+      "publishedAt": "2026-12-20T14:32:34Z"
+    },
     {
       "source": "VOICE",
       "title": "ހެލްޕް ޓު ބައި\" އަދި \"ހެލްޕް ޓު ބިލްޑް\" ސްކީމަށް ބޮޑު ތަރުހީބެއް",
@@ -145,12 +151,6 @@
       "title": "BREAKING - Thauleemaa behey vazeeru Shafeeu isthiufaa dhehvaifi",
       "url": "https://dhauru.com/post/news/47456",
       "publishedAt": "2026-12-20T10:56:50Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ފެނަކަ ސްޓެލްކޯގެ ދަށަށް ބަދަލުކުރުމަކީ ހިދުމަތްތައް އެހެން ހަރުފަތަކަށް ގެންދިއުމަށް ލިބުނު ފުރުސަތެއް: ޑރ. އަޒުވަރު",
-      "url": "https://voice.mv/story/20-12-2026-1552-fenaka-stelco-ge-dhashah-badhalu-kurumakee-hidhumaiythah-ehen-harufathakah",
-      "publishedAt": "2026-12-20T10:52:53Z"
     },
     {
       "source": "Dhauru",
