@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T13:06:52.989814Z",
-  "generatedAt": "2026-12-20T13:06:52.989814Z",
+  "checkedAt": "2026-12-20T13:12:18.199858Z",
+  "generatedAt": "2026-12-20T13:12:18.199858Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,12 +57,6 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "Lanka matheegai ufedhey depression ge sababun Raajje ah vaarey vehun ithuruvedhaane: MET",
-      "url": "https://sun.mv/232261",
-      "publishedAt": "2026-12-20T12:41:08Z"
-    },
-    {
       "source": "Dhauru",
       "title": "'Addu flying school boat mooadhah \"jehsee\", belevenee dhoonyeh jehunee kamah'",
       "url": "https://dhauru.com/post/news/47460",
@@ -78,12 +73,6 @@
       "title": "ދެއްވަދޫ ކައުންސިލުން 4.7 މިލިއަން ރުފިޔާގެ ކަރަންޓު ބިލުތައް ނުދައްކާ އެބައޮތް: އޮޑިޓް",
       "url": "https://voice.mv/story/20-12-2026-1733-dhevvadhoo-council-in-2019-vana-aharun-feshigen-4-7-million-rufiyaage-karantu",
       "publishedAt": "2026-12-20T12:33:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "'Keehve'ge vadhaaee showthah mi hafthaa fahukolhu alhuvanee!",
-      "url": "https://sun.mv/232263",
-      "publishedAt": "2026-12-20T12:31:03Z"
     },
     {
       "source": "Dhuvas",
@@ -122,24 +111,6 @@
       "publishedAt": "2026-12-20T11:40:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Stelco in fenakaige rahthakaa havaaluvumun muvahzafunge adhadhu 8,000 in macchah",
-      "url": "https://sun.mv/232262",
-      "publishedAt": "2026-12-20T11:37:34Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Gedhoru imaaraaiy kurumaai gathumuge scheme thakah 2,000 eh haa form libihje: Housing Ministry",
-      "url": "https://sun.mv/232260",
-      "publishedAt": "2026-12-20T11:15:36Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Breaking news: Education Minister issthiufaa dhehvaifi",
-      "url": "https://sun.mv/232259",
-      "publishedAt": "2026-12-20T11:07:11Z"
-    },
-    {
       "source": "Dhauru",
       "title": "BREAKING - Thauleemaa behey vazeeru Shafeeu isthiufaa dhehvaifi",
       "url": "https://dhauru.com/post/news/47456",
@@ -162,12 +133,6 @@
       "title": "Israel in sulha balahatta sifainge 4 meehun maraali massala UN in thahugeegukuran Syria aa Nepal in balaalaifi",
       "url": "https://dhauru.com/post/world/47455",
       "publishedAt": "2026-12-20T10:47:39Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Highway in Hulhumale' ah araa magu ge ehfalhi, masakkathakah bandhu kuranee",
-      "url": "https://sun.mv/232258",
-      "publishedAt": "2026-12-20T10:44:22Z"
     },
     {
       "source": "Dhauru",
