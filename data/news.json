@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T11:38:44.258341Z",
-  "generatedAt": "2026-12-20T11:38:44.258341Z",
+  "checkedAt": "2026-12-20T11:43:12.208338Z",
+  "generatedAt": "2026-12-20T11:43:12.208338Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކާނި އުފެދުނު ސަރަހައްދުގަައި އަނެއްކާވެސް ކޮޅިގަނޑެއް؛ ތޫފާނަކަށް ބަދަލުވުމުގެ ފުރުސަތު ކުޑަ",
+      "url": "https://voice.mv/story/20-12-2026-1640-kaani-ufedhunu-sarahahdhugai-anehkaaves-kolhigandeh-ufedhijje-thoofaanakah",
+      "publishedAt": "2026-12-20T11:40:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "BREAKING - Thauleemaa behey vazeeru Shafeeu isthiufaa dhehvaifi",
@@ -145,12 +151,6 @@
       "title": "ގޭތެރޭ މަސައްކަތް ކުދިންނަށް ދަސްކޮށްދިނުން: އިތުބާރު ހުރި ބޮޑެތި މީހުން ބިނާކުރެވޭނެ ގޮތެއް",
       "url": "https://dhuvas.mv/story/20-12-2026-1216-geytherey-masaikaiythah-kudhinnah-dhaskohdhinun-ithubaaru-huri-bodthi-meehun",
       "publishedAt": "2026-12-20T07:16:54Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސައޫދީއަށް ދިން ހަމަލާތައް ދިވެހި ސަރުކާރުން ހަރުކަށި އިބާރާތުން ކުށްވެރިކޮށްފި",
-      "url": "https://voice.mv/story/20-12-2026-1200-saudi-ah-dhin-hamalaa-tah-dhivehi-sarukaarun-harukashi-ibaaraathun-kuhvveri",
-      "publishedAt": "2026-12-20T07:00:06Z"
     },
     {
       "source": "Dhauru",
