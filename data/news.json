@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T06:14:20.787562Z",
-  "generatedAt": "2026-12-20T06:14:20.787562Z",
+  "checkedAt": "2026-12-20T06:18:50.993024Z",
+  "generatedAt": "2026-12-20T06:18:50.993024Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -62,12 +63,6 @@
       "publishedAt": "2026-12-20T06:03:16Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Fuluhunge inzaareh: License nethi ulhan'dhu dhuvvaa bidheyseen deport kuran fashanee",
-      "url": "https://sun.mv/232245",
-      "publishedAt": "2026-12-20T05:56:40Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Israel ge aa sarukaara dhekolhah varugadha muzaaharathakeh",
       "url": "https://dhauru.com/post/world/47449",
@@ -92,40 +87,10 @@
       "publishedAt": "2026-12-20T05:35:33Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Midhiya hafuthaagai kuhli nurahkaluge 15 haadhisaa eh!",
-      "url": "https://sun.mv/232242",
-      "publishedAt": "2026-12-20T05:29:28Z"
-    },
-    {
       "source": "VOICE",
       "title": "ތޫފާން ކާނި ލައިގަތް ހުކުރުގައި ރާއްޖެއަށް ޒިޔާރަތްކުރި ފަތުރުވެރިންގެ އަދަދު އިނގޭތަ؟",
       "url": "https://voice.mv/story/20-12-2026-1027-thoofaan-kaani-laigath-hukurugai-raajje-ah-ziyaarath-kuri-fathuruveringe-adhadhu",
       "publishedAt": "2026-12-20T05:27:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Miadhuves nurakkaatheri minvarah vai nusaafu; Samaaluvey!",
-      "url": "https://sun.mv/232244",
-      "publishedAt": "2026-12-20T05:14:33Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Enburey baeh nethi, vaige therey gai adu control kuraa au speaker eh eejaadhu kohfi",
-      "url": "https://sun.mv/232225",
-      "publishedAt": "2026-12-20T05:09:51Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Tourist akah jinsee furassaara kuri kamah bune vakikuri waiter akah 96,000 rufiyaa dheyn hukum koffi",
-      "url": "https://sun.mv/232243",
-      "publishedAt": "2026-12-20T05:06:22Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Passenger ehge dhabas negi kamah bune vakikuri Airport ge muvazzafakah alun vazeefa dheyn amuru koffi",
-      "url": "https://sun.mv/232236",
-      "publishedAt": "2026-12-20T04:49:38Z"
     },
     {
       "source": "Dhuvas",
