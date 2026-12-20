@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T05:47:01.390376Z",
-  "generatedAt": "2026-12-20T05:47:01.390376Z",
+  "checkedAt": "2026-12-20T05:51:34.206200Z",
+  "generatedAt": "2026-12-20T05:51:34.206200Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,18 @@
   ],
   "items": [
     {
+      "source": "Dhauru",
+      "title": "Israel ge aa sarukaara dhekolhah varugadha muzaaharathakeh",
+      "url": "https://dhauru.com/post/world/47449",
+      "publishedAt": "2026-12-20T05:51:22Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ލައިސަންސް ނެތި އުޅަނދު ދުއްވާ ބިދޭސީން ޑީޕޯޓްކުރަނީ",
+      "url": "https://voice.mv/story/20-12-2026-1048-license-nethi-ulhandhu-dhuvvaa-bidheyseen-deport-kuranee",
+      "publishedAt": "2026-12-20T05:48:00Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ގައްޒާގެ ޔަތީމު ހާލުގައި ތިބި 250 ކުއްޖަކު ކީރިތި ޤުރުއާން ހިތުދަސްކޮށްފި",
       "url": "https://dhuvas.mv/story/20-12-2026-1035-gaza-gai-yatheem-haalugai-thibi-250-kujjalu-keerithi-quran-hithudhaskoffi",
@@ -105,12 +117,6 @@
       "publishedAt": "2026-12-19T15:44:00Z"
     },
     {
-      "source": "VOICE",
-      "title": "އައްޑޫ ފްލައިން ސްކޫލުގެ ފްލައިޓެއް މޫދަށް ވެއްޓިއްޖެ",
-      "url": "https://voice.mv/story/19-12-2026-2009-addu-flying-school-ge-flight-eh-vettijje",
-      "publishedAt": "2026-12-19T15:09:42Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "އައްޑޫ ސިޓީގައި ތަމްރީނު ފްލައިޓެއް މޫދަށް ވެއްޓިއްޖެ",
       "url": "https://dhuvas.mv/story/19-12-2026-2009-addu-city-gai-thamreenu-flighteh-moodhah-vettijje",
@@ -157,12 +163,6 @@
       "title": "Kuriyah oi 5 dhuvahu ves dhunfuhu ge asaru Raajje ah bodu vaane",
       "url": "https://dhauru.com/post/news/47444",
       "publishedAt": "2026-12-19T05:20:33Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Khaleel ge Interview - Manta Air mi uduhsaalee aa misraabakah; Keehve?",
-      "url": "https://dhauru.com/post/report/47441",
-      "publishedAt": "2026-12-19T03:42:28Z"
     }
   ],
   "x": {
