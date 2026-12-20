@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T06:00:35.518150Z",
-  "generatedAt": "2026-12-20T06:00:35.518150Z",
+  "checkedAt": "2026-12-20T06:05:05.294727Z",
+  "generatedAt": "2026-12-20T06:05:05.294727Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "License nethi ulhadhu thah dhuhvaa bidheyseen vaguthun deport kuranee",
+      "url": "https://dhauru.com/post/news/47450",
+      "publishedAt": "2026-12-20T06:03:16Z"
+    },
     {
       "source": "Dhauru",
       "title": "Israel ge aa sarukaara dhekolhah varugadha muzaaharathakeh",
@@ -157,12 +163,6 @@
       "title": "Maafushi Council ah hedhi aa office imaaraaiy DIP in havaalukoffi",
       "url": "https://dhauru.com/post/business/47445",
       "publishedAt": "2026-12-19T05:22:57Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Kuriyah oi 5 dhuvahu ves dhunfuhu ge asaru Raajje ah bodu vaane",
-      "url": "https://dhauru.com/post/news/47444",
-      "publishedAt": "2026-12-19T05:20:33Z"
     }
   ],
   "x": {
