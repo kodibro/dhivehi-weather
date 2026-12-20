@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T06:32:47.031763Z",
-  "generatedAt": "2026-12-20T06:32:47.031763Z",
+  "checkedAt": "2026-12-20T06:37:14.062558Z",
+  "generatedAt": "2026-12-20T06:37:14.062558Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ފޯޅަވަހީގެ މިލްކުވެރިކަމަށް ރާއްޖެއިން ވަރުގަދަ ތާރީޚީ ހެކިތަކެއް",
+      "url": "https://voice.mv/story/20-12-2026-1127-foalhavaheege-milkuverikamah-raajjein-varugadha-thaareehee-hekithakeh",
+      "publishedAt": "2026-12-20T06:27:37Z"
+    },
     {
       "source": "Dhauru",
       "title": "License nethi ulhadhu thah dhuhvaa bidheyseen vaguthun deport kuranee",
@@ -121,12 +127,6 @@
       "title": "ގައްދޫ ބަލިކޮށް އީގަލްސް ދެވަނަ ބުރުގެ ފެށުން ރަނގަޅުކޮށްފި",
       "url": "https://voice.mv/story/20-12-2026-0013-gaddhoo-balikoh-eagles-dhevana-buruge-feshun-rangalhu-kohffi",
       "publishedAt": "2026-12-19T19:13:23Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އާންމު ފިހާރަތަކުގައި ވިޓަމިންސް ހިމެނޭ ބުއިންތައް ވިއްކާ މައްސަލަ އެމްއެފްޑީއޭއިން ފާހަގަކޮށްފި",
-      "url": "https://voice.mv/story/19-12-2026-2044-aanmmu-fihaara-thakugai-vitamins-himeney-buintah-vikkaa-massala-mfda-in-faahaga",
-      "publishedAt": "2026-12-19T15:44:00Z"
     },
     {
       "source": "Dhuvas",
