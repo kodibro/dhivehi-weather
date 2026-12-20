@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-20T19:55:06.739298Z",
-  "generatedAt": "2026-12-20T19:55:06.739298Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-20T19:59:40.699698Z",
+  "generatedAt": "2026-12-20T19:59:40.699698Z",
+  "error": "island Fuvahmulah failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Addu City failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -589,86 +589,16 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 10.1,
-      "gustKmh": 15.5,
-      "directionDeg": 31,
-      "pressureHpa": 1012.7,
-      "tempC": 27.8,
-      "table5day": [
-        {
-          "date": "2026-12-21",
-          "maxGustKmh": 14.7,
-          "rainMm": 7.1
-        },
-        {
-          "date": "2026-12-22",
-          "maxGustKmh": 12.9,
-          "rainMm": 4.5
-        },
-        {
-          "date": "2026-12-23",
-          "maxGustKmh": 18.2,
-          "rainMm": 4.8
-        },
-        {
-          "date": "2026-12-24",
-          "maxGustKmh": 12.8,
-          "rainMm": 12.0
-        },
-        {
-          "date": "2026-12-25",
-          "maxGustKmh": 11.6,
-          "rainMm": 10.2
-        },
-        {
-          "date": "2026-12-26",
-          "maxGustKmh": 10.4,
-          "rainMm": 6.9
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Addu City",
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 7.9,
-      "gustKmh": 15.1,
-      "directionDeg": 27,
-      "pressureHpa": 1012.6,
-      "tempC": 28.2,
-      "table5day": [
-        {
-          "date": "2026-12-21",
-          "maxGustKmh": 14.7,
-          "rainMm": 7.3
-        },
-        {
-          "date": "2026-12-22",
-          "maxGustKmh": 11.0,
-          "rainMm": 3.7
-        },
-        {
-          "date": "2026-12-23",
-          "maxGustKmh": 12.6,
-          "rainMm": 8.0
-        },
-        {
-          "date": "2026-12-24",
-          "maxGustKmh": 14.3,
-          "rainMm": 11.2
-        },
-        {
-          "date": "2026-12-25",
-          "maxGustKmh": 15.2,
-          "rainMm": 7.2
-        },
-        {
-          "date": "2026-12-26",
-          "maxGustKmh": 14.0,
-          "rainMm": 3.3
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     }
   ],
   "forecast3h": {
