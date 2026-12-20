@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T04:42:44.872720Z",
-  "generatedAt": "2026-12-20T04:42:44.872720Z",
+  "checkedAt": "2026-12-20T04:47:19.479906Z",
+  "generatedAt": "2026-12-20T04:47:19.479906Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ގައްދޫ ބަލިކޮށް ގައްދޫ ތާވަލުގެ ދެވަނައަށް ޖެހިލައިފި",
+      "url": "https://dhuvas.mv/story/20-12-2026-0940-gadhdhoo-balikoh-eagals-thaavaluge-2-vana-ah-jehilaifi",
+      "publishedAt": "2026-12-20T04:40:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ހަލްސިޓީ އަތުން މެންޗެސްޓަރ ސިޓީއަށް އުނދަގޫ މޮޅެއް",
@@ -151,12 +157,6 @@
       "title": "Kuriyah oi 5 dhuvahu ves dhunfuhu ge asaru Raajje ah bodu vaane",
       "url": "https://dhauru.com/post/news/47444",
       "publishedAt": "2026-12-19T05:20:33Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ނީތޫ ކެއުމަށް ވަރަށް ބަލާނެ، އަހަރެން ބަނޑުބޮޑު އިރު ކޭ އެއްޗިއްސަށް ވަރަށް ފާޑުކި: ކަރީނާ",
-      "url": "https://dhuvas.mv/story/19-12-2026-0915-neetu-keumah-varah-balaane-anaren-bandubodu-iru-key-ehchissah-varah-faadu-ki",
-      "publishedAt": "2026-12-19T04:15:55Z"
     },
     {
       "source": "Dhauru",
