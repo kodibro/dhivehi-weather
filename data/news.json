@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T15:19:16.342224Z",
-  "generatedAt": "2026-12-20T15:19:16.342224Z",
+  "checkedAt": "2026-12-20T15:35:00.385470Z",
+  "generatedAt": "2026-12-20T15:35:00.385470Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އާ އަހަރުގެ ކާމިޔާބީގެ ފުރަތަމަ ފިޔަވަޅު، އަފީފާ އެކު އަޅަން މުހިއްމު ފުރުސަތެއް",
+      "url": "https://voice.mv/story/20-12-2026-1946-aa-aharuge-kaamiyaabee-ge-furathama-fiyavalhu-afeef-aaeku-alhan-muhinmmu",
+      "publishedAt": "2026-12-20T14:46:11Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ޓެރަރިޒަމުގެ ކުށް ސާބިތުވި ނުވަ މީހަކު ޢުރުދުންގައި ދަންޖައްސައި މަރާލައިފި",
+      "url": "https://dhuvas.mv/story/20-12-2026-1937-terrorism-ge-kuh-saabithuvi-9-meehaku-urudhun-gai-dhan-jassai-maraalaifi",
+      "publishedAt": "2026-12-20T14:37:57Z"
+    },
     {
       "source": "VOICE",
       "title": "ސައިކަލަކުން ޖެހި މީހަކު ނިޔާވި މައްސަލަ: ކުށް ސާބިތުވެއްޖެ، ހަ އަހަރުގެ ޖަލު ހުކުމެއް އަތުވެދާނެ",
@@ -133,18 +145,6 @@
       "title": "އެޗްޑީސީގެ ދުޅަހެޔޮ އިސްރަށްވެހިން ޕްރޮގްރާމް ފަށައިފި",
       "url": "https://voice.mv/story/20-12-2026-1711-hdc-ge-dhulhaheyo-israhvehin-program-fashaifi",
       "publishedAt": "2026-12-20T12:11:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ލަންކާ ކައިރީ އުފެދިފައިވާ ކޮޅިގަނޑު ބާރުގަދަވެ، ހަފުތާ ބަންދުގައި ރާއްޖެއަށް މޫސުން ގޯސްވާނެ",
-      "url": "https://dhuvas.mv/story/20-12-2026-1706-lanka-kairy-ufedhifaivaa-kolhigandu-baaru-gadhave-hafthaa-bandhugai-raajje-ah",
-      "publishedAt": "2026-12-20T12:06:30Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކާނި އުފެދުނު ސަރަހައްދުގަައި އަނެއްކާވެސް ކޮޅިގަނޑެއް؛ ތޫފާނަކަށް ބަދަލުވުމުގެ ފުރުސަތު ކުޑަ",
-      "url": "https://voice.mv/story/20-12-2026-1640-kaani-ufedhunu-sarahahdhugai-anehkaaves-kolhigandeh-ufedhijje-thoofaanakah",
-      "publishedAt": "2026-12-20T11:40:00Z"
     },
     {
       "source": "Dhauru",
