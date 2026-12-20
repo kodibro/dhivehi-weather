@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T03:38:37.193587Z",
-  "generatedAt": "2026-12-20T03:38:37.193587Z",
+  "checkedAt": "2026-12-20T03:43:07.858575Z",
+  "generatedAt": "2026-12-20T03:43:07.858575Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ގަކްޕޯގެ ދެ ލަނޑާއެކު ޓޮޓެންހަމް ބަލިކޮށް، ލިވަޕޫލް ތާވަލުގެ ތިންވަނައަށް ޖެހިލައިފި",
+      "url": "https://voice.mv/story/20-12-2026-0840-gakpo-ge-2-landaaeku-totenham-balikoh-liverpool-table-3-vana-ah-jehilaifi",
+      "publishedAt": "2026-12-20T03:40:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ގައްދޫ ބަލިކޮށް އީގަލްސް ދެވަނަ ބުރުގެ ފެށުން ރަނގަޅުކޮށްފި",
@@ -121,12 +127,6 @@
       "title": "ތޫފާން ކާނީގެ ގެއްލުންތަކާ ގުޅިގެން ޕާކިސްތާނުން 100 ޓަނުގެ އެހީ ރާއްޖެއަށް ފޮނުވައިފި",
       "url": "https://dhuvas.mv/story/19-12-2026-1311-thoofaan-kaaneege-gellunthakaa-gulhigen-pakistan-in-100-ton-ge-ehee-raajjeah",
       "publishedAt": "2026-12-19T08:11:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އޮކްޓޫބަރު މަހު ގްރީން ފަންޑަށް 156 މިލިޔަން ރުފިޔާ ލިބިއްޖެ. ޚަރަދުކުރީ 4.94 މިލިޔަން ރުފިޔާ",
-      "url": "https://voice.mv/story/19-12-2026-0100-october-mahu-green-fund-ah-156-million-rufiyaa-libijje-haradhu-kuree-4-94",
-      "publishedAt": "2026-12-19T08:05:00Z"
     },
     {
       "source": "Dhuvas",
