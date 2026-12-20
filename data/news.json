@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T12:34:05.105023Z",
-  "generatedAt": "2026-12-20T12:34:05.105023Z",
+  "checkedAt": "2026-12-20T12:38:50.262698Z",
+  "generatedAt": "2026-12-20T12:38:50.262698Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -30,8 +30,7 @@
     },
     {
       "name": "Adhadhu",
-      "status": "unavailable",
-      "error": "The read operation timed out",
+      "status": "ok",
       "count": 0
     },
     {
@@ -57,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ދެއްވަދޫ ކައުންސިލުން 4.7 މިލިއަން ރުފިޔާގެ ކަރަންޓު ބިލުތައް ނުދައްކާ އެބައޮތް: އޮޑިޓް",
+      "url": "https://voice.mv/story/20-12-2026-1733-dhevvadhoo-council-in-2019-vana-aharun-feshigen-4-7-million-rufiyaage-karantu",
+      "publishedAt": "2026-12-20T12:33:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ފެނަކައިގެ ރަށްތައް ސްޓެލްކޯގެ ދަށަށް ބަދަލުކުރުމަކީ ޚިދުމަތް އެހެން ހަރުފަތަކަށް ގެންދިއުމަށް ލިބުނު ފުރުސަތެއް: ޑރ. އަޒުވަރު",
@@ -152,12 +157,6 @@
       "title": "ސައުދީގެ ކަރަންޓު ސްޓޭޝަނަކަށް ހޫޘީން ދިން ހަމަލާ ދިވެހި ސަރުކާރުން ކުށްވެރިކޮށްފި",
       "url": "https://dhuvas.mv/story/20-12-2026-1250-saudi-ge-karantu-station-akah-houthin-dhin-hamalaa-dhivehi-sarukaarun-kuvveri",
       "publishedAt": "2026-12-20T07:50:24Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރަމަޟާން ކްރިކެޓް ކާނިވަލްގައި ބައިވެރިވުމުގެ ފުރުސަތު ހުޅުވާލައިފި",
-      "url": "https://voice.mv/story/20-12-2026-1242-ramazaan-cricket-carnival-gai-baiverivumuge-furusathu-hulhuvaalaifi",
-      "publishedAt": "2026-12-20T07:42:00Z"
     },
     {
       "source": "Dhauru",
