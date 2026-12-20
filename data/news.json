@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T07:20:14.000641Z",
-  "generatedAt": "2026-12-20T07:20:14.000641Z",
+  "checkedAt": "2026-12-20T07:24:50.700662Z",
+  "generatedAt": "2026-12-20T07:24:50.700662Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރާއްޖޭގައި ކުރެވޭ އެކި މަސައްކަތްތަކުގެ ސަބަބުންވެސް ވައިގެ ސާފުމިނަށް ނުރަނގަޅު އަސަރުތައް ކުރޭ",
+      "url": "https://voice.mv/story/20-12-2026-1222-raajjey-ge-ethereygai-kurevey-ekieki-massakatthakuge-sababunves-vaige-saafu",
+      "publishedAt": "2026-12-20T07:22:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ގޭތެރޭ މަސައްކަތް ކުދިންނަށް ދަސްކޮށްދިނުން: އިތުބާރު ހުރި ބޮޑެތި މީހުން ބިނާކުރެވޭނެ ގޮތެއް",
+      "url": "https://dhuvas.mv/story/20-12-2026-1216-geytherey-masaikaiythah-kudhinnah-dhaskohdhinun-ithubaaru-huri-bodthi-meehun",
+      "publishedAt": "2026-12-20T07:16:54Z"
+    },
     {
       "source": "VOICE",
       "title": "ސައޫދީއަށް ދިން ހަމަލާތައް ދިވެހި ސަރުކާރުން ހަރުކަށި އިބާރާތުން ކުށްވެރިކޮށްފި",
@@ -129,22 +141,10 @@
       "publishedAt": "2026-12-20T05:27:00Z"
     },
     {
-      "source": "Dhuvas",
-      "title": "ގައްދޫ ބަލިކޮށް އީގަލްސްއިން ތާވަލުގެ ދެވަނައަށް ޖެހިލައިފި",
-      "url": "https://dhuvas.mv/story/20-12-2026-0940-gadhdhoo-balikoh-eagals-thaavaluge-2-vana-ah-jehilaifi",
-      "publishedAt": "2026-12-20T04:40:00Z"
-    },
-    {
       "source": "VOICE",
       "title": "ހަލްސިޓީ އަތުން މެންޗެސްޓަރ ސިޓީއަށް އުނދަގޫ މޮޅެއް",
       "url": "https://voice.mv/story/20-12-2026-0908-hull-city-athun-manchester-city-ah-undhagoo-moleh",
       "publishedAt": "2026-12-20T04:08:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ގަކްޕޯގެ ދެ ލަނޑާއެކު ޓޮޓެންހަމް ބަލިކޮށް، ލިވަޕޫލް ތާވަލުގެ ތިންވަނައަށް ޖެހިލައިފި",
-      "url": "https://voice.mv/story/20-12-2026-0840-gakpo-ge-2-landaaeku-totenham-balikoh-liverpool-table-3-vana-ah-jehilaifi",
-      "publishedAt": "2026-12-20T03:40:00Z"
     },
     {
       "source": "Dhauru",
