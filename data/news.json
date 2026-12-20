@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T07:48:03.326287Z",
-  "generatedAt": "2026-12-20T07:48:03.326287Z",
+  "checkedAt": "2026-12-20T07:52:38.055902Z",
+  "generatedAt": "2026-12-20T07:52:38.055902Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އައްޑޫ ފްލައިން ސްކޫލްގެ މަތިންދާބޯޓު ކުއްލި ހާލަތުގައި ޖެއްސި ސަބަބު ތަހްގީގްކުރަނީ",
+      "url": "https://voice.mv/story/20-12-2026-1251-addu-flying-school-ge-mathindhaa-boatkuhlli-haalathugai-jessi-sababu-thahuqeeq",
+      "publishedAt": "2026-12-20T07:51:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ރަމަޟާން ކްރިކެޓް ކާނިވަލްގައި ބައިވެރިވުމުގެ ފުރުސަތު ހުޅުވާލައިފި",
@@ -145,12 +151,6 @@
       "title": "ލައިސަންސް ނެތި އުޅަނދު ދުއްވާ ބިދޭސީން ޑީޕޯޓްކުރަނީ",
       "url": "https://voice.mv/story/20-12-2026-1048-license-nethi-ulhandhu-dhuvvaa-bidheyseen-deport-kuranee",
       "publishedAt": "2026-12-20T05:48:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ތޫފާން ކާނި ލައިގަތް ހުކުރުގައި ރާއްޖެއަށް ޒިޔާރަތްކުރި ފަތުރުވެރިންގެ އަދަދު އިނގޭތަ؟",
-      "url": "https://voice.mv/story/20-12-2026-1027-thoofaan-kaani-laigath-hukurugai-raajje-ah-ziyaarath-kuri-fathuruveringe-adhadhu",
-      "publishedAt": "2026-12-20T05:27:00Z"
     },
     {
       "source": "Dhauru",
