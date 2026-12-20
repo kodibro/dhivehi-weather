@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-20T14:08:09.310932Z",
-  "generatedAt": "2026-12-20T14:08:09.310932Z",
+  "checkedAt": "2026-12-20T14:12:42.122644Z",
+  "generatedAt": "2026-12-20T14:12:42.122644Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -36,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ހުޅުމާލޭ އެޕޯލޯ ޓަވަރުގެ އެޕާޓްމެންޓެއްގަ އަލިފާނުގެ ހާދިސާއެއް ހިނގައިފި",
+      "url": "https://dhuvas.mv/story/20-12-2026-1909-hulhumale-apollo-tower-ge-apartment-eggai-alifaanuge-haadhisaaeh-hingaifi",
+      "publishedAt": "2026-12-20T14:09:25Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ޓެކްނިކަލް މައްސަލައެއް ދިމާވެ، ސްޓޭޓް ފާމާގެ ވައިބާ ހިދުމަތް މެދުކެނޑި ވަޓްސްއެޕަށް ބަދަލުކޮށްފި",
@@ -127,12 +133,6 @@
       "title": "BREAKING - Thauleemaa behey vazeeru Shafeeu isthiufaa dhehvaifi",
       "url": "https://dhauru.com/post/news/47456",
       "publishedAt": "2026-12-20T10:56:50Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ޑރ. އިސްމާއީލް ޝަފީއު ތައުލީމީ ވަޒީރުކަމުން އިސްތިއުފާ ދެއްވައިފި",
-      "url": "https://dhuvas.mv/story/20-12-2026-1553-dr-ismail-shafeeu-thauleemee-vazeerukamun-isthiufaa-dhevvaifi",
-      "publishedAt": "2026-12-20T10:53:00Z"
     },
     {
       "source": "VOICE",
