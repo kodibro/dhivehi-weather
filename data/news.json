@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T07:38:35.874354Z",
-  "generatedAt": "2026-12-21T07:38:35.874354Z",
+  "checkedAt": "2026-12-21T07:43:10.915387Z",
+  "generatedAt": "2026-12-21T07:43:10.915387Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރައްޔިތުންގެ ދުޅަހެޔޮކަމުން ޤައުމުގެ ކުރިއެރުން މިނެވޭނެ ކަމަށް މެޑަމް ސާޖިދާ ވިދާޅުވެއްޖެ",
+      "url": "https://voice.mv/story/21-12-2026-1242-rayyithunge-dhulhaheyo-kamun-gaumuge-kuri-erun-mineveyne-kamah-madam-sajidha",
+      "publishedAt": "2026-12-21T07:42:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޕާކިސްތާނުގައި ހުރި ވިޔަފާރީގެ ފުރުޞަތުތަކުގެ ބޭނުން ހިފުމަށް ރައީސް ޑރ. މުޢިއްޒު ދިވެހި ވިޔަފާރިވެރިންނަށް ގޮވާލައްވައިފި",
@@ -139,12 +145,6 @@
       "title": "Israel sifain Palestine ge 63 meehun hayyarukoffi",
       "url": "https://dhauru.com/post/world/47466",
       "publishedAt": "2026-12-21T05:06:29Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެޑިއުކެޝަން މިނިސްޓަރަކަށް އާދަމް ޝަރީފް އައްޔަނު ކުރައްވައިފި",
-      "url": "https://voice.mv/story/21-12-2026-0932-education-minister-akah-adam-shareef-ayyanu-kuravvaifi",
-      "publishedAt": "2026-12-21T04:32:56Z"
     },
     {
       "source": "Dhauru",
