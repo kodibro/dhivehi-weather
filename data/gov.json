@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-21T20:00:04.637982Z",
-  "generatedAt": "2026-12-21T20:00:04.637982Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-21T20:04:39.370177Z",
+  "generatedAt": "2026-12-21T20:04:39.370177Z",
+  "error": "atoll Haa Dhaalu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; atoll Shaviyani forecast failed: The read operation timed out; atoll Baa forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; atoll Thaa forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Laamu Gan failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -187,9 +187,9 @@
       "lon": 73.0,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-23T11:00",
-      "peakGustKmh": 15.8,
-      "rain48mm": 0,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -199,9 +199,9 @@
       "lon": 73.1,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-23T09:00",
-      "peakGustKmh": 17.6,
-      "rain48mm": 0,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -235,9 +235,9 @@
       "lon": 73.0,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-22T13:00",
-      "peakGustKmh": 25.9,
-      "rain48mm": 0.1,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -343,9 +343,9 @@
       "lon": 73.2,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-23T16:00",
-      "peakGustKmh": 32.0,
-      "rain48mm": 5.3,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -421,7 +421,7 @@
       "gustKmh": 23.4,
       "directionDeg": 55,
       "pressureHpa": 1011.7,
-      "tempC": 28.1,
+      "tempC": 28.5,
       "table5day": [
         {
           "date": "2026-12-22",
@@ -464,7 +464,7 @@
       "gustKmh": 11.9,
       "directionDeg": 125,
       "pressureHpa": 1012.1,
-      "tempC": 28.0,
+      "tempC": 28.7,
       "table5day": [
         {
           "date": "2026-12-22",
@@ -503,43 +503,8 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 16.0,
-      "gustKmh": 22.0,
-      "directionDeg": 33,
-      "pressureHpa": 1011.5,
-      "tempC": 28.8,
-      "table5day": [
-        {
-          "date": "2026-12-22",
-          "maxGustKmh": 20.5,
-          "rainMm": 0.2
-        },
-        {
-          "date": "2026-12-23",
-          "maxGustKmh": 24.2,
-          "rainMm": 9.0
-        },
-        {
-          "date": "2026-12-24",
-          "maxGustKmh": 22.1,
-          "rainMm": 0.0
-        },
-        {
-          "date": "2026-12-25",
-          "maxGustKmh": 17.0,
-          "rainMm": 0.0
-        },
-        {
-          "date": "2026-12-26",
-          "maxGustKmh": 21.5,
-          "rainMm": 2.7
-        },
-        {
-          "date": "2026-12-27",
-          "maxGustKmh": 24.9,
-          "rainMm": 3.0
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Thinadhoo",
@@ -550,7 +515,7 @@
       "gustKmh": 23.4,
       "directionDeg": 35,
       "pressureHpa": 1011.5,
-      "tempC": 28.6,
+      "tempC": 27.5,
       "table5day": [
         {
           "date": "2026-12-22",
@@ -593,7 +558,7 @@
       "gustKmh": 15.5,
       "directionDeg": 13,
       "pressureHpa": 1011.6,
-      "tempC": 27.5,
+      "tempC": 28.0,
       "table5day": [
         {
           "date": "2026-12-22",
@@ -636,7 +601,7 @@
       "gustKmh": 22.3,
       "directionDeg": 4,
       "pressureHpa": 1011.6,
-      "tempC": 27.7,
+      "tempC": 28.0,
       "table5day": [
         {
           "date": "2026-12-22",
