@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T16:30:53.743350Z",
-  "generatedAt": "2026-12-21T16:30:53.743350Z",
+  "checkedAt": "2026-12-21T16:35:31.821652Z",
+  "generatedAt": "2026-12-21T16:35:31.821652Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -81,6 +81,12 @@
       "publishedAt": "2026-12-21T15:30:27Z"
     },
     {
+      "source": "VOICE",
+      "title": "އެމްޑީޕީ ރިޔާސީ ޕްރައިމަރީއަށް ކުރިމަތިލުމުގެ ފުރުސަތު ބުރާސްފަތި ދުވަހު ހުޅުވާލަނީ",
+      "url": "https://voice.mv/story/21-12-2026-2021-mdp-riyaasee-primary-ah-kurimathi-lumuge-furusathu-buraasfathi-dhuvahu",
+      "publishedAt": "2026-12-21T15:21:20Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ޕީއެންސީގެ ރެޖިސްޓްރާގެ މަގާމުން ޑރ. ޝަފީއު ވަކިކޮށްފި",
       "url": "https://dhuvas.mv/story/21-12-2026-2008-pnc-ge-registrar-ge-magaamunvea-dr-shafeeu-isthiufaa-dhevvaifi",
@@ -133,12 +139,6 @@
       "title": "އެއްގަމު ދަތުރުފަތުރުގެ ޤާނޫނަށް ގެނައި އިސްލާހާއެކު ޚާއްޞަ އެހީއަށް ބޭނުންވާ ފަރާތްތަކަށް ޕާކްކުރުމުގައި ބޮޑު ލުޔެއް",
       "url": "https://voice.mv/story/21-12-2026-1637-ehgamu-dhathurufathuruge-qaanoonah-genai-islaahaaeku-khaassa-ehe-ah-beynunvaa",
       "publishedAt": "2026-12-21T11:37:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރިއަލް އެސްޓޭޓް ބިލަކީ ވަރަށް ފުޅާދާއިރާއެއްގައި މަޝްވަރާކުރެވިގެން ތަސްދީގު ކުރެވުނު ބިލެއް: ރައީސް",
-      "url": "https://voice.mv/story/21-12-2026-1549-real-estate-bilakee-varah-fulhaa-dhaairaa-eh-gai-mashvaraa-kurevigen-thasdheegu",
-      "publishedAt": "2026-12-21T10:49:00Z"
     },
     {
       "source": "Dhuvas",
