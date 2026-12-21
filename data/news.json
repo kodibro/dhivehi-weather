@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T08:06:22.357682Z",
-  "generatedAt": "2026-12-21T08:06:22.357682Z",
+  "checkedAt": "2026-12-21T08:10:52.534907Z",
+  "generatedAt": "2026-12-21T08:10:52.534907Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެމްއެންޔޫ ފަހި ސުފުރާ 2027 ގައި ބައިވެރިވުމުގެ ފުރުސަތު ހުޅުވާލައިފި",
+      "url": "https://voice.mv/story/21-12-2026-1307-mnu-ge-fahi-sufuraa-2027-gai-baiveri-vumuge-furusathu-hulhuvaalaifi",
+      "publishedAt": "2026-12-21T08:07:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ރައްޔިތުންގެ ދުޅަހެޔޮކަމުން ޤައުމުގެ ކުރިއެރުން މިނެވޭނެ ކަމަށް މެޑަމް ސާޖިދާ ވިދާޅުވެއްޖެ",
@@ -127,12 +133,6 @@
       "title": "ހަށިގަނޑު ވަރުބަލިވާ ސަބަބު: ބޭނުންވަނީ ކޮފީ ތައްޓަކަށްވުރެ މި ފަސް އާދަ!",
       "url": "https://dhuvas.mv/story/21-12-2026-1051-hashigandu-varubalivaa-sababuthah-beynunvany-coffee-thattakahvure-mi-5-aadha",
       "publishedAt": "2026-12-21T05:51:54Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ފުވައްމުލައް ސިޓީއާއި އައްޑޫ ސިޓީއަށް ހުދު ސަމާލު ނެރެފި",
-      "url": "https://voice.mv/story/21-12-2026-0954-fuvahmulah-city-aai-addu-city-ah-hudhu-samaalu-nerefi",
-      "publishedAt": "2026-12-21T05:21:00Z"
     },
     {
       "source": "Dhuvas",
