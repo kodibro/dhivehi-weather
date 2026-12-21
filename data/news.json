@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T02:52:55.661799Z",
-  "generatedAt": "2026-12-21T02:52:55.661799Z",
+  "checkedAt": "2026-12-21T02:57:39.749822Z",
+  "generatedAt": "2026-12-21T02:57:39.749822Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -69,16 +68,52 @@
       "publishedAt": "2026-12-21T02:26:10Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Ehen Team thah Relegate viyas United Relegate eh Nuvaane: Bruno Fernandez",
+      "url": "https://sun.mv/232280",
+      "publishedAt": "2026-12-20T20:14:13Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Thaavaluge Fulugai United Thaashi kollumah fahu Arsenal Evvanaiga 6 Point ge Lead eh",
+      "url": "https://sun.mv/232279",
+      "publishedAt": "2026-12-20T20:00:23Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Innamaadhoogai futsel match akah fahu dhuvaafaraai maduvvaree supportarunge medhugai maaraamaare eh hingaifi",
+      "url": "https://sun.mv/232277",
+      "publishedAt": "2026-12-20T19:24:34Z"
+    },
+    {
       "source": "VOICE",
       "title": "ދުވާފަރާއި މަޑުއްވަރީ މެޗަށްފަހު، ފުރަންގޮސް އެންމެފަހުން ހަމަނުޖެހުމަކަށް",
       "url": "https://voice.mv/story/20-12-2026-2356-dhuvaafaraai-maduvvaree-match-ah-fahu-furangos-enmefahun-hamanujehumakah",
       "publishedAt": "2026-12-20T18:56:51Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Thoofaa kaaneege ehee ah libunu sihhee saamaanu fiyavai dhen huri thakethi bahaanee rahrashah: NDMA",
+      "url": "https://sun.mv/232271",
+      "publishedAt": "2026-12-20T18:48:49Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Fini moosumugai Iran ah hakathaige kaarisaaeh: Schoolthakaai office thah bandhukuran ninmaifi",
+      "url": "https://sun.mv/232273",
+      "publishedAt": "2026-12-20T18:21:55Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Ehbasvun baathil kuriyas vaki hamathakehge mathin masakathuge hama agu dheyn jeheyne: HC",
       "url": "https://dhauru.com/post/news/47463",
       "publishedAt": "2026-12-20T17:53:37Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kaani thoofaanah fahu kanduge kilanbukan bodu, faruthakaha bodethi gellun thakeh libifa huredhaane: Dhiraasaa",
+      "url": "https://sun.mv/232268",
+      "publishedAt": "2026-12-20T17:09:09Z"
     },
     {
       "source": "Dhuvas",
