@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T04:24:59.682674Z",
-  "generatedAt": "2026-12-21T04:24:59.682674Z",
+  "checkedAt": "2026-12-21T04:29:55.576378Z",
+  "generatedAt": "2026-12-21T04:29:55.576378Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,6 +56,12 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "Breaking news: Education Minister akah Adam Shareef ayyan kurahvaifi",
+      "url": "https://sun.mv/232284",
+      "publishedAt": "2026-12-21T04:25:47Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "އައު އެޑިއުކޭޝަން މިނިސްޓަރު ކަމަށް އާދަމް ޝަރީފް އުމަރު",
       "url": "https://dhuvas.mv/story/21-12-2026-0920-au-education-minister-kamah-adam-shareef-umar",
@@ -67,6 +72,36 @@
       "title": "Malaysia ge Barisan Coalition in Anwar ah oiy thaaeedhu anbura gengosfi; vazeerun isthiufa dhenee",
       "url": "https://dhauru.com/post/world/47464",
       "publishedAt": "2026-12-21T04:05:02Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Hrithik akee molhu actor eh, namaves rangalhu furusathuthakeh nulibey: Rakesh Roshan",
+      "url": "https://sun.mv/232276",
+      "publishedAt": "2026-12-21T04:01:10Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Amitabh dhiriulhey geyge milkuverikamuge massala qaanoon hadhaa majileehah",
+      "url": "https://sun.mv/232272",
+      "publishedAt": "2026-12-21T03:59:39Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "'Dar-E-Nijaat' vaahaka foiy, Umera ge soya eku nerenee",
+      "url": "https://sun.mv/232274",
+      "publishedAt": "2026-12-21T03:57:37Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Qazi balikoh 'Big Boss 20'ge trophy Yung DSA kaamiyaabukoffi",
+      "url": "https://sun.mv/232282",
+      "publishedAt": "2026-12-21T03:55:48Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Moon flower 39",
+      "url": "https://sun.mv/232173",
+      "publishedAt": "2026-12-21T03:54:15Z"
     },
     {
       "source": "VOICE",
