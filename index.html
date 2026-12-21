@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.28 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.29 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -247,7 +247,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.28</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.29</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -299,7 +299,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
   </section>
   <a class="fishsite" href="https://kodibro.github.io/dhivehifishing/" target="_blank" rel="noopener">
     <span class="fic" aria-hidden="true">🎣</span>
-    <span class="ftxt"><span class="ftitle" id="fishSiteTitle">ދިވެހި މަސްވެރިކަން</span><span class="fsub" id="fishSiteSub">މިހާރުގެ ކަނޑުގެ ހާލަތު، މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު، ބަލަންޖެހޭ މަސް، މަސްވެރިކަން ކުރާ ގޮތްތައް އަދި ކުރިޔަށް އޮތް 7 ދުވަހުގެ ހާލަތު.</span></span>
+    <span class="ftxt"><span class="ftitle" id="fishSiteTitle">ދިވެހި މަސްވެރިކަން</span><span class="fsub" id="fishSiteSub">މިހާރުގެ ކަނޑުގެ ހާލަތު، މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު، އަމާޒުކުރެވޭ މަސް، މަސްވެރިކަން ކުރާ ގޮތްތައް އަދި ކުރިއަށް އޮތް 7 ދުވަހުގެ ހާލަތު.</span></span>
     <span class="fbtn" id="fishSiteBtn">ދިވެހި މަސްވެރިކަން ހުޅުވާ ↗</span>
   </a>
   <div class="grid2">
@@ -354,17 +354,17 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.28</p>
+    <p class="num">Dhivehi Weather v2.1.29</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.28 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.29 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.28";
+var VERSION="2.1.29";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -423,50 +423,67 @@ welcome:[["🌦️","Dhivehi Weather","Live weather for the Maldives, Dhivehi fi
 ["🌊","One honest set of numbers","Every panel uses the same data, labelled by source and time. If models disagree, the app says so plainly."]],
 next:"Next",start:"Start",skip:"Skip",
 cond:{0:"Clear sky",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",80:"Light showers",81:"Showers",82:"Violent showers",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"},
-dirs:["N","NE","E","SE","S","SW","W","NW"],today:"Today",tomorrow:"Tomorrow"},
-dv:{brand:"ދިވެހި މޫސުން",search:"ރަށެއް ނުވަތަ ތަނެއް ހޯދާ…",gps:"📍 އަހަރެންގެ ތަން ބޭނުންކުރޭ",gpsWait:"ތަން ހޯދަމުން…",gpsFail:"ތަން ނުލިބުނު — ތަން ބަދަލުނުވި.",
-refresh:"↻ އަޕްޑޭޓްކުރޭ",lowOff:"📶 ޑޭޓާ މަދުކުރުން: ބަންދު",lowOn:"📶 ޑޭޓާ މަދުކުރުން: ހުޅުވިފައި",loading:"މޫސުން ލޯޑުވަމުން…",
-now:"މިހާރުގެ މޫސުން",feels:"އިހްސާސްވާ ފިނިހޫނުމިން",wind:"ވައި",gust:"ވައި ބާރުވުން",humidity:"ތެތްކަން",pressure:"ޕްރެޝަރ",rainNow:"މިހާރުގެ ވާރޭ",cloud:"ވިލާ",
-updated:"އަޕްޑޭޓް",mvt:"ދިވެހި ވަގުތު",cached:"ރައްކާކޮށްފައިވާ މޫސުން ދައްކަނީ",srcDefault:"އަމިއްލަ ތަން",srcSaved:"ރައްކާކުރި ތަން",srcGps:"GPS ތަން",srcSearch:"ހޯދި ތަން",
-modelSrc:"ފޯރްކާސްޓް މޮޑެލް (Open-Meteo) — ހަގީގީ ކޯއޯޑިނޭޓަށް",metSrc:"⚠️ ބެކަޕް ފޯރްކާސްޓް (MET Norway) — Open-Meteo ދުވަހުގެ ލިމިޓް ހަމަވެފައި، ބެކަޕް ސޯސް ދައްކަނީ",metModels:"Open-Meteo މޮޑެލް މުގާބަލާ މިހާރު ނުލިބޭ (ދުވަހުގެ ލިމިޓް) — ބެކަޕް ސޯސް ތިރީގައި، އެއް މޮޑެލް އެކަނި.",obsSrc:"މަޝާހަދާ — ވެލާނާ އެއަރޕޯޓު (VRMM) METAR",obsAt:"މަޝާހަދާ ކުރެވުނީ",stale:"ހަމަނުޖެހޭ — އިހްތިޔާތުން",
-verdict:"🌊 ކަނޑުގެ ހާލަތު — ބޯޓު އަދި މަސްވެރިކަން",verdictSub:"ވައި، ވައި ބާރުވުން އަދި ރާޅުގެ މަތިން ކަނޑުގެ ހާލަތު. MMS އެލާޓަށް އެންމެ ފުރަތަމަ ތަބާވޭ.",
-safe:"ރައްކާތެރި",caution:"އިހްތިޔާތު",rough:"ބާރު ކަނޑު",vSafe:"ކުދި ބޯޓާއި މަސްވެރިކަމަށް ރަނގަޅު.",vCaution:"ދެވޭނެ، އެކަމަކު ކަނޑު ބާރުވާނެ. ކުދި ބޯޓު އިހްތިޔާތުން.",vRough:"ކަނޑު ބާރު — ކުދި ބޯޓު ނުނިކުމޭ. MMS އަށް ތަބާވޭ.",
-rain4:"🌧️ ވާރޭ · ކުރިޔަށް އޮތް 4 ގަޑިއިރު",sea:"🌊 ކަނޑު އަދި ދިޔަ",wave:"ރާޅުގެ މަތި",waveDir:"ރާޅުގެ ދިމާ",wavePeriod:"ރާޅުގެ ވަގުތު",sst:"ކަނޑުގެ ފިނިހޫނުމިން",swell:"ސްވެލް",current:"ކަނޑުގެ ކަރަންޓް",tide:"ދިޔަ ބާރު (މޮޑެލް)",
-alerts:"⚠️ ސަރުކާރުގެ އެލާޓް (MMS)",noAlerts:"🟢 މިހާރު MMS އެލާޓެއް ނެތް",alertChecking:"MMS އެލާޓް ބަލަމުން…",lastAlert:"އެންމެ ފަހު އެލާޓް",expiredWord:"މުއްދަތު ހަމަވީ",checkedWord:"ބެލުނީ",issuedWord:"ނެރުނީ",alertWord:"އެލާޓް",alertsFail:"MMS އެލާޓް މިހާރު ނުކިޔޭ — އެއްޗެއް ހަދާފައެއް ނުވާނެ. ރަސްމީ ފީޑު ބަލާ:",
-valid:"ބާރުވެފައިވަނީ",area:"ސަރަހައްދު",official:"ރަސްމީ MMS CAP ފީޑު",
-hourly:"🕐 ކުރިޔަށް އޮތް 24 ގަޑިއިރު އަދި ވާރޭ · 48 ގަޑިއިރު",hourlySub:"އެއް މޮޑެލް، އެއް ނަންބަރު — ހުރިހާ ޕެނަލަކަށް.",rain48total:"48 ގަޑިއިރުގެ ޖުމްލަ ވާރޭ",heaviest:"އެންމެ ބާރު ގަޑި",
-days:"📅 ކުރިޔަށް އޮތް 7 ދުވަސް",models:"🧭 މޮޑެލްތައް އެއްބަސްވޭތޯ؟",modelsSub:"ޓްރޮޕިކަލް ވާރޭ ކުދި — މޮޑެލްތަކުން ތަފާތު ތަނެއްގައި ދައްކައި. 24 ގަޑިއިރުގެ ހަގީގީ ތަފާތު މިތާ، އެއް ނަންބަރެއް ނޫން.",
-agree:"މޮޑެލްތައް ގިނަ ގޮތުން އެއްބަސްވޭ.",disagree:"ވާރޭގައި މޮޑެލްތައް ތަފާތު — ރޭންޖަށް އިތުބާރު ކުރޭ، އެއް ނަންބަރަކަށް ނޫން.",rain24:"24 ގަޑިއިރުގެ ވާރޭ",tempNow:"މިހާރުގެ ފިނިހޫނުމިން",
-map:"🗺️ ލައިވް މޫސުން މެޕް",mapSub:"އަހަރެމެންގެ އަމިއްލަ އޭޝިއާ ސަރަހައްދު މެޕް — ވައި، ސެޓެލައިޓް ވިލާ، ވާރޭ، ފިނިހޫނުމިން. ދިވެހިރާއްޖެއަށް އަންނަ މޫސުން ދެކޭނެ. ވެބާއި APK ގައި އެއްގޮތް.",mapTap:"👆 މެޕް ބޭނުންކުރުމަށް ޖަހާ",
-windRainL:"ވައި + ވާރޭ",windL:"ވައި",outlinesL:"ސަރަހައްދު",cycloneL:"🌀 ސައިކްލޯން",sat:"ސެޓެލައިޓް",rainL:"ވާރޭ",tempL:"ފިނިހޫނުމިން",legendRain:"ވާރޭ (mm/h)",legendWindSub:"ރޮނގު = ވައި",legendWind:"ވައި — ދިގު ރޮނގު = ބާރު ވައި",
-mapLock:"🔒 މެޕް ބަންދުކުރޭ",mapAsia:"🌏 އޭޝިއާ",mapFit:"🇲🇻 ރާއްޖެ ފުރިހަމަ",mapExpand:"⛶ ބޮޑުކުރޭ",mapShrink:"⛶ ކުޑަކުރޭ",mapLoading:"މެޕް ޑޭޓާ ލޯޑުވަމުން…",
-mapFail:"މި މެޕް ލޭޔަރު ލޯޑުނުވި. އެއްޗެއް ހަދާފައެއް ނުވާނެ — އަލުން ބަލާ އަށް ޖަހާ، ނުވަތަ Windy ހުޅުވާ.",retry:"↻ އަލުން ބަލާ",openWindy:"Windy ހުޅުވާ ↗",
-srcWindRain:"ވައި (Open-Meteo މޮޑެލް) + މަޝާހަދާ ވާރޭ (LibreWXR) — ހުދު ރޮނގު ވައި، ވާރޭ އޮތް ތަނެއްގައި އެކަނި ކުލަ",srcWindRainModel:"ވައި + މޮޑެލް ވާރޭ ފޯރްކާސްޓް (Open-Meteo) — ވާރޭ ލިބޭނެ ތަނެއްގައި ކުލަ؛ މަޝާހަދާ ވާރޭ މިހާރު ނުލިބޭ",srcWind:"މޮޑެލް ވައި (Open-Meteo) — ހުދު ރޮނގު އެކަނި، ބާރު ވައިގައި ދިގު އަދި އަލި",srcSat:"މަޝާހަދާ — Himawari ސެޓެލައިޓް އިންފްރާރެޑް (NASA GIBS)",
-srcRain:"މަޝާހަދާ ވާރޭ (LibreWXR: NOAA RRQPE + ECMWF) — ވާރޭ އޮތް ތަނެއްގައި އެކަނި ކުލަ",srcRainModel:"މޮޑެލް ވާރޭ ފޯރްކާސްޓް (Open-Meteo, mm/h) — ވާރޭ ލިބޭނެ ތަނެއްގައި ކުލަ؛ މަޝާހަދާ ވާރޭ ނުލިބޭ، ދިވެހިރާއްޖޭގައި ރޭޑަރު ކަވަރޭޖެއް ނެތް",legendObserved:"މަޝާހަދާ ވާރޭ",legendModel:"މޮޑެލް ފޯރްކާސްޓް",cycTitle:"🌀 ސައިކްލޯން ބެލުން",cycNone:"މިހާރު އޭޝިއާ / ހިންދު ކަނޑު ސަރަހައްދުގައި ސައިކްލޯނެއް ނެތް (GDACS).",cycFail:"ސައިކްލޯން މައުލޫމާތު މިހާރު ނުލިބޭ — އެއްޗެއް ހަދާފައެއް ނުވާނެ. GDACS އަދި MMS ބަލާ.",cycChecked:"ބެލުނީ",cycFrom:"ހުޅުމާލެއިން",cycMoving:"ދަނީ",cycNew:"އާ",cycTableNote:"GDACS ފީޑުގައި ކޮންމެ ޕޮއިންޓަކަށް ވައި/ޕްރެޝަރ ނެތް — މިހާރުގެ އެންމެ ބާރު ވައި މަތީގައި.",lowWatch:"ޕްރެޝަރ މަދު ސަރަހައްދު — ބަލަމުން",lowNone:"މިހާރު މޮޑެލް ގްރިޑުގައި ފާހަގަކުރެވޭ ޕްރެޝަރ މަދު މަރުކަޒެއް ނެތް.",lowNote:"މޮޑެލް ގައިޑަންސް އެކަނި — ރަސްމީ ސައިކްލޯނެއް ނުވަތަ އުފެދުމުގެ ފޯރްކާސްޓެއް ނޫން. ރަސްމީ އައުޓްލުކް: IMD RSMC New Delhi.",
-srcTemp:"މޮޑެލް ފިނިހޫނުމިން (Open-Meteo) — ގަޑިއިރުގެ ފޯރްކާސްޓް؛ ބަދަލުވާ ގޮތް ބެލުމަށް ކުޅުވާ",
-frameAt:"ފްރޭމް",agoMin:"މިނެޓް ކުރިން",nowWord:"މިހާރު",tapHint:"އެ ތަނުގެ ނަންބަރު ބެލުމަށް މެޕަށް ޖަހާ.",
-cams:"📷 ލައިވް ކެމެރާތައް",camsSub:"ކުޅުވުމަށް ކެމެރާއަށް ޖަހާ. ފީޑު ބަންދުނަމަ OFFLINE ދައްކާނެ — ދާދި ވީޑިއޯ ނުދައްކާނެ.",
-live:"● ލައިވް",photo:"◉ ފޮޓޯ",off:"○ ނުހިނގޭ",tapPlay:"ލައިވް ކުޅުވުމަށް ޖަހާ",connecting:"… ގުޅެމުން",camOff:"މި ކެމެރާ މިހާރު ނުހިނގޭ.",camRetry:"↻ އަލުން ބަލާ",
-sun:"☀️ އިރު، ހަނދު އަދި ހަވާ",sunrise:"އިރު އަރާ ވަގުތު",sunset:"އިރު އޮއްސޭ ވަގުތު",moon:"ހަނދު",aqi:"ހަވާގެ ސިއްހަތު (US AQI)",pm25:"PM2.5",
-fish:"🎣 މަސްވެރިކަމުގެ ހާލަތު",fishBest:"24 ގަޑިއިރުގެ އެންމެ މަޑު ވަގުތު",fishNote:"މި ތަނުގެ މޮޑެލް ވައި + ރާޅުން. ނިކުތުމުގެ ކުރިން MMS ބަލާ.",fishSiteTitle:"ދިވެހި މަސްވެރިކަން",fishSiteSub:"މިހާރުގެ ކަނޑުގެ ހާލަތު، މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު، ބަލަންޖެހޭ މަސް، މަސްވެރިކަން ކުރާ ގޮތްތައް އަދި ކުރިޔަށް އޮތް 7 ދުވަހުގެ ހާލަތު.",fishSiteBtn:"ދިވެހި މަސްވެރިކަން ހުޅުވާ ↗",
-dlTitle:"ތިބާގެ PC ގައި ދިވެހި މޫސުން",dlWin:"⬇ PC އަށް ޑައުންލޯޑްކުރޭ (EXE) · 71 MB",dlApk:"⬇ Android APK ޑައުންލޯޑްކުރޭ",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑްކޮށް ދެފަހަރު ޖަހައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway ޖަހާ.",
-foot:"ބްރައުޒަރުގައި ލައިވް: Open-Meteo ފޯރްކާސްޓް + މެރިން، Rainbow ވާރޭ، VRMM METAR މަޝާހަދާ، MMS ރަސްމީ އެލާޓް، NASA GIBS Himawari ސެޓެލައިޓް، Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0، Natural Earth ސަރަހައްދު، Esri ލޭބަލެއް ނެތް މެޕް. އެކައުންޓެއް ނެތް.",
-footWarn:"ފޯރްކާސްޓަށްވުރެ އޮފިޝަލް ވޯނިންގަށް އިތުބާރު ކުރައްވާ. MMS އަދި NDMA ގެ އިރުޝާދަށް ތަބާވެ ވަޑައިގަންނަވާ.",
-wxFail:"މޫސުން ލޯޑުނުވި. ކަނެކްޝަން ބަލައި އަޕްޑޭޓްކުރޭ އަށް ޖަހާ — ނަންބަރެއް ހަދާފައެއް ނުވާނެ.",
-welcome:[["🌦️","ދިވެހި މޫސުން","ދިވެހިރާއްޖޭގެ ލައިވް މޫސުން، ދިވެހި ފުރަތަމަ — ވާރޭ، ކަނޑު، އެލާޓް، ކެމެރާ އަދި މެޕް އެއް ސާފު ޕޭޖެއްގައި."],
-["📍","ހުޅުމާލެއިން ހުޅުވޭ","އަބަދުވެސް ހުޅުމާލެ ނުވަތަ ރައްކާކުރި ތަނުން ހުޅުވޭ. GPS ބޭނުންކުރެވޭނީ ޖަހާއިރު އެކަނި — ސިއްރުން ނޫން."],
-["🌊","އެއް ހަގީގީ ނަންބަރު","ހުރިހާ ޕެނަލަކުން އެއް ޑޭޓާ، ސޯސާއި ވަގުތު ދައްކައި. މޮޑެލްތައް ތަފާތުނަމަ އެކަން ސާފުކޮށް ދައްކާނެ."]],
-next:"ކުރިޔަށް",start:"ފަށާ",skip:"ދޫކޮށްލާ",
-cond:{0:"ސާފު އުޑު",1:"ގިނަ ގޮތުން ސާފު",2:"ވިލާ ކޮޅެއް",3:"ވިލާ ގިނަ",45:"މީގު",48:"މީގު",51:"މަދު ވާރޭ",53:"މަދު ވާރޭ",55:"ބާރު މަދު ވާރޭ",61:"މަދު ވާރޭ",63:"ވާރޭ",65:"ބާރު ވާރޭ",80:"މަދު ވާރޭ ވެހުން",81:"ވާރޭ ވެހުން",82:"ވަރަށް ބާރު ވާރޭ",95:"ގުގުރި އަދި ވާރޭ",96:"ގުގުރި އަދި ވާރޭ",99:"ގުގުރި އަދި ވާރޭ"},
-dirs:["އުތުރު","އުތުރު-އިރުމަތި","އިރުމަތި","ދެކުނު-އިރުމަތި","ދެކުނު","ދެކުނު-ހުޅަނގު","ހުޅަނގު","އުތުރު-ހުޅަނގު"],today:"މިއަދު",tomorrow:"މާދަމާ"}};
+dirs:["N","NE","E","SE","S","SW","W","NW"],today:"Today",tomorrow:"Tomorrow",seaState:"Sea verdict — boat & fishing",visLabel:"vis",minWord:"min",vrbWord:"VRB",metBackup:"MET Norway (backup)",noData:"no data",satLegend:"cloud-top °C ≈",
+lvlWhite:"White",lvlYellow:"Yellow",lvlOrange:"Orange",lvlRed:"Red",lvlGreen:"Green",
+cycDate:"Date",cycTime:"Time (MVT)",cycClass:"Class",cycPos:"Position",cycWind:"Wind",cycPress:"Pressure",cycPeak:"peak",
+cycClassNote:"current class as reported; wind shown is the storm peak",
+gdacsReport:"GDACS report ↗",mmsWarnings:"MMS warnings ↗",imdOutlook:"IMD RSMC TC Genesis outlook ↗",
+ariaSearch:"Search place",ariaMapRegion:"Map region",ariaModel:"Forecast model",ariaMapTime:"Map time",ariaPlay:"Play / pause",ariaFullscreen:"Fullscreen",searchSub:"Maldives",techErr:"technical error"},
+dv:{brand:"ދިވެހި މޫސުން",search:"ރަށް ހޯދާ…",gps:"📍 މިހާރު ހުރި ތަން ބޭނުންކުރޭ",gpsWait:"ތިބާ ހުރި ތަން ހޯދަމުން…",gpsFail:"ތިބާ ހުރި ތަން ނުލިބުނު — ތަން ބަދަލުނުވި.",
+refresh:"↻ އަޕްޑޭޓްކުރޭ",lowOff:"📶 މަދު ޑޭޓާ: ބަންދު",lowOn:"📶 މަދު ޑޭޓާ: ހުޅުވިފައި",loading:"ލޯޑް ވަނީ...",
+now:"މިހާރުގެ މޫސުން",feels:"އިހުސާސްކުރެވޭ މިންވަރު",wind:"ވައި",gust:"ވައިރޯޅި",humidity:"ވައިގެ ތެތްކަން",pressure:"ވައިގެ ޕްރެޝަރު",rainNow:"މިހާރު ވާރޭ",cloud:"އުޑުމަތީގައި ވިލާ ހުރި މިންވަރު",
+updated:"އަޕްޑޭޓްކުރެވިފައި",mvt:"ރާއްޖޭގެ ގަޑިން",cached:"ރައްކާކޮށްފައިވާ މައުލޫމާތު ދައްކަނީ —",srcDefault:"ފުރަތަމަ ދައްކާ ތަން",srcSaved:"ރައްކާކޮށްފައިވާ ތަން",srcGps:"GPS އިން ލިބުނު ތަން",srcSearch:"ހޯދައިގެން ހޮވި ތަން",
+modelSrc:"ފޯރުކާސްޓު މޮޑެލް (Open-Meteo) — މިތަނަށް ހާއްސަކޮށް",metSrc:"⚠️ ބެކަޕް ފޯރުކާސްޓު (MET Norway) — Open-Meteo ގެ މިއަދުގެ ލިމިޓް ހަމަވެފައިވާތީ ބެކަޕް ސޯސް ދައްކަނީ",metModels:"Open-Meteo މޮޑެލްތައް މުގާބަލާ ކުރެވޭނެ ގޮތެއް މިހާރު ނެތް (މިއަދުގެ ލިމިޓް ހަމަވެފައި) — ތިރީގައި ބެކަޕް ސޯސް، އެއް މޮޑެލެއް އެކަނި.",obsSrc:"މަޝާހަދާ — ވެލާނާ އެއަރޕޯޓު (VRMM) METAR",obsAt:"މަޝާހަދާ ކުރެވުނީ",stale:"އާއެއް ނޫން — ސަމާލުވެގެން ބަލާ",
+verdict:"🌊 ކަނޑުގެ ހާލަތު — ބޯޓާއި މަސްވެރިކަން",verdictSub:"ވައި، ވައިރޯޅި އަދި ރާޅުގެ އުސްމިނުން ކަނޑުގެ ހާލަތު ބުނެދޭނެ. MMS ގެ އިންޒާރަށް އެންމެ ފުރަތަމަ ތަބާވޭ.",
+safe:"ރައްކާތެރި",caution:"ސަމާލުވުން",rough:"ކަނޑު ގަދަ",vSafe:"ކުދި ބޯޓުތަކާއި މަސްވެރިކަމަށް ރަނގަޅު.",vCaution:"ނިކުމެވޭނެ، އެކަމަކު ކަނޑު ގަދަވާނެ. ކުދި ބޯޓުތައް ސަމާލުވުން.",vRough:"ކަނޑު ގަދަ — ކުދި ބޯޓުތައް ނުނިކުމޭ. MMS ގެ އިންޒާރަށް ތަބާވޭ.",
+rain4:"🌧️ ކުރިއަށް އޮތް 4 ގަޑިއިރު ތެރޭގައި ވާރޭވެހޭނެ",sea:"🌊 ކަނޑާއި ދިޔަވަރު",wave:"ރާޅުގެ އުސްމިން",waveDir:"ރާޅު އަންނަ މިސްރާބު",wavePeriod:"ރާޅުތަކުގެ ދެމެދު ވަގުތު",sst:"ކަނޑުފެނުގެ ފިނިހޫނުމިން",swell:"ސްވެލް ރާޅު",current:"ފެން ދާރަ",tide:"ކަނޑުގެ ސަތަހަ (މޮޑެލް)",
+alerts:"⚠️ ސަރުކާރުގެ އިންޒާރު (MMS)",noAlerts:"🟢 މިހާރު MMS ގެ އިންޒާރެއް ނެތް",alertChecking:"MMS ގެ އިންޒާރު ބަލަމުން…",lastAlert:"ފަހުން ލިބުނު އިންޒާރު",expiredWord:"މުއްދަތު ހަމަވީ",checkedWord:"ބެލީ",issuedWord:"ނެރީ",alertWord:"އިންޒާރު",alertsFail:"MMS ގެ އިންޒާރު މިހާރު ނުކިޔޭ — ހަދާފައިވާ މައުލޫމާތެއް ނުދައްކާނެ. ރަސްމީ ފީޑު ބަލާ:",
+valid:"ބާރުގައި އޮތް މުއްދަތު",area:"ސަރަހައްދު",official:"ރަސްމީ MMS CAP ފީޑު",
+hourly:"🕐 ކުރިއަށް އޮތް 24 ގަޑިއިރު · ވާރޭ 48 ގަޑިއިރު",hourlySub:"ހުރިހާ ބައެއްގައި ވެސް އެއް މޮޑެލްގެ އެއް ނަންބަރު.",rain48total:"48 ގަޑިއިރުގައި ވެހޭނެ ޖުމްލަ ވާރޭ",heaviest:"ވާރޭ އެންމެ ބާރު ގަޑި",
+days:"📅 7 ދުވަހުގެ މޫސުން",models:"🧭 މޮޑެލްތައް އެއްބަސްވޭތަ؟",modelsSub:"ޓްރޮޕިކަލް ވާރޭ ވެހެނީ ކުދި ސަރަހައްދުތަކުގައި — މޮޑެލްތަކުން ދައްކަނީ ތަފާތު ތަންތަނުގައި. ކުރިއަށް އޮތް 24 ގަޑިއިރުގެ ހަގީގީ ތަފާތު މިތާ؛ އެއް ނަންބަރެއް ހަދައިގެން ނުދައްކާނެ.",
+agree:"މޮޑެލްތައް ގިނައިން އެއްގޮތަށް ބުނޭ.",disagree:"ވާރޭގެ މައްޗަށް މޮޑެލްތައް ތަފާތު — އެއް ނަންބަރަކަށް ނޫން، ރޭންޖަށް އިތުބާރުކުރޭ.",rain24:"24 ގަޑިއިރުގެ ވާރޭ",tempNow:"މިހާރުގެ ފިނިހޫނުމިން",
+map:"🗺️ މިހާރުގެ މޫސުން މެޕް",mapSub:"އަހަރެމެންގެ އަމިއްލަ އޭޝިއާ ސަރަހައްދުގެ މެޕް — ވައި، ސެޓެލައިޓުން ފެންނަ ވިލާ، ވާރޭ އަދި ފިނިހޫނުމިން. ދިވެހިރާއްޖެއަށް އަންނަ މޫސުން ދެކޭނެ. ވެބާއި APK ގައި އެއްގޮތް.",mapTap:"👆 މެޕް ބޭނުންކުރުމަށް ފިތާލާ",
+windRainL:"ވައި + ވާރޭ",windL:"ވައި",outlinesL:"ޤައުމުތަކުގެ ބޯޑަރު",cycloneL:"🌀 ތޫފާން",sat:"ސެޓެލައިޓް",rainL:"ވާރޭ",tempL:"ފިނިހޫނުމިން",legendRain:"ވާރޭ (mm/h)",legendWindSub:"ދިގު ރޮނގު = ބާރު ވައި",legendWind:"ވައި — ދިގު ރޮނގު = ބާރު ވައި",
+mapLock:"🔒 މެޕް ބަންދުކުރޭ",mapAsia:"🌏 އޭޝިއާ",mapFit:"🇲🇻 ރާއްޖެ މުޅިން",mapExpand:"⛶ ބޮޑުކުރޭ",mapShrink:"⛶ ކުޑަކުރޭ",mapLoading:"މެޕް ލޯޑް ވަނީ...",
+mapFail:"މި މެޕް ލޭޔަރު ލޯޑުނުވި. ހަދާފައިވާ އެއްޗެއް ނުދައްކާނެ — އަލުން ބަލާ އަށް ފިތާލާ، ނުވަތަ Windy ހުޅުވާ.",retry:"↻ އަލުން ބަލާ",openWindy:"Windy ހުޅުވާ ↗",
+srcWindRain:"ވައި (Open-Meteo މޮޑެލް) + މަޝާހަދާ ކުރެވުނު ވާރޭ (LibreWXR) — ހުދު ރޮނގަކީ ވައި؛ ކުލަ އޮންނާނީ ވާރޭ ވެހޭ ތަނެއްގައި އެކަނި",srcWindRainModel:"ވައި + މޮޑެލުން ލަފާކުރާ ވާރޭ (Open-Meteo) — ވާރޭ ވެހޭނެ ތަންތަނުގައި ކުލަ؛ މަޝާހަދާ ކުރެވުނު ވާރޭ މިހާރު ނުލިބޭ",srcWind:"މޮޑެލުން ލަފާކުރާ ވައި (Open-Meteo) — ހުދު ރޮނގު އެކަނި؛ ވައި ބާރުވާވަރަށް ރޮނގު ދިގުވެ އަލިވާނެ",srcSat:"މަޝާހަދާ — Himawari ސެޓެލައިޓުގެ އިންފްރާރެޑް (NASA GIBS)؛ ވިލާގެ މަތީ ކުލަކުރެވިފައި ފިނިހޫނުމިނުން",
+srcRain:"މަޝާހަދާ ކުރެވުނު ވާރޭ (LibreWXR: NOAA RRQPE + ECMWF) — ކުލަ އޮންނާނީ ވާރޭ ވެހޭ ތަނެއްގައި އެކަނި",srcRainModel:"މޮޑެލުން ލަފާކުރާ ވާރޭ (Open-Meteo, mm/h) — ވާރޭ ވެހޭނެ ތަންތަނުގައި ކުލަ؛ މަޝާހަދާ ކުރެވުނު ވާރޭ ނުލިބޭ، ދިވެހިރާއްޖޭގައި ރޭޑަރު ކަވަރޭޖެއް ނެތް",legendObserved:"މަޝާހަދާ ކުރެވުނު ވާރޭ",legendModel:"މޮޑެލުން ލަފާކުރާ ވާރޭ",cycTitle:"🌀 ތޫފާން ބެލުން",cycNone:"މިހާރު އޭޝިއާ / ހިންދު ކަނޑު ސަރަހައްދުގައި ތޫފާނެއް ނެތް (GDACS).",cycFail:"ތޫފާނުގެ މައުލޫމާތު މިހާރު ނުލިބޭ — ހަދާފައިވާ މައުލޫމާތެއް ނުދައްކާނެ. GDACS އާއި MMS ގެ އިންޒާރު ބަލާ.",cycChecked:"ބެލީ",cycFrom:"ހުޅުމާލެއިން",cycMoving:"ދަނީ",cycNew:"އަލުން",cycTableNote:"GDACS ފީޑުގައި ކޮންމެ ޕޮއިންޓަކަށް ވައި/ޕްރެޝަރު ނެތް — މަތީގައި އޮތީ މިހާރުގެ އެންމެ ބާރު ވައި.",lowWatch:"ޕްރެޝަރު މަދު ސަރަހައްދެއް — ބަލަމުން",lowNone:"މިހާރު މޮޑެލް ގްރިޑުގައި ފާހަގަކުރެވޭ ޕްރެޝަރު މަދު މަރުކަޒެއް ނެތް.",lowNote:"މޮޑެލުގެ ލަފާ އެކަނި — ރަސްމީ ތޫފާނެއް ނުވަތަ ތޫފާން އުފެދުމުގެ ފޯރުކާސްޓެއް ނޫން. ރަސްމީ ފޯރުކާސްޓު: IMD RSMC New Delhi.",
+srcTemp:"މޮޑެލުން ލަފާކުރާ ފިނިހޫނުމިން (Open-Meteo) — ގަޑިއިރުން ގަޑިއިރަށް؛ ބަދަލުވާ ގޮތް ބަލަން ކުޅުވާ",
+frameAt:"ފްރޭމް",agoMin:"މިނެޓް ކުރިން",nowWord:"މިހާރު",tapHint:"އެ ތަނުގެ ނަންބަރު ބަލަން މެޕަށް ފިތާލާ.",
+cams:"📷 ލައިވް ކެމެރާތައް",camsSub:"ކުޅުވަން ކެމެރާއަށް ފިތާލާ. ފީޑު ބަންދުނަމަ އޮފްލައިން ކަމަށް ދައްކާނެ — ދާދިވެފައިވާ ވީޑިއޯއެއް ނުދައްކާނެ.",
+live:"● ލައިވް",photo:"◉ ފޮޓޯ",off:"○ އޮފްލައިން",tapPlay:"ލައިވް ބަލަން ފިތާލާ",connecting:"… ގުޅެމުން",camOff:"މި ކެމެރާ މިހާރު އޮފްލައިން.",camRetry:"↻ އަލުން ބަލާ",
+sun:"☀️ އިރު، ހަނދާއި ވައި",sunrise:"އިރުއަރާ ގަޑި",sunset:"އިރުއޮއްސޭ ގަޑި",moon:"ހަނދު",aqi:"ވައިގެ ފެންވަރު (US AQI)",pm25:"PM2.5",
+fish:"🎣 މަސްވެރިކަމުގެ ހާލަތު",fishBest:"މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު (24 ގަޑިއިރު)",fishNote:"މިތަނުގެ މޮޑެލް ވައި އާއި ރާޅުން. ނިކުތުމުގެ ކުރިން MMS ގެ އިންޒާރު ބަލާ.",fishSiteTitle:"ދިވެހި މަސްވެރިކަން",fishSiteSub:"މިހާރުގެ ކަނޑުގެ ހާލަތު، މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު، އަމާޒުކުރެވޭ މަސް، މަސްވެރިކަން ކުރާ ގޮތްތައް އަދި ކުރިއަށް އޮތް 7 ދުވަހުގެ ހާލަތު.",fishSiteBtn:"ދިވެހި މަސްވެރިކަން ހުޅުވާ ↗",
+dlTitle:"PC ގައި ދިވެހި މޫސުން ބޭނުންކުރޭ",dlWin:"⬇ PC އަށް ޑައުންލޯޑް ކުރޭ (EXE) · 71 MB",dlApk:"⬇ Android APK ޑައުންލޯޑް ކުރޭ",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑް ކޮށް ދެފަހަރު ފިތާލައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway އަށް ފިތާލާ.",
+foot:"ބްރައުޒަރުގައި ލައިވް: Open-Meteo ފޯރުކާސްޓު އާއި ކަނޑުގެ މައުލޫމާތު، Rainbow ވާރޭ، VRMM METAR މަޝާހަދާ، MMS ގެ ރަސްމީ އިންޒާރު، NASA GIBS Himawari ސެޓެލައިޓް، ވާރޭ: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0، Natural Earth ސަރަހައްދުތައް، ލޭބަލެއް ނެތް Esri މެޕް. އެކައުންޓެއް ނެތް.",
+footWarn:"ފޯރުކާސްޓަށްވުރެ ރަސްމީ އިންޒާރަށް އިތުބާރުކުރޭ. MMS އާއި NDMA ގެ އިރުޝާދަށް ތަބާވޭ.",
+wxFail:"މޫސުމުގެ މައުލޫމާތު ނުލިބުނު. ކަނެކްޝަން ބަލައި އަޕްޑޭޓްކުރޭ އަށް ފިތާލާ — ހަދާފައިވާ ނަންބަރެއް ނުދައްކާނެ.",
+welcome:[["🌦️","ދިވެހި މޫސުން","ދިވެހިރާއްޖޭގެ މިހާރުގެ މޫސުން، ދިވެހި ފުރަތަމަ — ވާރޭ، ކަނޑު، އިންޒާރު، ކެމެރާ އަދި މެޕް އެއް ސާފު ޕޭޖެއްގައި."],
+["📍","ހުޅުމާލެއިން ހުޅުވޭ","އަބަދުވެސް ހުޅުމާލެ ނުވަތަ ރައްކާކޮށްފައިވާ ތަނުން ހުޅުވޭ. GPS ބޭނުންކުރާނީ ފިތާލާއިރު އެކަނި — ސިއްރުން ނޫން."],
+["🌊","އެއް ހަގީގީ ނަންބަރު","ހުރިހާ ބައެއްގައި ވެސް އެއް މައުލޫމާތު، ސޯސާއި ވަގުތު ދައްކައި. މޮޑެލްތައް ތަފާތުނަމަ އެކަން ސާފުކޮށް ބުނެދޭނެ."]],
+next:"ކުރިއަށް",start:"ފަށަމާ",skip:"ދޫކޮށްލާ",
+cond:{0:"އުޑުމަތި ސާފު",1:"އުޑުމަތި ގިނައިން ސާފު",2:"ކޮންމެވެސް ވަރަކަށް ވިލާބޯ",3:"ވިލާބޯ",45:"ދުންފިނި",48:"ދުންފިނި",51:"މަދު ހިމަފޮދު ވާރޭ",53:"ހިމަފޮދު ވާރޭ",55:"ބާރު ހިމަފޮދު ވާރޭ",61:"މަދު ވާރޭ",63:"ވާރޭ",65:"ބޯކޮށް ވާރޭވެހުން",80:"މަދު ކެރިގަނޑު",81:"ކެރިގަނޑު",82:"ވަރަށް ބާރު ކެރިގަނޑު",95:"ވިދާގުގުރުން",96:"ވިދާގުގުރުން",99:"ވިދާގުގުރުން"},
+dirs:["އުތުރު","އުތުރު އިރުމަތި","އިރުމަތި","ދެކުނު އިރުމަތި","ދެކުނު","ދެކުނު ހުޅަނގު","ހުޅަނގު","އުތުރު ހުޅަނގު"],today:"މިއަދު",tomorrow:"މާދަމާ",
+seaState:"ކަނޑުގެ ހާލަތު",visLabel:"ފެންނަ މިންވަރު",minWord:"މިނެޓް",vrbWord:"ދިމާ ބަދަލުވާ",metBackup:"MET Norway (ބެކަޕް)",noData:"މައުލޫމާތެއް ނެތް",satLegend:"ވިލާގެ މަތީ °C ≈",
+lvlWhite:"ހުދު",lvlYellow:"ރީނދޫ",lvlOrange:"އޮރެންޖު",lvlRed:"ރަތް",lvlGreen:"ފެހި",
+cycDate:"ތާރީހު",cycTime:"ވަގުތު (ރާއްޖޭގެ ގަޑިން)",cycClass:"ފަންތި",cycPos:"ތަން",cycWind:"ވައި",cycPress:"ޕްރެޝަރު",cycPeak:"އެންމެ ބާރު",
+cycClassNote:"މިހާރުގެ ފަންތި ރިޕޯޓުގައި އޮތް ގޮތަށް؛ ދައްކާ ވައި އަކީ އެންމެ ބާރު ވައި",
+gdacsReport:"GDACS ރިޕޯޓު ↗",mmsWarnings:"MMS އިންޒާރު ↗",imdOutlook:"IMD RSMC ގެ ތޫފާން އުފެދުމުގެ ފޯރުކާސްޓު ↗",
+ariaSearch:"ތަނެއް ހޯދާ",ariaMapRegion:"މެޕުގެ ސަރަހައްދު",ariaModel:"ފޯރުކާސްޓު މޮޑެލް",ariaMapTime:"މެޕުގެ ވަގުތު",ariaPlay:"ކުޅުވާ / ހުއްޓާ",ariaFullscreen:"މުޅި ސްކްރީން",searchSub:"ދިވެހިރާއްޖެ",techErr:"ޓެކްނިކަލް މައްސަލައެއް"}};
 function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+function errText(r){return lang==="dv"?t("techErr"):r}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function num(v,d){return v==null||!isFinite(v)?"—":Number(v).toFixed(d==null?0:d)}
 function tempC(c){return c==null||!isFinite(c)?"—":(imperial?Math.round(c*9/5+32)+"°F":num(c,1)+"°C")}
 function windK(kmh){return kmh==null||!isFinite(kmh)?"—":(imperial?Math.round(kmh*0.621371)+" mph":Math.round(kmh)+" km/h")}
 function dirName(deg){if(deg==null||!isFinite(deg))return"";return t("dirs")[Math.round(deg/45)%8]}
 function fmtTime(d){try{return new Intl.DateTimeFormat(lang==="dv"?"en-GB":"en-GB",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Indian/Maldives"}).format(d)}catch(e){return d.toLocaleTimeString()}}
-function fmtDay(d){try{return new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Indian/Maldives"}).format(d)}catch(e){return d.toDateString()}}
+var DV_DAYS=["އާދިއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި","ހުކުރު","ހޮނިހިރު"];
+var DV_MONTHS=["ޖެނުއަރީ","ފެބުރުއަރީ","މާރިޗު","އެޕްރީލް","މެއި","ޖޫން","ޖުލައި","އޮގަސްޓު","ސެޕްޓެމްބަރު","އޮކްޓޯބަރު","ނޮވެމްބަރު","ޑިސެމްބަރު"];
+function mvParts(d){var p={};try{new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"numeric",timeZone:"Indian/Maldives"}).formatToParts(d).forEach(function(x){p[x.type]=x.value})}catch(e){}return p}
+function fmtDay(d){if(lang==="dv"){var p=mvParts(d),wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday];
+  if(wd!=null&&p.day&&p.month)return DV_DAYS[wd]+" "+p.day+" "+DV_MONTHS[+p.month-1]}
+  try{return new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Indian/Maldives"}).format(d)}catch(e){return d.toDateString()}}
 function condIcon(code,isDay){
   if(code>=95)return"⛈️";if(code>=80)return"🌦️";if(code>=61)return"🌧️";if(code>=51)return"🌦️";
   if(code>=45)return"🌫️";if(code===3)return"☁️";if(code===2)return isDay?"⛅":"☁️";
@@ -702,7 +719,7 @@ function renderNowStrip(){
       chip(t("humidity"),num(c.relative_humidity_2m)+"%")+
     "</div>"+
     '<div class="nowmeta">'+esc(t("updated"))+' <span class="num">'+fmtTime(new Date(D.at||Date.now()))+"</span> ("+
-      esc(t("mvt"))+") · "+(D.wx._source==="met"?"MET Norway (backup)":"Open-Meteo")+
+      esc(t("mvt"))+") · "+(D.wx._source==="met"?t("metBackup"):"Open-Meteo")+
       (D.cachedAt?" · "+esc(t("cached"))+' <span class="num">'+fmtTime(new Date(D.cachedAt))+"</span>":"")+
     "</div>";
 }
@@ -727,10 +744,10 @@ function renderHero(){
   if(D.metar){
     var m=D.metar,ageMin=m.time?Math.round((Date.now()-m.time.getTime())/60000):null;
     h+='<div class="metar"><b>'+esc(t("obsSrc"))+'</b> · '+esc(t("obsAt"))+' <span class="num">'+(m.time?fmtTime(m.time):"—")+'</span>'+
-      (ageMin!=null?' <span class="num">('+ageMin+' min)</span>':"")+(ageMin!=null&&ageMin>90?" · ⚠️ "+esc(t("stale")):"")+'<br>'+
-      '<span class="num">'+tempC(m.temp)+'</span> · '+esc(t("wind"))+' <span class="num">'+windK(m.wspdKt!=null?m.wspdKt*1.852:null)+'</span> '+(m.wdir!=null?esc(dirName(m.wdir)):"VRB")+
+      (ageMin!=null?' <span class="num">('+ageMin+" "+esc(t("minWord"))+")</span>":"")+(ageMin!=null&&ageMin>90?" · ⚠️ "+esc(t("stale")):"")+'<br>'+
+      '<span class="num">'+tempC(m.temp)+'</span> · '+esc(t("wind"))+' <span class="num">'+windK(m.wspdKt!=null?m.wspdKt*1.852:null)+'</span> '+(m.wdir!=null?esc(dirName(m.wdir)):esc(t("vrbWord")))+
       (m.gustKt?' · '+esc(t("gust"))+' <span class="num">'+windK(m.gustKt*1.852)+'</span>':"")+
-      (m.qnh?' · <span class="num">Q'+m.qnh+'</span>':"")+(m.vis!=null?' · vis <span class="num">'+(m.vis>=9999?"10+ km":(m.vis/1000)+" km")+'</span>':"")+
+      (m.qnh?' · <span class="num">Q'+m.qnh+'</span>':"")+(m.vis!=null?' · '+esc(t("visLabel"))+' <span class="num">'+(m.vis>=9999?"10+ km":(m.vis/1000)+" km")+'</span>':"")+
       '<div class="raw">'+esc(m.raw)+'</div></div>';
   }
   h+='<div class="srcline">'+esc(t(D.wx._source==="met"?"metSrc":"modelSrc"))+' · '+esc(t("updated"))+' <span class="num">'+fmtTime(new Date(D.at||Date.now()))+'</span> ('+esc(t("mvt"))+')'+
@@ -772,15 +789,15 @@ function renderRain4(){
     var total=0,peak=0,firstWet=-1;
     buckets.forEach(function(v,i){if(v==null)return;total+=v*(5/60);peak=Math.max(peak,v);if(v>=0.1&&firstWet<0)firstWet=i});
     var head;
-    if(firstWet===0)head=lang==="dv"?"މިހާރު ވާރޭ ވެހޭ":"Raining now";
+    if(firstWet===0)head=lang==="dv"?"މިހާރު ވާރޭ ވެހެމުން ދޭ":"Raining now";
     else if(firstWet>0)head=(lang==="dv"?"ވާރޭ ފަށާނީ ":"Rain starts in ")+'<span class="num">'+(firstWet*5)+'</span> '+(lang==="dv"?"މިނެޓުން":"min");
-    else head=lang==="dv"?"4 ގަޑިއިރުގައި ވާރޭ ނެތް":"No rain in the next 4 hours";
+    else head=lang==="dv"?"ކުރިއަށް އޮތް 4 ގަޑިއިރުގައި ވާރޭ ނެތް":"No rain in the next 4 hours";
     var scale=Math.max(10,peak),dry=peak<0.1;
     var upd=new Date(fetchedAt||rows[0].t*1000);
     el.innerHTML='<div class="rainhead">'+head+'</div>'+
       '<div class="barscale"><span>mm/h</span><span class="num">'+num(scale,0)+'+</span></div>'+
-      '<div class="bars'+(dry?" dry":"")+'"'+(dry?' data-note="'+(lang==="dv"?"0.0 mm/h · 4 ގަޑިއިރު ހުސް":"0.0 mm/h · dry all 4 hours")+'"':"")+'>'+buckets.map(function(v){
-      if(v==null)return '<i class="miss" style="height:16%" title="no data"></i>';
+      '<div class="bars'+(dry?" dry":"")+'"'+(dry?' data-note="'+(lang==="dv"?"0.0 mm/h · 4 ގަޑިއިރު ވާރެއެއް ނެތް":"0.0 mm/h · dry all 4 hours")+'"':"")+'>'+buckets.map(function(v){
+      if(v==null)return '<i class="miss" style="height:16%" title="'+esc(t("noData"))+'"></i>';
       var cls=v>=15?"w4":v>=7.6?"w3":v>=2.5?"w2":v>=0.1?"w1":"";
       return '<i class="'+cls+'" style="height:'+(dry?10:Math.max(3,Math.round(100*Math.sqrt(v/scale))))+'%" title="'+num(v,1)+' mm/h"></i>'}).join("")+
       '</div><div class="axis"><span>'+fmtTime(new Date())+'</span><span>+1h</span><span>+2h</span><span>+3h</span><span>+4h</span></div>'+
@@ -791,13 +808,13 @@ function renderRain4(){
   if(D.wx){
     var H=D.wx.hourly,idx=hourIndex(H.time),vals=H.precipitation.slice(idx,idx+4);
     var tot=vals.reduce(function(a,b){return a+(b||0)},0);
-    el.innerHTML='<div class="rainhead">'+(tot>=0.1?(lang==="dv"?"ވާރޭ ލިބޭނެ":"Rain expected"):(lang==="dv"?"4 ގަޑިއިރުގައި ވާރޭ ނެތް":"No rain in the next 4 hours"))+'</div>'+
-      '<p class="note"><span class="num">'+num(tot,1)+' mm</span> · '+(lang==="dv"?"މޮޑެލް ފޯރްކާސްޓް (Rainbow ނުލިބުނު)":"Model forecast (Rainbow unavailable)")+'</p>';
+    el.innerHTML='<div class="rainhead">'+(tot>=0.1?(lang==="dv"?"ވާރޭ ވެހޭނެ":"Rain expected"):(lang==="dv"?"ކުރިއަށް އޮތް 4 ގަޑިއިރުގައި ވާރޭ ނެތް":"No rain in the next 4 hours"))+'</div>'+
+      '<p class="note"><span class="num">'+num(tot,1)+' mm</span> · '+(lang==="dv"?"މޮޑެލުން ލަފާކުރާ ވާރޭ (Rainbow ނުލިބުނު)":"Model forecast (Rainbow unavailable)")+'</p>';
   }else el.innerHTML='<p class="note">—</p>';
 }
 function renderSea(){
   var el=$("#seaBody"),m=D.marine&&D.marine.current;
-  if(!m){el.innerHTML='<p class="note">'+(lang==="dv"?"ކަނޑުގެ މައުލޫމާތު ނުލިބުނު.":"Sea data unavailable right now.")+'</p>';return}
+  if(!m){el.innerHTML='<p class="note">'+(lang==="dv"?"ކަނޑުގެ މައުލޫމާތު މިހާރު ނުލިބޭ.":"Sea data unavailable right now.")+'</p>';return}
   el.innerHTML='<div class="kv">'+
     stat(t("wave"),'<span class="num">'+num(m.wave_height,1)+' m</span>')+
     stat(t("waveDir"),esc(dirName(m.wave_direction))+' <span class="num">'+num(m.wave_direction)+'°</span>')+
@@ -856,14 +873,14 @@ function renderAlerts(){
     if(last){
       var ll=alertLevel(last);
       lastBit="<small>"+esc(t("lastAlert"))+': <span class="lastlvl">'+ALERT_ICON[ll]+" "+
-        esc(ll.charAt(0).toUpperCase()+ll.slice(1))+"</span> "+esc(t("expiredWord"))+
+        esc(t("lvl"+ll.charAt(0).toUpperCase()+ll.slice(1)))+"</span> "+esc(t("expiredWord"))+
         ' <span class="num">'+alertWhen(new Date(last.expires||last.end))+"</span>"+
         (last.area?" ("+esc(last.area)+")":"")+checkedBit+ndma+"</small>";
     }else lastBit="<small>"+checkedBit.replace(/^ · /,"")+ndma+"</small>";
     strip.className="show none";
     strip.innerHTML=esc(t("noAlerts"))+lastBit;
     body.innerHTML='<p class="note">'+esc(t("noAlerts"))+
-      (last?" · "+esc(t("lastAlert"))+" "+esc(alertLevel(last))+" "+esc(t("expiredWord"))+
+      (last?" · "+esc(t("lastAlert"))+" "+esc(t("lvl"+alertLevel(last).charAt(0).toUpperCase()+alertLevel(last).slice(1)))+" "+esc(t("expiredWord"))+
         ' <span class="num">'+alertWhen(new Date(last.expires||last.end))+"</span>"+
         (last.area?" ("+esc(last.area)+")":""):"")+
       ' · '+esc(t("official"))+'</p>';
@@ -871,7 +888,7 @@ function renderAlerts(){
   }
   var a=active[0],lvl=alertLevel(a);
   strip.className="show "+lvl;
-  strip.innerHTML='<span class="lvl">'+ALERT_ICON[lvl]+" "+esc(lvl.toUpperCase())+" "+esc(t("alertWord"))+"</span>"+
+  strip.innerHTML='<span class="lvl">'+ALERT_ICON[lvl]+" "+esc(lang==="dv"?t("lvl"+lvl.charAt(0).toUpperCase()+lvl.slice(1)):lvl.toUpperCase())+" "+esc(t("alertWord"))+"</span>"+
     esc(a.description||a.headline||a.title||"MMS Alert")+
     "<small>"+(a.area?esc(a.area)+" · ":"")+
     ((a.onset||a.expires)?esc(t("valid"))+': <span class="num">'+
@@ -909,7 +926,7 @@ function renderHourlyDays(){
     '<div class="bars" style="height:80px">'+vals.map(function(v){
       var cls=v>=7.6?"w3":v>=2.5?"w2":v>=0.1?"w1":"";
       return '<i class="'+cls+'" style="height:'+Math.max(3,Math.round(100*Math.sqrt((v||0)/scale)))+'%"></i>'}).join("")+
-    '</div><div class="axis"><span>now</span><span>+24h</span><span>+48h</span></div>';
+    '</div><div class="axis"><span>'+esc(t("nowWord"))+'</span><span>+24h</span><span>+48h</span></div>';
   var Dy=D.wx.daily;
   var lo=Math.min.apply(null,Dy.temperature_2m_min.slice(0,7)),hi=Math.max.apply(null,Dy.temperature_2m_max.slice(0,7));
   days.innerHTML=Dy.time.slice(0,7).map(function(day,j){
@@ -929,7 +946,7 @@ function renderModels(){
     if(D.wx&&D.wx.hourly){var mi=hourIndex(D.wx.hourly.time),ms=0;
       for(var mj=mi;mj<Math.min(mi+24,D.wx.hourly.time.length);mj++)ms+=D.wx.hourly.precipitation[mj]||0;
       el.innerHTML='<div class="models"><div class="model"><div class="k">'+
-        (D.wx._source==="met"?"MET Norway (backup)":"Open-Meteo")+'</div><div><span class="num">'+
+        (D.wx._source==="met"?t("metBackup"):"Open-Meteo")+'</div><div><span class="num">'+
         tempC(D.wx.hourly.temperature_2m[mi])+'</span></div><div class="note">'+esc(t("rain24"))+
         ': <span class="num">'+num(ms,1)+' mm</span></div></div></div>'+
         '<p class="note" style="margin-top:10px">⚠️ '+esc(t("metModels"))+'</p>';
@@ -986,7 +1003,7 @@ function renderSunFish(){
     }
     var s=seaCall();
     fish.innerHTML='<div class="kv">'+
-      stat(t("verdict").replace("🌊 ",""),s?esc([t("safe"),t("caution"),t("rough")][s.score]):"—")+
+      stat(t("seaState"),s?esc([t("safe"),t("caution"),t("rough")][s.score]):"—")+
       (best?stat(t("fishBest"),'<span class="num">'+fmtDay(new Date(H.time[best.i]))+" "+fmtTime(new Date(H.time[best.i]))+'</span>'):"")+
       (best?stat(t("wind"),'<span class="num">'+windK(H.wind_speed_10m[best.i])+'</span>'):"")+
       '</div><p class="note">'+esc(t("fishNote"))+'</p>';
@@ -1002,7 +1019,9 @@ function applyLang(){
   document.documentElement.dir=lang==="dv"?"rtl":"ltr";
   $("#brand").textContent=t("brand");
   $("#langBtn").textContent=lang==="dv"?"English":"ދިވެހި";
-  $("#search").placeholder=t("search");
+  $("#search").placeholder=t("search");$("#search").setAttribute("aria-label",t("ariaSearch"));
+  $("#presetRow").setAttribute("aria-label",t("ariaMapRegion"));$("#modelRow").setAttribute("aria-label",t("ariaModel"));
+  $("#mapScrub").setAttribute("aria-label",t("ariaMapTime"));$("#mapPlay").setAttribute("aria-label",t("ariaPlay"));
   $("#gpsBtn").textContent=t("gps");
   $("#refreshBtn").textContent=t("refresh");
   $("#lowBtn").textContent=lowData?t("lowOn"):t("lowOff");
@@ -1812,7 +1831,7 @@ function paintLegend(){
   var stops=sc.stops.map(function(s){
     return "rgba("+s[1].join(",")+","+fa+") "+pos(s[0])+"%"}).join(",");
   var isTemp=activeLayer==="temp";
-  var title=isTemp?esc(t("tempL"))+" "+(imperial?"°F":"°C"):esc(sc.unit);
+  var title=isTemp?esc(t("tempL"))+" "+(imperial?"°F":"°C"):esc(t("satLegend"));
   el.innerHTML='<div class="ltitle num">'+title+'</div><span class="grad" style="background:linear-gradient(90deg,'+stops+')"></span>'+
     '<span class="ticks">'+(sc.tickVals||[]).map(function(v,i){
       var lbl=isTemp?(imperial?Math.round(v*9/5+32):v):sc.ticks[i];
@@ -2975,6 +2994,7 @@ function setLayer(id){
   if(id==="sat"&&!lowData)startFramePlay();
 }
 function fmtFrame(d){
+  if(lang==="dv")return fmtDay(d)+" "+fmtTime(d);
   try{return new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short",
     hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Indian/Maldives"}).format(d).replace(",","")}
   catch(e){return fmtDay(d)+" "+fmtTime(d)}
@@ -3098,7 +3118,7 @@ function paintMapStatus(forceFail){
   if(forceFail||layerFailed()){
     var reason=slot.err;
     el.innerHTML='<span class="maperr"><span class="err">'+esc(t("mapFail"))+
-      (reason?' <span class="num">('+esc(reason)+")</span>":"")+'</span>'+
+      (reason?' <span class="num">('+esc(errText(reason))+")</span>":"")+'</span>'+
       '<button type="button" class="pill" id="mapRetry">'+esc(t("retry"))+'</button>'+
       '<a class="pill" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.windy.com/?'+
       place.lat+","+place.lon+',7">'+esc(t("openWindy"))+"</a></span>";
@@ -3113,12 +3133,12 @@ function paintMapStatus(forceFail){
   var when="";
   if(activeLayer!=="sat"&&GRID&&GRID.at){
     when=" · "+fmtTime(new Date(GRID.at))+" ("+esc(t("mvt"))+")";
-    if(GRID.stale)when+=" · "+(lang==="dv"?"ރައްކާކުރި ޑޭޓާ":"saved data");
-    else if(GRID.partial)when+=" · "+(lang==="dv"?"ބައެއް ޑޭޓާ":"partial data");
+    if(GRID.stale)when+=" · "+(lang==="dv"?"ރައްކާކޮށްފައިވާ މައުލޫމާތު":"saved data");
+    else if(GRID.partial)when+=" · "+(lang==="dv"?"ބައެއް މައުލޫމާތު":"partial data");
   }
   if(slot.state==="loading"&&GRID)when+=" · "+esc(t("mapLoading"));
   var diag=slot.err;
-  if(diag&&GRID)when+=' · ⚠ <span class="num">'+esc(diag)+"</span>";
+  if(diag&&GRID)when+=' · ⚠ <span class="num">'+esc(errText(diag))+"</span>";
   var view=activePreset?esc(presetLabel(activePreset))+" · ":"";
   el.innerHTML="● "+view+esc(t(src))+(activeLayer!=="sat"?" · "+gridModel.label:"")+when+" · "+esc(t("tapHint"));
 }
@@ -3162,7 +3182,7 @@ function mapReadout(e){
     show(bits.length>1?bits:[head,esc(t("mapFail"))]);
   }).catch(function(err){
     if(seq!==tapSeq)return;
-    show([head,esc(t("mapFail"))+' <span class="num">('+esc(err&&err.message?err.message:String(err))+")</span>"]);
+    show([head,esc(t("mapFail"))+' <span class="num">('+esc(errText(err&&err.message?err.message:String(err)))+")</span>"]);
   });
 }
 /* ----- labels: regional at Asia zoom, islands only as you zoom in.
@@ -3171,7 +3191,7 @@ function mapReadout(e){
 var REGIONAL=[
 ["Arabian Sea","އަރަބި ކަނޑު",15.5,61.5,"sea",3,6.3],
 ["Indian Ocean","ހިންދު ކަނޑު",-5.5,79,"sea",3,6.3],
-["Bay of Bengal","ބޭ އޮފް ބެންގަލް",15,90.5,"sea",3.8,6.3],
+["Bay of Bengal","ބެންގާލުގެ ކަނޑު",15,90.5,"sea",3.8,6.3],
 ["Maldives","ދިވެހިރާއްޖެ",1.1,73.35,"country",3,6.3],
 ["India","އިންޑިޔާ",22.5,79,"country",3,6],["Sri Lanka","ސްރީލަންކާ",8.6,80.9,"country",3,6],
 ["Pakistan","ޕާކިސްތާން",29.8,69.5,"country",3,6],["Myanmar","މިއަންމާރު",21.9,95.9,"country",3,6],
@@ -3312,7 +3332,7 @@ function cycClassText(c){
   var txt=c.props.severitydata?String(c.props.severitydata.severitytext||""):"";
   return txt.split("(")[0].trim()||catOf(c.wind).label;
 }
-function cycWindText(c){return c.wind==null?"":"peak "+Math.round(c.wind)+" km/h ("+catOf(c.wind).label+" peak)"}
+function cycWindText(c){return c.wind==null?"":t("cycPeak")+" "+Math.round(c.wind)+" km/h ("+catOf(c.wind).label+" "+t("cycPeak")+")"}
 function classColor(cls){
   return{TD:"#6db3f2",TS:"#3ecf8e",HU:"#ffb020",TY:"#fb923c",ST:"#f87171"}[cls]||"#f2f8fc";
 }
@@ -3326,7 +3346,7 @@ function bearingDeg(a,b,c,d){
   var x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);
   return (Math.atan2(y,x)/r+360)%360;
 }
-function compass(deg){return["N","NE","E","SE","S","SW","W","NW"][Math.round(deg/45)%8]}
+function compass(deg){return lang==="dv"?t("dirs")[Math.round(deg/45)%8]:["N","NE","E","SE","S","SW","W","NW"][Math.round(deg/45)%8]}
 function parseGdacsPointLabel(lbl){
   var m=String(lbl||"").match(/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})\s*UTC/);
   if(!m)return null;
@@ -3482,11 +3502,11 @@ function renderCyclonePanel(){
       ' · <span class="num">'+Math.round(c.distKm)+" km "+compass(c.bearing)+"</span> "+esc(t("cycFrom"))+
       (c.moving!=null?" · "+esc(t("cycMoving"))+" "+compass(c.moving):"")+
       '<br><span class="note">GDACS '+esc(c.props.alertlevel||"")+" · "+esc(c.props.source||"")+
-      " · current class as reported; wind shown is the storm peak</span></p>";
+      " · "+esc(t("cycClassNote"))+"</span></p>";
     if(c.points.length){
       var nowIdx=-1;
       c.points.forEach(function(pt,i){if(pt.time.getTime()<=Date.now())nowIdx=i});
-      h+='<div class="cyc-tablewrap"><table class="cyc-table"><thead><tr><th>Date</th><th>Time (MVT)</th><th>Class</th><th>Position</th><th>Wind</th><th>Pressure</th></tr></thead><tbody>'+
+      h+='<div class="cyc-tablewrap"><table class="cyc-table"><thead><tr><th>'+esc(t("cycDate"))+'</th><th>'+esc(t("cycTime"))+'</th><th>'+esc(t("cycClass"))+'</th><th>'+esc(t("cycPos"))+'</th><th>'+esc(t("cycWind"))+'</th><th>'+esc(t("cycPress"))+'</th></tr></thead><tbody>'+
         c.points.map(function(pt,i){
           var seg=null,bd=1e9;
           c.segments.forEach(function(f){
@@ -3501,15 +3521,15 @@ function renderCyclonePanel(){
         '<p class="note">'+esc(t("cycTableNote"))+"</p>";
     }
     var report=c.props.url&&c.props.url.report;
-    h+='<p class="note">'+(report?'<a href="'+esc(report)+'" target="_blank" rel="noopener">GDACS report ↗</a> · ':"")+
-      '<a href="https://cap.meteorology.gov.mv/rss/alerts/" target="_blank" rel="noopener">MMS warnings ↗</a></p>';
+    h+='<p class="note">'+(report?'<a href="'+esc(report)+'" target="_blank" rel="noopener">'+esc(t("gdacsReport"))+'</a> · ':"")+
+      '<a href="https://cap.meteorology.gov.mv/rss/alerts/" target="_blank" rel="noopener">'+esc(t("mmsWarnings"))+'</a></p>';
   }
   /* early-watch model lows */
   h+='<p class="note" style="margin-top:10px"><b>L</b> '+esc(t("lowWatch"))+": "+
     (earlyLows.length?earlyLows.map(function(l){
       return '<span class="num">'+Math.round(l.p)+" hPa · "+num(l.lat,1)+", "+num(l.lon,1)+"</span>"}).join(" · ")
       :esc(t("lowNone")))+"<br>"+esc(t("lowNote"))+
-    ' <a href="https://rsmcnewdelhi.imd.gov.in/genesis-forecast.php" target="_blank" rel="noopener">IMD RSMC TC Genesis outlook ↗</a></p>';
+    ' <a href="https://rsmcnewdelhi.imd.gov.in/genesis-forecast.php" target="_blank" rel="noopener">'+esc(t("imdOutlook"))+'</a></p>';
   el.innerHTML=h;
   var tg2=$("#cycToggle");if(tg2)tg2.onclick=function(){cycPanelOpen=false;renderCyclonePanel()};
   $$("#cycPanel [data-cyc]").forEach(function(b){
@@ -3601,10 +3621,10 @@ var CAMS=[
  {id:"bridge",name:"Sinamalé Bridge",dv:"ސިނަމާލެ ބްރިޖު",kind:"hls",url:"https://cam-b.ozzylabs.xyz/cam1/index.m3u8"},
  {id:"westpark",name:"Malé — West Park",dv:"މާލެ — ވެސްޓް ޕާކް",kind:"hls",url:"https://cam-a.ozzylabs.xyz/cam2/index.m3u8"},
  {id:"velidhoo",name:"N. Velidhoo — Harbour",dv:"ނ. ވެލިދޫ — ބަނދަރު",kind:"frame",url:"https://atollcam.com/embed/cam/b72c8ded-4d67-474c-a492-279ed9a40c3a"},
- {id:"manadhoo",name:"N. Manadhoo — Fish Market Harbour",dv:"ނ. މަނަދޫ — މަސް މާރުކޭޓް ބަނދަރު",kind:"snap",url:"https://imgproxy.windy.com/_/full/plain/current/1793908217/original.jpg?v=2"},
+ {id:"manadhoo",name:"N. Manadhoo — Fish Market Harbour",dv:"ނ. މަނަދޫ — މަސް މާކެޓް ބަނދަރު",kind:"snap",url:"https://imgproxy.windy.com/_/full/plain/current/1793908217/original.jpg?v=2"},
  {id:"fuv1",name:"Fuvahmulah — Genmiskih Magu",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް މަގު",kind:"yt",url:"dJ3lcom_xk8"},
  {id:"fuv2",name:"Fuvahmulah — Genmiskih Fanno",dv:"ފުވައްމުލައް — ގެއްމިސްކިތް ފަންނޮ",kind:"yt",url:"HMmVUTWDN3s"},
- {id:"fuv3",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާރުކޭޓް",kind:"yt",url:"GW5qgbT80oA"}];
+ {id:"fuv3",name:"Fuvahmulah — Fish Market",dv:"ފުވައްމުލައް — މަސް މާކެޓް",kind:"yt",url:"GW5qgbT80oA"}];
 var camState={};
 /* YouTube cameras PLAY INSIDE the tile in every context — web, EXE
    (app://) and file:// alike; opening YouTube externally is not the fix
@@ -3641,7 +3661,7 @@ function camTileHTML(c){
   var guard=(c.kind==="yt"&&(st==="connecting"||st==="live"))
     ?'<div class="ytguard ytguard-top" aria-hidden="true"></div><div class="ytguard ytguard-logo" aria-hidden="true"></div>':"";
   return '<div class="cam" data-cam="'+c.id+'"><div class="stage">'+badge+
-    '<button class="fsbtn" data-fs="'+c.id+'" aria-label="Fullscreen">⛶</button>'+
+    '<button class="fsbtn" data-fs="'+c.id+'" aria-label="'+esc(t("ariaFullscreen"))+'">⛶</button>'+
     '<div class="media"></div>'+guard+poster+
     '</div><div class="meta"><b>'+esc(lang==="dv"?c.dv:c.name)+'</b><small>'+esc(c.name)+"</small>"+
     "</div></div>";
@@ -3931,7 +3951,7 @@ $("#search").addEventListener("input",function(){
   clearTimeout(searchTimer);
   if(q.length<2){box.className="";box.innerHTML="";return}
   var local=ISLANDS.filter(function(i){return i[0].toLowerCase().indexOf(q)>=0})
-    .map(function(i){return{name:i[0],dv:i[1],lat:i[2],lon:i[3],sub:"Maldives"}});
+    .map(function(i){return{name:i[0],dv:i[1],lat:i[2],lon:i[3],sub:t("searchSub")}});
   showResults(local);
   searchTimer=setTimeout(function(){
     jget("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=6&language=en",10000)
@@ -3964,8 +3984,8 @@ $("#gpsBtn").onclick=function(){
     var lat=pos.coords.latitude,lon=pos.coords.longitude,best=null,bd=1e9;
     ISLANDS.forEach(function(i){
       var d=Math.hypot(i[2]-lat,i[3]-lon);if(d<bd){bd=d;best=i}});
-    var name=bd<0.18?best[0]:(lang==="dv"?"އަހަރެންގެ ތަން":"My location");
-    var dv=bd<0.18?best[1]:"އަހަރެންގެ ތަން";
+    var name=bd<0.18?best[0]:(lang==="dv"?"މިހާރު ހުރި ތަން":"My location");
+    var dv=bd<0.18?best[1]:"މިހާރު ހުރި ތަން";
     btn.textContent=t("gps");
     setPlace({name:name,dv:dv,lat:Math.round(lat*1000)/1000,lon:Math.round(lon*1000)/1000},"gps");
   },function(){
@@ -4024,16 +4044,16 @@ $$("[data-collapse]").forEach(function(b){b.onclick=function(){
 /* ---------- welcome (first visit only) ---------- */
 (function(){
   if(store("dw2-welcomed")==="1")return;
-  var step=0,slides=t("welcome");
+  var step=0;
   function paint(){
-    var s=slides[step];
+    var slides=t("welcome"),s=slides[step];
     $("#wIcon").textContent=s[0];$("#wTitle").textContent=s[1];$("#wText").textContent=s[2];
     $("#wDots").innerHTML=slides.map(function(_,i){return '<i class="'+(i===step?"on":"")+'"></i>'}).join("");
     $("#wNext").textContent=step===slides.length-1?t("start"):t("next");
     $("#wSkip").textContent=t("skip");
   }
   function done(){store("dw2-welcomed","1");$("#welcome").className=""}
-  $("#wNext").onclick=function(){step++;if(step>=slides.length)done();else paint()};
+  $("#wNext").onclick=function(){step++;if(step>=t("welcome").length)done();else paint()};
   $("#wSkip").onclick=done;
   $("#welcome").className="show";paint();
 })();
