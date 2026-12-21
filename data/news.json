@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T04:43:53.198096Z",
-  "generatedAt": "2026-12-21T04:43:53.198096Z",
+  "checkedAt": "2026-12-21T04:48:48.782875Z",
+  "generatedAt": "2026-12-21T04:48:48.782875Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,18 +57,6 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "Alphabetun 100 billion dollaruge viyafaarikohfa taxah dhehkee enme 362 million dollar!",
-      "url": "https://sun.mv/232275",
-      "publishedAt": "2026-12-21T04:43:40Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Bura kasrathuge sababun heart attack eh jehidhaanetha?",
-      "url": "https://sun.mv/232269",
-      "publishedAt": "2026-12-21T04:38:16Z"
-    },
-    {
       "source": "VOICE",
       "title": "އެޑިއުކެޝަން މިނިސްޓަރަކަށް އާދަމް ޝަރީފް އައްޔަނު ކުރައްވައިފި",
       "url": "https://voice.mv/story/21-12-2026-0932-education-minister-akah-adam-shareef-ayyanu-kuravvaifi",
@@ -80,12 +69,6 @@
       "publishedAt": "2026-12-21T04:31:05Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Breaking news: Education Minister akah Adam Shareef ayyan kurahvaifi",
-      "url": "https://sun.mv/232284",
-      "publishedAt": "2026-12-21T04:25:47Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "އައު އެޑިއުކޭޝަން މިނިސްޓަރު ކަމަށް އާދަމް ޝަރީފް އުމަރު",
       "url": "https://dhuvas.mv/story/21-12-2026-0920-au-education-minister-kamah-adam-shareef-umar",
@@ -96,24 +79,6 @@
       "title": "Malaysia ge Barisan Coalition in Anwar ah oiy thaaeedhu anbura gengosfi; vazeerun isthiufa dhenee",
       "url": "https://dhauru.com/post/world/47464",
       "publishedAt": "2026-12-21T04:05:02Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Hrithik akee molhu actor eh, namaves rangalhu furusathuthakeh nulibey: Rakesh Roshan",
-      "url": "https://sun.mv/232276",
-      "publishedAt": "2026-12-21T04:01:10Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Amitabh dhiriulhey geyge milkuverikamuge massala qaanoon hadhaa majileehah",
-      "url": "https://sun.mv/232272",
-      "publishedAt": "2026-12-21T03:59:39Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "'Dar-E-Nijaat' vaahaka foiy, Umera ge soya eku nerenee",
-      "url": "https://sun.mv/232274",
-      "publishedAt": "2026-12-21T03:57:37Z"
     },
     {
       "source": "VOICE",
