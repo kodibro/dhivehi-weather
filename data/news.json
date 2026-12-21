@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T06:17:20.808113Z",
-  "generatedAt": "2026-12-21T06:17:20.808113Z",
+  "checkedAt": "2026-12-21T06:21:51.444972Z",
+  "generatedAt": "2026-12-21T06:21:51.444972Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އައްޑޫގައި މޫދަށް ވެއްޓުނު ޓްރެއިނިންގ ފްލައިޓް ސިފައިން ނަގައި އެއްގަމަށް އަރުވައިފި",
+      "url": "https://dhuvas.mv/story/21-12-2026-1113-addu-gai-moodhah-vettunu-training-flight-sifain-nagai-eggamah-aruvaifi",
+      "publishedAt": "2026-12-21T06:13:56Z"
+    },
     {
       "source": "VOICE",
       "title": "މެންޗެސްޓަރ ޔުނައިޓެޑަށް މި ވަނީ ކާރިސާއެއް ލައިގަނެފައި: ޕޮޗެޓީނޯ",
@@ -157,12 +163,6 @@
       "title": "ޓެރަރިޒަމުގެ ކުށް ސާބިތުވި ނުވަ މީހަކު ޢުރުދުންގައި ދަންޖައްސައި މަރާލައިފި",
       "url": "https://dhuvas.mv/story/20-12-2026-1937-terrorism-ge-kuh-saabithuvi-9-meehaku-urudhun-gai-dhan-jassai-maraalaifi",
       "publishedAt": "2026-12-20T14:37:57Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ހުޅުމާލޭ އެޕޯލޯ ޓަވަރުގެ އެޕާޓްމެންޓެއްގަ އަލިފާނުގެ ހާދިސާއެއް ހިނގައިފި",
-      "url": "https://dhuvas.mv/story/20-12-2026-1909-hulhumale-apollo-tower-ge-apartment-eggai-alifaanuge-haadhisaaeh-hingaifi",
-      "publishedAt": "2026-12-20T14:09:25Z"
     }
   ],
   "x": {
