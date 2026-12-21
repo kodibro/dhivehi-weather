@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T13:57:49.363030Z",
-  "generatedAt": "2026-12-21T13:57:49.363030Z",
+  "checkedAt": "2026-12-21T14:03:19.891024Z",
+  "generatedAt": "2026-12-21T14:03:19.891024Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މުދަލު ޒަކާތުގެ ނިޞާބު ދަށްވެއްޖެ",
+      "url": "https://voice.mv/story/21-12-2026-1901-mudhalu-zakaathuge-nishaab-dha-ah-veheje",
+      "publishedAt": "2026-12-21T14:01:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ރިއަލް އެސްޓޭޓް ޤާނޫނު އެކުލަވާލީ އިމުގެ ތެރެއިން، މިއީ ބޭނުންތެރި ޤާނޫނެއް: ޤާސިމް",
@@ -139,12 +145,6 @@
       "title": "ޕާކިސްތާނުގައި ހުރި ވިޔަފާރީގެ ފުރުޞަތުތަކުގެ ބޭނުން ދިވެހި ވިޔަފާރިވެރިން ހިފަން ރައީސް ގޮވާލައްވައިފި",
       "url": "https://dhuvas.mv/story/21-12-2026-1425-pakistan-gai-huri-viyafaareege-furusathuthakuge-beynun-dhivehi-viyafaariverin",
       "publishedAt": "2026-12-21T09:25:43Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރިއަލް އިސްޓޭޓް ބިލާއެކު، މުހިންމު ބިލްތަކެއް ރައީސުލްޖުމްހޫރިއްޔާ ތަސްދީގުކުރައްވައިފި",
-      "url": "https://voice.mv/story/21-12-2026-1413-real-estate-bilaaeku-muhinmmu-bilthakeh-raeesuljumhooriyyaa-thasdheeg-kuravvaifi",
-      "publishedAt": "2026-12-21T09:13:06Z"
     },
     {
       "source": "Dhuvas",
