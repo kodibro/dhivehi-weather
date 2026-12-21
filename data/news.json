@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T07:29:25.834461Z",
-  "generatedAt": "2026-12-21T07:29:25.834461Z",
+  "checkedAt": "2026-12-21T07:33:59.307819Z",
+  "generatedAt": "2026-12-21T07:33:59.307819Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޕާކިސްތާނުގައި ހުރި ވިޔަފާރީގެ ފުރުޞަތުތަކުގެ ބޭނުން ހިފުމަށް ރައީސް ޑރ. މުޢިއްޒު ދިވެހި ވިޔަފާރިވެރިންނަށް ގޮވާލައްވައިފި",
+      "url": "https://voice.mv/story/21-12-2026-1225-pakistan-gai-huri-fiyafaareege-furusathuthakuge-beynun-hifumah-raees-dr-muizzu",
+      "publishedAt": "2026-12-21T07:25:38Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އިސްލާމިކް މިނިސްޓަރުގެ މަގާމުން ޝަހީމް އިސްތިއުފާ ދެއްވައިފި",
@@ -151,12 +157,6 @@
       "title": "Malaysia ge Barisan Coalition in Anwar ah oiy thaaeedhu anbura gengosfi; vazeerun isthiufa dhenee",
       "url": "https://dhauru.com/post/world/47464",
       "publishedAt": "2026-12-21T04:05:02Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މެސީގެ ހެޓްރިކަކާއެކު، ކާލޯސް ޓެވޭޒްގެ ވަދާއީ މެޗު ތެވޭޒްގެ އެކުވެރިންގެ ޓީމުން ކާމިޔާބުކޮށްފި",
-      "url": "https://voice.mv/story/21-12-2026-0814-messi-ge-hattrick-aaeku-carlos-tevez-ge-vadhaaee-match-tevez-ge-ekuveringe-team",
-      "publishedAt": "2026-12-21T03:14:00Z"
     },
     {
       "source": "Dhauru",
