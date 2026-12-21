@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T04:02:19.997335Z",
-  "generatedAt": "2026-12-21T04:02:19.997335Z",
+  "checkedAt": "2026-12-21T04:06:51.491551Z",
+  "generatedAt": "2026-12-21T04:06:51.491551Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Malaysia ge Barisan Coalition in Anwar ah oiy thaaeedhu anbura gengosfi; vazeerun isthiufa dhenee",
+      "url": "https://dhauru.com/post/world/47464",
+      "publishedAt": "2026-12-21T04:05:02Z"
+    },
     {
       "source": "VOICE",
       "title": "މެސީގެ ހެޓްރިކަކާއެކު، ކާލޯސް ޓެވޭޒްގެ ވަދާއީ މެޗު ތެވޭޒްގެ އެކުވެރިންގެ ޓީމުން ކާމިޔާބުކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "Rashugai noolhey meehunahves kurimathilevey goiy hadhai gedhoru binakura scheme ah kurimathilan alun hulhuvalaifi",
       "url": "https://dhauru.com/post/news/47459",
       "publishedAt": "2026-12-20T12:12:57Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Lanka ge irudhekunun anehkaves kolhigandeh; Hukuru dhuvahun feshigen Raajje ah moosun gosvedhane",
-      "url": "https://dhauru.com/post/news/47458",
-      "publishedAt": "2026-12-20T12:12:31Z"
     }
   ],
   "x": {
