@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T06:54:00.366020Z",
-  "generatedAt": "2026-12-21T06:54:00.366020Z",
+  "checkedAt": "2026-12-21T06:58:33.532281Z",
+  "generatedAt": "2026-12-21T06:58:33.532281Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މިމަހުގެ މިހާތަނަށް 113،602 ފަތުރުވެރިން ރާއްޖެއަށް ޒިޔާރަތްކޮށްފި",
+      "url": "https://voice.mv/story/21-12-2026-1157-mi-mahuge-mihaathanh-113-602-fathuruverin-raajje-ah-ziyaaraiy-koffi",
+      "publishedAt": "2026-12-21T06:57:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ހުޅުމާލޭ ޓޯޔާޑަށް ހުއްދަނެތި ވަން މީހަކު 13،000 ރުފިޔާއިން ޖޫރިމަނާ ކޮށްފި",
@@ -139,12 +145,6 @@
       "title": "އާސެނަލްއިން ޔުނައިޓެޑް ބަލިކޮށް، ތާވަލުގެ އެއްވަނައިގައި ހަ ޕޮއިންޓުގެ ލީޑެއް ނަގައިފި",
       "url": "https://voice.mv/story/21-12-2026-0738-arsenal-in-manchester-united-balikoh-table-ge-eh-vanaiga-6-point-ge-lead-eh",
       "publishedAt": "2026-12-21T02:38:30Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޓީސީ ބަލިކޮށް ވިކްޓްރީ އެއްވަނަ މަގާމް ދަމަހައްޓައިފި",
-      "url": "https://voice.mv/story/21-12-2026-0726-tc-balikoh-victory-ehvvana-magaam-dhamahattaifi",
-      "publishedAt": "2026-12-21T02:26:10Z"
     },
     {
       "source": "Dhauru",
