@@ -6,7 +6,7 @@
 <title>Dhivehi Weather — ދިވެހި މޫސުން</title>
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
 <meta name="theme-color" content="#06283d">
-<!-- Dhivehi Weather v2.1.29 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.30 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -247,7 +247,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.29</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.30</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -354,17 +354,17 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.29</p>
+    <p class="num">Dhivehi Weather v2.1.30</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.29 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.30 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.29";
+var VERSION="2.1.30";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -436,10 +436,10 @@ updated:"އަޕްޑޭޓްކުރެވިފައި",mvt:"ރާއްޖޭގެ ގަޑިނ�
 modelSrc:"ފޯރުކާސްޓު މޮޑެލް (Open-Meteo) — މިތަނަށް ހާއްސަކޮށް",metSrc:"⚠️ ބެކަޕް ފޯރުކާސްޓު (MET Norway) — Open-Meteo ގެ މިއަދުގެ ލިމިޓް ހަމަވެފައިވާތީ ބެކަޕް ސޯސް ދައްކަނީ",metModels:"Open-Meteo މޮޑެލްތައް މުގާބަލާ ކުރެވޭނެ ގޮތެއް މިހާރު ނެތް (މިއަދުގެ ލިމިޓް ހަމަވެފައި) — ތިރީގައި ބެކަޕް ސޯސް، އެއް މޮޑެލެއް އެކަނި.",obsSrc:"މަޝާހަދާ — ވެލާނާ އެއަރޕޯޓު (VRMM) METAR",obsAt:"މަޝާހަދާ ކުރެވުނީ",stale:"އާއެއް ނޫން — ސަމާލުވެގެން ބަލާ",
 verdict:"🌊 ކަނޑުގެ ހާލަތު — ބޯޓާއި މަސްވެރިކަން",verdictSub:"ވައި، ވައިރޯޅި އަދި ރާޅުގެ އުސްމިނުން ކަނޑުގެ ހާލަތު ބުނެދޭނެ. MMS ގެ އިންޒާރަށް އެންމެ ފުރަތަމަ ތަބާވޭ.",
 safe:"ރައްކާތެރި",caution:"ސަމާލުވުން",rough:"ކަނޑު ގަދަ",vSafe:"ކުދި ބޯޓުތަކާއި މަސްވެރިކަމަށް ރަނގަޅު.",vCaution:"ނިކުމެވޭނެ، އެކަމަކު ކަނޑު ގަދަވާނެ. ކުދި ބޯޓުތައް ސަމާލުވުން.",vRough:"ކަނޑު ގަދަ — ކުދި ބޯޓުތައް ނުނިކުމޭ. MMS ގެ އިންޒާރަށް ތަބާވޭ.",
-rain4:"🌧️ ކުރިއަށް އޮތް 4 ގަޑިއިރު ތެރޭގައި ވާރޭވެހޭނެ",sea:"🌊 ކަނޑާއި ދިޔަވަރު",wave:"ރާޅުގެ އުސްމިން",waveDir:"ރާޅު އަންނަ މިސްރާބު",wavePeriod:"ރާޅުތަކުގެ ދެމެދު ވަގުތު",sst:"ކަނޑުފެނުގެ ފިނިހޫނުމިން",swell:"ސްވެލް ރާޅު",current:"ފެން ދާރަ",tide:"ކަނޑުގެ ސަތަހަ (މޮޑެލް)",
+rain4:"🌧️ ވާރޭ — ކުރިއަށް އޮތް 4 ގަޑިއިރު",sea:"🌊 ކަނޑާއި ދިޔަވަރު",wave:"ރާޅުގެ އުސްމިން",waveDir:"ރާޅު އަންނަ މިސްރާބު",wavePeriod:"ރާޅުތަކުގެ ދެމެދު ވަގުތު",sst:"ކަނޑުފެނުގެ ފިނިހޫނުމިން",swell:"ސްވެލް ރާޅު",current:"ފެން ދާރަ",tide:"ކަނޑުގެ ސަތަހަ (މޮޑެލް)",
 alerts:"⚠️ ސަރުކާރުގެ އިންޒާރު (MMS)",noAlerts:"🟢 މިހާރު MMS ގެ އިންޒާރެއް ނެތް",alertChecking:"MMS ގެ އިންޒާރު ބަލަމުން…",lastAlert:"ފަހުން ލިބުނު އިންޒާރު",expiredWord:"މުއްދަތު ހަމަވީ",checkedWord:"ބެލީ",issuedWord:"ނެރީ",alertWord:"އިންޒާރު",alertsFail:"MMS ގެ އިންޒާރު މިހާރު ނުކިޔޭ — ހަދާފައިވާ މައުލޫމާތެއް ނުދައްކާނެ. ރަސްމީ ފީޑު ބަލާ:",
 valid:"ބާރުގައި އޮތް މުއްދަތު",area:"ސަރަހައްދު",official:"ރަސްމީ MMS CAP ފީޑު",
-hourly:"🕐 ކުރިއަށް އޮތް 24 ގަޑިއިރު · ވާރޭ 48 ގަޑިއިރު",hourlySub:"ހުރިހާ ބައެއްގައި ވެސް އެއް މޮޑެލްގެ އެއް ނަންބަރު.",rain48total:"48 ގަޑިއިރުގައި ވެހޭނެ ޖުމްލަ ވާރޭ",heaviest:"ވާރޭ އެންމެ ބާރު ގަޑި",
+hourly:"🕐 ކުރިއަށް އޮތް 24 ގަޑިއިރު · ވާރޭ 48 ގަޑިއިރު",hourlySub:"ހުރިހާ ބައެއްގައި ވެސް އެއް މޮޑެލްގެ އެއް ނަންބަރު.",rain48total:"48 ގަޑިއިރުގެ ޖުމްލަ ވާރޭ",heaviest:"ވާރޭ އެންމެ ބާރު ގަޑި",
 days:"📅 7 ދުވަހުގެ މޫސުން",models:"🧭 މޮޑެލްތައް އެއްބަސްވޭތަ؟",modelsSub:"ޓްރޮޕިކަލް ވާރޭ ވެހެނީ ކުދި ސަރަހައްދުތަކުގައި — މޮޑެލްތަކުން ދައްކަނީ ތަފާތު ތަންތަނުގައި. ކުރިއަށް އޮތް 24 ގަޑިއިރުގެ ހަގީގީ ތަފާތު މިތާ؛ އެއް ނަންބަރެއް ހަދައިގެން ނުދައްކާނެ.",
 agree:"މޮޑެލްތައް ގިނައިން އެއްގޮތަށް ބުނޭ.",disagree:"ވާރޭގެ މައްޗަށް މޮޑެލްތައް ތަފާތު — އެއް ނަންބަރަކަށް ނޫން، ރޭންޖަށް އިތުބާރުކުރޭ.",rain24:"24 ގަޑިއިރުގެ ވާރޭ",tempNow:"މިހާރުގެ ފިނިހޫނުމިން",
 map:"🗺️ މިހާރުގެ މޫސުން މެޕް",mapSub:"އަހަރެމެންގެ އަމިއްލަ އޭޝިއާ ސަރަހައްދުގެ މެޕް — ވައި، ސެޓެލައިޓުން ފެންނަ ވިލާ، ވާރޭ އަދި ފިނިހޫނުމިން. ދިވެހިރާއްޖެއަށް އަންނަ މޫސުން ދެކޭނެ. ވެބާއި APK ގައި އެއްގޮތް.",mapTap:"👆 މެޕް ބޭނުންކުރުމަށް ފިތާލާ",
@@ -791,12 +791,12 @@ function renderRain4(){
     var head;
     if(firstWet===0)head=lang==="dv"?"މިހާރު ވާރޭ ވެހެމުން ދޭ":"Raining now";
     else if(firstWet>0)head=(lang==="dv"?"ވާރޭ ފަށާނީ ":"Rain starts in ")+'<span class="num">'+(firstWet*5)+'</span> '+(lang==="dv"?"މިނެޓުން":"min");
-    else head=lang==="dv"?"ކުރިއަށް އޮތް 4 ގަޑިއިރުގައި ވާރޭ ނެތް":"No rain in the next 4 hours";
+    else head=lang==="dv"?"ވާރެއެއް ނެތް":"No rain";
     var scale=Math.max(10,peak),dry=peak<0.1;
     var upd=new Date(fetchedAt||rows[0].t*1000);
     el.innerHTML='<div class="rainhead">'+head+'</div>'+
       '<div class="barscale"><span>mm/h</span><span class="num">'+num(scale,0)+'+</span></div>'+
-      '<div class="bars'+(dry?" dry":"")+'"'+(dry?' data-note="'+(lang==="dv"?"0.0 mm/h · 4 ގަޑިއިރު ވާރެއެއް ނެތް":"0.0 mm/h · dry all 4 hours")+'"':"")+'>'+buckets.map(function(v){
+      '<div class="bars'+(dry?" dry":"")+'"'+(dry?' data-note="'+(lang==="dv"?"0.0 mm/h":"0.0 mm/h")+'"':"")+'>'+buckets.map(function(v){
       if(v==null)return '<i class="miss" style="height:16%" title="'+esc(t("noData"))+'"></i>';
       var cls=v>=15?"w4":v>=7.6?"w3":v>=2.5?"w2":v>=0.1?"w1":"";
       return '<i class="'+cls+'" style="height:'+(dry?10:Math.max(3,Math.round(100*Math.sqrt(v/scale))))+'%" title="'+num(v,1)+' mm/h"></i>'}).join("")+
@@ -808,7 +808,7 @@ function renderRain4(){
   if(D.wx){
     var H=D.wx.hourly,idx=hourIndex(H.time),vals=H.precipitation.slice(idx,idx+4);
     var tot=vals.reduce(function(a,b){return a+(b||0)},0);
-    el.innerHTML='<div class="rainhead">'+(tot>=0.1?(lang==="dv"?"ވާރޭ ވެހޭނެ":"Rain expected"):(lang==="dv"?"ކުރިއަށް އޮތް 4 ގަޑިއިރުގައި ވާރޭ ނެތް":"No rain in the next 4 hours"))+'</div>'+
+    el.innerHTML='<div class="rainhead">'+(tot>=0.1?(lang==="dv"?"ވާރޭ ވެހޭނެ":"Rain expected"):(lang==="dv"?"ވާރެއެއް ނެތް":"No rain"))+'</div>'+
       '<p class="note"><span class="num">'+num(tot,1)+' mm</span> · '+(lang==="dv"?"މޮޑެލުން ލަފާކުރާ ވާރޭ (Rainbow ނުލިބުނު)":"Model forecast (Rainbow unavailable)")+'</p>';
   }else el.innerHTML='<p class="note">—</p>';
 }
