@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T07:07:53.579513Z",
-  "generatedAt": "2026-12-21T07:07:53.579513Z",
+  "checkedAt": "2026-12-21T07:12:32.378376Z",
+  "generatedAt": "2026-12-21T07:12:32.378376Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އިސްލާމިކް މިނިސްޓަރު ޑރ.ޝަހީމް އިސްތިއުފާދެއްވައިފި",
+      "url": "https://voice.mv/story/21-12-2026-1207-islamic-minister-dr-shaheem-isthiufa-dhevvaifi",
+      "publishedAt": "2026-12-21T07:07:48Z"
+    },
     {
       "source": "Dhauru",
       "title": "BREAKING: Islamic Minister Shaheem isthiufaa dhevvaifi",
@@ -151,12 +157,6 @@
       "title": "މެސީގެ ހެޓްރިކަކާއެކު، ކާލޯސް ޓެވޭޒްގެ ވަދާއީ މެޗު ތެވޭޒްގެ އެކުވެރިންގެ ޓީމުން ކާމިޔާބުކޮށްފި",
       "url": "https://voice.mv/story/21-12-2026-0814-messi-ge-hattrick-aaeku-carlos-tevez-ge-vadhaaee-match-tevez-ge-ekuveringe-team",
       "publishedAt": "2026-12-21T03:14:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އާސެނަލްއިން ޔުނައިޓެޑް ބަލިކޮށް، ތާވަލުގެ އެއްވަނައިގައި ހަ ޕޮއިންޓުގެ ލީޑެއް ނަގައިފި",
-      "url": "https://voice.mv/story/21-12-2026-0738-arsenal-in-manchester-united-balikoh-table-ge-eh-vanaiga-6-point-ge-lead-eh",
-      "publishedAt": "2026-12-21T02:38:30Z"
     },
     {
       "source": "Dhauru",
