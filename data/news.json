@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T15:30:45.265706Z",
-  "generatedAt": "2026-12-21T15:30:45.265706Z",
+  "checkedAt": "2026-12-21T15:35:20.322754Z",
+  "generatedAt": "2026-12-21T15:35:20.322754Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Haze ge asaru boduvaathee sihhee gothun samaalu vaan edhefi",
+      "url": "https://dhauru.com/post/news/47486",
+      "publishedAt": "2026-12-21T15:32:13Z"
+    },
     {
       "source": "Dhauru",
       "title": "MDP ge primary gai vaadha kuran buraasfathi gai hulhuvaalanee",
@@ -127,12 +133,6 @@
       "title": "Ooredoo ge ATV promotion: Baakee enme 10 dhuvas",
       "url": "https://dhauru.com/post/business/47482",
       "publishedAt": "2026-12-21T10:25:13Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Maalee thanavaskan nethas Home Schooling dhevey goiy hadhaifi",
-      "url": "https://dhauru.com/post/news/47481",
-      "publishedAt": "2026-12-21T09:57:53Z"
     },
     {
       "source": "Dhuvas",
