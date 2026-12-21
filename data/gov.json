@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-21T09:39:16.140099Z",
-  "generatedAt": "2026-12-21T09:39:16.140099Z",
-  "error": "island Fuvahmulah failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-21T09:44:34.221045Z",
+  "generatedAt": "2026-12-21T09:44:34.221045Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -589,8 +589,43 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": null,
-      "table5day": []
+      "windKmh": 7.8,
+      "gustKmh": 14.4,
+      "directionDeg": 307,
+      "pressureHpa": 1011.5,
+      "tempC": 27.2,
+      "table5day": [
+        {
+          "date": "2026-12-21",
+          "maxGustKmh": 13.5,
+          "rainMm": 9.0
+        },
+        {
+          "date": "2026-12-22",
+          "maxGustKmh": 13.9,
+          "rainMm": 2.6
+        },
+        {
+          "date": "2026-12-23",
+          "maxGustKmh": 16.4,
+          "rainMm": 14.2
+        },
+        {
+          "date": "2026-12-24",
+          "maxGustKmh": 14.8,
+          "rainMm": 12.3
+        },
+        {
+          "date": "2026-12-25",
+          "maxGustKmh": 13.1,
+          "rainMm": 5.1
+        },
+        {
+          "date": "2026-12-26",
+          "maxGustKmh": 15.4,
+          "rainMm": 3.9
+        }
+      ]
     },
     {
       "name": "Addu City",
