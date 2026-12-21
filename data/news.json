@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T06:58:33.532281Z",
-  "generatedAt": "2026-12-21T06:58:33.532281Z",
+  "checkedAt": "2026-12-21T07:03:09.469515Z",
+  "generatedAt": "2026-12-21T07:03:09.469515Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "BREAKING: Islamic Minister Shaheem isthiufaa dhevvaifi",
+      "url": "https://dhauru.com/post/news/47470",
+      "publishedAt": "2026-12-21T07:03:11Z"
+    },
     {
       "source": "VOICE",
       "title": "މިމަހުގެ މިހާތަނަށް 113،602 ފަތުރުވެރިން ރާއްޖެއަށް ޒިޔާރަތްކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "މައިންޑްސެޓް މާސްޓަރީ 2027 — އަފީފާއި އެކު ޖެނުއަރީގައި ބާއްވަނީ",
       "url": "https://dhuvas.mv/story/20-12-2026-2120-mind-set-mastery-2027-afeef-aai-eku-january-gai-baavvany",
       "publishedAt": "2026-12-20T16:20:49Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Kaani thoofaanah fahu kanduthakuge kilanbukan bodu; murakathah bindhaigen hingaidhaane: Dhiraasa",
-      "url": "https://dhauru.com/post/news/47461",
-      "publishedAt": "2026-12-20T15:53:23Z"
     }
   ],
   "x": {
