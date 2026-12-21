@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T15:49:16.386313Z",
-  "generatedAt": "2026-12-21T15:49:16.386313Z",
+  "checkedAt": "2026-12-21T15:53:54.458562Z",
+  "generatedAt": "2026-12-21T15:53:54.458562Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "PNF ge registrar akah Minister Ihsan ayyanu koffi",
+      "url": "https://dhauru.com/post/news/47488",
+      "publishedAt": "2026-12-21T15:52:33Z"
+    },
     {
       "source": "Dhauru",
       "title": "Haze ge asaru boduvaathee sihhee gothun samaalu vaan edhefi",
@@ -133,12 +139,6 @@
       "title": "MDP ah RasMale' mahsalaigai ehbainuvevi jagadaa",
       "url": "https://dhauru.com/post/report/47468",
       "publishedAt": "2026-12-21T10:31:16Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Ooredoo ge ATV promotion: Baakee enme 10 dhuvas",
-      "url": "https://dhauru.com/post/business/47482",
-      "publishedAt": "2026-12-21T10:25:13Z"
     },
     {
       "source": "Dhuvas",
