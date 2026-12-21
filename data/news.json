@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T10:45:42.699102Z",
-  "generatedAt": "2026-12-21T10:45:42.699102Z",
+  "checkedAt": "2026-12-21T10:50:16.584412Z",
+  "generatedAt": "2026-12-21T10:50:16.584412Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރިއަލް އެސްޓޭޓް ބިލަކީ ވަރަށް ފުޅާދާއިރާއެއްގައި މަޝްވަރާކުރެވިގެން ތަސްދީގު ކުރެވުނު ބިލެއް: ރައީސް",
+      "url": "https://voice.mv/story/21-12-2026-1549-real-estate-bilakee-varah-fulhaa-dhaairaa-eh-gai-mashvaraa-kurevigen-thasdheegu",
+      "publishedAt": "2026-12-21T10:49:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "MDP ah RasMale' mahsalaigai ehbainuvevi jagadaa",
@@ -145,12 +151,6 @@
       "title": "ހަންގަނޑާއި ބަރުދަނާއި ވަރުބަލިކަމުން، އިންސިއުލިން ރެޒިސްޓެންސްގެ ނިޝަންތައް!",
       "url": "https://dhuvas.mv/story/21-12-2026-1237-hangandaai-barudhanaai-varubalikan-insulin-resistance-ge-nishaanthah",
       "publishedAt": "2026-12-21T07:37:31Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޕާކިސްތާނުގައި ހުރި ވިޔަފާރީގެ ފުރުޞަތުތަކުގެ ބޭނުން ހިފުމަށް ރައީސް ޑރ. މުޢިއްޒު ދިވެހި ވިޔަފާރިވެރިންނަށް ގޮވާލައްވައިފި",
-      "url": "https://voice.mv/story/21-12-2026-1225-pakistan-gai-huri-fiyafaareege-furusathuthakuge-beynun-hifumah-raees-dr-muizzu",
-      "publishedAt": "2026-12-21T07:25:38Z"
     },
     {
       "source": "Dhuvas",
