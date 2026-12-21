@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T13:48:34.674678Z",
-  "generatedAt": "2026-12-21T13:48:34.674678Z",
+  "checkedAt": "2026-12-21T13:53:14.585639Z",
+  "generatedAt": "2026-12-21T13:53:14.585639Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރިއަލް އެސްޓޭޓް ޤާނޫނު އެކުލަވާލީ އިމުގެ ތެރެއިން، މިއީ ބޭނުންތެރި ޤާނޫނެއް: ޤާސިމް",
+      "url": "https://voice.mv/story/21-12-2026-1848-real-estate-qaanoonu-ekulavaalee-imuge-therein-mee-beynuntheri-qaanooneh-qasim",
+      "publishedAt": "2026-12-21T13:48:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އިސްތިއުފާއާ އެކު ޝަހީމް ހާމަކުރެއްވި ވާހަކަތައް ރައީސް ދޮގު ކުރައްވައިފި",
@@ -151,12 +157,6 @@
       "title": "ބަލިވުމުގެ ކުރިން ރައްކާތެރިކުރުމަށް އިންވެސްޓުކުރުމީ ޤައުމީ ވާޖިބެއް: ފަސްޓް ލޭޑީ",
       "url": "https://dhuvas.mv/story/21-12-2026-1353-balivumuge-kurin-rakkaatheri-kurumah-invest-kurumakee-gaumee-vaajibeh-first-lady",
       "publishedAt": "2026-12-21T08:53:06Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެމްއެންޔޫ ފަހި ސުފުރާ 2027 ގައި ބައިވެރިވުމުގެ ފުރުސަތު ހުޅުވާލައިފި",
-      "url": "https://voice.mv/story/21-12-2026-1307-mnu-ge-fahi-sufuraa-2027-gai-baiveri-vumuge-furusathu-hulhuvaalaifi",
-      "publishedAt": "2026-12-21T08:07:00Z"
     },
     {
       "source": "Dhuvas",
