@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T17:02:57.940773Z",
-  "generatedAt": "2026-12-21T17:02:57.940773Z",
+  "checkedAt": "2026-12-21T17:07:33.336899Z",
+  "generatedAt": "2026-12-21T17:07:33.336899Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރަސްމާލެއިން ބިން ދެނީ ދާއިމީކޮށް ކުލި ލިބޭ އުސޫލުން، އެއްފަހަރާ ނަގާ އުސޫލަކުން ނޫން: މުއްތަލިބް",
+      "url": "https://voice.mv/story/21-12-2026-2206-rasmale-in-bin-dhenee-dhaaimeekoh-kuli-libey-usoolun-ehfaharaa-nagaa-usoolakun",
+      "publishedAt": "2026-12-21T17:06:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Raees govaalevvee raajje akee mudhaa vikkaa baazaareh ge gothugai nudheki, gulhigen invest kurumah",
@@ -115,12 +121,6 @@
       "title": "މުދަލު ޒަކާތުގެ ނިޞާބު ދަށްވެއްޖެ",
       "url": "https://voice.mv/story/21-12-2026-1901-mudhalu-zakaathuge-nishaab-dha-ah-veheje",
       "publishedAt": "2026-12-21T14:01:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރިއަލް އެސްޓޭޓް ޤާނޫނު އެކުލަވާލީ އިމުގެ ތެރެއިން، މިއީ ބޭނުންތެރި ޤާނޫނެއް: ޤާސިމް",
-      "url": "https://voice.mv/story/21-12-2026-1848-real-estate-qaanoonu-ekulavaalee-imuge-therein-mee-beynuntheri-qaanooneh-qasim",
-      "publishedAt": "2026-12-21T13:48:00Z"
     },
     {
       "source": "Dhuvas",
