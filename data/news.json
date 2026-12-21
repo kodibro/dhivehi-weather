@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T02:39:08.598254Z",
-  "generatedAt": "2026-12-21T02:39:08.598254Z",
+  "checkedAt": "2026-12-21T02:43:46.787940Z",
+  "generatedAt": "2026-12-21T02:43:46.787940Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އާސެނަލްއިން ޔުނައިޓެޑް ބަލިކޮށް، ތާވަލުގެ އެއްވަނައިގައި ހަ ޕޮއިންޓުގެ ލީޑެއް ނަގައިފި",
+      "url": "https://voice.mv/story/21-12-2026-0738-arsenal-in-manchester-united-balikoh-table-ge-eh-vanaiga-6-point-ge-lead-eh",
+      "publishedAt": "2026-12-21T02:38:30Z"
+    },
     {
       "source": "VOICE",
       "title": "ޓީސީ ބަލިކޮށް ވިކްޓްރީ އެއްވަނަ މަގާމް ދަމަހައްޓައިފި",
@@ -115,12 +121,6 @@
       "title": "ސައިކަލަކުން ޖެހި މީހަކު ނިޔާވި މައްސަލަ: ކުށް ސާބިތުވެއްޖެ، ހަ އަހަރުގެ ޖަލު ހުކުމެއް އަތުވެދާނެ",
       "url": "https://voice.mv/story/20-12-2026-1932-cycle-akun-jehi-meehaku-maruvi-massala-eh-kuh-saabithuvejje",
       "publishedAt": "2026-12-20T14:32:34Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހެލްޕް ޓު ބައި\" އަދި \"ހެލްޕް ޓު ބިލްޑް\" ސްކީމަށް ބޮޑު ތަރުހީބެއް",
-      "url": "https://voice.mv/story/20-12-2026-1926-help-to-buy-adhi-to-build-sschemes-ah-bodu-tharuheebeh",
-      "publishedAt": "2026-12-20T14:26:21Z"
     },
     {
       "source": "Dhuvas",
