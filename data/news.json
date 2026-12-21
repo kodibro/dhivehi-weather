@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-21T05:25:46.718935Z",
-  "generatedAt": "2026-12-21T05:25:46.718935Z",
+  "checkedAt": "2026-12-21T05:30:43.451624Z",
+  "generatedAt": "2026-12-21T05:30:43.451624Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -63,10 +62,34 @@
       "publishedAt": "2026-12-21T05:21:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Bihuge agu adhi ves dhasheh nuvey, keyheh mihaaru 680 ruffiya ah",
+      "url": "https://sun.mv/232286",
+      "publishedAt": "2026-12-21T05:17:39Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Israel sifain Palestine ge 63 meehun hayyarukoffi",
       "url": "https://dhauru.com/post/world/47466",
       "publishedAt": "2026-12-21T05:06:29Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Aanmukoh vai saafu, dhekunuge rah thakahves vai nusaafuvaan fashaifi",
+      "url": "https://sun.mv/232285",
+      "publishedAt": "2026-12-21T04:48:58Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Alphabetun 100 billion dollaruge viyafaarikohfa taxah dhehkee enme 362 million dollar!",
+      "url": "https://sun.mv/232275",
+      "publishedAt": "2026-12-21T04:43:40Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Bura kasrathuge sababun heart attack eh jehidhaanetha?",
+      "url": "https://sun.mv/232269",
+      "publishedAt": "2026-12-21T04:38:16Z"
     },
     {
       "source": "VOICE",
@@ -81,6 +104,12 @@
       "publishedAt": "2026-12-21T04:31:05Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Breaking news: Education Minister akah Adam Shareef ayyan kurahvaifi",
+      "url": "https://sun.mv/232284",
+      "publishedAt": "2026-12-21T04:25:47Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "އައު އެޑިއުކޭޝަން މިނިސްޓަރު ކަމަށް އާދަމް ޝަރީފް އުމަރު",
       "url": "https://dhuvas.mv/story/21-12-2026-0920-au-education-minister-kamah-adam-shareef-umar",
@@ -91,6 +120,12 @@
       "title": "Malaysia ge Barisan Coalition in Anwar ah oiy thaaeedhu anbura gengosfi; vazeerun isthiufa dhenee",
       "url": "https://dhauru.com/post/world/47464",
       "publishedAt": "2026-12-21T04:05:02Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Hrithik akee molhu actor eh, namaves rangalhu furusathuthakeh nulibey: Rakesh Roshan",
+      "url": "https://sun.mv/232276",
+      "publishedAt": "2026-12-21T04:01:10Z"
     },
     {
       "source": "VOICE",
