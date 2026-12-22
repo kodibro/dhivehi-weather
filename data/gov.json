@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-22T14:08:43.512628Z",
-  "generatedAt": "2026-12-22T14:08:43.512628Z",
+  "checkedAt": "2026-12-22T14:13:19.399714Z",
+  "generatedAt": "2026-12-22T14:13:19.399714Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -149,13 +149,11 @@
       "description": "Strong winds of 22 – 27 mph with gusts of 45 mph and rough seas expected.",
       "issuedAt": "2026-12-11T15:10:03Z",
       "url": "https://cap.meteorology.gov.mv/rss/alerts/3520",
-      "area": "From Raa Atoll to Meemu Atoll",
-      "onset": "2026-12-11T15:30:00Z",
-      "expires": "2026-12-11T21:00:00Z",
-      "event": "Wind, Rough Seas, Gust",
-      "severity": "Minor",
-      "latMin": 2.70008,
-      "latMax": 6.04184
+      "area": null,
+      "onset": null,
+      "expires": null,
+      "event": null,
+      "severity": null
     }
   ],
   "bridge": {
