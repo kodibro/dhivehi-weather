@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T08:30:56.889098Z",
-  "generatedAt": "2026-12-22T08:30:56.889098Z",
+  "checkedAt": "2026-12-22T08:35:32.781798Z",
+  "generatedAt": "2026-12-22T08:35:32.781798Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ހިޔާ ސަހަރު މީހުންނަށް އާންމު އުނދަގުލަކަށް ވީ މީހަކު ފުލުހުންގެ ބެލުމުގެ ދަށަށް ގެންގޮސްފި",
+      "url": "https://voice.mv/story/22-12-2026-1333-hiya-saharu-tower-thakugai-valhi-hifaigen-ulhey-kamah-bunaa-meehaku-fuluhunge",
+      "publishedAt": "2026-12-22T08:33:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ދިވެހިންނަށް މާކިއުރީގެ ނުރައްކާތެރިކަން ހުރީ ކިހާވަރަކަށް؟",
@@ -145,12 +151,6 @@
       "title": "ރާއްޖޭގެ ސްކައުޓް ހަރަކާތުގެ އެއް ބާނީ އިމާދު ނިޔާވެއްޖެ",
       "url": "https://dhuvas.mv/story/22-12-2026-1107-raajjeyge-scout-harakaathuge-1-baanee-imad-niyaavejje",
       "publishedAt": "2026-12-22T06:07:56Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ވިޔަފާރިއާއި ފަތުރުވެރިކަމާއި ބެހޭގޮތުން ޕާކިސްތާނުގެ މެރިޓައިމް އެފެއާޒްގެ ވަޒީރު ރައީސްއާ މަޝްވަރާކުރައްވައިފި",
-      "url": "https://voice.mv/story/22-12-2026-1102-viyafaari-aai-fathuruveri-kamaai-behey-gothun-pakistan-ge-maritime-affairs-ge",
-      "publishedAt": "2026-12-22T06:02:00Z"
     },
     {
       "source": "Dhauru",
