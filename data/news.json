@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T11:40:22.549516Z",
-  "generatedAt": "2026-12-22T11:40:22.549516Z",
+  "checkedAt": "2026-12-22T11:44:55.706329Z",
+  "generatedAt": "2026-12-22T11:44:55.706329Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޗައިނާގެ ހޮސްޕިޓަލް މަނަވަރެއް، އަންނަ މަހު ރާއްޖެއަށް",
+      "url": "https://voice.mv/story/22-12-2026-1643-china-ge-hospital-manavaru-anna-mahu-raajje-ah",
+      "publishedAt": "2026-12-22T11:43:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ދުންފުހުގެ ސަބަބުން ދުރުފެންނަ މިންވަރު ދެ ކިލޯމީޓަރަށް ދަށްވެއްޖެ",
@@ -145,12 +151,6 @@
       "title": "ހުޅުމާލޭގައި ފެމިލީ ކޯޓުގެ ޚިދުމަތް ދިނުމަށް ޔުނިޓެއް ހުޅުވައިފި",
       "url": "https://dhuvas.mv/story/22-12-2026-1249-hulhumale-gai-family-court-ge-hidhumay-dhinumah-unit-eh-hulhuvaifi",
       "publishedAt": "2026-12-22T07:49:56Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އިމާދު ނިޔާވުމުގެ ހިތާމައިގައި ރައީސުލްޖުމްހޫރިއްޔާ ޑރ. މުއިއްޒު ތަޢުޒިޔާ ވިދާޅުވެއްޖެ",
-      "url": "https://voice.mv/story/22-12-2026-1224-imad-niyaavumuge-hithaamaiga-raeesuljumhooriyyaa-dr-muizz-thauziyaa",
-      "publishedAt": "2026-12-22T07:24:46Z"
     },
     {
       "source": "Dhuvas",
