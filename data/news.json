@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T07:44:49.116443Z",
-  "generatedAt": "2026-12-22T07:44:49.116443Z",
+  "checkedAt": "2026-12-22T07:49:23.549531Z",
+  "generatedAt": "2026-12-22T07:49:23.549531Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
   ],
   "items": [
     {
+      "source": "VOICE",
+      "title": "އިމާދު ނިޔާވުމުގެ ހިތާމައިގައި ރައީސުލްޖުމްހޫރިއްޔާ ޑރ. މުއިއްޒު ތަޢުޒިޔާ ވިދާޅުވެއްޖެ",
+      "url": "https://voice.mv/story/22-12-2026-1224-imad-niyaavumuge-hithaamaiga-raeesuljumhooriyyaa-dr-muizz-thauziyaa",
+      "publishedAt": "2026-12-22T07:24:46Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ހިޔާ ޓަވަރުތަކުގައި އާންމުންނަށް ވަޅިން ބިރު ދައްކަމުން ދިޔަ މީހަކު ހައްޔަރުކޮށްފި",
       "url": "https://dhuvas.mv/story/22-12-2026-1224-hiyaa-tower-thakugai-aanmunnah-valhin-biru-dhakkamun-dhiya-meehaku-hayyaru-koffi",
@@ -73,6 +79,12 @@
       "title": "އައިޖީއެމްއެޗްގައި ފުރަތަމަ ފަހަރަށް ބަލިމީހާ ހޭނުނައްތާ ސިކުނޑީގެ އޮޕަރޭޝަނެއް ކާމިޔާބުކަމާއެކު ފުރިހަމަކޮށްފި",
       "url": "https://voice.mv/story/22-12-2026-1200-igmh-gai-furathama-faharah-bali-meehaa-hey-nunahthaa-sikundeege-operation-eh",
       "publishedAt": "2026-12-22T07:00:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "މަނީ ލޯންޑަރިންގެ ތުހުމަތުކޮށް އަޒަރުބައިޖާނުގެ ޖަލުގައި ހުރި ނޫސްވެރިޔަކު މަރުވެއްޖެ",
+      "url": "https://dhuvas.mv/story/22-12-2026-1152-money-laundering-ge-thuhumathu-koh-azerbaijan-ge-jalugai-huri-noosveriaku",
+      "publishedAt": "2026-12-22T06:52:18Z"
     },
     {
       "source": "VOICE",
@@ -135,12 +147,6 @@
       "publishedAt": "2026-12-22T05:48:13Z"
     },
     {
-      "source": "VOICE",
-      "title": "1،732 ފަތުރުވެރިންނާއެކު \"އެމްއެސް އެމްޕްރެސް\" މާލެއަށް",
-      "url": "https://voice.mv/story/22-12-2026-1047-1-732-fathuruverinnaa-eku-ms-empress-male-ah",
-      "publishedAt": "2026-12-22T05:47:00Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Imaadh: Vakivegen e dhiyaee Dhivehi scout ge mai thabu",
       "url": "https://dhauru.com/post/people/47491",
@@ -151,12 +157,6 @@
       "title": "ޑޮލަރު މާރުކުރުމުގެ ޝަރުތަށް ލުޔެއް ހޯދުމަށް މަޓީން އެމްއެމްއޭއާ މަޝްވަރާކޮށްފި",
       "url": "https://dhuvas.mv/story/22-12-2026-1029-dollar-maaru-kurumuge-sharuthah-luyeh-hoadhumah-mati-in-mma-aai-mashvaraa-koffi",
       "publishedAt": "2026-12-22T05:29:02Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކަރަންޓު ބިލު ބޮޑުވާ ކަން ނޭނގި ގޭތެރޭގައި ކުރެވޭ ކަންކަން!",
-      "url": "https://dhuvas.mv/story/22-12-2026-0949-karantu-bill-boduvaa-kan-neyngi-geythereygai-kurevey-kankan",
-      "publishedAt": "2026-12-22T04:49:33Z"
     },
     {
       "source": "Dhauru",
