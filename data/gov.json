@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-22T22:34:04.302401Z",
-  "generatedAt": "2026-12-22T22:34:04.302401Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-22T22:38:43.962524Z",
+  "generatedAt": "2026-12-22T22:38:43.962524Z",
+  "error": "atoll Dhaalu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -331,9 +331,9 @@
       "lon": 73.0,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-24T18:00",
-      "peakGustKmh": 31.7,
-      "rain48mm": 2.2,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
