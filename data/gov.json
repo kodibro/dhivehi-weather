@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-22T05:40:02.469619Z",
-  "generatedAt": "2026-12-22T05:40:02.469619Z",
+  "checkedAt": "2026-12-22T05:44:51.652496Z",
+  "generatedAt": "2026-12-22T05:44:51.652496Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -589,11 +589,11 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 10.7,
-      "gustKmh": 16.9,
-      "directionDeg": 31,
-      "pressureHpa": 1013.1,
-      "tempC": 28.2,
+      "windKmh": 10.6,
+      "gustKmh": 16.6,
+      "directionDeg": 26,
+      "pressureHpa": 1012.9,
+      "tempC": 28.3,
       "table5day": [
         {
           "date": "2026-12-22",
@@ -633,9 +633,9 @@
       "lat": -0.64,
       "lon": 73.17,
       "windKmh": 11.8,
-      "gustKmh": 17.6,
-      "directionDeg": 26,
-      "pressureHpa": 1013.1,
+      "gustKmh": 17.3,
+      "directionDeg": 21,
+      "pressureHpa": 1012.9,
       "tempC": 28.6,
       "table5day": [
         {
