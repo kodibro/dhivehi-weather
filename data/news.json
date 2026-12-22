@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T06:49:34.086461Z",
-  "generatedAt": "2026-12-22T06:49:34.086461Z",
+  "checkedAt": "2026-12-22T06:54:10.408217Z",
+  "generatedAt": "2026-12-22T06:54:10.408217Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -75,10 +75,22 @@
       "publishedAt": "2026-12-22T06:45:55Z"
     },
     {
+      "source": "VOICE",
+      "title": "އިސްލާމިކް މިނިސްޓަރު ކަމަށް މުޙައްމަދު ސިފާން އައްޔަނުކުރައްވައިފި",
+      "url": "https://voice.mv/story/22-12-2026-1144-islamic-minister-kamah-mohamed-sifaan-ayyanu-kuravvaifi",
+      "publishedAt": "2026-12-22T06:44:35Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Hulhumale' Court uvaalumun 8 aharu vee accident maruge massalaige hukum lasvejje",
       "url": "https://dhauru.com/post/news/47493",
       "publishedAt": "2026-12-22T06:28:30Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ރާއްޖޭގެ ސްކައުޓް ހަރަކާތުގެ އެއް ބާނީ އިމާދު ނިޔާވެއްޖެ",
+      "url": "https://dhuvas.mv/story/22-12-2026-1107-raajjeyge-scout-harakaathuge-1-baanee-imad-niyaavejje",
+      "publishedAt": "2026-12-22T06:07:56Z"
     },
     {
       "source": "VOICE",
@@ -135,12 +147,6 @@
       "publishedAt": "2026-12-22T04:49:33Z"
     },
     {
-      "source": "VOICE",
-      "title": "މެންޗެސްޓަރ ސިޓީގެ އިސްތިއުނާފުގެ އަޑުއެހުންތައް ނިންމާލައިފި",
-      "url": "https://voice.mv/story/22-12-2026-0939-manchester-city-ge-isthiunaaf-ge-adu-ehuntah-ninmaalaifi",
-      "publishedAt": "2026-12-22T04:39:00Z"
-    },
-    {
       "source": "Dhauru",
       "title": "REPORT - Chagos hoadhan othee diplomacy ge 'kandu gadha' dhathureh, Raajje ah vaane?",
       "url": "https://dhauru.com/post/report/47490",
@@ -157,12 +163,6 @@
       "title": "ފޮނުވި ފަރާތް ނުބުނެ 3،700 ޓަނުގެ އަސްކަރީ ސާމާނު ލިބުނުކަން އިޒްރޭލުން ހާމަކޮށްފި",
       "url": "https://dhuvas.mv/story/22-12-2026-0924-fonuvi-faraaiy-nubune-3-700-tanuge-askaree-saamaanu-libunukan-israel-in",
       "publishedAt": "2026-12-22T04:24:32Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އިނގިރޭސިވިލާތަށް ދިޔަ ޓިއުނީޝިއާ ކުދިންތަކެއް ގެއްލުން، މައްސަލަ އެނބުރުނީ ތަފާތު ގޮތަކަށް!",
-      "url": "https://dhuvas.mv/story/22-12-2026-0920-landanah-dhiya-tiuneeshiaage-12-kujjaku-gelli-dhathuru-inthizaamukuri-meehaage",
-      "publishedAt": "2026-12-22T04:20:00Z"
     }
   ],
   "x": {
