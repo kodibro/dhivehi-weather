@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T05:58:55.053781Z",
-  "generatedAt": "2026-12-22T05:58:55.053781Z",
+  "checkedAt": "2026-12-22T06:03:30.457723Z",
+  "generatedAt": "2026-12-22T06:03:30.457723Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ވިޔަފާރިއާއި ފަތުރުވެރިކަމާއި ބެހޭގޮތުން ޕާކިސްތާނުގެ މެރިޓައިމް އެފެއާޒްގެ ވަޒީރު ރައީސްއާ މަޝްވަރާކުރައްވައިފި",
+      "url": "https://voice.mv/story/22-12-2026-1102-viyafaari-aai-fathuruveri-kamaai-behey-gothun-pakistan-ge-maritime-affairs-ge",
+      "publishedAt": "2026-12-22T06:02:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އައިޖީއެމްއެޗްގައި ރޮބޮޓް މެދުވެރިކޮށް ކުރާ ކޮމްޕްލެކްސް އެންޑޯމެޓްރިއޯސިސް ސާޖަރީ ހަދައިފި",
@@ -133,12 +139,6 @@
       "title": "ފޮނުވި ފަރާތް ނުބުނެ 3،700 ޓަނުގެ އަސްކަރީ ސާމާނު ލިބުނުކަން އިޒްރޭލުން ހާމަކޮށްފި",
       "url": "https://dhuvas.mv/story/22-12-2026-0924-fonuvi-faraaiy-nubune-3-700-tanuge-askaree-saamaanu-libunukan-israel-in",
       "publishedAt": "2026-12-22T04:24:32Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެސްޓަންވިލާ އަތުން ޗެލްސީ ބަލިވެ، މާޔޫސްކަމެއްގެ ތެރެއަށް",
-      "url": "https://voice.mv/story/22-12-2026-0923-aston-villa-athun-chelsea-balive-maayoos-kameh-ge-thereyah",
-      "publishedAt": "2026-12-22T04:23:00Z"
     },
     {
       "source": "Dhuvas",
