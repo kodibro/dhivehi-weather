@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-22T23:30:05.138095Z",
-  "generatedAt": "2026-12-22T23:30:05.138095Z",
-  "error": "island Male failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-22T23:35:07.327778Z",
+  "generatedAt": "2026-12-22T23:35:07.327778Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -417,8 +417,43 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": null,
-      "table5day": []
+      "windKmh": 22.0,
+      "gustKmh": 28.1,
+      "directionDeg": 68,
+      "pressureHpa": 1011.5,
+      "tempC": 28.1,
+      "table5day": [
+        {
+          "date": "2026-12-23",
+          "maxGustKmh": 24.2,
+          "rainMm": 0.0
+        },
+        {
+          "date": "2026-12-24",
+          "maxGustKmh": 23.4,
+          "rainMm": 0.0
+        },
+        {
+          "date": "2026-12-25",
+          "maxGustKmh": 21.0,
+          "rainMm": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "maxGustKmh": 20.8,
+          "rainMm": 3.2
+        },
+        {
+          "date": "2026-12-27",
+          "maxGustKmh": 27.4,
+          "rainMm": 8.1
+        },
+        {
+          "date": "2026-12-28",
+          "maxGustKmh": 27.0,
+          "rainMm": 13.8
+        }
+      ]
     },
     {
       "name": "Kulhudhuffushi",
