@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T03:42:11.015531Z",
-  "generatedAt": "2026-12-22T03:42:11.015531Z",
+  "checkedAt": "2026-12-22T03:46:46.016449Z",
+  "generatedAt": "2026-12-22T03:46:46.016449Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެއަރ އިންޑިއާގެ ބައެއް މުވައްޒަފުން ބޯޓުގެ ސާމާނުތަކެއް ވަގަށް ނެގި މައްސަލަ ފުލުހުންނަށް",
+      "url": "https://voice.mv/story/22-12-2026-0845-air-india-ge-baeh-muahzafun-boat-thakuge-samaanuthakeh-vagah-negi-mahssala",
+      "publishedAt": "2026-12-22T03:45:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އިނގުރައިދޫ އާއި ދުވާފަރު ކުޅޭ ފައިނަލް މެޗް، ސަލާމަތީ ސަބަބުތަކަށްޓަކައި ހަވީރަށް",
@@ -121,12 +127,6 @@
       "title": "ޕީއެންސީގެ ރަޖިސްޓްރާގެ މަގާމަށް މިނިސްޓަރު އިހުސާން އައްޔަންކުރައްވައިފި",
       "url": "https://voice.mv/story/21-12-2026-1948-pnc-ge-registra-ge-magaamah-minister-ihusan-ahyanukurahvaifi",
       "publishedAt": "2026-12-21T15:01:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެންމެ ގިނައީ ހުއްދަނެތި އެޕާޓްމަންޓްތަކަށް ބަދަލު ގެންނަ މައްސަލަ: އެފްޑީސީ",
-      "url": "https://voice.mv/story/21-12-2026-1909-enme-ginaee-huddhanethi-apartment-thakah-badhalu-genna-massala-fdc",
-      "publishedAt": "2026-12-21T14:08:00Z"
     },
     {
       "source": "Dhuvas",
