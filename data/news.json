@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T16:52:17.322912Z",
-  "generatedAt": "2026-12-22T16:52:17.322912Z",
+  "checkedAt": "2026-12-22T16:56:54.050418Z",
+  "generatedAt": "2026-12-22T16:56:54.050418Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރިއަލް އެސްޓޭޓް އާ ހަރުފަތަކަށް ގެންދާނެ ވާހަކަ މެނިފެސްޓޯގައިވެސް އޮންނާނެ، މިއީ އާ ވާހަކައެއް ނޫން: އިޙްސާން",
+      "url": "https://voice.mv/story/22-12-2026-2153-real-estate-aa-harufathakah-gendhaane-vaahaka-menifesto-ga-ves-onnaane-mee-aa",
+      "publishedAt": "2026-12-22T16:53:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "CDMA ge board ah Naadhiyaa dhevana dhaurakah ayyankohfi",
@@ -151,12 +157,6 @@
       "title": "އައުޤާފު ކުންފުނިން ޔާމިން އިދުރީސް ވަކިކޮށްފި",
       "url": "https://dhuvas.mv/story/22-12-2026-1707-augaaf-kunfunin-yameen-idhurees-vakikoffi",
       "publishedAt": "2026-12-22T12:07:08Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޗައިނާގެ ހޮސްޕިޓަލް މަނަވަރެއް، އަންނަ މަހު ރާއްޖެއަށް",
-      "url": "https://voice.mv/story/22-12-2026-1643-china-ge-hospital-manavaru-anna-mahu-raajje-ah",
-      "publishedAt": "2026-12-22T11:43:00Z"
     },
     {
       "source": "Dhuvas",
