@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T08:40:11.389015Z",
-  "generatedAt": "2026-12-22T08:40:11.389015Z",
+  "checkedAt": "2026-12-22T08:44:49.281129Z",
+  "generatedAt": "2026-12-22T08:44:49.281129Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -36,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Hasina ge supporterun baiverivi nurakkaatheri kurimathilunthakah fahu Bangladesh ge border force ge baaruthah fulhaakoffi",
+      "url": "https://dhauru.com/post/world/47499",
+      "publishedAt": "2026-12-22T08:44:40Z"
+    },
     {
       "source": "Dhauru",
       "title": "China ah amaazukoh chip export harukashikuran US congress in faaskoffi",
@@ -145,12 +151,6 @@
       "title": "އިސްލާމިކް މިނިސްޓަރު ކަމަށް މުޙައްމަދު ސިފާން އައްޔަނުކުރައްވައިފި",
       "url": "https://voice.mv/story/22-12-2026-1144-islamic-minister-kamah-mohamed-sifaan-ayyanu-kuravvaifi",
       "publishedAt": "2026-12-22T06:44:35Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Hulhumale' Court uvaalumun 8 aharu vee accident maruge massalaige hukum lasvejje",
-      "url": "https://dhauru.com/post/news/47493",
-      "publishedAt": "2026-12-22T06:28:30Z"
     },
     {
       "source": "Dhuvas",
