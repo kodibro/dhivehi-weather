@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T05:35:29.591628Z",
-  "generatedAt": "2026-12-22T05:35:29.591628Z",
+  "checkedAt": "2026-12-22T05:40:02.469619Z",
+  "generatedAt": "2026-12-22T05:40:02.469619Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Imaadh: Vakivegen e dhiyaee Dhivehi scout ge mai thabu",
+      "url": "https://dhauru.com/post/people/47491",
+      "publishedAt": "2026-12-22T05:38:48Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ޑޮލަރު މާރުކުރުމުގެ ޝަރުތަށް ލުޔެއް ހޯދުމަށް މަޓީން އެމްއެމްއޭއާ މަޝްވަރާކޮށްފި",
+      "url": "https://dhuvas.mv/story/22-12-2026-1029-dollar-maaru-kurumuge-sharuthah-luyeh-hoadhumah-mati-in-mma-aai-mashvaraa-koffi",
+      "publishedAt": "2026-12-22T05:29:02Z"
+    },
     {
       "source": "VOICE",
       "title": "ވައިގެ މަގުން ކުޑަހުވަދޫއަށް މަސްތުވާތަކެތި އެތެރެކުރަން އުޅުނު މީހަކު ހައްޔަރުކޮށްފި",
@@ -147,22 +159,10 @@
       "publishedAt": "2026-12-21T15:32:13Z"
     },
     {
-      "source": "Dhauru",
-      "title": "MDP ge primary gai vaadha kuran buraasfathi gai hulhuvaalanee",
-      "url": "https://dhauru.com/post/news/47485",
-      "publishedAt": "2026-12-21T15:30:27Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ޕީއެންސީގެ ރެޖިސްޓްރާގެ މަގާމުން ޑރ. ޝަފީއު ވަކިކޮށްފި",
       "url": "https://dhuvas.mv/story/21-12-2026-2008-pnc-ge-registrar-ge-magaamunvea-dr-shafeeu-isthiufaa-dhevvaifi",
       "publishedAt": "2026-12-21T15:08:02Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އިސްތިއުފާއާ އެކު ޝަހީމް ހާމަކުރެއްވި ވާހަކަތައް ރައީސް ދޮގު ކުރައްވައިފި",
-      "url": "https://dhuvas.mv/story/21-12-2026-1843-isthiufaa-aai-eku-shaheem-haama-kurevvi-vaahakathah-raees-dhogu-kuravvaifi",
-      "publishedAt": "2026-12-21T13:43:00Z"
     }
   ],
   "x": {
