@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T15:05:12.547470Z",
-  "generatedAt": "2026-12-22T15:05:12.547470Z",
+  "checkedAt": "2026-12-22T15:09:53.262056Z",
+  "generatedAt": "2026-12-22T15:09:53.262056Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ލޭ ހަދިޔާކޮށްގެން ފުރާނައެއް ސަލާމަތްކުރަމާ؛ އެމް.އެން.ޔޫ.އެސް.ޔޫ އިން ބާއްވާ ލޭ ހަދިޔާކުރުމުގެ ކެމްޕޭން އެމް.އެން.ޔޫ ސެންޓްރަލްގައި",
+      "url": "https://voice.mv/story/22-12-2026-2001-ley-hadhiyaa-kohgen-furaana-eh-salaamayy-kuramaa-mnu-su-in-baavvaa-leyhadhiyaa",
+      "publishedAt": "2026-12-22T15:01:39Z"
+    },
     {
       "source": "VOICE",
       "title": "ގދ.ވާދޫ ފުޓްސަލް ޓީމަށް ތިމަރަފުށިން ދިން މެހެމާންދާރީއަށް ތައުރީފް",
@@ -157,12 +163,6 @@
       "title": "China ge hospital manavareh anna mahu raajje annanee",
       "url": "https://dhauru.com/post/news/47503",
       "publishedAt": "2026-12-22T09:47:27Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ދައުލަތުގެ ޢިއްޒަތުގެ ޝަރަފުވެރިންގެ ލަފާދޭ މަޖިލިހުގެ ފުރަތަމަ ބައްދަލުވުން ބާއްވައިފި",
-      "url": "https://voice.mv/story/22-12-2026-1428-dhaulathge-izzathuge-sharafuveringe-lafaadhey-majileehuge-furathama-bahdhaluvun",
-      "publishedAt": "2026-12-22T09:28:00Z"
     }
   ],
   "x": {
