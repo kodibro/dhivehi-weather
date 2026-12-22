@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T05:49:29.345926Z",
-  "generatedAt": "2026-12-22T05:49:29.345926Z",
+  "checkedAt": "2026-12-22T05:54:17.583720Z",
+  "generatedAt": "2026-12-22T05:54:17.583720Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އައިޖީއެމްއެޗްގައި ރޮބޮޓް މެދުވެރިކޮށް ކުރާ ކޮމްޕްލެކްސް އެންޑޯމެޓްރިއޯސިސް ސާޖަރީ ހަދައިފި",
+      "url": "https://voice.mv/story/22-12-2026-1053-igmh-gai-robot-medhuverikoh-kuraa-complex-endometriosis-surgery-hadhaifi",
+      "publishedAt": "2026-12-22T05:53:00Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Vai huree sihhathah nurakkaatheri minvareh gai; dhuru fenna minvaru 2km ah dhah vejje",
+      "url": "https://dhauru.com/post/news/47492",
+      "publishedAt": "2026-12-22T05:50:53Z"
+    },
     {
       "source": "VOICE",
       "title": "1،732 ފަތުރުވެރިންނާއެކު \"އެމްއެސް އެމްޕްރެސް\" މާލެއަށް",
@@ -129,12 +141,6 @@
       "publishedAt": "2026-12-22T04:20:00Z"
     },
     {
-      "source": "VOICE",
-      "title": "ދިވެހި ސްކައުޓް ހަރަކާތުގެ އެއް ބާނީ، އަޙްމަދު އިމާދު ނިޔާވެއްޖެ",
-      "url": "https://voice.mv/story/22-12-2026-0857-dhivehi-scout-harakaathuge-baaneenge-thereygai-himenivadaigannavaa-ahmed-imad",
-      "publishedAt": "2026-12-22T03:57:49Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Al-Abbar athun rishwathu negi kamah bunaa vaahaka Mutholib dhogu kuravvaifi",
       "url": "https://dhauru.com/post/news/47489",
@@ -151,12 +157,6 @@
       "title": "PNC ge registrar akah Minister Ihsan ayyanu koffi",
       "url": "https://dhauru.com/post/news/47488",
       "publishedAt": "2026-12-21T15:52:33Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Haze ge asaru boduvaathee sihhee gothun samaalu vaan edhefi",
-      "url": "https://dhauru.com/post/news/47486",
-      "publishedAt": "2026-12-21T15:32:13Z"
     },
     {
       "source": "Dhuvas",
