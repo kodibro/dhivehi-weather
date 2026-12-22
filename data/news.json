@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T06:44:58.671642Z",
-  "generatedAt": "2026-12-22T06:44:58.671642Z",
+  "checkedAt": "2026-12-22T06:49:34.086461Z",
+  "generatedAt": "2026-12-22T06:49:34.086461Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,24 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ދުންފުހުގެ ސަބަބުން ދުރުފެންނަ މިންވަރު 2 ކިލޯމީޓަރަށް ދަށްވެއްޖެ",
+      "url": "https://voice.mv/story/22-12-2026-1149-dhunfuhuge-sababun-dhuru-fenna-minvaru-2-kilometre-ah-dhah-vejje",
+      "publishedAt": "2026-12-22T06:49:00Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Islamic Minister akah Adhaalath Party ge Raees",
+      "url": "https://dhauru.com/post/news/47495",
+      "publishedAt": "2026-12-22T06:46:39Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Dhivehi classic thakai hit film thah Medianet ge Videoclub ah",
+      "url": "https://dhauru.com/post/business/47494",
+      "publishedAt": "2026-12-22T06:45:55Z"
+    },
     {
       "source": "Dhauru",
       "title": "Hulhumale' Court uvaalumun 8 aharu vee accident maruge massalaige hukum lasvejje",
@@ -129,12 +147,6 @@
       "publishedAt": "2026-12-22T04:38:28Z"
     },
     {
-      "source": "VOICE",
-      "title": "އުރީދޫ މޯލްޑިވްސްގެ ފޯރިގަދަ އޭޓީވީ ޕްރޮމޯޝަން ނިމެން ބާކީ 10 ދުވަސް",
-      "url": "https://voice.mv/story/22-12-2026-0925-ooredoo-maldives-ge-foarigadha-atv-promotion-nimen-baakee-10-dhuas",
-      "publishedAt": "2026-12-22T04:25:26Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "އުރީދޫގެ އޭޓީވީ ޕްރޮމޯޝަން ނިމެން ބާކީ 10 ދުވަސް",
       "url": "https://dhuvas.mv/story/22-12-2026-0924-ooredoo-atv-promotion-nimen-baakee-10-dhuvas",
@@ -151,18 +163,6 @@
       "title": "އިނގިރޭސިވިލާތަށް ދިޔަ ޓިއުނީޝިއާ ކުދިންތަކެއް ގެއްލުން، މައްސަލަ އެނބުރުނީ ތަފާތު ގޮތަކަށް!",
       "url": "https://dhuvas.mv/story/22-12-2026-0920-landanah-dhiya-tiuneeshiaage-12-kujjaku-gelli-dhathuru-inthizaamukuri-meehaage",
       "publishedAt": "2026-12-22T04:20:00Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Al-Abbar athun rishwathu negi kamah bunaa vaahaka Mutholib dhogu kuravvaifi",
-      "url": "https://dhauru.com/post/news/47489",
-      "publishedAt": "2026-12-21T17:45:58Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Raees govaalevvee raajje akee mudhaa vikkaa baazaareh ge gothugai nudheki, gulhigen invest kurumah",
-      "url": "https://dhauru.com/post/news/47487",
-      "publishedAt": "2026-12-21T16:04:07Z"
     }
   ],
   "x": {
