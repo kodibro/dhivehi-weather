@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T06:03:30.457723Z",
-  "generatedAt": "2026-12-22T06:03:30.457723Z",
+  "checkedAt": "2026-12-22T06:08:24.056620Z",
+  "generatedAt": "2026-12-22T06:08:24.056620Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,10 +56,28 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "Google Antigravity Android aai iOS app thah varah avahah nerenee",
+      "url": "https://sun.mv/232329",
+      "publishedAt": "2026-12-22T06:08:17Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kharadhuthah boduvumaa gulhigen 2027 gai foldable phone nereyne adhadhu Samsung aai Apple in dhahkohfi",
+      "url": "https://sun.mv/232323",
+      "publishedAt": "2026-12-22T06:03:22Z"
+    },
+    {
       "source": "VOICE",
       "title": "ވިޔަފާރިއާއި ފަތުރުވެރިކަމާއި ބެހޭގޮތުން ޕާކިސްތާނުގެ މެރިޓައިމް އެފެއާޒްގެ ވަޒީރު ރައީސްއާ މަޝްވަރާކުރައްވައިފި",
       "url": "https://voice.mv/story/22-12-2026-1102-viyafaari-aai-fathuruveri-kamaai-behey-gothun-pakistan-ge-maritime-affairs-ge",
       "publishedAt": "2026-12-22T06:02:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Sun Poll: Tsunami ge filaavalhaaeku ves kaarisaathakah thayyaaru nuvanee gaanoonuthah thanfeezu nuvaathee",
+      "url": "https://sun.mv/232337",
+      "publishedAt": "2026-12-22T05:59:14Z"
     },
     {
       "source": "VOICE",
@@ -87,6 +104,12 @@
       "publishedAt": "2026-12-22T05:47:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Aabaadhee thah vazanverivejje nama, emeehun beynun dheenakah alhukan kurumuge furusathu dhinumah baaruelhumuge furusathu bodu: Shaheem",
+      "url": "https://sun.mv/232332",
+      "publishedAt": "2026-12-22T05:39:17Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Imaadh: Vakivegen e dhiyaee Dhivehi scout ge mai thabu",
       "url": "https://dhauru.com/post/people/47491",
@@ -97,6 +120,18 @@
       "title": "ޑޮލަރު މާރުކުރުމުގެ ޝަރުތަށް ލުޔެއް ހޯދުމަށް މަޓީން އެމްއެމްއޭއާ މަޝްވަރާކޮށްފި",
       "url": "https://dhuvas.mv/story/22-12-2026-1029-dollar-maaru-kurumuge-sharuthah-luyeh-hoadhumah-mati-in-mma-aai-mashvaraa-koffi",
       "publishedAt": "2026-12-22T05:29:02Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "B. Biosphere in velaa hifumaai bis negumuge massala varah bodu: Audit",
+      "url": "https://sun.mv/232334",
+      "publishedAt": "2026-12-22T05:24:35Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Vazeerun odin funmaalun: Iruvarah balai jahaa hisaabeh tha?",
+      "url": "https://sun.mv/232335",
+      "publishedAt": "2026-12-22T05:17:11Z"
     },
     {
       "source": "VOICE",
