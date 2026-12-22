@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T18:35:12.437703Z",
-  "generatedAt": "2026-12-22T18:35:12.437703Z",
+  "checkedAt": "2026-12-22T18:39:46.563925Z",
+  "generatedAt": "2026-12-22T18:39:46.563925Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -166,7 +166,7 @@
     }
   ],
   "x": {
-    "status": "unavailable: Expecting value: line 1 column 1 (char 0)",
+    "status": "unavailable: <urlopen error [Errno -2] Name or service not known>",
     "posts": []
   }
 }
