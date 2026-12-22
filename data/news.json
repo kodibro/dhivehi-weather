@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T07:03:19.856434Z",
-  "generatedAt": "2026-12-22T07:03:19.856434Z",
+  "checkedAt": "2026-12-22T07:08:01.805887Z",
+  "generatedAt": "2026-12-22T07:08:01.805887Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އިސްލާމިކް މިނިސްޓަރަކަށް އަދާލަތު ޕާޓީގެ ރައީސް ޝިފާން އައްޔަންކޮށްފި",
+      "url": "https://dhuvas.mv/story/22-12-2026-1203-islamic-minister-akah-adhaalath-party-ge-raees-shifan-ayyan-koffi",
+      "publishedAt": "2026-12-22T07:03:40Z"
+    },
     {
       "source": "VOICE",
       "title": "އައިޖީއެމްއެޗްގައި ފުރަތަމަ ފަހަރަށް ބަލިމީހާ ހޭނުނައްތާ ސިކުނޑީގެ އޮޕަރޭޝަނެއް ކާމިޔާބުކަމާއެކު ފުރިހަމަކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "އުރީދޫގެ އޭޓީވީ ޕްރޮމޯޝަން ނިމެން ބާކީ 10 ދުވަސް",
       "url": "https://dhuvas.mv/story/22-12-2026-0924-ooredoo-atv-promotion-nimen-baakee-10-dhuvas",
       "publishedAt": "2026-12-22T04:24:52Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ފޮނުވި ފަރާތް ނުބުނެ 3،700 ޓަނުގެ އަސްކަރީ ސާމާނު ލިބުނުކަން އިޒްރޭލުން ހާމަކޮށްފި",
-      "url": "https://dhuvas.mv/story/22-12-2026-0924-fonuvi-faraaiy-nubune-3-700-tanuge-askaree-saamaanu-libunukan-israel-in",
-      "publishedAt": "2026-12-22T04:24:32Z"
     }
   ],
   "x": {
