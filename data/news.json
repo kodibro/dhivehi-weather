@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T06:58:44.937965Z",
-  "generatedAt": "2026-12-22T06:58:44.937965Z",
+  "checkedAt": "2026-12-22T07:03:19.856434Z",
+  "generatedAt": "2026-12-22T07:03:19.856434Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އައިޖީއެމްއެޗްގައި ފުރަތަމަ ފަހަރަށް ބަލިމީހާ ހޭނުނައްތާ ސިކުނޑީގެ އޮޕަރޭޝަނެއް ކާމިޔާބުކަމާއެކު ފުރިހަމަކޮށްފި",
+      "url": "https://voice.mv/story/22-12-2026-1200-igmh-gai-furathama-faharah-bali-meehaa-hey-nunahthaa-sikundeege-operation-eh",
+      "publishedAt": "2026-12-22T07:00:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ދުންފުހުގެ ސަބަބުން ދުރުފެންނަ މިންވަރު 2 ކިލޯމީޓަރަށް ދަށްވެއްޖެ",
@@ -133,12 +139,6 @@
       "title": "ޑޮލަރު މާރުކުރުމުގެ ޝަރުތަށް ލުޔެއް ހޯދުމަށް މަޓީން އެމްއެމްއޭއާ މަޝްވަރާކޮށްފި",
       "url": "https://dhuvas.mv/story/22-12-2026-1029-dollar-maaru-kurumuge-sharuthah-luyeh-hoadhumah-mati-in-mma-aai-mashvaraa-koffi",
       "publishedAt": "2026-12-22T05:29:02Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ވައިގެ މަގުން ކުޑަހުވަދޫއަށް މަސްތުވާތަކެތި އެތެރެކުރަން އުޅުނު މީހަކު ހައްޔަރުކޮށްފި",
-      "url": "https://voice.mv/story/22-12-2026-1017-vaige-magun-kudahuvadhoo-ah-masthuvaathakethi-etherekuran-ulhunu-meehaku-hayyaru",
-      "publishedAt": "2026-12-22T05:17:00Z"
     },
     {
       "source": "Dhuvas",
