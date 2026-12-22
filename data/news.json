@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T18:16:37.459821Z",
-  "generatedAt": "2026-12-22T18:16:37.459821Z",
+  "checkedAt": "2026-12-22T18:21:12.747870Z",
+  "generatedAt": "2026-12-22T18:21:12.747870Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ޖީޖީއެސްޓީ ނުދައްކާ 15 ފަރާތެއްގެ ނަން މީރާއިން ހާމަކޮށްފި",
+      "url": "https://dhuvas.mv/story/22-12-2026-2315-gst-nudhakkaa-15-faraathehge-nan-mira-in-haamakoffi",
+      "publishedAt": "2026-12-22T18:15:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Mamnoon ge tharikain Yameen ah libey faisaa ehen vaarisunna dhookohlavvaifi",
@@ -157,12 +163,6 @@
       "title": "އައުޤާފު ކުންފުނިން ޔާމިން އިދުރީސް ވަކިކޮށްފި",
       "url": "https://dhuvas.mv/story/22-12-2026-1707-augaaf-kunfunin-yameen-idhurees-vakikoffi",
       "publishedAt": "2026-12-22T12:07:08Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ހޭނުނައްތައި ސިކުނޑީގެ އޮޕަރޭޝަނެއް އައިޖީއެމްއެޗުން ފުރަތަމަ ފަހަރަށް ކާމިޔަަބު ކޮށްފި",
-      "url": "https://dhuvas.mv/story/22-12-2026-1640-heynunahthai-sikundeege-operation-eh-igmh-in-furathama-faharah-koh-kaamiyaabu",
-      "publishedAt": "2026-12-22T11:40:34Z"
     }
   ],
   "x": {
