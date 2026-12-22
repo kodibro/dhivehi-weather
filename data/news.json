@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T09:55:55.910886Z",
-  "generatedAt": "2026-12-22T09:55:55.910886Z",
+  "checkedAt": "2026-12-22T10:00:49.298040Z",
+  "generatedAt": "2026-12-22T10:00:49.298040Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ސްޕޭސްއެކްސްގެ ހިއްސާގެ ގޮތުގައި އެމެރިކާގެ ނުވަ މިލިއަ ކުދިންނަށް 13 ބިލިއަން ޑޮލަރު ދީފި",
+      "url": "https://dhuvas.mv/story/22-12-2026-1448-spacex-ge-hissaa-ge-gothugai-americage-9-million-kudhinnah-13-billion-dos",
+      "publishedAt": "2026-12-22T09:48:01Z"
+    },
     {
       "source": "Dhauru",
       "title": "China ge hospital manavareh anna mahu raajje annanee",
@@ -157,12 +163,6 @@
       "title": "ރާއްޖޭގެ ސްކައުޓް ހަރަކާތުގެ އެއް ބާނީ އިމާދު ނިޔާވެއްޖެ",
       "url": "https://dhuvas.mv/story/22-12-2026-1107-raajjeyge-scout-harakaathuge-1-baanee-imad-niyaavejje",
       "publishedAt": "2026-12-22T06:07:56Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ސޫދާނުގެ ރަން މައިނެއްގެ ބައެއް ވެއްޓި 30 އަށް ވުރެ ގިނަ މީހުން މަރުވެއްޖެ",
-      "url": "https://dhuvas.mv/story/22-12-2026-1048-sudan-ge-ran-minegge-baeh-vetti-30-ah-vure-gina-meehun-maruvejje",
-      "publishedAt": "2026-12-22T05:48:13Z"
     }
   ],
   "x": {
