@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T16:28:43.117918Z",
-  "generatedAt": "2026-12-22T16:28:43.117918Z",
+  "checkedAt": "2026-12-22T16:33:40.615370Z",
+  "generatedAt": "2026-12-22T16:33:40.615370Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އައްޑުއަތޮޅަށް ޚާއްޞަ އިންވެސްޓްމަންޓް އުސޫލެއް ކަނޑައެޅުމަށް ރައީސް ނިންމަވައިފި",
+      "url": "https://voice.mv/story/22-12-2026-2133-addu-atholah-khaassa-investment-usooleh-kanda-elhumah-raees-ninmavaifi",
+      "publishedAt": "2026-12-22T16:33:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ބޭރުގެ ކޮންޓްރެކްޓަރުން މަދުވެގެން އެއް މިލިޔަން ޑޮލަރުގެ ޑިޕޮސިޓެއް ބަހައްޓަންޖެހޭ ގޮތަށް ނިންމައިފި",
@@ -157,12 +163,6 @@
       "title": "VIDEO - Foalhavahsaa gulhey liyunthakugai huri vaahaka thah thilakoh",
       "url": "https://dhauru.com/post/report/47505",
       "publishedAt": "2026-12-22T11:17:51Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހުޅުމާލެ ވެމްކޯ ބްރިޖާ ދިމާ ބޭރުން މިރޭ ހަވާއަރުވަނީ، ތަފާތުވެދާނެ",
-      "url": "https://voice.mv/story/22-12-2026-1615-hulhumale-wamco-bridge-aa-dhimaa-beyrun-mirey-havaa-aruvanee-thafaathu-vedhaane",
-      "publishedAt": "2026-12-22T11:15:00Z"
     }
   ],
   "x": {
