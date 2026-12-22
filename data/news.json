@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T18:21:12.747870Z",
-  "generatedAt": "2026-12-22T18:21:12.747870Z",
+  "checkedAt": "2026-12-22T18:25:52.906025Z",
+  "generatedAt": "2026-12-22T18:25:52.906025Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -63,6 +63,12 @@
       "publishedAt": "2026-12-22T18:15:00Z"
     },
     {
+      "source": "VOICE",
+      "title": "ސިޔާސީ ފިކުރު ތަފާތަސް، ރ. އަތޮޅުގެ ހައްގުގައި އެންމެން އެކަތިގަނޑަކަށް ވާންޖެހޭ: މޫކޭ",
+      "url": "https://voice.mv/story/22-12-2026-2310-siyaasee-fikuru-thafaathas-r-atoll-hahguga-enmen-ekathigandakah-vaanjehey-mookey",
+      "publishedAt": "2026-12-22T18:10:00Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Mamnoon ge tharikain Yameen ah libey faisaa ehen vaarisunna dhookohlavvaifi",
       "url": "https://dhauru.com/post/news/47512",
@@ -121,12 +127,6 @@
       "title": "އެމްއެންޔޫ ދަރިވަރުންގެ ޔޫނިއަނުން މާދަމާ ލޭ ހަދިޔާކުރުމުގެ ހަރަކާތެއް ބާއްވަނީ",
       "url": "https://dhuvas.mv/story/22-12-2026-1939-mnu-dharivarunge-union-in-maadhamaa-ley-hadhiyaa-kurumuge-harakaatheh-baavvany",
       "publishedAt": "2026-12-22T14:39:40Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ގދ.ވާދޫ ފުޓްސަލް ޓީމަށް ތިމަރަފުށިން ދިން މެހެމާންދާރީއަށް ތައުރީފް",
-      "url": "https://voice.mv/story/22-12-2026-1938-gdh-vaadhoo-futsal-team-ah-thimarafushin-dhin-mehemaan-dhaaree-ah-thaureef",
-      "publishedAt": "2026-12-22T14:38:00Z"
     },
     {
       "source": "Dhuvas",
