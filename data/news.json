@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T15:00:20.796045Z",
-  "generatedAt": "2026-12-23T15:00:20.796045Z",
+  "checkedAt": "2026-12-23T15:04:58.350584Z",
+  "generatedAt": "2026-12-23T15:04:58.350584Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Auqaf kunfuniyeege MD akah Nasif ayyan koffi",
+      "url": "https://dhauru.com/post/news/47532",
+      "publishedAt": "2026-12-23T15:03:41Z"
+    },
     {
       "source": "VOICE",
       "title": "އީ-ވޯޓިން ތައާރަފުކުރުމުގެ ވިސްނުމެއް ނެތް: ރައީސް",
@@ -157,12 +163,6 @@
       "title": "Addu gai invest kuraa viyafaarithakah lui dhinumakee kurierumah muhinmmu badhaleh",
       "url": "https://dhauru.com/post/business/47524",
       "publishedAt": "2026-12-23T08:03:15Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Maruge adhabu dheyiru beyru dhuniye ah ekan visnuva dheynan: Raees",
-      "url": "https://dhauru.com/post/news/47527",
-      "publishedAt": "2026-12-23T08:02:35Z"
     }
   ],
   "x": {
