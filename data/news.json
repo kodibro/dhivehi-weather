@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T07:18:44.505162Z",
-  "generatedAt": "2026-12-23T07:18:44.505162Z",
+  "checkedAt": "2026-12-23T07:26:49.711615Z",
+  "generatedAt": "2026-12-23T07:26:49.711615Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އިސްލާމީ ޤައުމެއްގައި މަރުގެ ހުކުމް ތަންފީޒު ނުކޮށް ލަސްކުރުމަކީ ވެރިއަކަށް އޮތް އިޚްތިޔާރެއް ނޫން",
+      "url": "https://voice.mv/story/satthain-sattha-islaamee-qaumeh-ga-maruge-hukum-thanfeez-nukoh-laskurumakee-231220261223",
+      "publishedAt": "2026-12-23T07:23:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޑިޖިޓަލް ޓްރާންސްފޮމޭޝަންގެ ބިލު ރައީސުލްޖުމްހޫރިއްޔާ ތަސްދީޤުކުރައްވައިފި",
@@ -145,12 +151,6 @@
       "title": "ގަވާއިދާ ހިލާފަށް އުޅޭ ބިދޭސީންނާއި ވިޔަފާރިތަކާ ދެކޮޅަށް ލަންކާއިން ވަރުގަދަ ފިޔަވަޅުތަކެއް",
       "url": "https://voice.mv/story/23-12-2026-0730-gavaidhaa-hilaafah-ulhey-bideyseenai-viyafaarithakaa-dhekolhah-lanka-in-varugada",
       "publishedAt": "2026-12-23T02:30:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޕާކިސްތާނުން ގާޒާއަށް އިންސާނީ އެހީގެ އިތުރު ޝިޕްމަންޓެއް ފޮނުވައިފި",
-      "url": "https://voice.mv/story/23-12-2026-0700-pakistan-in-gaza-ah-insaanee-eheege-ithuru-shipment-eh-fonuvaifi",
-      "publishedAt": "2026-12-23T02:00:00Z"
     },
     {
       "source": "Dhuvas",
