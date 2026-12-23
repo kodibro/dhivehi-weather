@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T05:44:48.818902Z",
-  "generatedAt": "2026-12-23T05:44:48.818902Z",
+  "checkedAt": "2026-12-23T05:49:47.671410Z",
+  "generatedAt": "2026-12-23T05:49:47.671410Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރަސްމާލެ މަޝްރޫޢުއާ ގުޅިގެން އިސްތިއުފާ ދެއްވާ ވާހަކަ ވަޒީރު ޝިޔާމް ދޮގުކުރައްވައިފި",
+      "url": "https://voice.mv/story/rasmale-mashroou-aa-gulhigen-isthiufa-dhevvaa-vaahaka-vazeeru-shiyam-231220261041",
+      "publishedAt": "2026-12-23T05:41:10Z"
+    },
     {
       "source": "Dhauru",
       "title": "Tax dhakkan jehey gaumuge mauloomaathu update kuran Dhiraagu in edhijje",
@@ -127,12 +133,6 @@
       "title": "ޖީޖީއެސްޓީ ނުދައްކާ 15 ފަރާތެއްގެ ނަން މީރާއިން ހާމަކޮށްފި",
       "url": "https://dhuvas.mv/story/22-12-2026-2315-gst-nudhakkaa-15-faraathehge-nan-mira-in-haamakoffi",
       "publishedAt": "2026-12-22T18:15:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސިޔާސީ ފިކުރު ތަފާތަސް، ރ. އަތޮޅުގެ ހައްގުގައި އެންމެން އެކަތިގަނޑަކަށް ވާންޖެހޭ: މޫކޭ",
-      "url": "https://voice.mv/story/22-12-2026-2310-siyaasee-fikuru-thafaathas-r-atoll-hahguga-enmen-ekathigandakah-vaanjehey-mookey",
-      "publishedAt": "2026-12-22T18:10:00Z"
     },
     {
       "source": "Dhuvas",
