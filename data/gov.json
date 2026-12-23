@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-23T20:06:28.085143Z",
-  "generatedAt": "2026-12-23T20:06:28.085143Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-23T20:11:02.124438Z",
+  "generatedAt": "2026-12-23T20:11:02.124438Z",
+  "error": "atoll Shaviyani forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; atoll Noonu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; atoll Alif Alif forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Laamu Gan failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -199,9 +199,9 @@
       "lon": 73.1,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-24T09:00",
-      "peakGustKmh": 22.0,
-      "rain48mm": 0,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -211,9 +211,9 @@
       "lon": 73.3,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-24T10:00",
-      "peakGustKmh": 25.6,
-      "rain48mm": 0,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -271,9 +271,9 @@
       "lon": 72.9,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-24T00:00",
-      "peakGustKmh": 30.6,
-      "rain48mm": 0.4,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -464,7 +464,7 @@
       "gustKmh": 16.2,
       "directionDeg": 75,
       "pressureHpa": 1012.2,
-      "tempC": 28.3,
+      "tempC": 28.4,
       "table5day": [
         {
           "date": "2026-12-24",
@@ -503,43 +503,8 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 23.3,
-      "gustKmh": 31.0,
-      "directionDeg": 55,
-      "pressureHpa": 1012.0,
-      "tempC": 28.5,
-      "table5day": [
-        {
-          "date": "2026-12-24",
-          "maxGustKmh": 24.6,
-          "rainMm": 0.0
-        },
-        {
-          "date": "2026-12-25",
-          "maxGustKmh": 16.3,
-          "rainMm": 2.7
-        },
-        {
-          "date": "2026-12-26",
-          "maxGustKmh": 24.6,
-          "rainMm": 3.6
-        },
-        {
-          "date": "2026-12-27",
-          "maxGustKmh": 22.5,
-          "rainMm": 9.2
-        },
-        {
-          "date": "2026-12-28",
-          "maxGustKmh": 24.4,
-          "rainMm": 7.8
-        },
-        {
-          "date": "2026-12-29",
-          "maxGustKmh": 21.5,
-          "rainMm": 9.3
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Thinadhoo",
@@ -550,7 +515,7 @@
       "gustKmh": 23.4,
       "directionDeg": 52,
       "pressureHpa": 1012.0,
-      "tempC": 28.5,
+      "tempC": 28.7,
       "table5day": [
         {
           "date": "2026-12-24",
@@ -593,7 +558,7 @@
       "gustKmh": 19.8,
       "directionDeg": 60,
       "pressureHpa": 1012.0,
-      "tempC": 28.4,
+      "tempC": 28.3,
       "table5day": [
         {
           "date": "2026-12-24",
