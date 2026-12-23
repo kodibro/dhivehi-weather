@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T06:50:23.398866Z",
-  "generatedAt": "2026-12-23T06:50:23.398866Z",
+  "checkedAt": "2026-12-23T06:55:14.215516Z",
+  "generatedAt": "2026-12-23T06:55:14.215516Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -63,10 +62,28 @@
       "publishedAt": "2026-12-23T06:49:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Online juvaa kushakah hadhai, jalu adhabu kanda alhaifi",
+      "url": "https://sun.mv/232396",
+      "publishedAt": "2026-12-23T06:40:14Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Aburah huthuruvaa gothah AI photo dhauru kurun kushakah hadhaifi, 5 lakka rufiyyaage badhaleh negeyne",
+      "url": "https://sun.mv/232299",
+      "publishedAt": "2026-12-23T06:33:49Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Hidhumaiythah digital kurumu ge 2 bill eh thasdheegu kohfi",
       "url": "https://dhauru.com/post/news/47522",
       "publishedAt": "2026-12-23T06:33:18Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Dhan jahsaigen maruge adhabu dhey bill Raees thasdheegu kurahvaifi",
+      "url": "https://sun.mv/232297",
+      "publishedAt": "2026-12-23T06:32:57Z"
     },
     {
       "source": "Dhauru",
@@ -111,10 +128,28 @@
       "publishedAt": "2026-12-23T06:13:12Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Zihan ge mahchah dhauvaa koffi, dhigu muhdhathuge jalu hukumeh athuvedhaane",
+      "url": "https://sun.mv/232393",
+      "publishedAt": "2026-12-23T06:07:37Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ކުޅިވަރުތަކުގަ ކުދިން ބައިވެރި ކުރުވުމުން ނަފްސަށް އޮންނަ އިތުބާރާ ޝައުގު ބޮޑުވަނީ ކިހިނެތް؟",
       "url": "https://dhuvas.mv/story/kulhuvaruthakugai-kudhin-baiveri-kuruvumun-nafsah-onna-ithubaaraai-shaugu-231220261059",
       "publishedAt": "2026-12-23T05:59:19Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Futsal maaraamaaree aa gulhigen harukashi fiyavalhu alhaanekamuge inzaaru fuluhun dheefi",
+      "url": "https://sun.mv/232386",
+      "publishedAt": "2026-12-23T05:59:04Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Hollywood ge thaareekh dhuh enmme varugadha actor Clint Eastwood maruvejje",
+      "url": "https://sun.mv/232392",
+      "publishedAt": "2026-12-23T05:42:29Z"
     },
     {
       "source": "VOICE",
