@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T06:22:23.057493Z",
-  "generatedAt": "2026-12-23T06:22:23.057493Z",
+  "checkedAt": "2026-12-23T06:27:14.894096Z",
+  "generatedAt": "2026-12-23T06:27:14.894096Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -69,6 +68,12 @@
       "publishedAt": "2026-12-23T06:14:43Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Aburah huthuruvaa gothah AI photo dhauru kurun kushakah hadhaifi, 5 lakka rufiyyaage badhaleh negeyne",
+      "url": "https://sun.mv/232299",
+      "publishedAt": "2026-12-23T06:14:19Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Zaathee mauloomaathu ehkuraa faraaiythah javaabudhaareekuruvaa bill thasdheegukohfi",
       "url": "https://dhauru.com/post/news/47521",
@@ -81,16 +86,40 @@
       "publishedAt": "2026-12-23T06:13:12Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Dhan jahsaigen maruge adhabu dhey bill Raees thasdheegu kurahvaifi",
+      "url": "https://sun.mv/232297",
+      "publishedAt": "2026-12-23T06:12:32Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Local council thaku ge grant ai haradhuthah mingandakah faththaifi",
       "url": "https://dhauru.com/post/news/47519",
       "publishedAt": "2026-12-23T06:12:22Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Zihan ge mahchah dhauvaa koffi, dhigu muhdhathuge jalu hukumeh athuvedhaane",
+      "url": "https://sun.mv/232393",
+      "publishedAt": "2026-12-23T06:07:37Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ކުޅިވަރުތަކުގަ ކުދިން ބައިވެރި ކުރުވުމުން ނަފްސަށް އޮންނަ އިތުބާރާ ޝައުގު ބޮޑުވަނީ ކިހިނެތް؟",
       "url": "https://dhuvas.mv/story/kulhuvaruthakugai-kudhin-baiveri-kuruvumun-nafsah-onna-ithubaaraai-shaugu-231220261059",
       "publishedAt": "2026-12-23T05:59:19Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Futsal maaraamaaree aa gulhigen harukashi fiyavalhu alhaanekamuge inzaaru fuluhun dheefi",
+      "url": "https://sun.mv/232386",
+      "publishedAt": "2026-12-23T05:59:04Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Hollywood ge thaareekh dhuh enmme varugadha actor Clint Eastwood maruvejje",
+      "url": "https://sun.mv/232392",
+      "publishedAt": "2026-12-23T05:42:29Z"
     },
     {
       "source": "VOICE",
@@ -103,6 +132,12 @@
       "title": "Tax dhakkan jehey gaumuge mauloomaathu update kuran Dhiraagu in edhijje",
       "url": "https://dhauru.com/post/business/47520",
       "publishedAt": "2026-12-23T05:38:26Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Miee vaki bayakah adduge bin hiley dheyn jahaa malhi eh, counciluge mashvaraa eh nethi bimaa gulhey nimmun raeesakah nunimmeyne: Nizar",
+      "url": "https://sun.mv/232391",
+      "publishedAt": "2026-12-23T05:34:47Z"
     },
     {
       "source": "Dhuvas",
