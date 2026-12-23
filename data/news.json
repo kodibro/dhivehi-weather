@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T01:44:09.665822Z",
-  "generatedAt": "2026-12-23T01:44:09.665822Z",
+  "checkedAt": "2026-12-23T01:48:53.142922Z",
+  "generatedAt": "2026-12-23T01:48:53.142922Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,18 @@
   ],
   "items": [
     {
+      "source": "VOICE",
+      "title": "އެމެރިކާއިން އޭއައި ޗިޕް ބޭރުކުރުން ހަރުކަށިކުރާ ޤާނޫނެއް ފާސްކޮށްފި",
+      "url": "https://voice.mv/story/23-12-2026-0647-america-in-ai-chip-beyru-kurun-harukashi-kuraa-gaanooneh-faas-koffi",
+      "publishedAt": "2026-12-23T01:47:00Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ވަޓްސްއަޕުން ވާދަވެރި އޭއައި އޭޖެންޓުން ބްލޮކްކުރި މައްސަލަ އިންޑިއާއިން ބަލަން ފަށައިފި",
+      "url": "https://voice.mv/story/22-12-2026-0635-whatsapp-in-vaadhaveri-ai-agents-block-kuri-mahsala-india-in-balan-fashahifi",
+      "publishedAt": "2026-12-23T01:35:00Z"
+    },
+    {
       "source": "Dhauru",
       "title": "SpaceX in thaareehee kaamiyaabee eh; furathama faharah furihama orbital rocket eh alun hoadhaifi",
       "url": "https://dhauru.com/post/world/47513",
@@ -103,18 +115,6 @@
       "title": "CDMA ge board ah Naadhiyaa dhevana dhaurakah ayyankohfi",
       "url": "https://dhauru.com/post/news/47511",
       "publishedAt": "2026-12-22T16:50:56Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އައްޑުއަތޮޅަށް ޚާއްޞަ އިންވެސްޓްމަންޓް އުސޫލެއް ކަނޑައެޅުމަށް ރައީސް ނިންމަވައިފި",
-      "url": "https://voice.mv/story/22-12-2026-2133-addu-atholah-khaassa-investment-usooleh-kanda-elhumah-raees-ninmavaifi",
-      "publishedAt": "2026-12-22T16:33:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބޭރުގެ ކޮންޓްރެކްޓަރުން މަދުވެގެން އެއް މިލިޔަން ޑޮލަރުގެ ޑިޕޮސިޓެއް ބަހައްޓަންޖެހޭ ގޮތަށް ނިންމައިފި",
-      "url": "https://voice.mv/story/22-12-2026-2112-beyruge-contractarun-madhuvegen-eh-million-usd-ge-deposit-eh-bahattan-jehey",
-      "publishedAt": "2026-12-22T16:12:00Z"
     },
     {
       "source": "Dhauru",
