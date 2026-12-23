@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T09:42:27.798951Z",
-  "generatedAt": "2026-12-23T09:42:27.798951Z",
+  "checkedAt": "2026-12-23T09:47:51.513243Z",
+  "generatedAt": "2026-12-23T09:47:51.513243Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޒާތީ މައޫލޫމާތު ރައްކާތެރިކުރުމުގެ ޤާނޫނުން ވަރަށް ގިނަ ކަންކަން ހަރުދަނާވެގެންދާނެ: ރައީސް",
+      "url": "https://voice.mv/story/zaathee-mauloomaathu-rakkaatheri-kurumuge-qaanoonun-varah-gina-kankan-harudhanaa-231220261442",
+      "publishedAt": "2026-12-23T09:42:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އިޒްރޭލު ޖަލުތަކުގައި ތިބި ފަލަސްތީނުގެ އެތައް ހާސް ގައިދީންނަށް ސްކޭބީސް ބަލި ޖެހިފައި",
@@ -133,12 +139,6 @@
       "title": "ޑިޖިޓަލް ޓްރާންސްފޮމޭޝަންގެ ބިލު ރައީސުލްޖުމްހޫރިއްޔާ ތަސްދީޤުކުރައްވައިފި",
       "url": "https://voice.mv/story/digital-transformation-bill-raeesuljumhooriyyaa-thasdheegu-kuravvaifi-231220261149",
       "publishedAt": "2026-12-23T06:49:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ނަމާއި އަބުރު ރައްކާތެރިކުރުމުގެ ހައްޤުގެ ޤާނޫނު ރައީސް ތަސްދީޤުކުރައްވައިފި",
-      "url": "https://voice.mv/story/namaai-aburu-rakkaatheri-kurumuge-haggu-ge-gaanoonu-raees-thasdheegu-kuravvaifi-231220261145",
-      "publishedAt": "2026-12-23T06:45:00Z"
     },
     {
       "source": "Dhuvas",
