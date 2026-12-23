@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T14:00:35.184318Z",
-  "generatedAt": "2026-12-23T14:00:35.184318Z",
+  "checkedAt": "2026-12-23T14:05:09.976713Z",
+  "generatedAt": "2026-12-23T14:05:09.976713Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "އީ-ވޯޓިން ތައާރަފުކުރުމުގެ ވިސްނުމެއް ނެތް: ރައީސް",
+      "url": "https://voice.mv/story/e-voting-thaaraf-kurumuge-visnumeh-neh-raees-231220261902",
+      "publishedAt": "2026-12-23T14:02:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ޣައިރު ދީންތަކުގެ ދުވަސްތައް ފާހަގަނުކުރުމަށް މަންފާ ޖަމްއިއްޔާއިން އިލްތިމާސްކޮށްފި",
       "url": "https://voice.mv/story/ehen-dheen-thakuge-dhuvasthah-faahaga-nukurumah-manfa-ge-ilthimaas-231220261859",
       "publishedAt": "2026-12-23T13:49:00Z"
@@ -103,12 +109,6 @@
       "title": "ޝަހީމަށް އޭޖީގެ ރައްދެއް؛ މަރުގެ އަދަބު ތަންފީޒުކުރާ ބިލަށް ފަތުވާދޭ އެންމެ މަތީ މަޖިލީހުގެ ހިޔާލު ލިޔުމުން ހޯދި",
       "url": "https://voice.mv/story/shaheem-ah-ag-ge-rahddeh-maruge-adhabu-thanfeezkuraa-bilah-fathuvaadhey-enme-231220261551",
       "publishedAt": "2026-12-23T10:51:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބޯހިޔާވަހިކަމާއި އާބަން ޕްލޭނިންގް ދާއިރާއިން ދިރާސާއެއް ކުރަނީ",
-      "url": "https://voice.mv/story/boahiyaavahi-kamaai-urban-planin-dhaairaa-in-dhiraasa-eh-kuranee-231220261500",
-      "publishedAt": "2026-12-23T10:00:56Z"
     },
     {
       "source": "Dhuvas",
