@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T11:52:41.517743Z",
-  "generatedAt": "2026-12-23T11:52:41.517743Z",
+  "checkedAt": "2026-12-23T11:57:12.155941Z",
+  "generatedAt": "2026-12-23T11:57:12.155941Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އިސްތިއުފާ ދޭންއުޅޭ ކަމަށް ދެކެވެމުންދާ ވާހަކާގައި އަސްލެއްނެތް: ސައީދު",
+      "url": "https://voice.mv/story/isthiufaa-dheyn-ulhey-kamah-dhekevemundhaa-vaahakaiga-asleh-neth-saeed-231220261654",
+      "publishedAt": "2026-12-23T11:54:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ރިއަލް އެސްޓޭޓް ބިލް އެކުގައި ވިދާޅުނުވާ ކަމަށް ޑރ. ޝަހީމް ވިދާޅުވި: ޢަބްދުއްރަޙީމް",
@@ -133,12 +139,6 @@
       "title": "Real estate zone thaku gai vazanverivumu ge furusatheh nulibeyne: Raees",
       "url": "https://dhauru.com/post/news/47529",
       "publishedAt": "2026-12-23T08:27:27Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޒިހާންގެ މައްޗަށް ޓެރަރިޒަމްގެ ދައުވާ އުފުލައިފި، ބޮޑު ޖަލު ހުކުމެއް އައުމުގެ ފުރުސަތު",
-      "url": "https://voice.mv/story/zihan-ge-mahchah-terrorism-ge-dhauvaa-ufulaifi-bodu-jalu-hukumeh-aumuge-231220261324",
-      "publishedAt": "2026-12-23T08:24:00Z"
     },
     {
       "source": "Dhauru",
