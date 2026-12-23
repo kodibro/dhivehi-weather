@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T11:43:33.940029Z",
-  "generatedAt": "2026-12-23T11:43:33.940029Z",
+  "checkedAt": "2026-12-23T11:48:07.341802Z",
+  "generatedAt": "2026-12-23T11:48:07.341802Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރިއަލް އެސްޓޭޓް ބިލް އެކުގައި ވިދާޅުނުވާ ކަމަށް ޑރ. ޝަހީމް ވިދާޅުވި: ޢަބްދުއްރަޙީމް",
+      "url": "https://voice.mv/story/real-estate-bill-ekugai-vidhaalu-nuvaakamah-dr-shaheem-vidhaalhuvi-abdulraheem-231220261641",
+      "publishedAt": "2026-12-23T11:41:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޝަހީމަށް އޭޖީގެ ރައްދެއް؛ މަރުގެ އަދަބު ތަންފީޒުކުރާ ބިލަށް ފަތުވާދޭ އެންމެ މަތީ މަޖިލީހުގެ ހިޔާލު ލިޔުމުން ހޯދި",
@@ -145,12 +151,6 @@
       "title": "Maruge adhabu dheyiru beyru dhuniye ah ekan visnuva dheynan: Raees",
       "url": "https://dhauru.com/post/news/47527",
       "publishedAt": "2026-12-23T08:02:35Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މެލޭޝިއާއަށް ދަތުރުކުރާ ފަރާތްތަކުން އެރައިވަލް ކާޑު ހުށަހަޅަންޖެހޭ އުސޫލަށް ބަދަލެއް",
-      "url": "https://voice.mv/story/malaysia-ah-dhathuru-kuraa-faraaiy-thakun-arrival-card-dhen-hushalhan-jehey-231220261257",
-      "publishedAt": "2026-12-23T07:57:00Z"
     },
     {
       "source": "Dhuvas",
