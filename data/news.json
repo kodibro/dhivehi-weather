@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T12:43:15.891878Z",
-  "generatedAt": "2026-12-23T12:43:15.891878Z",
+  "checkedAt": "2026-12-23T12:51:00.108428Z",
+  "generatedAt": "2026-12-23T12:51:00.108428Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ބިލު ވިދާޅުނުވާ ކަމަށް ޝަހީމް ދެންނެވި ކަމަށް މަޖިލީހުގެ ރައީސްވެސް ވިދާޅުވެއްޖެ",
+      "url": "https://dhuvas.mv/story/bill-vidhaalhu-nuvaa-kamah-shaheem-dhennevi-kamah-majileehuge-raees-ves-231220261722",
+      "publishedAt": "2026-12-23T12:22:30Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މަރުގެ ހުކުމާއި ގުޅޭ ބިލަށް އިސްލާމިކް މިނިސްޓްރީގެ ބަސް ހޯދިކަން އޭޖީ ސާބިތުކޮށްދެއްވައިފި",
@@ -157,12 +163,6 @@
       "title": "Maruge adhabu dheyiru beyru dhuniye ah ekan visnuva dheynan: Raees",
       "url": "https://dhauru.com/post/news/47527",
       "publishedAt": "2026-12-23T08:02:35Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރިއަލް އެސްޓޭޓް ބިލް ވިދާޅުނުވާ ކަމަށް ކެބިނެޓުގަ ޝަހީމް ދެންނެވި: ޝިޔާމް",
-      "url": "https://dhuvas.mv/story/real-estate-bill-vidhaalhu-nuvaa-kamah-cabinet-gai-shaheem-dhennevi-shiyam-231220261134",
-      "publishedAt": "2026-12-23T06:34:55Z"
     }
   ],
   "x": {
