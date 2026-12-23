@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-23T14:14:28.946248Z",
-  "generatedAt": "2026-12-23T14:14:28.946248Z",
+  "checkedAt": "2026-12-23T14:19:03.680574Z",
+  "generatedAt": "2026-12-23T14:19:03.680574Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -159,9 +159,9 @@
     }
   ],
   "bridge": {
-    "windKmh": 20.8,
-    "windMph": 12.92,
-    "gustKmh": 25.9,
+    "windKmh": 21.3,
+    "windMph": 13.24,
+    "gustKmh": 26.6,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -417,11 +417,11 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 20.8,
-      "gustKmh": 25.9,
-      "directionDeg": 55,
-      "pressureHpa": 1011.5,
-      "tempC": 29.0,
+      "windKmh": 21.3,
+      "gustKmh": 26.6,
+      "directionDeg": 54,
+      "pressureHpa": 1011.7,
+      "tempC": 28.9,
       "table5day": [
         {
           "date": "2026-12-23",
@@ -461,9 +461,9 @@
       "lat": 6.62,
       "lon": 73.07,
       "windKmh": 10.0,
-      "gustKmh": 15.8,
-      "directionDeg": 76,
-      "pressureHpa": 1011.7,
+      "gustKmh": 15.5,
+      "directionDeg": 75,
+      "pressureHpa": 1012.0,
       "tempC": 28.7,
       "table5day": [
         {
@@ -503,11 +503,11 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 22.5,
+      "windKmh": 22.4,
       "gustKmh": 29.2,
-      "directionDeg": 55,
-      "pressureHpa": 1011.3,
-      "tempC": 28.9,
+      "directionDeg": 54,
+      "pressureHpa": 1011.5,
+      "tempC": 28.8,
       "table5day": [
         {
           "date": "2026-12-23",
@@ -546,10 +546,10 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 17.0,
+      "windKmh": 17.1,
       "gustKmh": 22.3,
-      "directionDeg": 36,
-      "pressureHpa": 1011.3,
+      "directionDeg": 37,
+      "pressureHpa": 1011.5,
       "tempC": 28.9,
       "table5day": [
         {
@@ -589,11 +589,11 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 12.0,
+      "windKmh": 11.6,
       "gustKmh": 17.6,
-      "directionDeg": 18,
-      "pressureHpa": 1011.5,
-      "tempC": 27.1,
+      "directionDeg": 24,
+      "pressureHpa": 1011.7,
+      "tempC": 27.3,
       "table5day": [
         {
           "date": "2026-12-23",
@@ -632,11 +632,11 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 17.7,
-      "gustKmh": 23.8,
+      "windKmh": 17.3,
+      "gustKmh": 24.5,
       "directionDeg": 12,
-      "pressureHpa": 1011.4,
-      "tempC": 28.4,
+      "pressureHpa": 1011.6,
+      "tempC": 28.3,
       "table5day": [
         {
           "date": "2026-12-23",
