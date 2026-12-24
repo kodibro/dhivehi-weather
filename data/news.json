@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T07:57:22.259159Z",
-  "generatedAt": "2026-12-24T07:57:22.259159Z",
+  "checkedAt": "2026-12-24T08:02:05.428832Z",
+  "generatedAt": "2026-12-24T08:02:05.428832Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އައްޑޫގައި ކުދި އަދި މެދުފަންތީގެ ވިޔަފާރިތަކަށް ހާއްސަ ލުއިތަކާއެކު އިންވެސްޓް ކުރުމުގެ ފުރުސަތު ހުޅުވާލަނީ",
+      "url": "https://voice.mv/story/addu-gai-kudhi-adhi-medhufantheege-viyafaari-thakah-haassa-lui-thakaaeku-invest-241220261237",
+      "publishedAt": "2026-12-24T07:37:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ގަވާއިދާ ހިލާފަށް ޓެކްސީގެ ހިދުމަތް ދެމުންދިޔަ ބިދޭސީއަކު ހައްޔަރުކޮށްފި",
@@ -127,12 +133,6 @@
       "title": "އެމެރިކަން އެކްސްޕްރެސްގެ ސީއީއޯއާ ދެކޮޅަށް އަމިއްލަ ބޮޑީގަޑު ދައުވާކޮށްފި",
       "url": "https://dhuvas.mv/story/american-express-ge-ceo-aai-dhekolhah-amilla-bodygurd-dhauvaa-koffi-241220261025",
       "publishedAt": "2026-12-24T05:25:21Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކާނީގެ ހާލަތުގައި ސްޓާލިންކުން އެހީވުމުން ދައްކުވައިނީ، އެމެރިކާ އާއި ރާއްޖެއާ އޮތް ބަދަހި ގުޅުން: އެމެރިކާ",
-      "url": "https://voice.mv/story/kaanee-ge-haalathugai-starlinkun-eheevumun-dhakkuvaidhinee-america-aai-raajje-aa-241220261017",
-      "publishedAt": "2026-12-24T05:17:00Z"
     },
     {
       "source": "Dhauru",
