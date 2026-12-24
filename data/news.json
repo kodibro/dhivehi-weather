@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T07:08:11.555104Z",
-  "generatedAt": "2026-12-24T07:08:11.555104Z",
+  "checkedAt": "2026-12-24T07:12:46.957364Z",
+  "generatedAt": "2026-12-24T07:12:46.957364Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ގަވާއިދާ ހިލާފަށް ޓެކްސީގެ ހިދުމަތް ދެމުންދިޔަ ބިދޭސީއަކު ހައްޔަރުކޮށްފި",
+      "url": "https://voice.mv/story/gavaaidhaa-hilaafah-taxi-ge-hidhumaiy-dhemundhiya-bidheyseeaku-hayyaru-koffi-241220261211",
+      "publishedAt": "2026-12-24T07:11:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "BML Back to School promotion: Apple brand ge inaamuthakeh",
@@ -139,12 +145,6 @@
       "title": "Medical dollar chuhtee ah; Naajaaiz faidhaa ge gehlun hageegee bali meehun ah",
       "url": "https://dhauru.com/post/report/47533",
       "publishedAt": "2026-12-24T05:04:36Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސްޓެލްކޯ ބިލުގައި ހިމަނައިގެން ކުނި ފީ ނެގުމުން ވެމްކޯގެ އާމްދަނީއަށް ހެޔޮ ބަދަލެއް",
-      "url": "https://voice.mv/story/stelco-bill-gai-himanaigen-kuni-fee-negumun-wamco-ge-aamdhaneeah-heyo-badhaleh-241220260946",
-      "publishedAt": "2026-12-24T04:46:33Z"
     },
     {
       "source": "Dhuvas",
