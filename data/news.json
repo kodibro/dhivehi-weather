@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T05:01:05.488380Z",
-  "generatedAt": "2026-12-24T05:01:05.488380Z",
+  "checkedAt": "2026-12-24T05:05:37.661139Z",
+  "generatedAt": "2026-12-24T05:05:37.661139Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Medical dollar chuhtee ah; Naajaaiz faidhaa ge gehlun hageegee bali meehun ah",
+      "url": "https://dhauru.com/post/report/47533",
+      "publishedAt": "2026-12-24T05:04:36Z"
+    },
     {
       "source": "VOICE",
       "title": "ސްޓެލްކޯ ބިލުގައި ހިމަނައިގެން ކުނި ފީ ނެގުމުން ވެމްކޯގެ އާމްދަނީއަށް ހެޔޮ ބަދަލެއް",
@@ -157,12 +163,6 @@
       "title": "Real estate zone thaku gai vazanverivumu ge furusatheh nulibeyne: Raees",
       "url": "https://dhauru.com/post/news/47529",
       "publishedAt": "2026-12-23T08:27:27Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Addu gai invest kuraa viyafaarithakah lui dhinumakee kurierumah muhinmmu badhaleh",
-      "url": "https://dhauru.com/post/business/47524",
-      "publishedAt": "2026-12-23T08:03:15Z"
     }
   ],
   "x": {
