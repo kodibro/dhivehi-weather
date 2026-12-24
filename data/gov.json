@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-24T05:29:19.192769Z",
-  "generatedAt": "2026-12-24T05:29:19.192769Z",
-  "error": "island Thinadhoo failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-24T05:34:25.650252Z",
+  "generatedAt": "2026-12-24T05:34:25.650252Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -161,7 +161,7 @@
   "bridge": {
     "windKmh": 19.9,
     "windMph": 12.37,
-    "gustKmh": 25.9,
+    "gustKmh": 25.6,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -418,7 +418,7 @@
       "lat": 4.18,
       "lon": 73.51,
       "windKmh": 19.9,
-      "gustKmh": 25.9,
+      "gustKmh": 25.6,
       "directionDeg": 72,
       "pressureHpa": 1014.6,
       "tempC": 27.9,
@@ -462,7 +462,7 @@
       "lon": 73.07,
       "windKmh": 10.3,
       "gustKmh": 15.8,
-      "directionDeg": 78,
+      "directionDeg": 79,
       "pressureHpa": 1014.8,
       "tempC": 28.5,
       "table5day": [
@@ -503,10 +503,10 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 20.2,
-      "gustKmh": 26.6,
-      "directionDeg": 49,
-      "pressureHpa": 1014.3,
+      "windKmh": 20.4,
+      "gustKmh": 27.0,
+      "directionDeg": 50,
+      "pressureHpa": 1014.2,
       "tempC": 28.7,
       "table5day": [
         {
@@ -546,19 +546,54 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": null,
-      "table5day": []
+      "windKmh": 18.0,
+      "gustKmh": 23.4,
+      "directionDeg": 48,
+      "pressureHpa": 1014.0,
+      "tempC": 28.6,
+      "table5day": [
+        {
+          "date": "2026-12-24",
+          "maxGustKmh": 20.1,
+          "rainMm": 0.0
+        },
+        {
+          "date": "2026-12-25",
+          "maxGustKmh": 14.0,
+          "rainMm": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "maxGustKmh": 17.1,
+          "rainMm": 0.2
+        },
+        {
+          "date": "2026-12-27",
+          "maxGustKmh": 17.3,
+          "rainMm": 5.2
+        },
+        {
+          "date": "2026-12-28",
+          "maxGustKmh": 18.5,
+          "rainMm": 7.8
+        },
+        {
+          "date": "2026-12-29",
+          "maxGustKmh": 13.9,
+          "rainMm": 7.5
+        }
+      ]
     },
     {
       "name": "Fuvahmulah",
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 16.7,
+      "windKmh": 16.8,
       "gustKmh": 22.3,
-      "directionDeg": 30,
+      "directionDeg": 32,
       "pressureHpa": 1013.9,
-      "tempC": 28.8,
+      "tempC": 28.7,
       "table5day": [
         {
           "date": "2026-12-24",
@@ -597,11 +632,11 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 10.0,
+      "windKmh": 9.7,
       "gustKmh": 15.1,
-      "directionDeg": 30,
-      "pressureHpa": 1014.1,
-      "tempC": 28.4,
+      "directionDeg": 29,
+      "pressureHpa": 1014.0,
+      "tempC": 28.3,
       "table5day": [
         {
           "date": "2026-12-24",
