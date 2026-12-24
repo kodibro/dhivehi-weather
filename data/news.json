@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T12:09:43.815690Z",
-  "generatedAt": "2026-12-24T12:09:43.815690Z",
+  "checkedAt": "2026-12-24T12:14:17.913233Z",
+  "generatedAt": "2026-12-24T12:14:17.913233Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އުރީދޫގެ 2027 ގެ ކަލަންޑަރު ޚާއްޞަ ސްޓޭމްޕް ކަލެކްޝަނަކާ އެކު ނެރެފި",
+      "url": "https://voice.mv/story/ooredoo-ge-2027-ge-calendar-khaassa-stamp-collection-akaaeku-nerefi-241220261657",
+      "publishedAt": "2026-12-24T11:57:20Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރިހެބިލިޓޭޝަނުގައި ބައިވެރިވާ ގައިދީންގެ ޖަލު މުއްދަތު ކުރުކުރުމަށް ގާނޫނު އިސްލާހު ހުށަހަޅަނީ",
@@ -145,12 +151,6 @@
       "title": "އައްޑޫގައި ކުދި އަދި މެދުފަންތީގެ ވިޔަފާރިތަކަށް ހާއްސަ ލުއިތަކާއެކު އިންވެސްޓް ކުރުމުގެ ފުރުސަތު ހުޅުވާލަނީ",
       "url": "https://voice.mv/story/addu-gai-kudhi-adhi-medhufantheege-viyafaari-thakah-haassa-lui-thakaaeku-invest-241220261237",
       "publishedAt": "2026-12-24T07:37:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ގަވާއިދާ ހިލާފަށް ޓެކްސީގެ ހިދުމަތް ދެމުންދިޔަ ބިދޭސީއަކު ހައްޔަރުކޮށްފި",
-      "url": "https://voice.mv/story/gavaaidhaa-hilaafah-taxi-ge-hidhumaiy-dhemundhiya-bidheyseeaku-hayyaru-koffi-241220261211",
-      "publishedAt": "2026-12-24T07:11:00Z"
     },
     {
       "source": "Dhuvas",
