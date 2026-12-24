@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T03:47:12.745678Z",
-  "generatedAt": "2026-12-24T03:47:12.745678Z",
+  "checkedAt": "2026-12-24T03:51:46.745301Z",
+  "generatedAt": "2026-12-24T03:51:46.745301Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ގުޅުންތައް ބަދަހިކޮށް އާ ފުރުޞަތުތައް ހޯދުމަށް އެމްއެންޔޫ ސްޓޭކްހޯލްޑަ ފޯރަމް 2026 ބާއްވައިފި",
+      "url": "https://dhuvas.mv/story/gulhun-badhahikoh-aa-furusathuthah-hoadhumah-mnu-stakeholder-forum-2026-241220260843",
+      "publishedAt": "2026-12-24T03:43:05Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ދައްކާ ވާހަކަ ގަބޫލުނުކޮށް، ރިއަލް އެސްޓޭޓް ގާނޫނު އަމިއްލައަށް ކިޔުއްވާ: ނައިބު ރައީސް",
@@ -127,12 +133,6 @@
       "title": "ވައްކަމުގެ މައްސަލައެއްގައި މާވަށުން މީހަކު ހައްޔަރު",
       "url": "https://dhuvas.mv/story/l-maavashugai-vakkankuri-massalaehgai-meehaku-hayyarukoffi-231220261451",
       "publishedAt": "2026-12-23T09:51:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރަސްމާލޭގައި ބޭރު މީހުންނަށް ގާއިމުވެ ދިރިއުޅުމުގެ ފުރުސަތެއް ނޯންނާނެ: ރައީސް",
-      "url": "https://dhuvas.mv/story/rasmale-gai-beyru-meehunnah-gaaimve-dhiriulhumuge-furusatheh-noannaane-raees-231220261440",
-      "publishedAt": "2026-12-23T09:40:19Z"
     },
     {
       "source": "Dhauru",
