@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T17:27:19.822062Z",
-  "generatedAt": "2026-12-24T17:27:19.822062Z",
+  "checkedAt": "2026-12-24T17:31:59.825582Z",
+  "generatedAt": "2026-12-24T17:31:59.825582Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ތިން ކިލޯ މަސްތުވާތަކެއްޗާއެކު ދިވެހި އަންހެނަކު ހައްޔަރުކޮށް ބަންދަށް 15 ދުވަސް",
+      "url": "https://dhuvas.mv/story/3-kilo-masthuvaathakecchaaeku-dhivehi-anhenaku-hayyarukoh-bandhah-15-dhuvas-241220262226",
+      "publishedAt": "2026-12-24T17:26:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އެމެރިކާއާއި ޗައިނާގެ ވިޔަފާރީގެ ސުލްހައިގެ މުއްދަތު އިތުރު ހަ މަހަށް ދިގުދަންމާލައިފި",
@@ -145,12 +151,6 @@
       "title": "އެމްޑީޕީ ޕްރައިމަރީ - ފައްޔާޒްގެ ކެމްޕެއިން މެނޭޖަރަކަށް އިލްޔާސް ލަބީބް",
       "url": "https://dhuvas.mv/story/mdp-primary-fayyaazge-campaign-meneyjarakah-ilyaas-labeeb-241220261547",
       "publishedAt": "2026-12-24T10:47:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އަރުބާޒް ޚާން ކައިވެނީގެ ތިން ވަނަ އަހަރީ ދުވަހު ދަރިފުޅު ސިޕާރާ ދައްކާލައިފި",
-      "url": "https://dhuvas.mv/story/arbaz-khan-ge-kaiveneege-3-vana-aharee-dhuvahu-dharifulhu-sipaaraa-dhakkaalaifi-241220261546",
-      "publishedAt": "2026-12-24T10:46:02Z"
     },
     {
       "source": "Dhauru",
