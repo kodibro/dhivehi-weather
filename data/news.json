@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T06:31:11.998851Z",
-  "generatedAt": "2026-12-24T06:31:11.998851Z",
+  "checkedAt": "2026-12-24T06:35:43.766941Z",
+  "generatedAt": "2026-12-24T06:35:43.766941Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެމްޑީޕީގެ ރިޔާސީ ޓިކެޓަށް ކުރީގެ ނައިބު ރައީސް ފައިސަލް ނަސީމް ކުރިމަތިލައިފި",
+      "url": "https://voice.mv/story/mdp-ge-riyaasee-ticket-ah-kureege-naibu-raees-faisal-naseem-kurimathilaifi-241220261134",
+      "publishedAt": "2026-12-24T06:34:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އެމްޑީޕީގެ ރިޔާސީ ޓިކެޓަށް އެންމެ ފުރަތަމަ ހުށަހެޅި ކެންޑިޑޭޓަކަށް ފައްޔާޒު އިސްމާއީލް",
@@ -139,12 +145,6 @@
       "title": "ކުދިންގެ ފޮޓޯ ގިނައިން މީހުންނަށް ދައްކަނީ މަންމައިން، ސަބަބު ނަފްސާނީ ދިރާސާގެ އަލީގައި!",
       "url": "https://dhuvas.mv/story/kudhinge-photo-ginain-meehunnah-dhakkany-mammain-sababu-nafsaanee-dhiraasaage-241220260915",
       "publishedAt": "2026-12-24T04:15:18Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އާސެނަލުން ހާވާޓްޒްގެ ކޮންޓްރެކްޓް އާކުރަނީ",
-      "url": "https://voice.mv/story/arsenal-in-havertz-ge-contract-aa-kuranee-241220260906",
-      "publishedAt": "2026-12-24T04:06:00Z"
     },
     {
       "source": "Dhuvas",
