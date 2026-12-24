@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T15:00:40.633560Z",
-  "generatedAt": "2026-12-24T15:00:40.633560Z",
+  "checkedAt": "2026-12-24T15:05:13.879373Z",
+  "generatedAt": "2026-12-24T15:05:13.879373Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ހުޅުމާލޭ ޖަލުގައި \"ޕްރިސްކެއަރ މެޑިކަލް\" ގެ ޚިދުމަތް ފަށައިފި",
+      "url": "https://voice.mv/story/007b7773-a167-4ce9-b517-615cc028e255",
+      "publishedAt": "2026-12-24T15:04:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ހުކުމަށްފަހު ގައިދީން މަގުމަތިވާން ދޫކޮށެއް ނުލާނެ، ކަރެކްޝަނުންވެސް ވަޒީފާ ލިބޭނެ: ވަޒީރު",
@@ -145,12 +151,6 @@
       "title": "މޯލްޑިވްސް ސްޕޯޓްސް އެވޯޑްސް 2026 ބާއްވާ ތާރީޚަށް ބަދަލު ގެނެސްފި",
       "url": "https://voice.mv/story/maldives-sports-awards-2026-baavvaa-thaareehah-badhalu-genesfi-241220261428",
       "publishedAt": "2026-12-24T09:28:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ފައްޔާޒްގެ ކެމްޕެއިން މެނޭޖަރަކަށް އިލްޔާސް ލަބީބް ހަމަޖައްސައި، ރަސްމީކޮށް ކެމްޕެއިން ލޯންޗުކުރުން ޖެނުއަރީ މަހަށް ތާވަލުކޮށްފި",
-      "url": "https://voice.mv/story/fayyaz-ge-campaign-manager-akah-ilyas-labeeb-hamajassai-rasmeekoh-campain-launch-241220261405",
-      "publishedAt": "2026-12-24T09:05:00Z"
     },
     {
       "source": "Dhuvas",
