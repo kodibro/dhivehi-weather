@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T05:05:37.661139Z",
-  "generatedAt": "2026-12-24T05:05:37.661139Z",
+  "checkedAt": "2026-12-24T05:10:12.141974Z",
+  "generatedAt": "2026-12-24T05:10:12.141974Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Taxi kurin Bangladesh meehaku athulai gane deport kuranee",
+      "url": "https://dhauru.com/post/news/47534",
+      "publishedAt": "2026-12-24T05:08:12Z"
+    },
     {
       "source": "Dhauru",
       "title": "Medical dollar chuhtee ah; Naajaaiz faidhaa ge gehlun hageegee bali meehun ah",
@@ -157,12 +163,6 @@
       "title": "Zihan ge macchah terrorism ah hiyvaru dhinumu ge dhauvaakohfi",
       "url": "https://dhauru.com/post/news/47530",
       "publishedAt": "2026-12-23T08:38:16Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Real estate zone thaku gai vazanverivumu ge furusatheh nulibeyne: Raees",
-      "url": "https://dhauru.com/post/news/47529",
-      "publishedAt": "2026-12-23T08:27:27Z"
     }
   ],
   "x": {
