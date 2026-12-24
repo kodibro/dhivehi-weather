@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T16:24:22.977352Z",
-  "generatedAt": "2026-12-24T16:24:22.977352Z",
+  "checkedAt": "2026-12-24T16:29:01.919176Z",
+  "generatedAt": "2026-12-24T16:29:01.919176Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ރާއްޖޭގެ ރީތިކަން ދައްކައިދޭ \"މީ ރާއްޖެ އޭ ރީތި\" އުރީދޫގެ 2027 ގެ ކަލަންޑަރު ނެރެފި",
+      "url": "https://dhuvas.mv/story/raajjeyge-reethikan-dhakkaidhey-miee-raajje-ey-reethi-ooredoo-ge-2027-ge-241220262115",
+      "publishedAt": "2026-12-24T16:15:54Z"
+    },
     {
       "source": "VOICE",
       "title": "ބެލެނިވެރިއަކާ ނުލައި ރޭގަނޑު 10ގެ ފަހުން ކުދިން ބޭރުގައި އުޅުން މުރައިދޫގައި މަނާކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "އެމްޑީޕީގެ ރިޔާސީ ޕްރައިމަރީގައި ވާދަ ކުރުމުގެ ފުރުސަތު ހުޅުވާލައިފި",
       "url": "https://dhuvas.mv/story/mdp-ge-riyaasee-primary-gai-vaadha-kurumuge-furusathu-hulhuvaalaifi-241220261109",
       "publishedAt": "2026-12-24T06:09:21Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ޓެކްސީ ކުރާ ބިދޭސީއަކު އަތުލައިގަނެ ޑިޕޯޓު ކުރަން އިމިގްރޭޝަނާއި ހަވާލުކޮށްފި",
-      "url": "https://dhuvas.mv/story/taxi-kuraa-bidheyseeaku-athulaigane-deport-kuran-immigration-aai-havaalu-koffi-241220261058",
-      "publishedAt": "2026-12-24T05:58:12Z"
     }
   ],
   "x": {
