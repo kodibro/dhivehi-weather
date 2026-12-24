@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T04:05:28.237603Z",
-  "generatedAt": "2026-12-24T04:05:28.237603Z",
+  "checkedAt": "2026-12-24T04:10:00.464629Z",
+  "generatedAt": "2026-12-24T04:10:00.464629Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އާސެނަލުން ހާވާޓްޒްގެ ކޮންޓްރެކްޓް އާކުރަނީ",
+      "url": "https://voice.mv/story/arsenal-in-havertz-ge-contract-aa-kuranee-241220260906",
+      "publishedAt": "2026-12-24T04:06:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ގުޅުންތައް ބަދަހިކޮށް އާ ފުރުޞަތުތައް ހޯދުމަށް އެމްއެންޔޫ ސްޓޭކްހޯލްޑަ ފޯރަމް 2026 ބާއްވައިފި",
@@ -121,12 +127,6 @@
       "title": "މަރުގެ ހުކުމާއި ގުޅޭ ބިލަށް އިސްލާމިކް މިނިސްޓްރީގެ ބަސް ހޯދިކަން އޭޖީ ސާބިތުކޮށްދެއްވައިފި",
       "url": "https://dhuvas.mv/story/maruge-hukumaai-gulhey-bilah-islamic-ministry-ge-bas-hoadhikan-ag-saabithu-231220261658",
       "publishedAt": "2026-12-23T11:58:02Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އިސްތިއުފާ ދޭންއުޅޭ ކަމަށް ދެކެވެމުންދާ ވާހަކާގައި އަސްލެއްނެތް: ސައީދު",
-      "url": "https://voice.mv/story/isthiufaa-dheyn-ulhey-kamah-dhekevemundhaa-vaahakaiga-asleh-neth-saeed-231220261654",
-      "publishedAt": "2026-12-23T11:54:00Z"
     },
     {
       "source": "Dhuvas",
