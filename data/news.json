@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T17:13:21.407912Z",
-  "generatedAt": "2026-12-24T17:13:21.407912Z",
+  "checkedAt": "2026-12-24T17:18:02.522340Z",
+  "generatedAt": "2026-12-24T17:18:02.522340Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އެމެރިކާއާއި ޗައިނާގެ ވިޔަފާރީގެ ސުލްހައިގެ މުއްދަތު އިތުރު ހަ މަހަށް ދިގުދަންމާލައިފި",
+      "url": "https://dhuvas.mv/story/america-aai-chinage-viyafaareege-sulhaige-muhdhathu-ithuru-6-mahah-241220262207",
+      "publishedAt": "2026-12-24T17:07:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ދޫނިދޫގައި 50 މީހުންގެ ޖާގައިގެ އާ ޖަލު އިމާރާތެއް ހުޅުވައިފި",
@@ -157,12 +163,6 @@
       "title": "ކުނި މެނޭޖްކުރަން ދިން ފައިސާއިން ބ. އަތޮޅު ކައުންސިލުން ބެންގަލޫރަށް ގޮސް ކުރި ކަމެއް ސާފެއްނުވި: އޮޑިޓް",
       "url": "https://voice.mv/story/kuni-manage-kuran-dhin-faisaa-in-b-atoll-councilun-bangalore-ah-gos-kuri-kameh-241220261519",
       "publishedAt": "2026-12-24T10:19:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "\"ދިވެހިންގެ ދިވެހިރާއްޖެ\" ނަމުގައި ދިރާގުގެ އަންނަ އަހަރުގެ ކަލަންޑަރު ނެރެފި",
-      "url": "https://dhuvas.mv/story/dhivehinge-dhivehiraajje-namugai-dhiraagu-ge-anna-aharuge-calendar-nerefi-241220261433",
-      "publishedAt": "2026-12-24T09:33:37Z"
     }
   ],
   "x": {
