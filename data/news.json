@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T16:10:33.954405Z",
-  "generatedAt": "2026-12-24T16:10:33.954405Z",
+  "checkedAt": "2026-12-24T16:15:04.988617Z",
+  "generatedAt": "2026-12-24T16:15:04.988617Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ބެލެނިވެރިއަކާ ނުލައި ރޭގަނޑު 10ގެ ފަހުން ކުދިން ބޭރުގައި އުޅުން މުރައިދޫގައި މަނާކޮށްފި",
+      "url": "https://voice.mv/story/beleniveriakaa-nulaa-reygandu-10-00ge-fahun-kudhin-beyruga-ulhun-muraidhooga-241220262113",
+      "publishedAt": "2026-12-24T16:13:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Bodu fee eh naganee serious candidatunnah jaaga dheyn: MDP",
@@ -145,12 +151,6 @@
       "title": "\"ދިވެހިންގެ ދިވެހިރާއްޖެ\" ނަމުގައި ދިރާގުގެ އަންނަ އަހަރުގެ ކަލަންޑަރު ނެރެފި",
       "url": "https://dhuvas.mv/story/dhivehinge-dhivehiraajje-namugai-dhiraagu-ge-anna-aharuge-calendar-nerefi-241220261433",
       "publishedAt": "2026-12-24T09:33:37Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މޯލްޑިވްސް ސްޕޯޓްސް އެވޯޑްސް 2026 ބާއްވާ ތާރީޚަށް ބަދަލު ގެނެސްފި",
-      "url": "https://voice.mv/story/maldives-sports-awards-2026-baavvaa-thaareehah-badhalu-genesfi-241220261428",
-      "publishedAt": "2026-12-24T09:28:00Z"
     },
     {
       "source": "Dhuvas",
