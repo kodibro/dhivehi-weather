@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-24T22:59:56.585058Z",
-  "generatedAt": "2026-12-24T22:59:56.585058Z",
-  "error": "atoll Gnaviyani forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-24T23:04:56.705034Z",
+  "generatedAt": "2026-12-24T23:04:56.705034Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -159,8 +159,8 @@
     }
   ],
   "bridge": {
-    "windKmh": 17.8,
-    "windMph": 11.06,
+    "windKmh": 17.7,
+    "windMph": 11.0,
     "gustKmh": 23.0,
     "limitMph": 40.0,
     "limitKmh": 64.37,
@@ -391,9 +391,9 @@
       "lon": 73.4,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-26T22:00",
+      "peakGustKmh": 22.3,
+      "rain48mm": 0.1,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -674,76 +674,76 @@
   "forecast3h": {
     "slots": [
       {
-        "time": "2026-12-24T23:00",
-        "tempC": 28.6,
-        "windKmh": 23.8,
+        "time": "2026-12-25T00:00",
+        "tempC": 28.5,
+        "windKmh": 23.1,
         "directionDeg": 77,
         "humidityPct": null,
         "rainMm": 0.0,
         "code": 3
       },
       {
-        "time": "2026-12-25T02:00",
-        "tempC": 28.3,
-        "windKmh": 18.7,
-        "directionDeg": 79,
-        "humidityPct": null,
-        "rainMm": 0.1,
-        "code": 51
-      },
-      {
-        "time": "2026-12-25T05:00",
-        "tempC": 28.1,
-        "windKmh": 17.1,
-        "directionDeg": 75,
+        "time": "2026-12-25T03:00",
+        "tempC": 28.2,
+        "windKmh": 18.4,
+        "directionDeg": 81,
         "humidityPct": null,
         "rainMm": 0.0,
         "code": 3
       },
       {
-        "time": "2026-12-25T08:00",
+        "time": "2026-12-25T06:00",
         "tempC": 28.0,
-        "windKmh": 19.5,
-        "directionDeg": 68,
+        "windKmh": 17.6,
+        "directionDeg": 72,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 3
+      },
+      {
+        "time": "2026-12-25T09:00",
+        "tempC": 28.0,
+        "windKmh": 18.7,
+        "directionDeg": 64,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 1
+      },
+      {
+        "time": "2026-12-25T12:00",
+        "tempC": 28.3,
+        "windKmh": 19.4,
+        "directionDeg": 57,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 0
+      },
+      {
+        "time": "2026-12-25T15:00",
+        "tempC": 28.1,
+        "windKmh": 17.4,
+        "directionDeg": 56,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 0
+      },
+      {
+        "time": "2026-12-25T18:00",
+        "tempC": 28.4,
+        "windKmh": 17.3,
+        "directionDeg": 44,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 0
+      },
+      {
+        "time": "2026-12-25T21:00",
+        "tempC": 28.6,
+        "windKmh": 18.2,
+        "directionDeg": 47,
         "humidityPct": null,
         "rainMm": 0.0,
         "code": 2
-      },
-      {
-        "time": "2026-12-25T11:00",
-        "tempC": 28.1,
-        "windKmh": 20.5,
-        "directionDeg": 61,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 0
-      },
-      {
-        "time": "2026-12-25T14:00",
-        "tempC": 28.2,
-        "windKmh": 18.1,
-        "directionDeg": 58,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 1
-      },
-      {
-        "time": "2026-12-25T17:00",
-        "tempC": 28.4,
-        "windKmh": 17.0,
-        "directionDeg": 49,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 0
-      },
-      {
-        "time": "2026-12-25T20:00",
-        "tempC": 28.6,
-        "windKmh": 16.5,
-        "directionDeg": 49,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 1
       }
     ],
     "note": "Open-Meteo forecast — MMS publishes no structured 3-hourly feed."
