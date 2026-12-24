@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T14:23:59.654668Z",
-  "generatedAt": "2026-12-24T14:23:59.654668Z",
+  "checkedAt": "2026-12-24T14:28:35.015340Z",
+  "generatedAt": "2026-12-24T14:28:35.015340Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ހުކުމަށްފަހު ގައިދީން މަގުމަތިވާން ދޫކޮށެއް ނުލާނެ، ކަރެކްޝަނުންވެސް ވަޒީފާ ލިބޭނެ: ވަޒީރު",
+      "url": "https://voice.mv/story/hukumah-fahu-gaidheen-magumumathivaan-dhookoh-nulaane-correction-in-ves-vazeefa-241220261926",
+      "publishedAt": "2026-12-24T14:26:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Bassam ge 9 aharu ge jalu hukumu ge isthiunaafu balaeh nugaiy",
@@ -145,12 +151,6 @@
       "title": "ފައްޔާޒްގެ ކެމްޕެއިން މެނޭޖަރަކަށް އިލްޔާސް ލަބީބް ހަމަޖައްސައި، ރަސްމީކޮށް ކެމްޕެއިން ލޯންޗުކުރުން ޖެނުއަރީ މަހަށް ތާވަލުކޮށްފި",
       "url": "https://voice.mv/story/fayyaz-ge-campaign-manager-akah-ilyas-labeeb-hamajassai-rasmeekoh-campain-launch-241220261405",
       "publishedAt": "2026-12-24T09:05:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ދިރާގުގެ އަންނަ އަހަރުގެ ކަލަންޑަރު ނެރެފި، ޝިއާރަކީ \"ދިވެހީންގެ، ދިވެހިރާއްޖެ\"",
-      "url": "https://voice.mv/story/dhiraagu-ge-anna-aharuge-calendar-nerefi-shiaarakee-dhiveheenge-dhivehi-raajje-241220261351",
-      "publishedAt": "2026-12-24T08:51:00Z"
     },
     {
       "source": "Dhuvas",
