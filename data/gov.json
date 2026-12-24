@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-24T21:35:55.988267Z",
-  "generatedAt": "2026-12-24T21:35:55.988267Z",
-  "error": "island Addu City failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-24T21:41:09.788737Z",
+  "generatedAt": "2026-12-24T21:41:09.788737Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -632,8 +632,43 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": null,
-      "table5day": []
+      "windKmh": 4.4,
+      "gustKmh": 11.2,
+      "directionDeg": 63,
+      "pressureHpa": 1011.4,
+      "tempC": 28.7,
+      "table5day": [
+        {
+          "date": "2026-12-25",
+          "maxGustKmh": 8.3,
+          "rainMm": 0.1
+        },
+        {
+          "date": "2026-12-26",
+          "maxGustKmh": 14.1,
+          "rainMm": 0.5
+        },
+        {
+          "date": "2026-12-27",
+          "maxGustKmh": 16.6,
+          "rainMm": 1.6
+        },
+        {
+          "date": "2026-12-28",
+          "maxGustKmh": 13.2,
+          "rainMm": 6.8
+        },
+        {
+          "date": "2026-12-29",
+          "maxGustKmh": 5.6,
+          "rainMm": 5.1
+        },
+        {
+          "date": "2026-12-30",
+          "maxGustKmh": 11.2,
+          "rainMm": 6.0
+        }
+      ]
     }
   ],
   "forecast3h": {
