@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T07:12:46.957364Z",
-  "generatedAt": "2026-12-24T07:12:46.957364Z",
+  "checkedAt": "2026-12-24T07:17:29.365978Z",
+  "generatedAt": "2026-12-24T07:17:29.365978Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -63,10 +62,34 @@
       "publishedAt": "2026-12-24T07:11:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "MDP riyaasee primary gai vaadhakuran Fayyaz aai Faisal form hushahalhuvvaifi",
+      "url": "https://sun.mv/232434",
+      "publishedAt": "2026-12-24T06:55:53Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Bar Council ge Exco gondiakah kurimathilaan alun iulaankoffi",
+      "url": "https://sun.mv/232435",
+      "publishedAt": "2026-12-24T06:49:43Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Male' sarahahdhugai Wamco ge muvahzafun 82 percent ithuruve, haradhu 129.9 million ah: Audit",
+      "url": "https://sun.mv/232437",
+      "publishedAt": "2026-12-24T06:45:26Z"
+    },
+    {
       "source": "Dhauru",
       "title": "BML Back to School promotion: Apple brand ge inaamuthakeh",
       "url": "https://dhauru.com/post/business/47538",
       "publishedAt": "2026-12-24T06:39:19Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Isthiufaa dhevvi vazeerun magaamuthakugai thibbevumah Malaysia ge rasgefaanu angavaifi",
+      "url": "https://sun.mv/232436",
+      "publishedAt": "2026-12-24T06:35:13Z"
     },
     {
       "source": "VOICE",
@@ -81,10 +104,22 @@
       "publishedAt": "2026-12-24T06:21:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Addu ge viyafaariverinnah amaazukoh hinga pilot project anna mahu fashanee",
+      "url": "https://sun.mv/232431",
+      "publishedAt": "2026-12-24T06:17:51Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Kurimathilaan hulhuvaalithaa maa iru thakeh nuve, Fayyaz ai Faisal form hushahalhuvvaifi",
       "url": "https://dhauru.com/post/news/47537",
       "publishedAt": "2026-12-24T06:16:25Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Gina dhaairaa thakakun MPL ge internship programme gai baiveri vumuge furusathu hulhuvaalaifi",
+      "url": "https://sun.mv/232432",
+      "publishedAt": "2026-12-24T06:12:08Z"
     },
     {
       "source": "Dhuvas",
