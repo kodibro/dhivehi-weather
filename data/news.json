@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T04:56:36.340131Z",
-  "generatedAt": "2026-12-24T04:56:36.340131Z",
+  "checkedAt": "2026-12-24T05:01:05.488380Z",
+  "generatedAt": "2026-12-24T05:01:05.488380Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -62,18 +63,6 @@
       "publishedAt": "2026-12-24T04:46:33Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Depression ge sababun sikundi avahah muskulhivaakan scientistun hoadhaifi",
-      "url": "https://sun.mv/232425",
-      "publishedAt": "2026-12-24T04:43:18Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Chutteeah Maldivian ge udhuhunthah ithurukohfi; Raajjeyge ethereygai ekani 4,000 ehhaa dhathuru",
-      "url": "https://sun.mv/232426",
-      "publishedAt": "2026-12-24T04:41:03Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ކުދިންގެ ފޮޓޯ ގިނައިން މީހުންނަށް ދައްކަނީ މަންމައިން، ސަބަބު ނަފްސާނީ ދިރާސާގެ އަލީގައި!",
       "url": "https://dhuvas.mv/story/kudhinge-photo-ginain-meehunnah-dhakkany-mammain-sababu-nafsaanee-dhiraasaage-241220260915",
@@ -90,30 +79,6 @@
       "title": "ގުޅުންތައް ބަދަހިކޮށް އާ ފުރުޞަތުތައް ހޯދުމަށް އެމްއެންޔޫ ސްޓޭކްހޯލްޑަ ފޯރަމް 2026 ބާއްވައިފި",
       "url": "https://dhuvas.mv/story/gulhun-badhahikoh-aa-furusathuthah-hoadhumah-mnu-stakeholder-forum-2026-241220260843",
       "publishedAt": "2026-12-24T03:43:05Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Medical ship ge team thah Addu, kulhudhuffushi adhi Kaashidhoo ah ves dhaane: Health ministry",
-      "url": "https://sun.mv/232418",
-      "publishedAt": "2026-12-24T03:42:57Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Moon flower 40",
-      "url": "https://sun.mv/232174",
-      "publishedAt": "2026-12-24T03:36:02Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Kotariyah jahaa air freshner in dharifulhuge neyvaa hillun ithurah goasvedhaanekan engeytha?",
-      "url": "https://sun.mv/232423",
-      "publishedAt": "2026-12-24T03:34:09Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Rohit ge namugai Facebook adhi X gai fake account thakeh, samaaluvumah edhijje",
-      "url": "https://sun.mv/232419",
-      "publishedAt": "2026-12-24T03:32:17Z"
     },
     {
       "source": "Dhuvas",
