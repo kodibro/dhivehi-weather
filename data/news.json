@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T09:44:12.963363Z",
-  "generatedAt": "2026-12-24T09:44:12.963363Z",
+  "checkedAt": "2026-12-24T09:48:45.531112Z",
+  "generatedAt": "2026-12-24T09:48:45.531112Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "\"ދިވެހިންގެ ދިވެހިރާއްޖެ\" ނަމުގައި ދިރާގުގެ އަންނަ އަހަރުގެ ކަލަންޑަރު ނެރެފި",
+      "url": "https://dhuvas.mv/story/dhivehinge-dhivehiraajje-namugai-dhiraagu-ge-anna-aharuge-calendar-nerefi-241220261433",
+      "publishedAt": "2026-12-24T09:33:37Z"
+    },
     {
       "source": "VOICE",
       "title": "މޯލްޑިވްސް ސްޕޯޓްސް އެވޯޑްސް 2026 ބާއްވާ ތާރީޚަށް ބަދަލު ގެނެސްފި",
@@ -157,12 +163,6 @@
       "title": "ކުދިންގެ ފޮޓޯ ގިނައިން މީހުންނަށް ދައްކަނީ މަންމައިން، ސަބަބު ނަފްސާނީ ދިރާސާގެ އަލީގައި!",
       "url": "https://dhuvas.mv/story/kudhinge-photo-ginain-meehunnah-dhakkany-mammain-sababu-nafsaanee-dhiraasaage-241220260915",
       "publishedAt": "2026-12-24T04:15:18Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ގުޅުންތައް ބަދަހިކޮށް އާ ފުރުޞަތުތައް ހޯދުމަށް އެމްއެންޔޫ ސްޓޭކްހޯލްޑަ ފޯރަމް 2026 ބާއްވައިފި",
-      "url": "https://dhuvas.mv/story/gulhun-badhahikoh-aa-furusathuthah-hoadhumah-mnu-stakeholder-forum-2026-241220260843",
-      "publishedAt": "2026-12-24T03:43:05Z"
     }
   ],
   "x": {
