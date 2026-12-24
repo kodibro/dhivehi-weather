@@ -2,9 +2,9 @@
   "version": 1,
   "status": "error",
   "updateFailed": true,
-  "checkedAt": "2026-12-24T05:24:18.127243Z",
-  "generatedAt": "2026-12-24T05:24:18.127243Z",
-  "error": "atoll Gnaviyani forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "checkedAt": "2026-12-24T05:29:19.192769Z",
+  "generatedAt": "2026-12-24T05:29:19.192769Z",
+  "error": "island Thinadhoo failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -391,9 +391,9 @@
       "lon": 73.4,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-24T13:00",
+      "peakGustKmh": 24.1,
+      "rain48mm": 0.4,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -546,43 +546,8 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 17.8,
-      "gustKmh": 23.4,
-      "directionDeg": 47,
-      "pressureHpa": 1014.0,
-      "tempC": 28.5,
-      "table5day": [
-        {
-          "date": "2026-12-24",
-          "maxGustKmh": 20.1,
-          "rainMm": 0.0
-        },
-        {
-          "date": "2026-12-25",
-          "maxGustKmh": 14.0,
-          "rainMm": 0.0
-        },
-        {
-          "date": "2026-12-26",
-          "maxGustKmh": 17.1,
-          "rainMm": 0.2
-        },
-        {
-          "date": "2026-12-27",
-          "maxGustKmh": 17.3,
-          "rainMm": 5.2
-        },
-        {
-          "date": "2026-12-28",
-          "maxGustKmh": 18.5,
-          "rainMm": 7.8
-        },
-        {
-          "date": "2026-12-29",
-          "maxGustKmh": 13.9,
-          "rainMm": 7.5
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Fuvahmulah",

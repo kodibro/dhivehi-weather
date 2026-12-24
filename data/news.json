@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-24T05:24:18.127243Z",
-  "generatedAt": "2026-12-24T05:24:18.127243Z",
+  "checkedAt": "2026-12-24T05:29:19.192769Z",
+  "generatedAt": "2026-12-24T05:29:19.192769Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Dhiraagun Dhivehinge Raajje calander: Raajjeyge reethi sagaafai",
+      "url": "https://dhauru.com/post/business/47535",
+      "publishedAt": "2026-12-24T05:27:30Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ކާނީގެ ހާލަތުގައި ސްޓާލިންކުން އެހީވުމުން ދައްކުވައިނީ، އެމެރިކާ އާއި ރާއްޖެއާ އޮތް ބަދަހި ގުޅުން: އެމެރިކާ",
+      "url": "https://voice.mv/story/kaanee-ge-haalathugai-starlinkun-eheevumun-dhakkuvaidhinee-america-aai-raajje-aa-241220261017",
+      "publishedAt": "2026-12-24T05:17:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Taxi kurin Bangladesh meehaku athulai gane deport kuranee",
@@ -129,12 +141,6 @@
       "publishedAt": "2026-12-23T14:02:00Z"
     },
     {
-      "source": "VOICE",
-      "title": "ޣައިރު ދީންތަކުގެ ދުވަސްތައް ފާހަގަނުކުރުމަށް މަންފާ ޖަމްއިއްޔާއިން އިލްތިމާސްކޮށްފި",
-      "url": "https://voice.mv/story/ehen-dheen-thakuge-dhuvasthah-faahaga-nukurumah-manfa-ge-ilthimaas-231220261859",
-      "publishedAt": "2026-12-23T13:49:00Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ހުރިހާ އުމުރެއްގައި ހަންގަނޑު ދުޅަހެޔޮކޮށް ބަހައްޓާނެ ގޮތްތައް!",
       "url": "https://dhuvas.mv/story/hurihaa-umureggai-hangandu-dhulhaheyokoh-bahattaane-goiythah-231220261802",
@@ -157,12 +163,6 @@
       "title": "E-voting ah dhaa vaahaka akee hageegatheh noon; ekan kuraakah noolhen: Raees",
       "url": "https://dhauru.com/post/news/47531",
       "publishedAt": "2026-12-23T08:39:41Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Zihan ge macchah terrorism ah hiyvaru dhinumu ge dhauvaakohfi",
-      "url": "https://dhauru.com/post/news/47530",
-      "publishedAt": "2026-12-23T08:38:16Z"
     }
   ],
   "x": {
