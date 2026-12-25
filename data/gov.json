@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-25T05:10:22.447750Z",
-  "generatedAt": "2026-12-25T05:10:22.447750Z",
+  "checkedAt": "2026-12-25T05:14:55.510143Z",
+  "generatedAt": "2026-12-25T05:14:55.510143Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -417,10 +417,10 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 15.9,
-      "gustKmh": 20.5,
+      "windKmh": 16.1,
+      "gustKmh": 20.9,
       "directionDeg": 55,
-      "pressureHpa": 1014.8,
+      "pressureHpa": 1014.7,
       "tempC": 27.9,
       "table5day": [
         {
@@ -460,10 +460,10 @@
       "atoll": "Haa Dhaalu Atoll",
       "lat": 6.62,
       "lon": 73.07,
-      "windKmh": 8.2,
+      "windKmh": 8.4,
       "gustKmh": 13.3,
-      "directionDeg": 41,
-      "pressureHpa": 1015.0,
+      "directionDeg": 40,
+      "pressureHpa": 1014.9,
       "tempC": 28.7,
       "table5day": [
         {
@@ -504,9 +504,9 @@
       "lat": 1.92,
       "lon": 73.55,
       "windKmh": 14.1,
-      "gustKmh": 20.2,
+      "gustKmh": 19.8,
       "directionDeg": 59,
-      "pressureHpa": 1014.6,
+      "pressureHpa": 1014.5,
       "tempC": 28.6,
       "table5day": [
         {
@@ -546,10 +546,10 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 8.8,
+      "windKmh": 9.0,
       "gustKmh": 13.3,
-      "directionDeg": 62,
-      "pressureHpa": 1014.6,
+      "directionDeg": 61,
+      "pressureHpa": 1014.5,
       "tempC": 28.4,
       "table5day": [
         {
@@ -592,7 +592,7 @@
       "windKmh": 5.7,
       "gustKmh": 9.7,
       "directionDeg": 53,
-      "pressureHpa": 1014.5,
+      "pressureHpa": 1014.4,
       "tempC": 28.8,
       "table5day": [
         {
@@ -632,10 +632,10 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 4.0,
+      "windKmh": 4.2,
       "gustKmh": 8.3,
-      "directionDeg": 69,
-      "pressureHpa": 1014.5,
+      "directionDeg": 70,
+      "pressureHpa": 1014.4,
       "tempC": 28.5,
       "table5day": [
         {
