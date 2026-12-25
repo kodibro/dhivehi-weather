@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T12:14:00.165521Z",
-  "generatedAt": "2026-12-25T12:14:00.165521Z",
+  "checkedAt": "2026-12-25T12:18:36.560758Z",
+  "generatedAt": "2026-12-25T12:18:36.560758Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "މާފުށީ ޖަލަށް މަސްތުވާތަކެތީގެ ޑްރޯން ޑެލިވަރީއެއް ކުރަން އުޅުނު ދެ ދިވެއްސަކު ހައްޔަރު",
+      "url": "https://dhuvas.mv/story/drone-medhuverikoh-maafushee-jalah-masthuvaathakethi-vadhdhan-ulhunu-2-meehaku-251220261713",
+      "publishedAt": "2026-12-25T12:13:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ތިން ކިލޯ މަސްތުވާތަކެއްޗާއެކު ހައްޔަރުކުރި ދެމީހުންގެ ވަނަވަރު ހާމަކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "ބަނގުރަލު ވިޔަފާރި ކުރާކަމުގެ ތުހުމަތުގައި މާލެއިން ފަސް މީހަކު ހައްޔަރުކޮށްފި",
       "url": "https://dhuvas.mv/story/banguralu-viyafaarikuraakamuge-thuhumathugai-male-in-5-meehaku-hayyaru-251220260054",
       "publishedAt": "2026-12-24T19:54:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ތިން ކިލޯ މަސްތުވާތަކެއްޗާއެކު ދިވެހި އަންހެނަކު ހައްޔަރުކޮށް ބަންދަށް 15 ދުވަސް",
-      "url": "https://dhuvas.mv/story/3-kilo-masthuvaathakecchaaeku-dhivehi-anhenaku-hayyarukoh-bandhah-15-dhuvas-241220262226",
-      "publishedAt": "2026-12-24T17:26:00Z"
     }
   ],
   "x": {
