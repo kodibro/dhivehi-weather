@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T06:01:54.487307Z",
-  "generatedAt": "2026-12-25T06:01:54.487307Z",
+  "checkedAt": "2026-12-25T06:06:57.730347Z",
+  "generatedAt": "2026-12-25T06:06:57.730347Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "51 hukurah fahu: Newsroom ge 30 min ge bahusakun 'EhbasveDhebasvamaa' ufedhunu goi",
+      "url": "https://dhauru.com/post/news/47552",
+      "publishedAt": "2026-12-25T06:06:01Z"
+    },
     {
       "source": "Dhauru",
       "title": "Insaniyatha hilaafuvegen thalhaali dhoonidhooge jalu block 50 meehunge jaga'aa eku alun hulhuvaifi",
@@ -157,12 +163,6 @@
       "title": "US-China ge viyafaareege hanguramaa mendhukadaalun 6 mahah ithurukoffi",
       "url": "https://dhauru.com/post/world/47548",
       "publishedAt": "2026-12-24T11:02:42Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Anwar aa eku thibumah rasgefaanuge engumah Malaysia ge UMNO in dhekolhu hadhaifi",
-      "url": "https://dhauru.com/post/world/47547",
-      "publishedAt": "2026-12-24T10:57:06Z"
     }
   ],
   "x": {
