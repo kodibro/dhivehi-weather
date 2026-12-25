@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T03:42:03.467984Z",
-  "generatedAt": "2026-12-25T03:42:03.467984Z",
+  "checkedAt": "2026-12-25T03:46:38.694319Z",
+  "generatedAt": "2026-12-25T03:46:38.694319Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "REPORT - Heylhifaiy dhiruvan Barugahuge ajaibeh",
+      "url": "https://dhauru.com/post/news/47540",
+      "publishedAt": "2026-12-25T03:43:18Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ބަނގުރަލު ވިޔަފާރި ކުރާކަމުގެ ތުހުމަތުގައި މާލެއިން ފަސް މީހަކު ހައްޔަރުކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "Hasina mi honihiruga enburi Bangladesh ah vadaigannavanee",
       "url": "https://dhauru.com/post/world/47546",
       "publishedAt": "2026-12-24T10:47:22Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Ooredoo calendar in anna aharu dhakkaidhenee raajjeyge reethikan",
-      "url": "https://dhauru.com/post/business/47545",
-      "publishedAt": "2026-12-24T10:41:52Z"
     }
   ],
   "x": {
