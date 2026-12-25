@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T08:08:56.935784Z",
-  "generatedAt": "2026-12-25T08:08:56.935784Z",
+  "checkedAt": "2026-12-25T08:13:44.038450Z",
+  "generatedAt": "2026-12-25T08:13:44.038450Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Minivan muvasasathakah aiy nubanane sarukareh naanaane, ladhuganan jeheynee e magamuthakah dhaa meehun: Yameen",
+      "url": "https://dhauru.com/post/news/47554",
+      "publishedAt": "2026-12-25T08:10:47Z"
+    },
     {
       "source": "VOICE",
       "title": "އާ އަހަރާ ގުޅިގެން ފުލުހުން ކުރިއަށްގެންދާ \"އޮޕަރޭޝަން ރިވެލި\" ފަށައިފި",
@@ -157,12 +163,6 @@
       "title": "Bodu fee eh naganee serious candidatunnah jaaga dheyn: MDP",
       "url": "https://dhauru.com/post/news/47550",
       "publishedAt": "2026-12-24T16:07:17Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Bassam ge 9 aharu ge jalu hukumu ge isthiunaafu balaeh nugaiy",
-      "url": "https://dhauru.com/post/news/47549",
-      "publishedAt": "2026-12-24T14:00:50Z"
     }
   ],
   "x": {
