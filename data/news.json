@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T16:03:54.766625Z",
-  "generatedAt": "2026-12-25T16:03:54.766625Z",
+  "checkedAt": "2026-12-25T16:08:42.612143Z",
+  "generatedAt": "2026-12-25T16:08:42.612143Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -58,9 +57,21 @@
   "items": [
     {
       "source": "Dhuvas",
+      "title": "އައު އަހަރާ ދިމާކޮށް ފުލުހުންގެ އޮޕަރޭޝަން \"ރިވެލި\" ފަށައިފި",
+      "url": "https://dhuvas.mv/story/au-aharaa-dhimaakoh-fuluhunge-operation-riveli-fashaifi-251220262103",
+      "publishedAt": "2026-12-25T16:03:00Z"
+    },
+    {
+      "source": "Dhuvas",
       "title": "އިންޑިއާގަ އަތުން ކޮނެގެން ހަދާފައިވާ ބޯޓު ދެލި މައިނެއް ގޮވައި އެތައް ބަޔަކު މަރުވެއްޖެ",
       "url": "https://dhuvas.mv/story/india-gai-athun-konegen-hadhaafaivaa-hani-boatu-dheli-mine-eh-govai-ethah-bayaku-251220262004",
       "publishedAt": "2026-12-25T15:04:05Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Fulhangi moosumaa eku, Goidhoo kudhi bodu emmenge medhugai mas hifumuge foari gadha vejje",
+      "url": "https://sun.mv/232501",
+      "publishedAt": "2026-12-25T14:39:52Z"
     },
     {
       "source": "Dhuvas",
@@ -81,6 +92,12 @@
       "publishedAt": "2026-12-25T14:17:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Kyrgyzstan ge Bishkek balikoh Raajjeyge Police Club ge Furathama Molhu",
+      "url": "https://sun.mv/232502",
+      "publishedAt": "2026-12-25T13:57:37Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ޓޫރިޒަމަށް ގެއްލުންވާ ސާކިއުލާ ނެރުނީ ޑރ. ޝަހީމްގެ މަޝްވަރާއަށް ކަމަށް ބުނެފި",
       "url": "https://dhuvas.mv/story/tourism-ah-gellunvaa-circular-nerunee-dr-shaheemge-mashvaraa-ah-kamah-bunaairu-251220261854",
@@ -93,16 +110,28 @@
       "publishedAt": "2026-12-25T13:28:48Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Drone beynun koggen jalah drug vahdhan ulhumuge thuhumathugai 2 dhivehin hayyarukoffi",
+      "url": "https://sun.mv/232500",
+      "publishedAt": "2026-12-25T12:48:05Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Resort thakugai Christmas faahaga nukuran sarukaarun naangaa, mi aharu mikan bodukohllaigen ulhey sababeh nuvisney: Afeef",
       "url": "https://dhauru.com/post/business/47557",
       "publishedAt": "2026-12-25T12:46:33Z"
     },
     {
-      "source": "Dhuvas",
-      "title": "މާފުށީ ޖަލަށް މަސްތުވާތަކެތީގެ ޑްރޯން ޑެލިވަރީއެއް ކުރަން އުޅުނު ދެ ދިވެއްސަކު ހައްޔަރު",
-      "url": "https://dhuvas.mv/story/drone-medhuverikoh-maafushee-jalah-masthuvaathakethi-vadhdhan-ulhunu-2-meehaku-251220261713",
-      "publishedAt": "2026-12-25T12:13:00Z"
+      "source": "Sun Online",
+      "title": "3 kilo ge drug aaeku dhivehi anhenakaai bidheysee firihenaku hayyarukoffi",
+      "url": "https://sun.mv/232499",
+      "publishedAt": "2026-12-25T12:36:41Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Lanka ge Hirdarmani balikoh Iraq ge Sanhareeb ah Molheh",
+      "url": "https://sun.mv/232497",
+      "publishedAt": "2026-12-25T11:57:55Z"
     },
     {
       "source": "VOICE",
@@ -115,6 +144,12 @@
       "title": "\"ބޮޑު ކޭމްޕް\" ނަމުގައި މާދަމާ ހުޅުމާލޭގައި ލޭހަދިޔާކުރުމުގެ ހަރަކާތެއް",
       "url": "https://voice.mv/story/bodu-campaign-namugai-maadhamaa-hulhumale-gai-leyhadhiyaa-kurumuge-harakaateh-251220261609",
       "publishedAt": "2026-12-25T11:09:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Raajjeygai postmortum hadhan feshumah gavaidhu ekulavai, amalu kuran fashaifi",
+      "url": "https://sun.mv/232496",
+      "publishedAt": "2026-12-25T10:40:30Z"
     },
     {
       "source": "VOICE",
