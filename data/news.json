@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T14:29:55.520484Z",
-  "generatedAt": "2026-12-25T14:29:55.520484Z",
+  "checkedAt": "2026-12-25T14:34:43.865620Z",
+  "generatedAt": "2026-12-25T14:34:43.865620Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ޕާކިސްތާނުން ދިން އެހީ އަންނަ ހަފުތާގައި ރަށްރަށަށް",
+      "url": "https://dhuvas.mv/story/pakistan-in-dhin-ehee-anna-haftahagai-rah-rashah-251220261931",
+      "publishedAt": "2026-12-25T14:31:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ނޮޅިވަރަންފަރު ގޮނޑުދޮށުން ހުއްދަނެތި 11 ރުއް ކަނޑާލި މައްސަލައެއް",
@@ -115,12 +121,6 @@
       "title": "ވެމްކޯއަށްދޭ ސަބްސިޑީގެ މަންފާ ބޮޑެތި ކުންފުނިތަކަށް ލިބޭ: އޮޑިޓް",
       "url": "https://voice.mv/story/wamco-ah-dhey-subsidy-ge-manfaa-bodethi-kunfunithakah-libey-audit-251220261534",
       "publishedAt": "2026-12-25T10:34:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ބޮޑު ކޭމްޕް 2026 ގެ ނަމުގައި ލޭ ހަދިޔާކުރުމުގެ ކޭމްޕެއް މާދަމާ ބާއްވަނީ",
-      "url": "https://dhuvas.mv/story/bodu-camp-2026-ge-namugaj-ley-hadhiyaa-kurumuge-camp-eh-maadhamaa-baavvany-251220261524",
-      "publishedAt": "2026-12-25T10:24:30Z"
     },
     {
       "source": "Dhauru",

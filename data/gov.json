@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-25T14:29:55.520484Z",
-  "generatedAt": "2026-12-25T14:29:55.520484Z",
+  "checkedAt": "2026-12-25T14:34:43.865620Z",
+  "generatedAt": "2026-12-25T14:34:43.865620Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -159,8 +159,8 @@
     }
   ],
   "bridge": {
-    "windKmh": 14.8,
-    "windMph": 9.2,
+    "windKmh": 15.0,
+    "windMph": 9.32,
     "gustKmh": 19.1,
     "limitMph": 40.0,
     "limitKmh": 64.37,
