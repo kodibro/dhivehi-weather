@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T06:25:19.090612Z",
-  "generatedAt": "2026-12-25T06:25:19.090612Z",
+  "checkedAt": "2026-12-25T06:29:51.308707Z",
+  "generatedAt": "2026-12-25T06:29:51.308707Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Gaidheenah faruvadhinumah haasa clinic eh Hulhumale' gai hulhuvaifi",
+      "url": "https://dhauru.com/post/news/47553",
+      "publishedAt": "2026-12-25T06:26:33Z"
+    },
     {
       "source": "Dhauru",
       "title": "51 hukurah fahu: Newsroom ge 30 min ge bahusakun 'EhbasveDhebasvamaa' ufedhunu goi",
@@ -157,12 +163,6 @@
       "title": "Bassam ge 9 aharu ge jalu hukumu ge isthiunaafu balaeh nugaiy",
       "url": "https://dhauru.com/post/news/47549",
       "publishedAt": "2026-12-24T14:00:50Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "US-China ge viyafaareege hanguramaa mendhukadaalun 6 mahah ithurukoffi",
-      "url": "https://dhauru.com/post/world/47548",
-      "publishedAt": "2026-12-24T11:02:42Z"
     }
   ],
   "x": {
