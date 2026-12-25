@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T17:03:50.097557Z",
-  "generatedAt": "2026-12-25T17:03:50.097557Z",
+  "checkedAt": "2026-12-25T17:08:26.267161Z",
+  "generatedAt": "2026-12-25T17:08:26.267161Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ނޮޅިވަރަންފަރު \"ރުއްގަނޑު ބީޗު\" ގައި ހުރި ރުއްތަކެއް ޤަވާއިދާ ޚިލާފަށް ކަނޑާލި މައްސަލައެއް ބަލަން ފަށައިފި",
+      "url": "https://voice.mv/story/nolhivaranfaru-ruhgandu-beach-gai-huri-ruhthakeh-qavaidhaa-khilaafah-kandaali-251220262156",
+      "publishedAt": "2026-12-25T16:56:48Z"
+    },
     {
       "source": "VOICE",
       "title": "ޑްރޯނުން މާފުށީ ޖަލަށް މަސްތުވާތަކެތި ވައްދަން އުޅުނު ދެ މީހަކު ހައްޔަރުކޮށްފި",
@@ -145,12 +151,6 @@
       "title": "Futsal matchakah fahu Dhuvaafarai Maduvaree supporterunge medhugai hamanujehumeh; 5 meehaku hayyarukoffi",
       "url": "https://dhauru.com/post/news/47555",
       "publishedAt": "2026-12-25T08:55:29Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އަމިއްލަ ނަފުސަށް އެދޭ ހެޔޮކަން އެހެން މީހުންނަށް އެދުމަކީ އީމާންކަމުގެ އަސާސެއް: ޚުޠުބާ",
-      "url": "https://voice.mv/story/amihla-nafsah-edhey-heyokan-ehnmeehunah-edhumaky-eemaan-kamuige-asaaseh-251220261324",
-      "publishedAt": "2026-12-25T08:24:00Z"
     },
     {
       "source": "Dhauru",
