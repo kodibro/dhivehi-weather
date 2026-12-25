@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T04:19:21.087866Z",
-  "generatedAt": "2026-12-25T04:19:21.087866Z",
+  "checkedAt": "2026-12-25T04:23:52.101863Z",
+  "generatedAt": "2026-12-25T04:23:52.101863Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޑްރަގް ކެފޭ ހިންގި މާލޭގެ ދެ ގެއެއް ތިން މަހަށް ބަންދުކޮށްފި",
+      "url": "https://voice.mv/story/drug-cafe-hingi-male-2-ge-eh-thin-mahah-bandukohffi-251220260919",
+      "publishedAt": "2026-12-25T04:19:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "REPORT - Heylhifaiy dhiruvan Barugahuge ajaibeh",
@@ -133,12 +139,6 @@
       "title": "މާފުށީގައި ކްރިސްމަސް ފާހަގަކުރުމަށް އެއްވެސް ހަރަކާތެއް ހިންގައިގެން ނުވާނެ: ކައުންސިލް",
       "url": "https://voice.mv/story/maafusheegai-christmas-faahaga-kurumah-evves-harakaateh-hingaigen-nuvaane-241220261849",
       "publishedAt": "2026-12-24T13:49:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އުރީދޫގެ 2027 ގެ ކަލަންޑަރު ޚާއްޞަ ސްޓޭމްޕް ކަލެކްޝަނަކާ އެކު ނެރެފި",
-      "url": "https://voice.mv/story/ooredoo-ge-2027-ge-calendar-khaassa-stamp-collection-akaaeku-nerefi-241220261657",
-      "publishedAt": "2026-12-24T11:57:20Z"
     },
     {
       "source": "Dhuvas",
