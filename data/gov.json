@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-25T05:33:20.826726Z",
-  "generatedAt": "2026-12-25T05:33:20.826726Z",
-  "error": "atoll Kaafu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-25T05:38:23.675158Z",
+  "generatedAt": "2026-12-25T05:38:23.675158Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -259,9 +259,9 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-26T19:00",
+      "peakGustKmh": 34.9,
+      "rain48mm": 2.2,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
