@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T04:37:42.095083Z",
-  "generatedAt": "2026-12-25T04:37:42.095083Z",
+  "checkedAt": "2026-12-25T04:42:20.483449Z",
+  "generatedAt": "2026-12-25T04:42:20.483449Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެއްބައިވަންތަކަމުގެ ދުވަހަށް ތުޅާދޫ ރައްޔިތުންނަށް މަރުޙަބާ ކިޔަން ރ. މީދޫ ތައްޔާރުވެއްޖެ",
+      "url": "https://voice.mv/story/ehbaivantha-kamuge-dhuvahah-thulhaadhoo-rahyithunah-maruhaba-kiyan-r-meedhoo-251220260939",
+      "publishedAt": "2026-12-25T04:39:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޑްރަގް ކެފޭ ހިންގި މާލޭގެ ދެ ގެއެއް ތިން މަހަށް ބަންދުކޮށްފި",
@@ -133,12 +139,6 @@
       "title": "Bassam ge 9 aharu ge jalu hukumu ge isthiunaafu balaeh nugaiy",
       "url": "https://dhauru.com/post/news/47549",
       "publishedAt": "2026-12-24T14:00:50Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މާފުށީގައި ކްރިސްމަސް ފާހަގަކުރުމަށް އެއްވެސް ހަރަކާތެއް ހިންގައިގެން ނުވާނެ: ކައުންސިލް",
-      "url": "https://voice.mv/story/maafusheegai-christmas-faahaga-kurumah-evves-harakaateh-hingaigen-nuvaane-241220261849",
-      "publishedAt": "2026-12-24T13:49:00Z"
     },
     {
       "source": "Dhuvas",
