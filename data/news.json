@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T06:43:45.667806Z",
-  "generatedAt": "2026-12-25T06:43:45.667806Z",
+  "checkedAt": "2026-12-25T06:48:20.880553Z",
+  "generatedAt": "2026-12-25T06:48:20.880553Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އާ އަހަރާ ގުޅިގެން ފުލުހުން ކުރިއަށްގެންދާ \"އޮޕަރޭޝަން ރިވެލި\" ފަށައިފި",
+      "url": "https://voice.mv/story/aa-aharaa-gulhigen-fuluhun-kuriah-gendhaa-opration-rihivehi-fashaifi-251220261139",
+      "publishedAt": "2026-12-25T06:39:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޗައިނާއަށް އެމެރިކާގެ އޭއައި ޗިޕްތައް ހަނިކުރާ ބިލެއްގައި ޓްރަމްޕް ސޮއިކުރަނީ",
@@ -145,12 +151,6 @@
       "title": "ރާއްޖޭގެ ރީތިކަން ދައްކައިދޭ \"މީ ރާއްޖެ އޭ ރީތި\" އުރީދޫގެ 2027 ގެ ކަލަންޑަރު ނެރެފި",
       "url": "https://dhuvas.mv/story/raajjeyge-reethikan-dhakkaidhey-miee-raajje-ey-reethi-ooredoo-ge-2027-ge-241220262115",
       "publishedAt": "2026-12-24T16:15:54Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބެލެނިވެރިއަކާ ނުލައި ރޭގަނޑު 10ގެ ފަހުން ކުދިން ބޭރުގައި އުޅުން މުރައިދޫގައި މަނާކޮށްފި",
-      "url": "https://voice.mv/story/beleniveriakaa-nulaa-reygandu-10-00ge-fahun-kudhin-beyruga-ulhun-muraidhooga-241220262113",
-      "publishedAt": "2026-12-24T16:13:00Z"
     },
     {
       "source": "Dhauru",
