@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T05:52:19.143867Z",
-  "generatedAt": "2026-12-25T05:52:19.143867Z",
+  "checkedAt": "2026-12-25T05:57:09.003896Z",
+  "generatedAt": "2026-12-25T05:57:09.003896Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -41,9 +41,8 @@
     },
     {
       "name": "Dhauru",
-      "status": "unavailable",
-      "error": "The read operation timed out",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "VOICE",
@@ -57,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Insaniyatha hilaafuvegen thalhaali dhoonidhooge jalu block 50 meehunge jaga'aa eku alun hulhuvaifi",
+      "url": "https://dhauru.com/post/news/47551",
+      "publishedAt": "2026-12-25T05:56:59Z"
+    },
     {
       "source": "VOICE",
       "title": "ނުރައްކާތެރި މިންވަރަކަށް ޑާކާގެ ވައި ނުސާފްވެއްޖެ",
@@ -74,6 +79,12 @@
       "title": "ޑްރަގް ކެފޭ ހިންގި މާލޭގެ ދެ ގެއެއް ތިން މަހަށް ބަންދުކޮށްފި",
       "url": "https://voice.mv/story/drug-cafe-hingi-male-2-ge-eh-thin-mahah-bandukohffi-251220260919",
       "publishedAt": "2026-12-25T04:19:00Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "REPORT - Heylhifaiy dhiruvan Barugahuge ajaibeh",
+      "url": "https://dhauru.com/post/news/47540",
+      "publishedAt": "2026-12-25T03:43:18Z"
     },
     {
       "source": "Dhuvas",
@@ -118,16 +129,40 @@
       "publishedAt": "2026-12-24T16:13:00Z"
     },
     {
+      "source": "Dhauru",
+      "title": "Bodu fee eh naganee serious candidatunnah jaaga dheyn: MDP",
+      "url": "https://dhauru.com/post/news/47550",
+      "publishedAt": "2026-12-24T16:07:17Z"
+    },
+    {
       "source": "VOICE",
       "title": "ހުޅުމާލޭ ޖަލުގައި \"ޕްރިސްކެއަރ މެޑިކަލް\" ގެ ޚިދުމަތް ފަށައިފި",
       "url": "https://voice.mv/story/hulhumale-jaluga-priscare-medical-ge-hidhumah-fashaifi-241220262004",
       "publishedAt": "2026-12-24T15:04:00Z"
     },
     {
+      "source": "Dhauru",
+      "title": "Bassam ge 9 aharu ge jalu hukumu ge isthiunaafu balaeh nugaiy",
+      "url": "https://dhauru.com/post/news/47549",
+      "publishedAt": "2026-12-24T14:00:50Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ރިހެބިލިޓޭޝަނުގައި ބައިވެރިވާ ގައިދީންގެ ޖަލު މުއްދަތު ކުރުކުރުމަށް ގާނޫނު އިސްލާހު ހުށަހަޅަނީ",
       "url": "https://dhuvas.mv/story/rehabilitation-gai-baiverivaa-gaidheenge-jalu-muhdhathu-kuru-kurumah-gaanoonu-241220261650",
       "publishedAt": "2026-12-24T11:50:00Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "US-China ge viyafaareege hanguramaa mendhukadaalun 6 mahah ithurukoffi",
+      "url": "https://dhauru.com/post/world/47548",
+      "publishedAt": "2026-12-24T11:02:42Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Anwar aa eku thibumah rasgefaanuge engumah Malaysia ge UMNO in dhekolhu hadhaifi",
+      "url": "https://dhauru.com/post/world/47547",
+      "publishedAt": "2026-12-24T10:57:06Z"
     }
   ],
   "x": {
