@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T12:04:51.657589Z",
-  "generatedAt": "2026-12-25T12:04:51.657589Z",
+  "checkedAt": "2026-12-25T12:09:29.631248Z",
+  "generatedAt": "2026-12-25T12:09:29.631248Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "މާލެއިން މަސްތުވާތަކެއްޗާއެކު ދެ މީހަކު ހައްޔަރު",
+      "url": "https://dhuvas.mv/story/male-in-masthuvaathakehchaaeku-2-meehaku-hayyaru-251220261703",
+      "publishedAt": "2026-12-25T12:03:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ތުޅާދޫ ރައްޔިތުންނަށް ރ.މީދޫއިން ހޫނު މަރުހަބާއެއް",
@@ -157,12 +163,6 @@
       "title": "އެމެރިކާއާއި ޗައިނާގެ ވިޔަފާރީގެ ސުލްހައިގެ މުއްދަތު އިތުރު ހަ މަހަށް ދިގުދަންމާލައިފި",
       "url": "https://dhuvas.mv/story/america-aai-chinage-viyafaareege-sulhaige-muhdhathu-ithuru-6-mahah-241220262207",
       "publishedAt": "2026-12-24T17:07:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ދޫނިދޫގައި 50 މީހުންގެ ޖާގައިގެ އާ ޖަލު އިމާރާތެއް ހުޅުވައިފި",
-      "url": "https://dhuvas.mv/story/dhoonidhoogai-50-meehunge-jaagaige-aa-jalu-imaaraatheh-hulhuvaifi-241220262144",
-      "publishedAt": "2026-12-24T16:44:00Z"
     }
   ],
   "x": {
