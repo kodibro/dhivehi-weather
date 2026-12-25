@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T11:09:36.964141Z",
-  "generatedAt": "2026-12-25T11:09:36.964141Z",
+  "checkedAt": "2026-12-25T11:14:16.179199Z",
+  "generatedAt": "2026-12-25T11:14:16.179199Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "\"ބޮޑު ކޭމްޕް\" ނަމުގައި މާދަމާ ހުޅުމާލޭގައި ލޭހަދިޔާކުރުމުގެ ހަރަކާތެއް",
+      "url": "https://voice.mv/story/bodu-campaign-namugai-maadhamaa-hulhumale-gai-leyhadhiyaa-kurumuge-harakaateh-251220261609",
+      "publishedAt": "2026-12-25T11:09:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ވެމްކޯއަށްދޭ ސަބްސިޑީގެ މަންފާ ބޮޑެތި ކުންފުނިތަކަށް ލިބޭ: އޮޑިޓް",
@@ -133,12 +139,6 @@
       "title": "ހަސީނާގެ ބިރަށް އިންޑިއާއާ ދެމެދު ކުރާ ރޭލު ދަތުރުތައް ބަންގްލަދޭޝް އިން މެދުކަނޑާލައިފި",
       "url": "https://dhuvas.mv/story/hasina-ge-birah-india-aai-dhemedhu-kuraa-rail-dhathuruthah-medhu-kandaalaifi-251220261044",
       "publishedAt": "2026-12-25T05:44:43Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ނުރައްކާތެރި މިންވަރަކަށް ޑާކާގެ ވައި ނުސާފްވެއްޖެ",
-      "url": "https://voice.mv/story/nurakkaatheri-minvarakah-dhaka-ge-vai-nusaafu-vejje-251220261007",
-      "publishedAt": "2026-12-25T05:07:00Z"
     },
     {
       "source": "Dhuvas",
