@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T16:17:48.359988Z",
-  "generatedAt": "2026-12-25T16:17:48.359988Z",
+  "checkedAt": "2026-12-25T16:22:36.999091Z",
+  "generatedAt": "2026-12-25T16:22:36.999091Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޑްރޯނުން މާފުށީ ޖަލަށް މަސްތުވާތަކެތި ވައްދަން އުޅުނު ދެ މީހަކު ހައްޔަރުކޮށްފި",
+      "url": "https://voice.mv/story/dron-in-maafushee-jalah-masthuvaathakethi-vaddhan-ulhunu-2-meehaku-hayyarukohffi-251220262115",
+      "publishedAt": "2026-12-25T16:15:43Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އައު އަހަރާ ދިމާކޮށް ފުލުހުންގެ އޮޕަރޭޝަން \"ރިވެލި\" ފަށައިފި",
@@ -151,12 +157,6 @@
       "title": "Minivan muvasasathakah aiy nubanane sarukareh naanaane, ladhuganan jeheynee e magamuthakah dhaa meehun: Yameen",
       "url": "https://dhauru.com/post/news/47554",
       "publishedAt": "2026-12-25T08:10:47Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އާ އަހަރާ ގުޅިގެން ފުލުހުން ކުރިއަށްގެންދާ \"އޮޕަރޭޝަން ރިވެލި\" ފަށައިފި",
-      "url": "https://voice.mv/story/aa-aharaa-gulhigen-fuluhun-kuriah-gendhaa-opration-rihivehi-fashaifi-251220261139",
-      "publishedAt": "2026-12-25T06:39:00Z"
     },
     {
       "source": "Dhauru",
