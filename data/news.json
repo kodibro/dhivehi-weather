@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T18:00:19.556228Z",
-  "generatedAt": "2026-12-25T18:00:19.556228Z",
+  "checkedAt": "2026-12-25T18:05:04.556049Z",
+  "generatedAt": "2026-12-25T18:05:04.556049Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "Dhuvas",
+      "title": "ރިސޯޓުތަކުގެ ފެސްޓިވް ހަރަކާތްތައް ހުއްޓުވި ވާހަކަޔާއެކު އިގްތިސާދަށް ގެއްލުންވާނެ: އެމްޑީޕީ",
+      "url": "https://dhuvas.mv/story/risoatuthakuge-festiv-harakaaiythah-huttuvumun-igthisaadhah-gellunvaane-kamah-251220262259",
+      "publishedAt": "2026-12-25T17:59:00Z"
+    },
+    {
+      "source": "Dhuvas",
       "title": "ތަފާތު މަންޒަރުތަކެއް: ބ. ތުޅާދޫގެ 700 އަށްވުރެ ގިނަ ރައްޔިތުން ރ. މީދުއަށް ގޮސް އެއްބައިވަންތަކަމުގެ ބޮޑު ހަރަކާތް ފެށިގެން ކުރިއަށް",
       "url": "https://dhuvas.mv/story/thafaathu-manzaruthakeh-baa-thulhaadhooge-700-ahvure-gina-rayyithun-raa-meedhuah-251220262232",
       "publishedAt": "2026-12-25T17:32:00Z"
@@ -97,12 +103,6 @@
       "title": "ޕާކިސްތާނުން ދިން އެހީ އަންނަ ހަފުތާގައި ރަށްރަށަށް",
       "url": "https://dhuvas.mv/story/pakistan-in-dhin-ehee-anna-haftahagai-rah-rashah-251220261931",
       "publishedAt": "2026-12-25T14:31:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ނޮޅިވަރަންފަރު ގޮނޑުދޮށުން ހުއްދަނެތި 11 ރުއް ކަނޑާލި މައްސަލައެއް",
-      "url": "https://dhuvas.mv/story/nolhivaranfaru-gondudhoshun-huhdhanethi-11-ruh-kanaali-massalaeh-251220261917",
-      "publishedAt": "2026-12-25T14:17:00Z"
     },
     {
       "source": "Dhauru",
