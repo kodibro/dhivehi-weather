@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T07:39:03.432265Z",
-  "generatedAt": "2026-12-25T07:39:03.432265Z",
+  "checkedAt": "2026-12-25T07:43:36.087090Z",
+  "generatedAt": "2026-12-25T07:43:36.087090Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,12 +57,6 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "Kuriah oi 30 dhuvasuge thereygai balimeehaa maruvumuge nurakkaa oi minvaru AI lafaakoffi",
-      "url": "https://sun.mv/232480",
-      "publishedAt": "2026-12-25T07:34:52Z"
-    },
-    {
       "source": "VOICE",
       "title": "އާ އަހަރާ ގުޅިގެން ފުލުހުން ކުރިއަށްގެންދާ \"އޮޕަރޭޝަން ރިވެލި\" ފަށައިފި",
       "url": "https://voice.mv/story/aa-aharaa-gulhigen-fuluhun-kuriah-gendhaa-opration-rihivehi-fashaifi-251220261139",
@@ -80,22 +75,10 @@
       "publishedAt": "2026-12-25T06:26:33Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Thilafushi kuni farubadha 12 bureege imaaraathehhaa us, kuneege kaarisaa eh kurimathi vedhaane: Audit",
-      "url": "https://sun.mv/232488",
-      "publishedAt": "2026-12-25T06:10:59Z"
-    },
-    {
       "source": "Dhauru",
       "title": "51 hukurah fahu: Newsroom ge 30 min ge bahusakun 'EhbasveDhebasvamaa' ufedhunu goi",
       "url": "https://dhauru.com/post/news/47552",
       "publishedAt": "2026-12-25T06:06:01Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Zaathee minivankamah huraselheythee Netherlands gai Meta ge smart ainu vikkun manaakoffi",
-      "url": "https://sun.mv/232478",
-      "publishedAt": "2026-12-25T06:01:29Z"
     },
     {
       "source": "Dhauru",
@@ -104,28 +87,10 @@
       "publishedAt": "2026-12-25T05:56:59Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Kaanaa in ufedhey allergy aa medhu kanboduveytha? Doctors ge irushaadhakee miee!",
-      "url": "https://sun.mv/232464",
-      "publishedAt": "2026-12-25T05:49:01Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ހަސީނާގެ ބިރަށް އިންޑިއާއާ ދެމެދު ކުރާ ރޭލު ދަތުރުތައް ބަންގްލަދޭޝް އިން މެދުކަނޑާލައިފި",
       "url": "https://dhuvas.mv/story/hasina-ge-birah-india-aai-dhemedhu-kuraa-rail-dhathuruthah-medhu-kandaalaifi-251220261044",
       "publishedAt": "2026-12-25T05:44:43Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Aa aharaa dhimaakoh fuluhun operation eh fashaifi",
-      "url": "https://sun.mv/232487",
-      "publishedAt": "2026-12-25T05:36:05Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Dhoonidhoo gai alah imaaraaiykuri 50 meehunge jalu imaaraaiy hulhuvaifi",
-      "url": "https://sun.mv/232486",
-      "publishedAt": "2026-12-25T05:23:07Z"
     },
     {
       "source": "VOICE",
