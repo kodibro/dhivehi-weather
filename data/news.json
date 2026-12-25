@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T18:41:57.208876Z",
-  "generatedAt": "2026-12-25T18:41:57.208876Z",
+  "checkedAt": "2026-12-25T18:46:27.407050Z",
+  "generatedAt": "2026-12-25T18:46:27.407050Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -62,18 +63,6 @@
       "publishedAt": "2026-12-25T17:59:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Enme ginain beynunkuraa AI chatbotthakuge thereygai ChatGPT, Gemini adhi Claude",
-      "url": "https://sun.mv/232505",
-      "publishedAt": "2026-12-25T17:52:21Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Mi aharu scam thakah 22 million rufiyaa gellunuiru, 10 million rufiyaa anburaa haodhaifi: Fuluhun",
-      "url": "https://sun.mv/232507",
-      "publishedAt": "2026-12-25T17:46:52Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ތަފާތު މަންޒަރުތަކެއް: ބ. ތުޅާދޫގެ 700 އަށްވުރެ ގިނަ ރައްޔިތުން ރ. މީދުއަށް ގޮސް އެއްބައިވަންތަކަމުގެ ބޮޑު ހަރަކާތް ފެށިގެން ކުރިއަށް",
       "url": "https://dhuvas.mv/story/thafaathu-manzaruthakeh-baa-thulhaadhooge-700-ahvure-gina-rayyithun-raa-meedhuah-251220262232",
@@ -84,12 +73,6 @@
       "title": "ނޮޅިވަރަންފަރު \"ރުއްގަނޑު ބީޗު\" ގައި ހުރި ރުއްތަކެއް ޤަވާއިދާ ޚިލާފަށް ކަނޑާލި މައްސަލައެއް ބަލަން ފަށައިފި",
       "url": "https://voice.mv/story/nolhivaranfaru-ruhgandu-beach-gai-huri-ruhthakeh-qavaidhaa-khilaafah-kandaali-251220262156",
       "publishedAt": "2026-12-25T16:56:48Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Thoofaan Kaani: Pakistan in hadhiya kuri eheege saamaanu anna hafthaagai rahrashah bahan fashanee",
-      "url": "https://sun.mv/232503",
-      "publishedAt": "2026-12-25T16:20:26Z"
     },
     {
       "source": "VOICE",
@@ -110,12 +93,6 @@
       "publishedAt": "2026-12-25T15:04:05Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Fulhangi moosumaa eku, Goidhoo kudhi bodu emmenge medhugai mas hifumuge foari gadha vejje",
-      "url": "https://sun.mv/232501",
-      "publishedAt": "2026-12-25T14:39:52Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ބޮޑުތަކުރުފާނުމަގުގެ ތިންވަނަ ސެގްމެންޓް ރޯދަ މަހަށް ނިންމުމަށް އަމާޒު ހިފައިފި",
       "url": "https://dhuvas.mv/story/boduthakurufaanumaguge-3-vana-segment-roadha-mahah-ninmumah-amaazu-hifaifi-251220261936",
@@ -128,22 +105,10 @@
       "publishedAt": "2026-12-25T14:31:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Kyrgyzstan ge Bishkek balikoh Raajjeyge Police Club ge Furathama Molhu",
-      "url": "https://sun.mv/232502",
-      "publishedAt": "2026-12-25T13:57:37Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Tourism ah gellunvaa gothah circular nerunee mashvaraa nukoh, Shaheem ge minister kamuge fahu vaguthu",
       "url": "https://dhauru.com/post/news/47558",
       "publishedAt": "2026-12-25T13:28:48Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Drone beynun koggen jalah drug vahdhan ulhumuge thuhumathugai 2 dhivehin hayyarukoffi",
-      "url": "https://sun.mv/232500",
-      "publishedAt": "2026-12-25T12:48:05Z"
     },
     {
       "source": "Dhauru",
