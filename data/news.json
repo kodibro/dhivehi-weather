@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T08:13:44.038450Z",
-  "generatedAt": "2026-12-25T08:13:44.038450Z",
+  "checkedAt": "2026-12-25T08:18:43.568776Z",
+  "generatedAt": "2026-12-25T08:18:43.568776Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,10 +56,28 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "400 ethah aharehvee loabi: 4 garunu fahun ves fenunee hama e gulhun!",
+      "url": "https://sun.mv/232491",
+      "publishedAt": "2026-12-25T08:17:47Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Aneh meeha ah alhailumakee konme meehakah oiy vaajibeh, e fadha meehunah Allah ge russevun libigenvey: Khuthuba",
+      "url": "https://sun.mv/232489",
+      "publishedAt": "2026-12-25T08:14:24Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Minivan muvasasathakah aiy nubanane sarukareh naanaane, ladhuganan jeheynee e magamuthakah dhaa meehun: Yameen",
       "url": "https://dhauru.com/post/news/47554",
       "publishedAt": "2026-12-25T08:10:47Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kuriah oi 30 dhuvasuge thereygai balimeehaa maruvumuge nurakkaa oi minvaru AI lafaakoffi",
+      "url": "https://sun.mv/232480",
+      "publishedAt": "2026-12-25T07:34:52Z"
     },
     {
       "source": "VOICE",
@@ -81,16 +98,34 @@
       "publishedAt": "2026-12-25T06:26:33Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Thilafushi kuni farubadha 12 bureege imaaraathehhaa us, kuneege kaarisaa eh kurimathi vedhaane: Audit",
+      "url": "https://sun.mv/232488",
+      "publishedAt": "2026-12-25T06:10:59Z"
+    },
+    {
       "source": "Dhauru",
       "title": "51 hukurah fahu: Newsroom ge 30 min ge bahusakun 'EhbasveDhebasvamaa' ufedhunu goi",
       "url": "https://dhauru.com/post/news/47552",
       "publishedAt": "2026-12-25T06:06:01Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Zaathee minivankamah huraselheythee Netherlands gai Meta ge smart ainu vikkun manaakoffi",
+      "url": "https://sun.mv/232478",
+      "publishedAt": "2026-12-25T06:01:29Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Insaniyatha hilaafuvegen thalhaali dhoonidhooge jalu block 50 meehunge jaga'aa eku alun hulhuvaifi",
       "url": "https://dhauru.com/post/news/47551",
       "publishedAt": "2026-12-25T05:56:59Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kaanaa in ufedhey allergy aa medhu kanboduveytha? Doctors ge irushaadhakee miee!",
+      "url": "https://sun.mv/232464",
+      "publishedAt": "2026-12-25T05:49:01Z"
     },
     {
       "source": "Dhuvas",
