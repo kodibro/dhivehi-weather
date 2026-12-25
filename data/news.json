@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T13:52:39.483251Z",
-  "generatedAt": "2026-12-25T13:52:39.483251Z",
+  "checkedAt": "2026-12-25T13:57:23.042806Z",
+  "generatedAt": "2026-12-25T13:57:23.042806Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -63,10 +62,22 @@
       "publishedAt": "2026-12-25T13:28:48Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Drone beynun koggen jalah drug vahdhan ulhumuge thuhumathugai 2 dhivehin hayyarukoffi",
+      "url": "https://sun.mv/232500",
+      "publishedAt": "2026-12-25T12:48:05Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Resort thakugai Christmas faahaga nukuran sarukaarun naangaa, mi aharu mikan bodukohllaigen ulhey sababeh nuvisney: Afeef",
       "url": "https://dhauru.com/post/business/47557",
       "publishedAt": "2026-12-25T12:46:33Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "3 kilo ge drug aaeku dhivehi anhenakaai bidheysee firihenaku hayyarukoffi",
+      "url": "https://sun.mv/232499",
+      "publishedAt": "2026-12-25T12:36:41Z"
     },
     {
       "source": "Dhuvas",
@@ -87,6 +98,12 @@
       "publishedAt": "2026-12-25T12:03:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Lanka ge Hirdarmani balikoh Iraq ge Sanhareeb ah Molheh",
+      "url": "https://sun.mv/232497",
+      "publishedAt": "2026-12-25T11:57:55Z"
+    },
+    {
       "source": "VOICE",
       "title": "ތުޅާދޫ ރައްޔިތުންނަށް ރ.މީދޫއިން ހޫނު މަރުހަބާއެއް",
       "url": "https://voice.mv/story/thulhaadhoo-rayyithunnah-raa-meedhoo-in-hoonu-maruhabaa-eh-251220261627",
@@ -99,6 +116,12 @@
       "publishedAt": "2026-12-25T11:09:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Raajjeygai postmortum hadhan feshumah gavaidhu ekulavai, amalu kuran fashaifi",
+      "url": "https://sun.mv/232496",
+      "publishedAt": "2026-12-25T10:40:30Z"
+    },
+    {
       "source": "VOICE",
       "title": "ވެމްކޯއަށްދޭ ސަބްސިޑީގެ މަންފާ ބޮޑެތި ކުންފުނިތަކަށް ލިބޭ: އޮޑިޓް",
       "url": "https://voice.mv/story/wamco-ah-dhey-subsidy-ge-manfaa-bodethi-kunfunithakah-libey-audit-251220261534",
@@ -109,6 +132,18 @@
       "title": "ބޮޑު ކޭމްޕް 2026 ގެ ނަމުގައި ލޭ ހަދިޔާކުރުމުގެ ކޭމްޕެއް މާދަމާ ބާއްވަނީ",
       "url": "https://dhuvas.mv/story/bodu-camp-2026-ge-namugaj-ley-hadhiyaa-kurumuge-camp-eh-maadhamaa-baavvany-251220261524",
       "publishedAt": "2026-12-25T10:24:30Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Koludhaiy felhumuge undhagoo: Dhaiy ufuraalanvee vaguthu jehijjekan dhenegannaanee kihineh?",
+      "url": "https://sun.mv/232476",
+      "publishedAt": "2026-12-25T10:10:24Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Samsung Galaxy S27 series un kandu adee gai 4K video negeyne: Report",
+      "url": "https://sun.mv/232481",
+      "publishedAt": "2026-12-25T10:03:12Z"
     },
     {
       "source": "Dhauru",
