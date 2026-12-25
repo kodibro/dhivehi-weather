@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T08:23:13.523790Z",
-  "generatedAt": "2026-12-25T08:23:13.523790Z",
+  "checkedAt": "2026-12-25T08:27:49.141071Z",
+  "generatedAt": "2026-12-25T08:27:49.141071Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އަމިއްލަ ނަފުސަށް އެދޭ ހެޔޮކަން އެހެން މީހުންނަށް އެދުމަކީ އީމާންކަމުގެ އަސާސެއް: ޚުޠުބާ",
+      "url": "https://voice.mv/story/amihla-nafsah-edhey-heyokan-ehnmeehunah-edhumaky-eemaan-kamuige-asaaseh-251220261324",
+      "publishedAt": "2026-12-25T08:24:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Minivan muvasasathakah aiy nubanane sarukareh naanaane, ladhuganan jeheynee e magamuthakah dhaa meehun: Yameen",
@@ -127,12 +133,6 @@
       "title": "ބަނގުރަލު ވިޔަފާރި ކުރާކަމުގެ ތުހުމަތުގައި މާލެއިން ފަސް މީހަކު ހައްޔަރުކޮށްފި",
       "url": "https://dhuvas.mv/story/banguralu-viyafaarikuraakamuge-thuhumathugai-male-in-5-meehaku-hayyaru-251220260054",
       "publishedAt": "2026-12-24T19:54:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރ. އަތޮޅުގެ 3 ރަށެއްގައި ކީރިތި ޤުރްއާނާ ބެހޭ ޤައުމީ މަރުކަޒުގެ ގޮފިތައް ހުޅުވައިފި",
-      "url": "https://voice.mv/story/r-atoll-ge-3-rashehga-keerithi-quran-are-behey-gaumee-marukazuge-gofithah-241220262254",
-      "publishedAt": "2026-12-24T17:54:00Z"
     },
     {
       "source": "Dhuvas",
