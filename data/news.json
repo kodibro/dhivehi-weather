@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T08:51:05.643790Z",
-  "generatedAt": "2026-12-25T08:51:05.643790Z",
+  "checkedAt": "2026-12-25T08:55:44.692799Z",
+  "generatedAt": "2026-12-25T08:55:44.692799Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Futsal matchakah fahu Dhuvaafarai Maduvaree supporterunge medhugai hamanujehumeh; 5 meehaku hayyarukoffi",
+      "url": "https://dhauru.com/post/news/47555",
+      "publishedAt": "2026-12-25T08:55:29Z"
+    },
     {
       "source": "VOICE",
       "title": "އަމިއްލަ ނަފުސަށް އެދޭ ހެޔޮކަން އެހެން މީހުންނަށް އެދުމަކީ އީމާންކަމުގެ އަސާސެއް: ޚުޠުބާ",
@@ -157,12 +163,6 @@
       "title": "ރާއްޖޭގެ ރީތިކަން ދައްކައިދޭ \"މީ ރާއްޖެ އޭ ރީތި\" އުރީދޫގެ 2027 ގެ ކަލަންޑަރު ނެރެފި",
       "url": "https://dhuvas.mv/story/raajjeyge-reethikan-dhakkaidhey-miee-raajje-ey-reethi-ooredoo-ge-2027-ge-241220262115",
       "publishedAt": "2026-12-24T16:15:54Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Bodu fee eh naganee serious candidatunnah jaaga dheyn: MDP",
-      "url": "https://dhauru.com/post/news/47550",
-      "publishedAt": "2026-12-24T16:07:17Z"
     }
   ],
   "x": {
