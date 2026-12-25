@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-25T05:05:47.500583Z",
-  "generatedAt": "2026-12-25T05:05:47.500583Z",
+  "checkedAt": "2026-12-25T05:10:22.447750Z",
+  "generatedAt": "2026-12-25T05:10:22.447750Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ނުރައްކާތެރި މިންވަރަކަށް ޑާކާގެ ވައި ނުސާފްވެއްޖެ",
+      "url": "https://voice.mv/story/nurakkaatheri-minvarakah-dhaka-ge-vai-nusaafu-vejje-251220261007",
+      "publishedAt": "2026-12-25T05:07:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އެއްބައިވަންތަކަމުގެ ދުވަހަށް ތުޅާދޫ ރައްޔިތުންނަށް މަރުޙަބާ ކިޔަން ރ. މީދޫ ތައްޔާރުވެއްޖެ",
@@ -127,12 +133,6 @@
       "title": "ހުޅުމާލޭ ޖަލުގައި \"ޕްރިސްކެއަރ މެޑިކަލް\" ގެ ޚިދުމަތް ފަށައިފި",
       "url": "https://voice.mv/story/hulhumale-jaluga-priscare-medical-ge-hidhumah-fashaifi-241220262004",
       "publishedAt": "2026-12-24T15:04:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހުކުމަށްފަހު ގައިދީން މަގުމަތިވާން ދޫކޮށެއް ނުލާނެ، ކަރެކްޝަނުންވެސް ވަޒީފާ ލިބޭނެ: ވަޒީރު",
-      "url": "https://voice.mv/story/hukumah-fahu-gaidheen-magumumathivaan-dhookoh-nulaane-correction-in-ves-vazeefa-241220261926",
-      "publishedAt": "2026-12-24T14:26:00Z"
     },
     {
       "source": "Dhauru",
