@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T12:06:48.690239Z",
-  "generatedAt": "2026-12-26T12:06:48.690239Z",
+  "checkedAt": "2026-12-26T12:11:31.536528Z",
+  "generatedAt": "2026-12-26T12:11:31.536528Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެއްބައެއް ވަންތަކަން އޮންނަންވީ ވަކި ދުވަހަށްނޫން، ތާ އަބަދަށް: ރައީސް މައުމޫން",
+      "url": "https://voice.mv/story/eh-baeh-vanthakan-onnan-v-vaki-dhuvahakah-noon-thaa-abadah-raees-maumoon-261220261702",
+      "publishedAt": "2026-12-26T12:02:57Z"
+    },
     {
       "source": "VOICE",
       "title": "ރިސޯޓުތަކުގައި ކްރިސްމަސް އަދި އާ އަހަރުގެ ހަރަކާތްތައް އާދައިގެ މަތިން ކުރިއަށްދާނެ: އަމީން",
@@ -121,12 +127,6 @@
       "title": "ކްރިސްމަސްއާއި ގުޅޭ ސާކިއުލާ ނެރުނީ މިނިސްޓަރު ބަދަލުވުމުގެ މަރުހަލާގައި، ކަން ހިނގިގޮތް ބަލަނީ: މިނިސްޓްރީ",
       "url": "https://dhuvas.mv/story/christmas-aai-gulhey-curricula-neruny-minister-badhaluvumueg-maruhalaagai-kan-261220261350",
       "publishedAt": "2026-12-26T08:50:42Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެމެރިކާގެ އަސްކަރީ މަނަވަރެއް ކިއުބާގެ އައްސޭރިފަށަށް",
-      "url": "https://voice.mv/story/america-ge-askaree-manavareh-cuba-ge-asseyrifashah-261220261244",
-      "publishedAt": "2026-12-26T07:44:33Z"
     },
     {
       "source": "Dhuvas",
