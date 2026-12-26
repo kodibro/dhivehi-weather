@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T12:44:18.191734Z",
-  "generatedAt": "2026-12-26T12:44:18.191734Z",
+  "checkedAt": "2026-12-26T12:49:05.400960Z",
+  "generatedAt": "2026-12-26T12:49:05.400960Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Sarukaaru ge stand akee abadhu ves oiy tourism siyaasathu: Raees Office",
+      "url": "https://dhauru.com/post/news/47564",
+      "publishedAt": "2026-12-26T12:48:30Z"
+    },
     {
       "source": "VOICE",
       "title": "އެއްބައެއް ވަންތަކަން އޮންނަންވީ ވަކި ދުވަހަށްނޫން، ތާ އަބަދަށް: ރައީސް މައުމޫން",
@@ -157,12 +163,6 @@
       "title": "Maruge adhabu dhey gaanoonaa gulhigen EU aa 19 gaumakun kanbodu vejje",
       "url": "https://dhauru.com/post/news/47559",
       "publishedAt": "2026-12-26T05:44:52Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Tourism ah gellunvaa gothah circular nerunee mashvaraa nukoh, Shaheem ge minister kamuge fahu vaguthu",
-      "url": "https://dhauru.com/post/news/47558",
-      "publishedAt": "2026-12-25T13:28:48Z"
     }
   ],
   "x": {
