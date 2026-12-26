@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T10:51:22.102003Z",
-  "generatedAt": "2026-12-26T10:51:22.102003Z",
+  "checkedAt": "2026-12-26T10:56:06.555403Z",
+  "generatedAt": "2026-12-26T10:56:06.555403Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ޖެނުއަރީ އެކަކުން ފެށިގެން ގައިދީންގެ އެލަވެންސް 50 އިންސައްތަ ބޮޑުކުރަނީ",
+      "url": "https://dhuvas.mv/story/january-ekakun-feshigen-gaidheenge-allowance-50-insaththa-bodukuranee-261220261553",
+      "publishedAt": "2026-12-26T10:53:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ކާރިސާތަކަށް ތައްޔާރުވެފައިވާ ވިލުންތެރި މުޖުތަމައެއް ބިނާކުރުމުގެ މަސައްކަތް ކުރިއަށްދާ ކަމަށް އެންޑީއެމްއޭއިން ބުނެފި",
@@ -127,12 +133,6 @@
       "title": "2027 ވަނަ އަހަރު ހައްޖަށްދާ މީހުން ޖަހަންޖެހޭ ވެކްސިންތައް އިޢުލާނުކޮށްފި",
       "url": "https://dhuvas.mv/story/2027-vana-aharu-hajjah-dhaa-meehun-jahan-jehey-vaccine-thah-iulaanu-koffi-261220261106",
       "publishedAt": "2026-12-26T06:06:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ސުނާމީ ކާރިސާއަށް 22 އަހަރު - ހަނދާނުގެ ސުކޫތުގައި ރައީސް ބައިވެރިވެވަޑައިގެންފި",
-      "url": "https://dhuvas.mv/story/tsunami-kaarisaa-ah-22-aharu-handhaanuge-sukoothugai-raees-baiverivevadaigenfi-261220261053",
-      "publishedAt": "2026-12-26T05:53:00Z"
     },
     {
       "source": "Dhauru",
