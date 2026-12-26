@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T00:10:29.971804Z",
-  "generatedAt": "2026-12-26T00:10:29.971804Z",
+  "checkedAt": "2026-12-26T00:15:21.595072Z",
+  "generatedAt": "2026-12-26T00:15:21.595072Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,10 +56,34 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "Nepal Police Club balikoh, Quanysh semifinal ah",
+      "url": "https://sun.mv/232508",
+      "publishedAt": "2026-12-25T19:01:14Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Vai nusaafuvun control kuran, avatteri gamumuthakaa gulhigen gina masakkaiy thakeh annanee kuramun: MET",
+      "url": "https://sun.mv/232506",
+      "publishedAt": "2026-12-25T18:54:01Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ރިސޯޓުތަކުގެ ފެސްޓިވް ހަރަކާތްތައް ހުއްޓުވި ވާހަކަޔާއެކު އިގްތިސާދަށް ގެއްލުންވާނެ: އެމްޑީޕީ",
       "url": "https://dhuvas.mv/story/risoatuthakuge-festiv-harakaaiythah-huttuvumun-igthisaadhah-gellunvaane-kamah-251220262259",
       "publishedAt": "2026-12-25T17:59:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Enme ginain beynunkuraa AI chatbotthakuge thereygai ChatGPT, Gemini adhi Claude",
+      "url": "https://sun.mv/232505",
+      "publishedAt": "2026-12-25T17:52:21Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Mi aharu scam thakah 22 million rufiyaa gellunuiru, 10 million rufiyaa anburaa haodhaifi: Fuluhun",
+      "url": "https://sun.mv/232507",
+      "publishedAt": "2026-12-25T17:46:52Z"
     },
     {
       "source": "Dhuvas",
@@ -73,6 +96,12 @@
       "title": "ނޮޅިވަރަންފަރު \"ރުއްގަނޑު ބީޗު\" ގައި ހުރި ރުއްތަކެއް ޤަވާއިދާ ޚިލާފަށް ކަނޑާލި މައްސަލައެއް ބަލަން ފަށައިފި",
       "url": "https://voice.mv/story/nolhivaranfaru-ruhgandu-beach-gai-huri-ruhthakeh-qavaidhaa-khilaafah-kandaali-251220262156",
       "publishedAt": "2026-12-25T16:56:48Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Thoofaan Kaani: Pakistan in hadhiya kuri eheege saamaanu anna hafthaagai rahrashah bahan fashanee",
+      "url": "https://sun.mv/232503",
+      "publishedAt": "2026-12-25T16:20:26Z"
     },
     {
       "source": "VOICE",
@@ -91,6 +120,12 @@
       "title": "އިންޑިއާގަ އަތުން ކޮނެގެން ހަދާފައިވާ ބޯޓު ދެލި މައިނެއް ގޮވައި އެތައް ބަޔަކު މަރުވެއްޖެ",
       "url": "https://dhuvas.mv/story/india-gai-athun-konegen-hadhaafaivaa-hani-boatu-dheli-mine-eh-govai-ethah-bayaku-251220262004",
       "publishedAt": "2026-12-25T15:04:05Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Fulhangi moosumaa eku, Goidhoo kudhi bodu emmenge medhugai mas hifumuge foari gadha vejje",
+      "url": "https://sun.mv/232501",
+      "publishedAt": "2026-12-25T14:39:52Z"
     },
     {
       "source": "Dhuvas",
