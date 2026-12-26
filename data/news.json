@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T09:36:05.044237Z",
-  "generatedAt": "2026-12-26T09:36:05.044237Z",
+  "checkedAt": "2026-12-26T09:41:09.528108Z",
+  "generatedAt": "2026-12-26T09:41:09.528108Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,16 +56,52 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "Germanuge kaarukhaanaathakugai 16 gadi-iru masakkaiykuraa humanoid robot-thah test kuranee",
+      "url": "https://sun.mv/232528",
+      "publishedAt": "2026-12-26T09:29:02Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Masakkaiykuraa gaidheenge allowance 50 percent bodukuranee",
+      "url": "https://sun.mv/232532",
+      "publishedAt": "2026-12-26T09:25:35Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Nolhivaranfaru beach gai huri 11 rukeh kandaalaifi; ekan kuri meehunnah fiyavalhu alhaane",
       "url": "https://dhauru.com/post/news/47562",
       "publishedAt": "2026-12-26T09:18:48Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Lab gai ufahdhaa alimas ginave, dhuniyeige baazaarah lolhun aranee",
+      "url": "https://sun.mv/232530",
+      "publishedAt": "2026-12-26T09:09:24Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Turkey in S-400 gannan ulhey kamah bunaa vaahaka Indonesia in dhogukoffi",
+      "url": "https://sun.mv/232529",
+      "publishedAt": "2026-12-26T09:00:11Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kudakudhinge hithuge balithah: Mainbafain samaaluvaanvee 5 alaamaaiy",
+      "url": "https://sun.mv/232510",
+      "publishedAt": "2026-12-26T08:53:59Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ކްރިސްމަސްއާއި ގުޅޭ ސާކިއުލާ ނެރުނީ މިނިސްޓަރު ބަދަލުވުމުގެ މަރުހަލާގައި، ކަން ހިނގިގޮތް ބަލަނީ: މިނިސްޓްރީ",
       "url": "https://dhuvas.mv/story/christmas-aai-gulhey-curricula-neruny-minister-badhaluvumueg-maruhalaagai-kan-261220261350",
       "publishedAt": "2026-12-26T08:50:42Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Nurahkaathakaa eku ves Hasina hoama dhuvahu Bangladesh ah enburi vadaigahnavan ninmavaifi",
+      "url": "https://sun.mv/232527",
+      "publishedAt": "2026-12-26T08:45:50Z"
     },
     {
       "source": "VOICE",
