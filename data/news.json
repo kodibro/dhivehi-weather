@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T10:18:25.798155Z",
-  "generatedAt": "2026-12-26T10:18:25.798155Z",
+  "checkedAt": "2026-12-26T10:22:54.932231Z",
+  "generatedAt": "2026-12-26T10:22:54.932231Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ކާރިސާތަކަށް ތައްޔާރުވެފައިވާ ވިލުންތެރި މުޖުތަމައެއް ބިނާކުރުމުގެ މަސައްކަތް ކުރިއަށްދާ ކަމަށް އެންޑީއެމްއޭއިން ބުނެފި",
+      "url": "https://dhuvas.mv/story/kaarisaathakah-thayyaaruvefaivaa-viluntheri-mujuthamaeh-binaakurumuge-masakkaiy-261220261518",
+      "publishedAt": "2026-12-26T10:18:00Z"
+    },
     {
       "source": "VOICE",
       "title": "މަސައްކަތްކުރާ ގައިދީންނަށް ދޭ އެލަވަންސް ބޮޑުކުރަނީ",
@@ -145,12 +151,6 @@
       "title": "ސުނާމީ ކާރިސާގެ ހަނދާނުގައި އެއްވަގުތެއްގައި ސުކޫތެއް",
       "url": "https://voice.mv/story/tsunami-kaarisa-ge-handhaanugai-ehvvaguteh-gai-sukooteh-261220261022",
       "publishedAt": "2026-12-26T05:22:44Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރެއާލް މެޑްރިޑުގެ ތަރި އެމްބާޕޭ އާ އަހަރުގެ ޗުއްޓީއަށް ރާއްޖެ އަތުވެއްޖެ",
-      "url": "https://dhuvas.mv/story/realmadridge-thari-mbappe-aa-aharuge-chutteeah-raajje-athuvejje-261220261018",
-      "publishedAt": "2026-12-26T05:18:00Z"
     },
     {
       "source": "Dhauru",
