@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T14:17:44.661335Z",
-  "generatedAt": "2026-12-26T14:17:44.661335Z",
+  "checkedAt": "2026-12-26T14:22:25.214033Z",
+  "generatedAt": "2026-12-26T14:22:25.214033Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެއްބައިވަންތަކަމުގެ ދުވަހާ ދިމާކޮށް ދ. މީދޫ ބަނދަރުމަތީގެ ބޮޑު ޖޯލިފަތި ކޮށާލައި ގެއްލުންދީފި",
+      "url": "https://voice.mv/story/ehbaivanthakamuge-dhuvahaa-dhimaakoh-dh-meedhoo-bandharumathee-ge-bodu-261220261914",
+      "publishedAt": "2026-12-26T14:14:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ހަސީނާ އަތުގައި ސައްހަ ޕާސްޕޯޓެއް ނޯންނާނެ، އެތެރެ ނުވެވޭނެ: ސައިދުއްރަޙްމާން",
@@ -127,12 +133,6 @@
       "title": "ކާރިސާތަކަށް ތައްޔާރުވެފައިވާ ވިލުންތެރި މުޖުތަމައެއް ބިނާކުރުމުގެ މަސައްކަތް ކުރިއަށްދާ ކަމަށް އެންޑީއެމްއޭއިން ބުނެފި",
       "url": "https://dhuvas.mv/story/kaarisaathakah-thayyaaruvefaivaa-viluntheri-mujuthamaeh-binaakurumuge-masakkaiy-261220261518",
       "publishedAt": "2026-12-26T10:18:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މަސައްކަތްކުރާ ގައިދީންނަށް ދޭ އެލަވަންސް ބޮޑުކުރަނީ",
-      "url": "https://voice.mv/story/massakath-kuraa-gaidheennah-dhey-allowance-50-bodukuranee-261220261500",
-      "publishedAt": "2026-12-26T10:00:00Z"
     },
     {
       "source": "Dhuvas",
