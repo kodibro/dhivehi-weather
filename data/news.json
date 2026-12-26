@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T09:17:34.852417Z",
-  "generatedAt": "2026-12-26T09:17:34.852417Z",
+  "checkedAt": "2026-12-26T09:22:07.017283Z",
+  "generatedAt": "2026-12-26T09:22:07.017283Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,10 +57,22 @@
   ],
   "items": [
     {
+      "source": "Dhauru",
+      "title": "Nolhivaranfaru beach gai huri 11 rukeh kandaalaifi; ekan kuri meehunnah fiyavalhu alhaane",
+      "url": "https://dhauru.com/post/news/47562",
+      "publishedAt": "2026-12-26T09:18:48Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ކްރިސްމަސްއާއި ގުޅޭ ސާކިއުލާ ނެރުނީ މިނިސްޓަރު ބަދަލުވުމުގެ މަރުހަލާގައި، ކަން ހިނގިގޮތް ބަލަނީ: މިނިސްޓްރީ",
       "url": "https://dhuvas.mv/story/christmas-aai-gulhey-curricula-neruny-minister-badhaluvumueg-maruhalaagai-kan-261220261350",
       "publishedAt": "2026-12-26T08:50:42Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "އެމެރިކާގެ އަސްކަރީ މަނަވަރެއް ކިއުބާގެ އައްސޭރިފަށަށް",
+      "url": "https://voice.mv/story/america-ge-askaree-manavareh-cuba-ge-asseyrifashah-261220261244",
+      "publishedAt": "2026-12-26T07:44:33Z"
     },
     {
       "source": "Dhuvas",
@@ -141,12 +153,6 @@
       "publishedAt": "2026-12-26T04:56:15Z"
     },
     {
-      "source": "VOICE",
-      "title": "ނޮޅިވަރަންފަރު \"ރުއްގަނޑު ބީޗު\" ގައި ހުރި ރުއްތަކެއް ޤަވާއިދާ ޚިލާފަށް ކަނޑާލި މައްސަލައެއް ބަލަން ފަށައިފި",
-      "url": "https://voice.mv/story/nolhivaranfaru-ruhgandu-beach-gai-huri-ruhthakeh-qavaidhaa-khilaafah-kandaali-251220262156",
-      "publishedAt": "2026-12-25T16:56:48Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Tourism ah gellunvaa gothah circular nerunee mashvaraa nukoh, Shaheem ge minister kamuge fahu vaguthu",
       "url": "https://dhauru.com/post/news/47558",
@@ -157,12 +163,6 @@
       "title": "Resort thakugai Christmas faahaga nukuran sarukaarun naangaa, mi aharu mikan bodukohllaigen ulhey sababeh nuvisney: Afeef",
       "url": "https://dhauru.com/post/business/47557",
       "publishedAt": "2026-12-25T12:46:33Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "DIP ge belumuge dhashun RCC ge Blue Marina ah MVR 101.05 million hoadhaidheefi",
-      "url": "https://dhauru.com/post/business/47556",
-      "publishedAt": "2026-12-25T09:52:26Z"
     }
   ],
   "x": {
