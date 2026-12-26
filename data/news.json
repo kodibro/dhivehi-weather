@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T07:30:24.234439Z",
-  "generatedAt": "2026-12-26T07:30:24.234439Z",
+  "checkedAt": "2026-12-26T07:34:58.893514Z",
+  "generatedAt": "2026-12-26T07:34:58.893514Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Circular nerunee huhdha nunagaa usoolun beyrun: Islamic ministry",
+      "url": "https://dhauru.com/post/news/47561",
+      "publishedAt": "2026-12-26T07:31:24Z"
+    },
     {
       "source": "VOICE",
       "title": "ރިސޯޓުތަކުގައި ކްރިސްމަސް ފާހަގަކުރުން މަނާކުރި ސާކިއުލާ ނެރުނީ ހުއްދަ ނުހޯދާ: އިސްލާމިކް މިނިސްޓްރީ",
@@ -157,12 +163,6 @@
       "title": "DIP ge belumuge dhashun RCC ge Blue Marina ah MVR 101.05 million hoadhaidheefi",
       "url": "https://dhauru.com/post/business/47556",
       "publishedAt": "2026-12-25T09:52:26Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Futsal matchakah fahu Dhuvaafarai Maduvaree supporterunge medhugai hamanujehumeh; 5 meehaku hayyarukoffi",
-      "url": "https://dhauru.com/post/news/47555",
-      "publishedAt": "2026-12-25T08:55:29Z"
     }
   ],
   "x": {
