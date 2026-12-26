@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T05:14:17.796598Z",
-  "generatedAt": "2026-12-26T05:14:17.796598Z",
+  "checkedAt": "2026-12-26T05:18:46.822067Z",
+  "generatedAt": "2026-12-26T05:18:46.822067Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "Dhuvas",
+      "title": "ދިރާގު ލީގުގައި އޮޑިއާއި އީގަލްސް ލަނޑެއް ނުޖެހި އެއްވަރު",
+      "url": "https://dhuvas.mv/story/dhiraagu-leegugai-odiaai-eegles-landeh-nujehi-evvaru-261220261012",
+      "publishedAt": "2026-12-26T05:12:00Z"
+    },
+    {
+      "source": "Dhuvas",
       "title": "ސުނާމީ ކާރިސާގެ ހަނދާންތައް އާކޮށް ރައީސް އެއްބައިވަންތަކަމުގެ ދުވަހުގެ މެސެޖެއް ދެއްވައިފި",
       "url": "https://dhuvas.mv/story/tsunami-kaarisaage-handhaanthah-aakoh-raees-ebbaivanthakamuge-dhuvahuge-message-261220261001",
       "publishedAt": "2026-12-26T05:01:00Z"
@@ -103,12 +109,6 @@
       "title": "އައު އަހަރާ ދިމާކޮށް ފުލުހުންގެ އޮޕަރޭޝަން \"ރިވެލި\" ފަށައިފި",
       "url": "https://dhuvas.mv/story/au-aharaa-dhimaakoh-fuluhunge-operation-riveli-fashaifi-251220262103",
       "publishedAt": "2026-12-25T16:03:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އިންޑިއާގަ އަތުން ކޮނެގެން ހަދާފައިވާ ބޯޓު ދެލި މައިނެއް ގޮވައި އެތައް ބަޔަކު މަރުވެއްޖެ",
-      "url": "https://dhuvas.mv/story/india-gai-athun-konegen-hadhaafaivaa-hani-boatu-dheli-mine-eh-govai-ethah-bayaku-251220262004",
-      "publishedAt": "2026-12-25T15:04:05Z"
     },
     {
       "source": "Dhauru",
