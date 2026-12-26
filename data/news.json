@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T08:45:02.866562Z",
-  "generatedAt": "2026-12-26T08:45:02.866562Z",
+  "checkedAt": "2026-12-26T08:49:44.679807Z",
+  "generatedAt": "2026-12-26T08:49:44.679807Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,6 +56,30 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "Nurahkaathakaa eku ves Hasina hoama dhuvahu Bangladesh ah enburi vadaigahnavan ninmavaifi",
+      "url": "https://sun.mv/232527",
+      "publishedAt": "2026-12-26T08:45:50Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Aa aharuge feshun konme ves varakah vissaaravaane kamah Met Office in lafaakoffi",
+      "url": "https://sun.mv/232526",
+      "publishedAt": "2026-12-26T08:26:23Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Imthihaanah vanumuge kurin dharivarunge esfiya koshan engumun bodethi faadukiyunthakeh!",
+      "url": "https://sun.mv/232517",
+      "publishedAt": "2026-12-26T08:17:20Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Aanmu beysthah dhigu mudhdhathakah kaanama hithuge nurakkaatheri bayyeh jehumuge furusathu bodu: Dhiraasaa",
+      "url": "https://sun.mv/232504",
+      "publishedAt": "2026-12-26T07:50:26Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "ގދ. އަތޮޅުގެ 79 ފުލުހަކަށް ޓެކްޓިކަލް ތަމްރީނު ދީ ނިންމައިފި",
       "url": "https://dhuvas.mv/story/gdh-atholhuge-79-fuluhakah-tektikal-thamreenu-dhee-ninmaifi-261220261244",
@@ -73,6 +96,18 @@
       "title": "ރިސޯޓުތަކުގައި ކްރިސްމަސް ފާހަގަކުރުން މަނާކުރި ސާކިއުލާ ނެރުނީ ހުއްދަ ނުހޯދާ: އިސްލާމިކް މިނިސްޓްރީ",
       "url": "https://voice.mv/story/resort-thakugai-christmas-faahaga-kurun-manaakuri-circular-nerunee-huhdha-261220261216",
       "publishedAt": "2026-12-26T07:16:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Christmas circular nerunee huddha aai mashvaraa nuhoadhai: Islamic ministry",
+      "url": "https://sun.mv/232524",
+      "publishedAt": "2026-12-26T07:12:07Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Nolhivaranfarun 11 ruh vagah kandaali massala balanee",
+      "url": "https://sun.mv/232523",
+      "publishedAt": "2026-12-26T06:35:30Z"
     },
     {
       "source": "Dhauru",
