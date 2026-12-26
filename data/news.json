@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T05:18:46.822067Z",
-  "generatedAt": "2026-12-26T05:18:46.822067Z",
+  "checkedAt": "2026-12-26T05:23:19.370861Z",
+  "generatedAt": "2026-12-26T05:23:19.370861Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,18 @@
   "items": [
     {
       "source": "Dhuvas",
+      "title": "ރެއާލް މެޑްރިޑުގެ ތަރި އެމްބާޕޭ އާ އަހަރުގެ ޗުއްޓީއަށް ރާއްޖެ އަތުވެއްޖެ",
+      "url": "https://dhuvas.mv/story/realmadridge-thari-mbappe-aa-aharuge-chutteeah-raajje-athuvejje-261220261018",
+      "publishedAt": "2026-12-26T05:18:00Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "މިއަދު އެންމެ އިސް ވާޖިބަކަށް ވާނީ ސުނާމީގައި ވަކިވެދިޔަ ފަރާތްތަކަށް ރަހުމަތްލައްވައި ދުއާކުރުން: ރައީސް",
+      "url": "https://voice.mv/story/miadhu-enme-is-vaajibakah-vaanee-tsunami-gai-vakivedhiya-faraatthakah-261220261015",
+      "publishedAt": "2026-12-26T05:15:15Z"
+    },
+    {
+      "source": "Dhuvas",
       "title": "ދިރާގު ލީގުގައި އޮޑިއާއި އީގަލްސް ލަނޑެއް ނުޖެހި އެއްވަރު",
       "url": "https://dhuvas.mv/story/dhiraagu-leegugai-odiaai-eegles-landeh-nujehi-evvaru-261220261012",
       "publishedAt": "2026-12-26T05:12:00Z"
@@ -105,12 +117,6 @@
       "publishedAt": "2026-12-25T16:15:43Z"
     },
     {
-      "source": "Dhuvas",
-      "title": "އައު އަހަރާ ދިމާކޮށް ފުލުހުންގެ އޮޕަރޭޝަން \"ރިވެލި\" ފަށައިފި",
-      "url": "https://dhuvas.mv/story/au-aharaa-dhimaakoh-fuluhunge-operation-riveli-fashaifi-251220262103",
-      "publishedAt": "2026-12-25T16:03:00Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Tourism ah gellunvaa gothah circular nerunee mashvaraa nukoh, Shaheem ge minister kamuge fahu vaguthu",
       "url": "https://dhauru.com/post/news/47558",
@@ -133,12 +139,6 @@
       "title": "\"ބޮޑު ކޭމްޕް\" ނަމުގައި މާދަމާ ހުޅުމާލޭގައި ލޭހަދިޔާކުރުމުގެ ހަރަކާތެއް",
       "url": "https://voice.mv/story/bodu-campaign-namugai-maadhamaa-hulhumale-gai-leyhadhiyaa-kurumuge-harakaateh-251220261609",
       "publishedAt": "2026-12-25T11:09:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ވެމްކޯއަށްދޭ ސަބްސިޑީގެ މަންފާ ބޮޑެތި ކުންފުނިތަކަށް ލިބޭ: އޮޑިޓް",
-      "url": "https://voice.mv/story/wamco-ah-dhey-subsidy-ge-manfaa-bodethi-kunfunithakah-libey-audit-251220261534",
-      "publishedAt": "2026-12-25T10:34:00Z"
     },
     {
       "source": "Dhauru",
