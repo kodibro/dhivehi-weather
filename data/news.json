@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-26T05:32:29.752448Z",
-  "generatedAt": "2026-12-26T05:32:29.752448Z",
+  "checkedAt": "2026-12-26T05:37:30.254333Z",
+  "generatedAt": "2026-12-26T05:37:30.254333Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ސުނާމީ ކާރިސާގެ ހަނދާނުގައި އެއްވަގުތެއްގައި ސުކޫތެއް",
+      "url": "https://voice.mv/story/tsunami-kaarisa-ge-handhaanugai-ehvvaguteh-gai-sukooteh-261220261022",
+      "publishedAt": "2026-12-26T05:22:44Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރެއާލް މެޑްރިޑުގެ ތަރި އެމްބާޕޭ އާ އަހަރުގެ ޗުއްޓީއަށް ރާއްޖެ އަތުވެއްޖެ",
@@ -133,12 +139,6 @@
       "title": "ތުޅާދޫ ރައްޔިތުންނަށް ރ.މީދޫއިން ހޫނު މަރުހަބާއެއް",
       "url": "https://voice.mv/story/thulhaadhoo-rayyithunnah-raa-meedhoo-in-hoonu-maruhabaa-eh-251220261627",
       "publishedAt": "2026-12-25T11:27:14Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "\"ބޮޑު ކޭމްޕް\" ނަމުގައި މާދަމާ ހުޅުމާލޭގައި ލޭހަދިޔާކުރުމުގެ ހަރަކާތެއް",
-      "url": "https://voice.mv/story/bodu-campaign-namugai-maadhamaa-hulhumale-gai-leyhadhiyaa-kurumuge-harakaateh-251220261609",
-      "publishedAt": "2026-12-25T11:09:00Z"
     },
     {
       "source": "Dhauru",
