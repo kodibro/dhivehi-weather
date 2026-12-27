@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T15:58:06.384666Z",
-  "generatedAt": "2026-12-27T15:58:06.384666Z",
+  "checkedAt": "2026-12-27T16:02:41.345224Z",
+  "generatedAt": "2026-12-27T16:02:41.345224Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މަސްމާރުކޭޓް ސަރަހައްދު ލޮނުފެން ހޮޅި ފަޅައިގެން ގޮސް ހަލާކުވި ބައި މަރާމާތުކުރަނީ",
+      "url": "https://voice.mv/story/masmaarukeytu-sarahaddhu-lonufen-holhi-falhaigengos-halaakuvi-bai-271220262043",
+      "publishedAt": "2026-12-27T15:43:32Z"
+    },
     {
       "source": "VOICE",
       "title": "އަމްރު އެމްޑީޕީގެ ރިޔާސީ ޕްރައިމަރީގައި ވާދަކުރެއްވުމަށް ނިންމަވައިފި",
@@ -133,12 +139,6 @@
       "title": "DhiraaguPay beynunkoggen Airblade cycle eh hoadhun buraasfathi dhuvahuge niyalah",
       "url": "https://dhauru.com/post/business/47576",
       "publishedAt": "2026-12-27T10:01:46Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޕާކިސްތާނުގައި އަލްޖަޒީރާ ނެޓްވޯކްގެ ހަރަކާތްތައް ހިންގުން މަނާކޮށްފި",
-      "url": "https://voice.mv/story/pakistan-ga-al-jazeera-ge-network-ge-harakaahthah-hingun-manaa-kohffi-271220261500",
-      "publishedAt": "2026-12-27T10:00:00Z"
     },
     {
       "source": "Dhuvas",
