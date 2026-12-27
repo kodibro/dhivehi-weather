@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T19:55:04.346103Z",
-  "generatedAt": "2026-12-27T19:55:04.346103Z",
+  "checkedAt": "2026-12-27T19:59:54.689478Z",
+  "generatedAt": "2026-12-27T19:59:54.689478Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެފްއޭއެމް ފުޓްސަލް ޗެމްޕިއަންޝިޕް ނޯތު ރީޖަން ލީގުގެ ޗެމްޕިއަންކަން އިނގުރައިދޫއަށް",
+      "url": "https://voice.mv/story/fam-futsal-championship-north-region-league-champion-kan-inguraidhoo-ah-281220260030",
+      "publishedAt": "2026-12-27T19:30:41Z"
+    },
     {
       "source": "Dhauru",
       "title": "Addu ge SME thakah lui dhey portal ifthithaahu kohffi",
@@ -151,12 +157,6 @@
       "title": "ޗީފް ގަވަމަންޓް ސްޕޯކްސްޕާސަންގެ މަގާމުން މުންދު އިސްތިއުފާދެއްވައިފި",
       "url": "https://voice.mv/story/cheaf-government-sportsperson-ge-magaamun-mundhu-isthiufa-dhevvaifi-271220261723",
       "publishedAt": "2026-12-27T12:23:34Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޝިއާއުގެ ވާރިސުން ބޭނުންވަނީ މަރަށް މަރު",
-      "url": "https://voice.mv/story/shiyaauge-vaarisun-beununvany-marah-maru-271220261629",
-      "publishedAt": "2026-12-27T11:29:00Z"
     },
     {
       "source": "Dhauru",
