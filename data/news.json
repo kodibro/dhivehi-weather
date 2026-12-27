@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T17:53:16.103792Z",
-  "generatedAt": "2026-12-27T17:53:16.103792Z",
+  "checkedAt": "2026-12-27T17:57:48.362623Z",
+  "generatedAt": "2026-12-27T17:57:48.362623Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ނޭޕާލުގައި ޕްރައިވެޓް ހެލިކޮޕްޓަރެއް ވެއްޓި ހަތަރު މީހަކު މަރުވެއްޖެ",
+      "url": "https://dhuvas.mv/story/neypaalugai-private-helicopter-eh-vetti-4-meehaku-maruvejje-271220262255",
+      "publishedAt": "2026-12-27T17:55:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އަމްރު ވާދަ ކުރެއްވިޔަސް ނަޝީދުގެ ތާއީދު ފައްޔާޒަށް!",
@@ -115,12 +121,6 @@
       "title": "ލުނބޯ ތޮށީގެ މީރު ވަސް: ގޭތެރެ ތާޒާކޮށްލެވޭ ފަސޭހަ ގޮތެއް!",
       "url": "https://dhuvas.mv/story/lunboa-thosheege-meeru-vas-geythere-thaazaa-kollevey-faseyha-gotheh-271220261838",
       "publishedAt": "2026-12-27T13:38:08Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ޝިއާއުގެ މަރު: ހުރިހާ ވާރިސުން ބޭނުންވަނީ ސާހިލްގެ ކިބައިން މަރަށް މަރު",
-      "url": "https://dhuvas.mv/story/shiaau-ge-maru-hurihaa-vaarisun-beynunvany-sahil-ge-kibain-marah-maru-271220261805",
-      "publishedAt": "2026-12-27T13:05:39Z"
     },
     {
       "source": "Dhauru",
