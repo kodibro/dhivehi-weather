@@ -2,9 +2,9 @@
   "version": 1,
   "status": "error",
   "updateFailed": true,
-  "checkedAt": "2026-12-27T00:03:57.444707Z",
-  "generatedAt": "2026-12-27T00:03:57.444707Z",
-  "error": "island Addu City failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "checkedAt": "2026-12-27T00:09:10.926182Z",
+  "generatedAt": "2026-12-27T00:09:10.926182Z",
+  "error": "atoll Meemu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -307,9 +307,9 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-27T02:00",
-      "peakGustKmh": 33.1,
-      "rain48mm": 6.1,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -632,8 +632,43 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": null,
-      "table5day": []
+      "windKmh": 13.8,
+      "gustKmh": 21.2,
+      "directionDeg": 338,
+      "pressureHpa": 1011.2,
+      "tempC": 28.3,
+      "table5day": [
+        {
+          "date": "2026-12-27",
+          "maxGustKmh": 15.4,
+          "rainMm": 4.9
+        },
+        {
+          "date": "2026-12-28",
+          "maxGustKmh": 6.4,
+          "rainMm": 0.3
+        },
+        {
+          "date": "2026-12-29",
+          "maxGustKmh": 12.6,
+          "rainMm": 3.2
+        },
+        {
+          "date": "2026-12-30",
+          "maxGustKmh": 13.8,
+          "rainMm": 4.2
+        },
+        {
+          "date": "2026-12-31",
+          "maxGustKmh": 10.8,
+          "rainMm": 2.4
+        },
+        {
+          "date": "2027-01-01",
+          "maxGustKmh": 12.3,
+          "rainMm": 10.2
+        }
+      ]
     }
   ],
   "forecast3h": {
