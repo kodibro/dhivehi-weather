@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T06:02:16.612458Z",
-  "generatedAt": "2026-12-27T06:02:16.612458Z",
+  "checkedAt": "2026-12-27T06:06:50.110300Z",
+  "generatedAt": "2026-12-27T06:06:50.110300Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "ADVERTORIAL - Hydrofoil Raajje ah; Launch thakugai mi aalaiy harukoh theluge haradhu dhebaikulha ehbai kuda kurevidhaane",
+      "url": "https://dhauru.com/post/business/47568",
+      "publishedAt": "2026-12-27T06:04:05Z"
+    },
     {
       "source": "VOICE",
       "title": "ފުޅާދާއިރާއެއްގައި މަސްތުވާތަކެތީގެ ވިޔަފާރިކުރާ ދެމީހަކު ފ.މަގޫދޫއިން ހައްޔަރުކޮށްފި",
@@ -151,12 +157,6 @@
       "title": "ފިޔަވަތީގެ ކުދިންނަށް ޚާއްޞަ \"ފަން ޑޭ\" ގައި ރައީސްގެ އަނބިކަނބަލުން ބައިވެރިވެވަޑައިގެންފި",
       "url": "https://voice.mv/story/fiyavatheege-kudhinnah-khaassa-funday-gai-raees-ge-ambikambalun-baiverive-261220262051",
       "publishedAt": "2026-12-26T15:51:57Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Iguthisoadhah gellun dhinun jinaaee kushakah hadhan PNC ge majlis memberun govaalanee",
-      "url": "https://dhauru.com/post/news/47566",
-      "publishedAt": "2026-12-26T15:48:09Z"
     },
     {
       "source": "Dhuvas",
