@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T18:30:08.040801Z",
-  "generatedAt": "2026-12-27T18:30:08.040801Z",
+  "checkedAt": "2026-12-27T18:34:43.620620Z",
+  "generatedAt": "2026-12-27T18:34:43.620620Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Addu ge SME thakah lui dhey portal ifthithaahu kohffi",
+      "url": "https://dhauru.com/post/business/47582",
+      "publishedAt": "2026-12-27T18:32:52Z"
+    },
     {
       "source": "Dhauru",
       "title": "Addu gai beyru ge viyafaari thakun invest kuran 14 dhaairaa eh",
@@ -157,12 +163,6 @@
       "title": "Hulhumale' in flat libunu kamah bune olhuvaalaigen zaathee mauloomaathu hoadhan link fonuvanee",
       "url": "https://dhauru.com/post/news/47577",
       "publishedAt": "2026-12-27T10:34:46Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "DhiraaguPay beynunkoggen Airblade cycle eh hoadhun buraasfathi dhuvahuge niyalah",
-      "url": "https://dhauru.com/post/business/47576",
-      "publishedAt": "2026-12-27T10:01:46Z"
     }
   ],
   "x": {
