@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T05:30:23.848935Z",
-  "generatedAt": "2026-12-27T05:30:23.848935Z",
+  "checkedAt": "2026-12-27T05:34:57.598858Z",
+  "generatedAt": "2026-12-27T05:34:57.598858Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ސެޕްޓެމްބަރު މަހު ކާބޯތަކެތީގެ އަގު 8.6 ޕަސެންޓަށް މައްޗަށް ހިނގައްޖެ",
+      "url": "https://dhuvas.mv/story/septembaru-mahu-kaaboathaketheege-agu-8-6-percent-ah-mahchah-hingajje-271220261021",
+      "publishedAt": "2026-12-27T05:21:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ރާއްޖޭގެ ސަރުކާރާއި ޓޫރިޒަމާމެދު ފުރިހަމަ އިތުބާރު އެބައޮތްކަމަށް އެމެރިކާއިން ބުނެފި",
@@ -151,12 +157,6 @@
       "title": "އެއްބައިވަންތަކަމުގެ ދުވަހާ ދިމާކޮށް ދ. މީދޫ ބަނދަރުމަތީގެ ބޮޑު ޖޯލިފަތި ކޮށާލައި ގެއްލުންދީފި",
       "url": "https://voice.mv/story/ehbaivanthakamuge-dhuvahaa-dhimaakoh-dh-meedhoo-bandharumathee-ge-bodu-261220261914",
       "publishedAt": "2026-12-26T14:14:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރިސޯޓުތަކުގެ ފެސްޓިވް ހަރަކާތްތަކަށް ބަދަލެއް ނާންނާނެ ކަމަށް ސަރުކާރުން ހާމަކޮށްފި",
-      "url": "https://dhuvas.mv/story/resort-thakuge-festiv-harakaaiythakah-badhaleh-naannaane-kamah-sarukaarun-261220261826",
-      "publishedAt": "2026-12-26T13:26:00Z"
     },
     {
       "source": "Dhauru",
