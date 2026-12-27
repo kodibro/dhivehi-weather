@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T14:08:40.650583Z",
-  "generatedAt": "2026-12-27T14:08:40.650583Z",
+  "checkedAt": "2026-12-27T14:13:13.782324Z",
+  "generatedAt": "2026-12-27T14:13:13.782324Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އަމްރު އެމްޑީޕީގެ ރިޔާސީ ޕްރައިމަރީގައި ވާދަކުރެއްވުމަށް ނިންމަވައިފި",
+      "url": "https://voice.mv/story/amru-mdp-ge-riyaasee-primary-ga-vaadha-kurehvumah-ninmavaifi-271220261903",
+      "publishedAt": "2026-12-27T14:03:04Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ލުނބޯ ތޮށީގެ މީރު ވަސް: ގޭތެރެ ތާޒާކޮށްލެވޭ ފަސޭހަ ގޮތެއް!",
@@ -139,12 +145,6 @@
       "title": "ޔާމީން މަރާލިކަން ޒިހާނާއި ހައިޝަމްގެ މައްޗަށް ސާބިތުވާ ކަމަށް ދެވަނަ ފަހަރަށް ކަނޑައަޅައިފި",
       "url": "https://dhuvas.mv/story/yamin-maraalikan-zihan-aai-haisham-ge-mahchah-saabithuvaa-kamah-2-vana-faharah-271220261421",
       "publishedAt": "2026-12-27T09:21:37Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެސްޓީއޯ ޓްރޭޑް ފައިނޭންސް ޕްރޮޖެކްޓަށް އޯޕެކް ފަންޑުން 30 މިލިއަން ޑޮލަރު ދޫކޮށްފި",
-      "url": "https://voice.mv/story/sto-trade-finance-project-ah-opec-fundun-30-million-usd-dhookohffi-271220261413",
-      "publishedAt": "2026-12-27T09:13:25Z"
     },
     {
       "source": "Dhuvas",
