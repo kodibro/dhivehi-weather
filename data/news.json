@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T07:25:31.822746Z",
-  "generatedAt": "2026-12-27T07:25:31.822746Z",
+  "checkedAt": "2026-12-27T07:30:07.489691Z",
+  "generatedAt": "2026-12-27T07:30:07.489691Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މާލޭގައި ފުޅާދާއިރާއެއްގައި ބަނގުރާ ކައްކައި ވިޔަފާރިކުރި އިންޑިއާ ދެ މީހަކު ޑީޕޯޓްކުރަނީ",
+      "url": "https://voice.mv/story/male-gai-fulhaa-dhaairaa-ehgai-banguraa-kakkai-voyafaari-kuri-india-ge-2-meehaku-271220261223",
+      "publishedAt": "2026-12-27T07:23:51Z"
+    },
     {
       "source": "VOICE",
       "title": "އެމްޑީޕީގެ ރިޔާސީ ޕްރައިމަރީގެ ވޯޓުލުމަށް އޮފިޝަލުން ހޯދަން ފަށައިފި",
@@ -139,12 +145,6 @@
       "title": "ކުރީގެ އެއްވަނަ ޓެނިސް ތަރި، އަނާ އިވޮނޮވިޗް ރާއްޖޭގައި",
       "url": "https://voice.mv/story/kureege-evvana-tenis-thari-ana-ivanovic-raajjey-gai-271220260821",
       "publishedAt": "2026-12-27T03:21:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހިތަދޫ ހަންކެޑެ ބްރިޖް ކައިރީ ކާރެއް ބޭނުން ނުކުރެވޭވަރަށް އަނދައިފި",
-      "url": "https://voice.mv/story/hankende-bridge-kairee-car-eh-beynun-nukurevey-varah-andhaifi-271220260739",
-      "publishedAt": "2026-12-27T02:39:26Z"
     },
     {
       "source": "Dhuvas",
