@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T12:27:03.428646Z",
-  "generatedAt": "2026-12-27T12:27:03.428646Z",
+  "checkedAt": "2026-12-27T12:31:33.133596Z",
+  "generatedAt": "2026-12-27T12:31:33.133596Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޗީފް ގަވަމަންޓް ސްޕޯކްސްޕާސަންގެ މަގާމުން މުންދު އިސްތިއުފާދެއްވައިފި",
+      "url": "https://voice.mv/story/cheaf-government-sportsperson-ge-magaamun-mundhu-isthiufa-dhevvaifi-271220261723",
+      "publishedAt": "2026-12-27T12:23:34Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރައީސްގެ ތަރުޖަމާނު މުންދު އިސްތިއުފާ ދެއްވައިފި",
@@ -139,12 +145,6 @@
       "title": "އައްޑޫ ހިތަދޫގައި ކާރެއްގައި ރޯވެ ބޭނުން ނުކުރެވޭ ވަރަށް އަނދައިފި",
       "url": "https://dhuvas.mv/story/addu-hithadhoo-gai-car-eggai-roave-beynun-nukurevey-varah-andhaifi-271220261324",
       "publishedAt": "2026-12-27T08:24:16Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޔާމީން ރަޝީދު މަރާލި ކުށް ޒިހާން އަދި ހައިޝަމްގެ މައްޗަށް ސާބިތުވެއްޖެ",
-      "url": "https://voice.mv/story/yamin-rasheed-maraali-kuh-jeehaan-adhi-haishamge-mahchah-saabithuvehje-271220261315",
-      "publishedAt": "2026-12-27T08:15:03Z"
     },
     {
       "source": "Dhuvas",
