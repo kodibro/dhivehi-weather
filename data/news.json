@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T02:39:10.155368Z",
-  "generatedAt": "2026-12-27T02:39:10.155368Z",
+  "checkedAt": "2026-12-27T02:43:44.569096Z",
+  "generatedAt": "2026-12-27T02:43:44.569096Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ހިތަދޫ ހަންކެޑެ ބްރިޖް ކައިރީ ކާރެއް ބޭނުން ނުކުރެވޭވަރަށް އަނދައިފި",
+      "url": "https://voice.mv/story/hankende-bridge-kairee-car-eh-beynun-nukurevey-varah-andhaifi-271220260739",
+      "publishedAt": "2026-12-27T02:39:26Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މިފްކޯގެ މަސްފިހާރައެއް ގދ. ތިނަދޫގައި ހުޅުވައިފި",
@@ -139,12 +145,6 @@
       "title": "އެއްބައެއް ވަންތަކަން އޮންނަންވީ ވަކި ދުވަހަށްނޫން، ތާ އަބަދަށް: ރައީސް މައުމޫން",
       "url": "https://voice.mv/story/eh-baeh-vanthakan-onnan-v-vaki-dhuvahakah-noon-thaa-abadah-raees-maumoon-261220261702",
       "publishedAt": "2026-12-26T12:02:57Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރިސޯޓުތަކުގައި ކްރިސްމަސް އަދި އާ އަހަރުގެ ހަރަކާތްތައް އާދައިގެ މަތިން ކުރިއަށްދާނެ: އަމީން",
-      "url": "https://voice.mv/story/resort-thakugai-christmas-adhi-aa-aharu-ge-harakaaiythah-aadhaige-mathin-kuriah-261220261634",
-      "publishedAt": "2026-12-26T11:34:00Z"
     },
     {
       "source": "Dhauru",
