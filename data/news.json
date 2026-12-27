@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T04:15:24.342641Z",
-  "generatedAt": "2026-12-27T04:15:24.342641Z",
+  "checkedAt": "2026-12-27T04:20:09.772826Z",
+  "generatedAt": "2026-12-27T04:20:09.772826Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Israel in Hezbollah ge enme is askaree commander ah hamalaadheefi",
+      "url": "https://dhauru.com/post/world/47569",
+      "publishedAt": "2026-12-27T04:19:39Z"
+    },
     {
       "source": "VOICE",
       "title": "ކުރީގެ އެއްވަނަ ޓެނިސް ތަރި، އަނާ އިވޮނޮވިޗް ރާއްޖޭގައި",
@@ -157,12 +163,6 @@
       "title": "Resort thakuga festive harakaaiythah kuriah gendhan huraheh neiy: Tourism ministry",
       "url": "https://dhauru.com/post/news/47563",
       "publishedAt": "2026-12-26T11:15:31Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Nolhivaranfaru beach gai huri 11 rukeh kandaalaifi; ekan kuri meehunnah fiyavalhu alhaane",
-      "url": "https://dhauru.com/post/news/47562",
-      "publishedAt": "2026-12-26T09:18:48Z"
     }
   ],
   "x": {
