@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-27T13:20:18.488297Z",
-  "generatedAt": "2026-12-27T13:20:18.488297Z",
-  "error": "atoll Kaafu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Male failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-27T13:25:54.821738Z",
+  "generatedAt": "2026-12-27T13:25:54.821738Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -259,9 +259,9 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-29T07:00",
+      "peakGustKmh": 36.7,
+      "rain48mm": 8.0,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -417,8 +417,43 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": null,
-      "table5day": []
+      "windKmh": 26.7,
+      "gustKmh": 33.1,
+      "directionDeg": 64,
+      "pressureHpa": 1010.7,
+      "tempC": 29.1,
+      "table5day": [
+        {
+          "date": "2026-12-27",
+          "maxGustKmh": 27.1,
+          "rainMm": 0.0
+        },
+        {
+          "date": "2026-12-28",
+          "maxGustKmh": 26.2,
+          "rainMm": 5.1
+        },
+        {
+          "date": "2026-12-29",
+          "maxGustKmh": 24.5,
+          "rainMm": 7.1
+        },
+        {
+          "date": "2026-12-30",
+          "maxGustKmh": 28.9,
+          "rainMm": 3.0
+        },
+        {
+          "date": "2026-12-31",
+          "maxGustKmh": 30.9,
+          "rainMm": 16.8
+        },
+        {
+          "date": "2027-01-01",
+          "maxGustKmh": 30.5,
+          "rainMm": 16.2
+        }
+      ]
     },
     {
       "name": "Kulhudhuffushi",
