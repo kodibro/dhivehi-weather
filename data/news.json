@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T05:39:31.909201Z",
-  "generatedAt": "2026-12-27T05:39:31.909201Z",
+  "checkedAt": "2026-12-27T05:44:06.745812Z",
+  "generatedAt": "2026-12-27T05:44:06.745812Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "MIRA ah dhakkan jehey tax noon faisaa nudhakkaa meehunge nan aanmmukoh hidhumai dhinun huttaalanee",
+      "url": "https://dhauru.com/post/news/47572",
+      "publishedAt": "2026-12-27T05:40:19Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ސެޕްޓެމްބަރު މަހު ކާބޯތަކެތީގެ އަގު 8.6 ޕަސެންޓަށް މައްޗަށް ހިނގައްޖެ",
@@ -157,12 +163,6 @@
       "title": "އެއްބައިވަންތަކަމުގެ ދުވަހާ ދިމާކޮށް ދ. މީދޫ ބަނދަރުމަތީގެ ބޮޑު ޖޯލިފަތި ކޮށާލައި ގެއްލުންދީފި",
       "url": "https://voice.mv/story/ehbaivanthakamuge-dhuvahaa-dhimaakoh-dh-meedhoo-bandharumathee-ge-bodu-261220261914",
       "publishedAt": "2026-12-26T14:14:00Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Maru ge adhabu thanfeezu nukuran Australia in ves govaalaifi",
-      "url": "https://dhauru.com/post/news/47565",
-      "publishedAt": "2026-12-26T13:22:04Z"
     }
   ],
   "x": {
