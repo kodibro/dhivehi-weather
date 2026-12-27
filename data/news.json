@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T13:25:54.821738Z",
-  "generatedAt": "2026-12-27T13:25:54.821738Z",
+  "checkedAt": "2026-12-27T13:30:27.906599Z",
+  "generatedAt": "2026-12-27T13:30:27.906599Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ޝިއާއުގެ މަރު: ހުރިހާ ވާރިސުން ބޭނުންވަނީ ސާހިލްގެ ކިބައިން މަރަށް މަރު",
+      "url": "https://dhuvas.mv/story/shiaau-ge-maru-hurihaa-vaarisun-beynunvany-sahil-ge-kibain-marah-maru-271220261805",
+      "publishedAt": "2026-12-27T13:05:39Z"
+    },
     {
       "source": "Dhauru",
       "title": "Aa aharu faahaga kuran drone show akaa eku Hulhumale gai havaa aruvaane",
@@ -157,12 +163,6 @@
       "title": "އައްޑޫ ހިތަދޫގައި ކާރެއްގައި ރޯވެ ބޭނުން ނުކުރެވޭ ވަރަށް އަނދައިފި",
       "url": "https://dhuvas.mv/story/addu-hithadhoo-gai-car-eggai-roave-beynun-nukurevey-varah-andhaifi-271220261324",
       "publishedAt": "2026-12-27T08:24:16Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ބީއެމްއެލް ސްޓޫޑެންޓް ކާޑުން ވިޔަފާރިކޮށްގެން އެޕަލް ބަންޑަލެއް ހޯދުމުގެ ފުރުސަތު",
-      "url": "https://dhuvas.mv/story/bml-student-card-in-viyafaari-koggen-apple-bundle-eh-hoadhumuge-furusathu-271220261308",
-      "publishedAt": "2026-12-27T08:08:47Z"
     }
   ],
   "x": {
