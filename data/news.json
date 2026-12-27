@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T08:47:00.605347Z",
-  "generatedAt": "2026-12-27T08:47:00.605347Z",
+  "checkedAt": "2026-12-27T08:51:31.627316Z",
+  "generatedAt": "2026-12-27T08:51:31.627316Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Raajjeyga postmortem hedhumuge gavaidhu ekulavalaifi; hilaafuvejje nama MVR 100,000 aa hamayah joorimana",
+      "url": "https://dhauru.com/post/news/47574",
+      "publishedAt": "2026-12-27T08:48:37Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ޔާމީން ރަޝީދު މަރާލި ކުށް ޒިހާން އަދި ހައިޝަމްގެ މައްޗަށް ސާބިތުވެއްޖެ",
+      "url": "https://voice.mv/story/yamin-rasheed-maraali-kuh-jeehaan-adhi-haishamge-mahchah-saabithuvehje-271220261315",
+      "publishedAt": "2026-12-27T08:15:03Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ބީއެމްއެލް ސްޓޫޑެންޓް ކާޑުން ވިޔަފާރިކޮށްގެން އެޕަލް ބަންޑަލެއް ހޯދުމުގެ ފުރުސަތު",
@@ -135,12 +147,6 @@
       "publishedAt": "2026-12-27T05:21:00Z"
     },
     {
-      "source": "VOICE",
-      "title": "ރާއްޖޭގެ ސަރުކާރާއި ޓޫރިޒަމާމެދު ފުރިހަމަ އިތުބާރު އެބައޮތްކަމަށް އެމެރިކާއިން ބުނެފި",
-      "url": "https://voice.mv/story/raajjey-ge-sarukaaraai-tourism-aa-medhu-ithubaaru-ebaoyy-kamah-america-in-bunefi-271220261010",
-      "publishedAt": "2026-12-27T05:10:00Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Pakistan ga Al-Jazeera ge massahkaiythah manaakoffi",
       "url": "https://dhauru.com/post/world/47571",
@@ -157,12 +163,6 @@
       "title": "Israel ga Netanyahu ge supporterun anekka ves bodethi muzaaharaathakeh",
       "url": "https://dhauru.com/post/world/47570",
       "publishedAt": "2026-12-27T04:25:20Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Israel in Hezbollah ge enme is askaree commander ah hamalaadheefi",
-      "url": "https://dhauru.com/post/world/47569",
-      "publishedAt": "2026-12-27T04:19:39Z"
     }
   ],
   "x": {
