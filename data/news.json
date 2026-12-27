@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T10:00:09.771600Z",
-  "generatedAt": "2026-12-27T10:00:09.771600Z",
+  "checkedAt": "2026-12-27T10:04:45.205715Z",
+  "generatedAt": "2026-12-27T10:04:45.205715Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "DhiraaguPay beynunkoggen Airblade cycle eh hoadhun buraasfathi dhuvahuge niyalah",
+      "url": "https://dhauru.com/post/business/47576",
+      "publishedAt": "2026-12-27T10:01:46Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "ޕާކިސްތާނުގައި އަލްޖަޒީރާ ނެޓްވޯކްގެ ހަރަކާތްތައް ހިންގުން މަނާކޮށްފި",
+      "url": "https://voice.mv/story/pakistan-ga-al-jazeera-ge-network-ge-harakaahthah-hingun-manaa-kohffi-271220261500",
+      "publishedAt": "2026-12-27T10:00:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ޔާމީން މަރާލިކަން ޒިހާނާއި ހައިޝަމްގެ މައްޗަށް ސާބިތުވާ ކަމަށް ދެވަނަ ފަހަރަށް ކަނޑައަޅައިފި",
@@ -141,12 +153,6 @@
       "publishedAt": "2026-12-27T07:05:46Z"
     },
     {
-      "source": "VOICE",
-      "title": "\"އެމް.އެސް ޔޫރޮޕާ 2\" ގިނަ އަދަދެއްގެ ފަތުރުވެރިންނާއެކު މާލެއަށް ބަނދަރުކޮށްފި",
-      "url": "https://voice.mv/story/ms-europa-2-gina-adhadehge-fathuruverinnaa-eku-male-ah-bandharukohffi-271220261203",
-      "publishedAt": "2026-12-27T07:03:30Z"
-    },
-    {
       "source": "Dhauru",
       "title": "ADVERTORIAL - Hydrofoil Raajje ah; Launch thakugai mi aalaiy harukoh theluge haradhu dhebaikulha ehbai kuda kurevidhaane",
       "url": "https://dhauru.com/post/business/47568",
@@ -157,12 +163,6 @@
       "title": "MIRA ah dhakkan jehey tax noon faisaa nudhakkaa meehunge nan aanmmukoh hidhumai dhinun huttaalanee",
       "url": "https://dhauru.com/post/news/47572",
       "publishedAt": "2026-12-27T05:40:19Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Pakistan ga Al-Jazeera ge massahkaiythah manaakoffi",
-      "url": "https://dhauru.com/post/world/47571",
-      "publishedAt": "2026-12-27T05:08:26Z"
     }
   ],
   "x": {
