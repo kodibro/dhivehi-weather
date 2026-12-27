@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T17:44:13.656550Z",
-  "generatedAt": "2026-12-27T17:44:13.656550Z",
+  "checkedAt": "2026-12-27T17:48:44.741801Z",
+  "generatedAt": "2026-12-27T17:48:44.741801Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އަމްރު ވާދަ ކުރެއްވިޔަސް ނަޝީދުގެ ތާއީދު ފައްޔާޒަށް!",
+      "url": "https://dhuvas.mv/story/amru-vaadha-kurevveiyas-nasheed-ge-thaaeedhu-fayyaz-ah-271220262226",
+      "publishedAt": "2026-12-27T17:26:17Z"
+    },
     {
       "source": "Dhuvas",
       "title": "\"އެންޓަޕްރައިޒް އައްޑޫ\" ޕޯޓަލް ލޯންޗުކޮށް ވިޔަފާރިތަކަށް ޓެކްސް އާއި ޑިއުޓީގެ ލުއިތައް ދެނީ",
@@ -133,12 +139,6 @@
       "title": "ޗީފް ގަވަމަންޓް ސްޕޯކްސްޕާސަންގެ މަގާމުން މުންދު އިސްތިއުފާދެއްވައިފި",
       "url": "https://voice.mv/story/cheaf-government-sportsperson-ge-magaamun-mundhu-isthiufa-dhevvaifi-271220261723",
       "publishedAt": "2026-12-27T12:23:34Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ރައީސްގެ ތަރުޖަމާނު މުންދު އިސްތިއުފާ ދެއްވައިފި",
-      "url": "https://dhuvas.mv/story/raees-ge-tharujamaanu-mundhu-isthiufaa-dhevvaifi-271220261722",
-      "publishedAt": "2026-12-27T12:22:51Z"
     },
     {
       "source": "VOICE",
