@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T02:43:44.569096Z",
-  "generatedAt": "2026-12-27T02:43:44.569096Z",
+  "checkedAt": "2026-12-27T02:48:21.542032Z",
+  "generatedAt": "2026-12-27T02:48:21.542032Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Maadhama enburi Bangladesh ah dhaanan: Hasina",
+      "url": "https://dhauru.com/post/world/47567",
+      "publishedAt": "2026-12-27T02:46:25Z"
+    },
     {
       "source": "VOICE",
       "title": "ހިތަދޫ ހަންކެޑެ ބްރިޖް ކައިރީ ކާރެއް ބޭނުން ނުކުރެވޭވަރަށް އަނދައިފި",
@@ -157,12 +163,6 @@
       "title": "Nolhivaranfaru beach gai huri 11 rukeh kandaalaifi; ekan kuri meehunnah fiyavalhu alhaane",
       "url": "https://dhauru.com/post/news/47562",
       "publishedAt": "2026-12-26T09:18:48Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Circular nerunee huhdha nunagaa usoolun beyrun: Islamic ministry",
-      "url": "https://dhauru.com/post/news/47561",
-      "publishedAt": "2026-12-26T07:31:24Z"
     }
   ],
   "x": {
