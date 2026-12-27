@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T05:57:42.334868Z",
-  "generatedAt": "2026-12-27T05:57:42.334868Z",
+  "checkedAt": "2026-12-27T06:02:16.612458Z",
+  "generatedAt": "2026-12-27T06:02:16.612458Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ފުޅާދާއިރާއެއްގައި މަސްތުވާތަކެތީގެ ވިޔަފާރިކުރާ ދެމީހަކު ފ.މަގޫދޫއިން ހައްޔަރުކޮށްފި",
+      "url": "https://voice.mv/story/fulhaadhaairaa-eh-gai-masthuvaathaketheege-viyafaarikuraa-2-meehaku-f-magoodhoo-271220261101",
+      "publishedAt": "2026-12-27T06:01:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "MIRA ah dhakkan jehey tax noon faisaa nudhakkaa meehunge nan aanmmukoh hidhumai dhinun huttaalanee",
@@ -157,12 +163,6 @@
       "title": "ވިޒިޓް މޯލްޑިވްސްގެ އައު އަހަރުގެ ފެސްޓިވަލް ހުޅުމާލޭ ސެންޓްރަލް ޕާކުގައި ބާއްވަނީ",
       "url": "https://dhuvas.mv/story/visit-maldives-au-aharuge-festival-hulhumale-central-parkgai-baavvanee-261220261957",
       "publishedAt": "2026-12-26T14:57:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެއްބައިވަންތަކަމުގެ ދުވަހާ ދިމާކޮށް ދ. މީދޫ ބަނދަރުމަތީގެ ބޮޑު ޖޯލިފަތި ކޮށާލައި ގެއްލުންދީފި",
-      "url": "https://voice.mv/story/ehbaivanthakamuge-dhuvahaa-dhimaakoh-dh-meedhoo-bandharumathee-ge-bodu-261220261914",
-      "publishedAt": "2026-12-26T14:14:00Z"
     }
   ],
   "x": {
