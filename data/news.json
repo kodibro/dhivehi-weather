@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-27T11:27:23.834798Z",
-  "generatedAt": "2026-12-27T11:27:23.834798Z",
+  "checkedAt": "2026-12-27T11:32:03.511226Z",
+  "generatedAt": "2026-12-27T11:32:03.511226Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޝިއާއުގެ ވާރިސުން ބޭނުންވަނީ މަރަށް މަރު",
+      "url": "https://voice.mv/story/shiyaauge-vaarisun-beununvany-marah-maru-271220261629",
+      "publishedAt": "2026-12-27T11:29:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ދިރާގުޕޭ ބޭނުންކޮށްގެން ހޮންޑާ ސައިކަލެއް ހޯދުމުގެ މުއްދަތު ހަމަވަނީ",
+      "url": "https://dhuvas.mv/story/dhiraagu-pay-beynun-koggen-honda-cycle-eh-hoadhumuge-muhdhathu-hamavany-271220261624",
+      "publishedAt": "2026-12-27T11:24:57Z"
+    },
     {
       "source": "Dhauru",
       "title": "Hulhumale' in flat libunu kamah bune olhuvaalaigen zaathee mauloomaathu hoadhan link fonuvanee",
@@ -139,18 +151,6 @@
       "title": "އެމްއެންޔޫއާއި ދަރިވަރުންގެ ޔޫނިއަނުން ދެމެހެއްޓެނިވި ތަރައްޤީގެ ބައިނަލްއަޤުވާމީ ޕްރޮގްރާމެއް ފަށައިފި",
       "url": "https://voice.mv/story/mnu-aai-dharivarunge-yoonianun-dhemehettenivi-tharaggeege-bainalaquvaamee-271220261235",
       "publishedAt": "2026-12-27T07:35:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މާލޭގައި ފުޅާދާއިރާއެއްގައި ބަނގުރާ ކައްކައި ވިޔަފާރިކުރި އިންޑިއާ ދެ މީހަކު ޑީޕޯޓްކުރަނީ",
-      "url": "https://voice.mv/story/male-gai-fulhaa-dhaairaa-ehgai-banguraa-kakkai-voyafaari-kuri-india-ge-2-meehaku-271220261223",
-      "publishedAt": "2026-12-27T07:23:51Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ސީރިއާގެ ކުރީގެ މިލިޓަރީ ޕޮލިސް ކޮމާންޑަރަށް މަރުގެ ހުކުމް އިއްވައިފި",
-      "url": "https://dhuvas.mv/story/syria-ge-kureege-military-police-commander-ah-maruge-hukum-ivvaifi-271220261216",
-      "publishedAt": "2026-12-27T07:16:00Z"
     },
     {
       "source": "Dhauru",
