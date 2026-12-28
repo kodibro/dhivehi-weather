@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T09:35:10.958017Z",
-  "generatedAt": "2026-12-28T09:35:10.958017Z",
+  "checkedAt": "2026-12-28T09:39:50.386995Z",
+  "generatedAt": "2026-12-28T09:39:50.386995Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެމްޕީއެލް ކިއުގައި އޮޕަރޭޓްކުރާ އުޅަނދުތަކަށް ހާއްސަ ދެ ސަރަހައްދެއް ކަނޑައަޅައިފި",
+      "url": "https://voice.mv/story/mpl-queue-gai-operate-kuraa-ulhandhu-thakah-haassa-dhe-sarahahdheh-kanda-alhaifi-281220261435",
+      "publishedAt": "2026-12-28T09:35:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Parliament uvaalandhen Malaysia ge sarukaaru dhemionnaanae: Rasgefaanu",
@@ -139,12 +145,6 @@
       "title": "ބަންގްލަދޭޝްއަށް އެއްގަމު މަގުން އެތެރެވާން ހަސީނާ ބޯޑަރު ސަރަހައްދަށް ވަޑައިގެންފި",
       "url": "https://dhuvas.mv/story/bangladesh-ah-eggamu-magun-etherevaan-hasina-border-sarahahdhah-vadaigenfi-281220261110",
       "publishedAt": "2026-12-28T06:10:51Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސޯޝަލް މީޑިއާގައި ތާނަ އަކުރު ފެނި، އޭގެ ރީތިކަމަށް ތައުރީފު އޮހެނީ",
-      "url": "https://voice.mv/story/social-media-gai-thaana-akuru-feni-eyge-reethi-kamah-thaureef-ohenee-281220261105",
-      "publishedAt": "2026-12-28T06:05:00Z"
     },
     {
       "source": "Dhuvas",
