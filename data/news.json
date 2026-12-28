@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T17:09:08.638035Z",
-  "generatedAt": "2026-12-28T17:09:08.638035Z",
+  "checkedAt": "2026-12-28T17:14:12.602001Z",
+  "generatedAt": "2026-12-28T17:14:12.602001Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ސީއެޗްއެސްސީން މުއައްޒަފުންތަކެއްގެ 1.5 މިލިއަން ރުފިޔާ ވަގަށް ނެގި މައްސަލައެއް",
+      "url": "https://voice.mv/story/chsc-in-vakivi-bidheysee-muvazzafunge-namugai-olhuvaalaigen-1-5-million-rufiyaa-281220262204",
+      "publishedAt": "2026-12-28T17:04:54Z"
+    },
     {
       "source": "VOICE",
       "title": "އެމެރިކާއިން ކިއުބާއަށް ހަމަލާދިންއިރު 10 ކިލޯ މީޓަރު ކައިރީ ދިވެހި ދަރިވަރުން!",
@@ -127,12 +133,6 @@
       "title": "ހައްޖު ކޯޕަރޭޝަނުގެ ހަވާލުގައި އުމުރާއަށް ގޮސް ހުރި އަންހެނަކު ނިޔާވެއްޖެ",
       "url": "https://voice.mv/story/hajju-coporation-ge-havaalugai-umra-ah-gos-huri-anhenaku-niyaavejje-281220261607",
       "publishedAt": "2026-12-28T11:07:04Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އައްޑޫގެ ތަރައްޤީއަށް ހުރަސްއެޅުމުގެ ފުރުސަތު އެއްވެސް ފަރާތަކަށް ނުދޭނަން: ސައީދު",
-      "url": "https://voice.mv/story/addu-ge-tharaggee-ah-huraselhumuge-furusathu-evves-faraathakah-nudheynan-saeed-281220261541",
-      "publishedAt": "2026-12-28T10:41:00Z"
     },
     {
       "source": "Dhauru",
