@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T11:13:33.972932Z",
-  "generatedAt": "2026-12-28T11:13:33.972932Z",
+  "checkedAt": "2026-12-28T11:18:06.926153Z",
+  "generatedAt": "2026-12-28T11:18:06.926153Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ހައްޖު ކޯޕަރޭޝަނުގެ ހަވާލުގައި އުމުރާއަށް ގޮސް ހުރި އަންހެނަކު ނިޔާވެއްޖެ",
+      "url": "https://voice.mv/story/hajju-coporation-ge-havaalugai-umra-ah-gos-huri-anhenaku-niyaavejje-281220261607",
+      "publishedAt": "2026-12-28T11:07:04Z"
+    },
+    {
+      "source": "VOICE",
       "title": "އައްޑޫގެ ތަރައްޤީއަށް ހުރަސްއެޅުމުގެ ފުރުސަތު އެއްވެސް ފަރާތަކަށް ނުދޭނަން: ސައީދު",
       "url": "https://voice.mv/story/addu-ge-tharaggee-ah-huraselhumuge-furusathu-evves-faraathakah-nudheynan-saeed-281220261541",
       "publishedAt": "2026-12-28T10:41:00Z"
@@ -109,12 +115,6 @@
       "title": "މިއަހަރުގެ ބަޖެޓް އަމާޒް ހާސިލްވެއްޖެ: މާލީ ވުޒާރާ",
       "url": "https://voice.mv/story/aamdhanee-ge-gothugai-39-8bn-rufiyaa-libi-budget-ge-amaaz-haasilvejje-281220261316",
       "publishedAt": "2026-12-28T08:16:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެމެރިކާގެ އަސްކަރިއްޔާއިން ކިއުބާއަށް ހަމަލާދީފި",
-      "url": "https://voice.mv/story/america-ge-askariyyaa-in-cuba-ah-hamalaa-dheefi-281220261309",
-      "publishedAt": "2026-12-28T08:09:00Z"
     },
     {
       "source": "Dhuvas",
