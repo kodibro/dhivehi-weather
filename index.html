@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://dhivehi-weather.pages.dev/og-image.png">
 
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
-<!-- Dhivehi Weather v2.1.32 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.33 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
 <style>
@@ -259,7 +259,7 @@ a{color:#0369a1}
 .card,.panel,section{border-radius:24px!important}
 body{font-size:16px}
 h1,h2,h3{letter-spacing:-.02em}
-/* tide panel (v2.1.31, merged v2.1.32, light colours) */
+/* tide panel (v2.1.31, merged v2.1.33, light colours) */
 .tidehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .tidelabel{color:var(--muted);font-size:.85em;font-weight:700;letter-spacing:.04em}
 .tidebig{font-size:2.9em;font-weight:800;line-height:1.05}
@@ -307,7 +307,7 @@ h1,h2,h3{letter-spacing:-.02em}
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.32</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.33</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -413,22 +413,21 @@ h1,h2,h3{letter-spacing:-.02em}
     <p class="dltitle" id="dlTitle"></p>
     <div class="dl">
       <a class="pc" href="https://github.com/kodibro/dhivehi-weather/releases/latest/download/DhivehiWeather.exe" id="dlWin"></a>
-      <a href="DhivehiWeather.apk" id="dlApk"></a>
     </div>
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.32</p>
+    <p class="num">Dhivehi Weather v2.1.33</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.32 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.33 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.32";
+var VERSION="2.1.33";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){console.debug('[dw] storage',e);return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -480,7 +479,7 @@ cams:"📷 Live cameras",camsSub:"Tap a camera to play. If a feed is down it say
 live:"● LIVE",photo:"◉ PHOTO",off:"○ OFFLINE",tapPlay:"Tap to play live",connecting:"… connecting",camOff:"This camera is offline right now.",camRetry:"↻ Retry",
 sun:"☀️ Sun, moon & air",sunrise:"Sunrise",sunset:"Sunset",moon:"Moon",aqi:"Air quality (US AQI)",pm25:"PM2.5",
 fish:"🎣 Fishing conditions",fishBest:"Calmest window next 24h",fishNote:"From model wind + waves for this place. Check MMS before going out.",fishSiteTitle:"Dhivehi Fishing",fishSiteSub:"Sea conditions now, the best fishing time, what fish to target, methods and the 7-day outlook.",fishSiteBtn:"Open Dhivehi Fishing ↗",
-dlTitle:"Get Dhivehi Weather on your PC",dlWin:"⬇ Download for PC (EXE) · Windows 10/11 · portable",dlApk:"⬇ Download Android APK",dlPcNote:"Portable — no install. Download it, then double-click to open. First run Windows may show “Windows protected your PC” — tap More info → Run anyway.",
+dlTitle:"Get Dhivehi Weather on your PC",dlWin:"⬇ Download for PC (EXE) · Windows 10/11 · portable",dlPcNote:"Portable — no install. Download it, then double-click to open. First run Windows may show “Windows protected your PC” — tap More info → Run anyway.",
 foot:"Live in your browser: Open-Meteo forecast (MET Norway backup when its limit is hit), marine & map grids, Rainbow rain nowcast, VRMM METAR observation, MMS official alerts, NASA GIBS Himawari satellite, Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0, Esri imagery base, darkened (no labels), Natural Earth land and outlines (no labels). No account, no server of ours.",
 footWarn:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
 wxFail:"Weather could not be loaded. Check your connection and tap Refresh — no numbers are invented.",
@@ -510,7 +509,7 @@ valid:"ބާރުގައި އޮތް މުއްދަތު",area:"ސަރަހައްދު",o
 hourly:"🕐 ކުރިއަށް އޮތް 24 ގަޑިއިރު · ވާރޭ 48 ގަޑިއިރު",hourlySub:"ހުރިހާ ބައެއްގައި ވެސް އެއް މޮޑެލްގެ އެއް ނަންބަރު.",rain48total:"48 ގަޑިއިރުގެ ޖުމްލަ ވާރޭ",heaviest:"ވާރޭ އެންމެ ބާރު ގަޑި",
 days:"📅 7 ދުވަހުގެ މޫސުން",models:"🧭 މޮޑެލްތައް އެއްބަސްވޭތަ؟",modelsSub:"ޓްރޮޕިކަލް ވާރޭ ވެހެނީ ކުދި ސަރަހައްދުތަކުގައި — މޮޑެލްތަކުން ދައްކަނީ ތަފާތު ތަންތަނުގައި. ކުރިއަށް އޮތް 24 ގަޑިއިރުގެ ހަގީގީ ތަފާތު މިތާ؛ އެއް ނަންބަރެއް ހަދައިގެން ނުދައްކާނެ.",
 agree:"މޮޑެލްތައް ގިނައިން އެއްގޮތަށް ބުނޭ.",disagree:"ވާރޭގެ މައްޗަށް މޮޑެލްތައް ތަފާތު — އެއް ނަންބަރަކަށް ނޫން، ރޭންޖަށް އިތުބާރުކުރޭ.",rain24:"24 ގަޑިއިރުގެ ވާރޭ",tempNow:"މިހާރުގެ ފިނިހޫނުމިން",
-map:"🗺️ މިހާރުގެ މޫސުން މެޕް",mapSub:"އަހަރެމެންގެ އަމިއްލަ އޭޝިއާ ސަރަހައްދުގެ މެޕް — ވައި، ސެޓެލައިޓުން ފެންނަ ވިލާ، ވާރޭ އަދި ފިނިހޫނުމިން. ދިވެހިރާއްޖެއަށް އަންނަ މޫސުން ދެކޭނެ. ވެބާއި APK ގައި އެއްގޮތް.",mapTap:"👆 މެޕް ބޭނުންކުރުމަށް ފިތާލާ",
+map:"🗺️ މިހާރުގެ މޫސުން މެޕް",mapSub:"އަހަރެމެންގެ އަމިއްލަ އޭޝިއާ ސަރަހައްދުގެ މެޕް — ވައި، ސެޓެލައިޓުން ފެންނަ ވިލާ، ވާރޭ އަދި ފިނިހޫނުމިން. ދިވެހިރާއްޖެއަށް އަންނަ މޫސުން ދެކޭނެ.",mapTap:"👆 މެޕް ބޭނުންކުރުމަށް ފިތާލާ",
 windRainL:"ވައި + ވާރޭ",windL:"ވައި",outlinesL:"ޤައުމުތަކުގެ ބޯޑަރު",cycloneL:"🌀 ތޫފާން",sat:"ސެޓެލައިޓް",rainL:"ވާރޭ",tempL:"ފިނިހޫނުމިން",legendRain:"ވާރޭ (mm/h)",legendWindSub:"ދިގު ރޮނގު = ބާރު ވައި",legendWind:"ވައި — ދިގު ރޮނގު = ބާރު ވައި",
 mapLock:"🔒 މެޕް ބަންދުކުރޭ",mapAsia:"🌏 އޭޝިއާ",mapFit:"🇲🇻 ރާއްޖެ މުޅިން",mapExpand:"⛶ ބޮޑުކުރޭ",mapShrink:"⛶ ކުޑަކުރޭ",mapLoading:"މެޕް ލޯޑް ވަނީ...",
 mapFail:"މި މެޕް ލޭޔަރު ލޯޑުނުވި. ހަދާފައިވާ އެއްޗެއް ނުދައްކާނެ — އަލުން ބަލާ އަށް ފިތާލާ، ނުވަތަ Windy ހުޅުވާ.",retry:"↻ އަލުން ބަލާ",openWindy:"Windy ހުޅުވާ ↗",
@@ -522,7 +521,7 @@ cams:"📷 ލައިވް ކެމެރާތައް",camsSub:"ކުޅުވަން ކެމެ
 live:"● ލައިވް",photo:"◉ ފޮޓޯ",off:"○ އޮފްލައިން",tapPlay:"ލައިވް ބަލަން ފިތާލާ",connecting:"… ގުޅެމުން",camOff:"މި ކެމެރާ މިހާރު އޮފްލައިން.",camRetry:"↻ އަލުން ބަލާ",
 sun:"☀️ އިރު، ހަނދާއި ވައި",sunrise:"އިރުއަރާ ގަޑި",sunset:"އިރުއޮއްސޭ ގަޑި",moon:"ހަނދު",aqi:"ވައިގެ ފެންވަރު (US AQI)",pm25:"PM2.5",
 fish:"🎣 މަސްވެރިކަމުގެ ހާލަތު",fishBest:"މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު (24 ގަޑިއިރު)",fishNote:"މިތަނުގެ މޮޑެލް ވައި އާއި ރާޅުން. ނިކުތުމުގެ ކުރިން MMS ގެ އިންޒާރު ބަލާ.",fishSiteTitle:"ދިވެހި މަސްވެރިކަން",fishSiteSub:"މިހާރުގެ ކަނޑުގެ ހާލަތު، މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު، އަމާޒުކުރެވޭ މަސް، މަސްވެރިކަން ކުރާ ގޮތްތައް އަދި ކުރިއަށް އޮތް 7 ދުވަހުގެ ހާލަތު.",fishSiteBtn:"ދިވެހި މަސްވެރިކަން ހުޅުވާ ↗",
-dlTitle:"PC ގައި ދިވެހި މޫސުން ބޭނުންކުރޭ",dlWin:"⬇ PC އަށް ޑައުންލޯޑް ކުރޭ (EXE) · Windows 10/11",dlApk:"⬇ Android APK ޑައުންލޯޑް ކުރޭ",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑް ކޮށް ދެފަހަރު ފިތާލައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway އަށް ފިތާލާ.",
+dlTitle:"PC ގައި ދިވެހި މޫސުން ބޭނުންކުރޭ",dlWin:"⬇ PC އަށް ޑައުންލޯޑް ކުރޭ (EXE) · Windows 10/11",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑް ކޮށް ދެފަހަރު ފިތާލައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway އަށް ފިތާލާ.",
 foot:"ބްރައުޒަރުގައި ލައިވް: Open-Meteo ފޯރުކާސްޓު އާއި ކަނޑުގެ މައުލޫމާތު، Rainbow ވާރޭ، VRMM METAR މަޝާހަދާ، MMS ގެ ރަސްމީ އިންޒާރު، NASA GIBS Himawari ސެޓެލައިޓް، ވާރޭ: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0، Natural Earth ސަރަހައްދުތައް، ލޭބަލެއް ނެތް Esri މެޕް. އެކައުންޓެއް ނެތް.",
 footWarn:"ފޯރުކާސްޓަށްވުރެ ރަސްމީ އިންޒާރަށް އިތުބާރުކުރޭ. MMS އާއި NDMA ގެ އިރުޝާދަށް ތަބާވޭ.",
 wxFail:"މޫސުމުގެ މައުލޫމާތު ނުލިބުނު. ކަނެކްޝަން ބަލައި އަޕްޑޭޓްކުރޭ އަށް ފިތާލާ — ހަދާފައިވާ ނަންބަރެއް ނުދައްކާނެ.",
@@ -557,7 +556,7 @@ function condIcon(code,isDay){
   if(code>=45)return"🌫️";if(code===3)return"☁️";if(code===2)return isDay?"⛅":"☁️";
   if(code===1)return isDay?"🌤️":"🌙";return isDay?"☀️":"🌙";}
 function condText(code){return t("cond")[code]||t("cond")[2]}
-/* v2.1.32: real abort on timeout (the old timer only rejected the promise
+/* v2.1.33: real abort on timeout (the old timer only rejected the promise
    and left the request running), timer always cleared, and the body read
    (json/text) sits inside the same deadline so a stalled body cannot hang
    a card forever. fetchT returns the Response (headers); jget/tget read. */
@@ -721,7 +720,7 @@ function loadWx(){
 }
 var GOV_URL="https://kodibro.github.io/dhivehi-weather/data/gov.json";
 var govLastTry=0;
-/* Rainbow proxy, with an honest Open-Meteo minutely_15 fallback (v2.1.32):
+/* Rainbow proxy, with an honest Open-Meteo minutely_15 fallback (v2.1.33):
    precipitation is mm per 15 min, shown as a stepped mm/h rate and labelled
    as the 15-min model wherever it renders — never dressed as Rainbow. */
 function loadRainbow(){
@@ -952,7 +951,7 @@ function renderSea(){
     stat(t("tide"),'<span class="num">'+(m.sea_level_height_msl>=0?"+":"")+num(m.sea_level_height_msl,2)+' m</span>')+
     '</div><p class="note">Open-Meteo Marine · '+esc(t("updated"))+' <span class="num">'+fmtTime(new Date(D.at||Date.now()))+'</span></p>';
 }
-/* ---------- tide (v2.1.31, merged v2.1.32): high/low restored from the old app, new design.
+/* ---------- tide (v2.1.31, merged v2.1.33): high/low restored from the old app, new design.
    Source is the Open-Meteo Marine hourly sea_level_height_msl already fetched
    in marineUrl (3 days). Extrema are derived from the hourly values with
    parabolic interpolation; the curve is a Catmull-Rom spline through the same
@@ -1386,7 +1385,7 @@ function applyLang(){
   $("#camsTitle").textContent=t("cams");$("#camsSub").textContent=t("camsSub");
   $("#sunTitle").textContent=t("sun");$("#fishTitle").textContent=t("fish");
   $("#fishSiteTitle").textContent=t("fishSiteTitle");$("#fishSiteSub").textContent=t("fishSiteSub");$("#fishSiteBtn").textContent=t("fishSiteBtn");
-  $("#dlTitle").textContent=t("dlTitle");$("#dlWin").textContent=t("dlWin");$("#dlApk").textContent=t("dlApk");$("#dlPcNote").textContent=t("dlPcNote");
+  $("#dlTitle").textContent=t("dlTitle");$("#dlWin").textContent=t("dlWin");$("#dlPcNote").textContent=t("dlPcNote");
   $("#footNote").textContent=t("foot");$("#footWarn").textContent=t("footWarn");
   $$("[data-collapse]").forEach(function(b){
     var p=b.closest(".panel");b.textContent=p.classList.contains("closed")?"＋":"－";});
@@ -2205,7 +2204,7 @@ function initMap(){
      Earth outlines only. */
   baseTile=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     {maxZoom:17,maxNativeZoom:17,attribution:"Imagery © Esri, Maxar, Earthstar Geographics · Land/outlines © Natural Earth"}).addTo(map);
-  /* basemap honesty (v2.1.32): if no basemap tile ever paints, say so with
+  /* basemap honesty (v2.1.33): if no basemap tile ever paints, say so with
      Retry instead of a silent dark map; a later good tile clears it */
   var baseOk=0,baseErr=0;
   function baseFail(){
@@ -4521,7 +4520,7 @@ $$("[data-collapse]").forEach(function(b){b.onclick=function(){
   document.addEventListener("click",function(e){
     if(e.target&&e.target.closest&&e.target.closest("[data-retry-all]"))loadAll();
   });
-  /* Service worker (v2.1.32): https / localhost only, and NEVER on
+  /* Service worker (v2.1.33): https / localhost only, and NEVER on
      127.0.0.1 — the EXE serves the page there and a cached shell could
      stale-trap EXE updates. sw.js is network-first for the page itself. */
   if("serviceWorker" in navigator&&
