@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://dhivehi-weather.pages.dev/og-image.png">
 
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
-<!-- Dhivehi Weather v2.1.33 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.34 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
 <style>
@@ -47,23 +47,23 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 #alertStrip small{display:block;font-weight:400;opacity:.94;margin-top:2px}
 #alertStrip .lvl{display:inline-block;border-radius:6px;padding:0 8px;margin-inline-end:7px;background:rgba(0,0,0,.22);font-weight:900;letter-spacing:.02em}
 #alertStrip.white .lvl{background:#0b2a3f;color:#fff}#alertStrip.yellow .lvl{background:rgba(58,44,0,.85);color:#facc15}
-#alertStrip .lastlvl{display:inline-block;border-radius:6px;padding:0 7px;background:rgba(248,250,252,.16);color:#e2e8f0;font-weight:700}
+#alertStrip .lastlvl{display:inline-block;border-radius:6px;padding:0 7px;background:rgba(11,42,63,.82);color:#fff;font-weight:700}
 #alertStrip a{color:inherit;font-weight:900;text-decoration:underline}
 .nowstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:linear-gradient(135deg,rgba(13,110,130,.62),rgba(8,52,84,.78));border:1px solid rgba(45,212,191,.55);border-radius:16px;padding:10px 14px;margin:0 0 8px;box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .nowstrip .nowmain{display:flex;align-items:center;gap:12px;flex:1 1 240px;min-width:0}
 .nowstrip .nowtemp{font-size:2.15em;font-weight:800;line-height:1.05;white-space:nowrap;text-shadow:0 3px 18px rgba(0,0,0,.45)}
 .nowstrip .nowtemp .nowicon{font-size:.82em}
 .nowstrip .nowplace{font-size:1.12em;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
-.nowstrip .nowcond{color:#ffe9a8;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.nowstrip .nowcond{color:#92400e;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 .nowstrip .nowfeels{color:var(--muted);font-size:.9em;line-height:1.35}
 .nowstrip .nowstats{display:flex;flex-wrap:wrap;gap:6px;flex:2 1 300px;min-width:0}
 .nowstrip .nowchip{background:rgba(255,255,255,.09);border:1px solid rgba(170,220,245,.2);border-radius:999px;padding:5px 12px;font-size:.92em;line-height:1.4;white-space:nowrap}
 .nowstrip .nowchip b{font-weight:800}
-.nowstrip .nowmeta{flex:1 1 100%;color:rgba(220,238,248,.82);font-size:.83em;line-height:1.4;border-top:1px solid rgba(170,220,245,.18);padding-top:6px;overflow-wrap:anywhere}
+.nowstrip .nowmeta{flex:1 1 100%;color:rgba(30,70,90,.85);font-size:.83em;line-height:1.4;border-top:1px solid rgba(170,220,245,.18);padding-top:6px;overflow-wrap:anywhere}
 @media(max-width:560px){.nowstrip{gap:6px 10px;padding:9px 12px}.nowstrip .nowmain{flex-basis:100%}.nowstrip .nowtemp{font-size:1.95em}.nowstrip .nowstats{flex-basis:100%}.nowstrip .nowchip{white-space:normal}}
 .topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .brand{font-size:1.35em;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.brand .ver{font-size:.55em;color:var(--accent);font-weight:700;vertical-align:super}
+.brand .ver{font-size:.55em;color:#92400e;font-weight:700;vertical-align:super}
 .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pill{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.92em}
 .pill.on{background:var(--accent);color:#20303c;border-color:var(--accent);font-weight:700}
@@ -90,7 +90,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .place{font-size:1.5em;font-weight:700;line-height:1.3}
 .coords{color:var(--muted);font-size:.88em}
 .bigtemp{font-size:3.4em;font-weight:700;line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.45)}
-.cond{font-size:1.35em;color:#ffe9a8;font-weight:700}
+.cond{font-size:1.35em;color:#92400e;font-weight:700}
 .feels{color:var(--muted)}
 .statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{background:rgba(255,255,255,.07);border:1px solid rgba(170,220,245,.14);border-radius:14px;padding:10px 14px}
@@ -98,18 +98,18 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .stat .v{font-size:1.28em;font-weight:700;line-height:1.3}
 .srcline{grid-column:1/-1;color:var(--faint);font-size:.85em;border-top:1px solid rgba(170,220,245,.14);padding-top:10px}
 .metar{grid-column:1/-1;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.35);border-radius:14px;padding:12px 16px}
-.metar b{color:var(--teal)}
+.metar b{color:#0f766e}
 .metar .raw{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.82em;color:var(--muted);word-break:break-all}
 .verdict{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .vbadge{font-size:1.5em;font-weight:800;border-radius:16px;padding:12px 22px;color:#10222e}
 .vbadge.safe{background:var(--good)}.vbadge.caution{background:var(--warn)}.vbadge.rough{background:var(--bad);color:#fff}
 .vreasons{color:var(--muted);flex:1 1 240px}
-.fishsite{display:flex;flex-wrap:wrap;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,rgba(13,148,136,.52),rgba(8,74,110,.68));border:1px solid rgba(45,212,191,.6);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 44px rgba(0,0,0,.32)}
+.fishsite{display:flex;flex-wrap:wrap;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,rgba(13,148,136,.18),rgba(8,74,110,.14));border:1px solid rgba(45,212,191,.6);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 44px rgba(0,0,0,.32)}
 .fishsite:hover{border-color:var(--accent)}
 .fishsite .fic{flex:0 0 auto;width:64px;height:64px;border-radius:50%;background:rgba(255,201,60,.22);border:1px solid rgba(255,201,60,.55);display:flex;align-items:center;justify-content:center;font-size:2em;line-height:1}
 .fishsite .ftxt{flex:1 1 220px;min-width:0}
 .fishsite .ftitle{display:block;font-size:1.35em;font-weight:800;line-height:1.3}
-.fishsite .fsub{display:block;color:rgba(230,248,255,.9);margin-top:2px}
+.fishsite .fsub{display:block;color:rgba(30,70,90,.85);margin-top:2px}
 .fishsite .fbtn{flex:0 1 auto;background:var(--accent);color:#20303c;font-weight:800;border-radius:999px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 @media(max-width:560px){.fishsite .fic{width:52px;height:52px;font-size:1.6em}.fishsite .fbtn{flex:1 1 100%}}
 .bars{position:relative;display:flex;align-items:flex-end;gap:2px;height:110px;direction:ltr;margin:8px 0 4px;border-bottom:1px solid rgba(170,220,245,.35);background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),rgba(170,220,245,.14) calc(25% - 1px),rgba(170,220,245,.14) 25%)}
@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .hour .h{color:var(--muted);font-size:.82em}
 .hour .ic{font-size:1.5em;line-height:1.4}
 .hour .tp{font-weight:700;font-size:1.1em}
-.hour .rn{color:#7dd3fc;font-size:.85em}
+.hour .rn{color:#0369a1;font-size:.85em}
 .hour .wn{color:var(--muted);font-size:.8em}
 .days{display:grid;gap:8px}
 .day{display:grid;grid-template-columns:1.3fr .5fr 1.4fr 1fr;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(170,220,245,.12);border-radius:14px;padding:10px 14px}
@@ -142,26 +142,26 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 @media(max-width:640px){#map{height:460px}}
 .mapwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .mapwrap.big #map{height:84vh}
-#mapGuard{position:absolute;z-index:800;left:50%;transform:translateX(-50%);bottom:60px;direction:ltr;pointer-events:none}#mapGuard button{pointer-events:auto;background:rgba(6,36,56,.94);border:1px solid var(--accent);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;font-size:.95em;min-height:40px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+#mapGuard{position:absolute;z-index:800;left:50%;transform:translateX(-50%);bottom:60px;direction:ltr;pointer-events:none}#mapGuard button{pointer-events:auto;background:rgba(6,36,56,.94);border:1px solid var(--accent);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:.95em;min-height:40px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
 .modelrow{position:absolute;z-index:820;left:10px;top:10px;display:flex;gap:4px;direction:ltr;background:rgba(5,22,38,.78);border:1px solid rgba(170,210,240,.22);border-radius:999px;padding:3px}
-.modelrow .pill{padding:4px 11px;min-height:32px;font-size:.8em;font-weight:600;color:rgba(226,240,250,.85)}
-.modelrow .pill.on{background:#f4f8fb;color:#0b2438;font-weight:800}
+.modelrow .pill{padding:4px 11px;min-height:32px;font-size:.8em;font-weight:600;color:#12303f}
+.modelrow .pill.on{background:#0369a1;color:#fff;font-weight:800}
 .layerrow{position:absolute;z-index:820;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;direction:ltr;max-width:calc(100% - 20px)}
 .layerrow .pill{flex:0 0 auto;white-space:nowrap;background:rgba(5,22,38,.86);border:1px solid rgba(170,210,240,.28);color:#eaf4fb;padding:7px 14px;min-height:38px;font-size:.9em;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.layerrow .pill.on{background:#f4f8fb;color:#0b2438;border-color:#f4f8fb;font-weight:800}
+.layerrow .pill.on{background:#0369a1;color:#fff;border-color:#0369a1;font-weight:800}
 .presetrow{display:flex;flex-wrap:nowrap;gap:6px;margin-bottom:8px;align-items:center}
 .presetrow .pill{flex:1;font-weight:700;min-height:44px;padding:8px 4px;white-space:normal;line-height:1.25;font-size:.95em}
 .mapctl{position:absolute;z-index:810;display:flex;gap:6px}
 .mapctl.tl{top:10px;left:10px}
 .mapctl.tr{top:10px;right:10px}
-.mapctl button{background:rgba(6,36,56,.92);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 13px;min-height:42px;font-weight:700;font-size:.9em;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.mapctl button{background:rgba(6,36,56,.92);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 13px;min-height:42px;font-weight:700;font-size:.9em;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .mapctl button:hover{border-color:var(--accent)}
 #mapReadout{position:absolute;z-index:810;left:10px;top:56px;max-width:calc(100% - 100px);background:rgba(6,36,56,.92);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:.88em;display:none;}
 #mapLoading{position:absolute;z-index:820;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,26,42,.45);font-weight:700;pointer-events:none}
 #mapLoading.show{display:flex}
 .timeline{display:none;align-items:center;gap:12px;margin-top:10px;direction:ltr;flex-wrap:nowrap;background:rgba(10,38,60,.72);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
 .timeline.show{display:flex}
-.timeline button{background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:42px;height:42px;min-height:42px;font-size:1em;font-weight:800;flex:0 0 auto}
+.timeline button{background:rgba(6,36,56,.88);color:#fff;border-radius:50%;width:42px;height:42px;min-height:42px;font-size:1em;font-weight:800;flex:0 0 auto}
 .timeline button:disabled{opacity:.35;cursor:default}
 .timeline input[type=range]{flex:1;min-width:60px;accent-color:#ffc93c;height:36px}
 .timeline .ftime{font-weight:700;font-variant-numeric:tabular-nums;font-size:.92em;white-space:nowrap;background:rgba(4,20,36,.78);border:1px solid rgba(170,210,240,.22);border-radius:999px;padding:6px 14px}
@@ -178,7 +178,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .leaflet-bottom.leaflet-right{bottom:56px}
 .leaflet-control-attribution{opacity:.78}
 @media(max-width:640px){.layerrow{max-width:calc(100% - 16px);right:8px;bottom:8px}.layerrow .pill{padding:6px 10px;min-height:36px;font-size:.84em}.legend{left:8px;bottom:96px;width:104px;padding:5px 7px;font-size:.62em;border-radius:9px}.legend .lsub{display:none}.legend .ltitle{margin-bottom:3px}.legend .grad{height:6px}#mapGuard{bottom:auto;top:118px}.leaflet-bottom.leaflet-right{bottom:150px}.timeline .ftime{font-size:.84em;padding:5px 10px}}
-.leaflet-bar a{background:rgba(6,36,56,.94);color:var(--ink);border-color:var(--line);width:40px;height:40px;line-height:40px;font-size:20px}
+.leaflet-bar a{background:rgba(6,36,56,.94);color:#fff;border-color:var(--line);width:40px;height:40px;line-height:40px;font-size:20px}
 .leaflet-bar a:hover{background:rgba(14,64,94,.95)}
 .leaflet-control-attribution{background:rgba(4,26,42,.72)!important;color:rgba(220,238,248,.75);font-size:10px}
 .leaflet-control-attribution a{color:rgba(159,220,255,.9)}
@@ -189,7 +189,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .region-label .tp{color:rgba(207,230,245,.92);font-size:11px}
 .region-label.country{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff}
 .region-label .pillbg{display:inline-block;background:rgba(4,18,32,.76);border:1px solid rgba(170,205,235,.2);padding:2px 10px;border-radius:999px}
-.region-label.sea{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(148,182,210,.62);font-weight:600}
+.region-label.sea{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(30,70,90,.85);font-weight:600}
 .cyc-banner{display:none;margin-top:10px;background:rgba(180,60,40,.28);border:1px solid rgba(255,150,110,.65);border-radius:14px;padding:11px 15px;font-weight:700}
 .cyc-banner.show{display:block}
 .cyc-panel{margin-top:10px;background:rgba(4,22,38,.62);border:1px solid var(--line);border-radius:14px;padding:12px 15px}
@@ -215,11 +215,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min
 .cam{background:rgba(4,26,42,.72);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .cam .stage{position:relative;aspect-ratio:16/9;background:#04182a}
 .cam video,.cam iframe,.cam img.snap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.cam .poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(120% 120% at 50% 20%,rgba(20,90,130,.55),rgba(4,24,42,.92));text-align:center;padding:14px;width:100%}
+.cam .poster{color:#fff;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(120% 120% at 50% 20%,rgba(20,90,130,.55),rgba(4,24,42,.92));text-align:center;padding:14px;width:100%}
 .cam .poster .play{font-size:2.2em;width:76px;height:76px;border-radius:50%;background:var(--accent);color:#20303c;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 36px rgba(0,0,0,.5)}
 .cam .poster img.thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}.cam .poster>*{position:relative;z-index:1}.cam .poster>span:last-child{text-shadow:0 1px 8px #000,0 0 14px rgba(0,0,0,.8);font-weight:700}a.poster{color:var(--ink);text-decoration:none}.cam .meta{padding:12px 14px}.cam .ytguard{position:absolute;z-index:2;background:transparent}.cam .ytguard-top{top:0;left:0;right:0;height:54px}.cam .ytguard-logo{bottom:0;right:40px;width:76px;height:42px}
 .cam .meta small{display:block;color:var(--muted)}
-.badge{position:absolute;top:10px;inset-inline-start:10px;z-index:3;border-radius:999px;padding:3px 12px;font-size:.8em;font-weight:800;background:rgba(6,36,56,.85);color:var(--muted)}
+.badge{position:absolute;top:10px;inset-inline-start:10px;z-index:3;border-radius:999px;padding:3px 12px;font-size:.8em;font-weight:800;background:rgba(6,36,56,.85);color:#e2f2fa}
 .badge.live{background:#dc2626;color:#fff}.badge.photo{background:#0e7490;color:#fff}.badge.off{background:#334155;color:#cbd5e1}
 .fsbtn{position:absolute;top:6px;inset-inline-end:6px;z-index:3;background:rgba(6,36,56,.8);border-radius:10px;padding:6px 12px;min-height:40px;min-width:44px}
 .arcwrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
@@ -236,11 +236,11 @@ footer .dltitle{font-weight:800;font-size:1.12em;color:var(--ink);margin:6px 0 2
 footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size:.92em;line-height:1.5}
 #welcome{position:fixed;inset:0;z-index:60;background:rgba(3,18,30,.82);display:none;align-items:center;justify-content:center;padding:18px}
 #welcome.show{display:flex}
-.wcard{background:rgba(8,44,68,.97);border:1px solid var(--line);border-radius:24px;max-width:520px;width:100%;padding:28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.wcard{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:24px;max-width:520px;width:100%;padding:28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .wcard .wic{font-size:3.2em}
 .wcard h2{margin:8px 0}
 .wdots{display:flex;gap:8px;justify-content:center;margin:16px 0}
-.wdots i{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.3)}
+.wdots i{width:10px;height:10px;border-radius:99px;background:rgba(30,70,90,.3)}
 .wdots i.on{width:28px;background:var(--accent)}
 .wbtn{background:var(--accent);color:#20303c;font-weight:800;border-radius:999px;padding:12px 36px;font-size:1.05em;min-height:50px}
 .spin{display:inline-block;animation:sp 1s linear infinite}
@@ -248,7 +248,7 @@ footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 
 /* light redesign 2026-12-27 */
-:root{--ink:#12303f;--muted:rgba(30,70,90,.78);--faint:rgba(30,70,90,.55);--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.86);--line:rgba(20,100,140,.16);--accent:#f59e0b;--teal:#0d9488}
+:root{--ink:#12303f;--muted:rgba(30,70,90,.78);--faint:rgba(30,70,90,.72);--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.86);--line:rgba(20,100,140,.16);--accent:#f59e0b;--teal:#0d9488}
 body{background:linear-gradient(180deg,#bfe8ff 0%,#e8f7ff 38%,#fff7e6 100%)!important;color:var(--ink)}
 .card,.panel,section,.nowstrip,#hero,.metar{background:rgba(255,255,255,.78)!important;border-color:rgba(20,100,140,.14)!important;box-shadow:0 10px 34px rgba(30,110,160,.14)!important;backdrop-filter:blur(14px)}
 button,.pill{background:rgba(255,255,255,.85);color:#12303f;border-color:rgba(20,100,140,.2)}
@@ -260,7 +260,7 @@ a{color:#0369a1}
 .card,.panel,section{border-radius:24px!important}
 body{font-size:16px}
 h1,h2,h3{letter-spacing:-.02em}
-/* tide panel (v2.1.31, merged v2.1.33, light colours) */
+/* tide panel (v2.1.31, merged v2.1.34, light colours) */
 .tidehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .tidelabel{color:var(--muted);font-size:.85em;font-weight:700;letter-spacing:.04em}
 .tidebig{font-size:2.9em;font-weight:800;line-height:1.05}
@@ -308,7 +308,7 @@ h1,h2,h3{letter-spacing:-.02em}
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.33</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.34</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -419,17 +419,17 @@ h1,h2,h3{letter-spacing:-.02em}
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.33</p>
+    <p class="num">Dhivehi Weather v2.1.34</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.33 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.34 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
-var VERSION="2.1.33";
+var VERSION="2.1.34";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){console.debug('[dw] storage',e);return null}}
 var lang=store("dw2-lang")==="en"?"en":"dv";
@@ -558,7 +558,7 @@ function condIcon(code,isDay){
   if(code>=45)return"🌫️";if(code===3)return"☁️";if(code===2)return isDay?"⛅":"☁️";
   if(code===1)return isDay?"🌤️":"🌙";return isDay?"☀️":"🌙";}
 function condText(code){return t("cond")[code]||t("cond")[2]}
-/* v2.1.33: real abort on timeout (the old timer only rejected the promise
+/* v2.1.34: real abort on timeout (the old timer only rejected the promise
    and left the request running), timer always cleared, and the body read
    (json/text) sits inside the same deadline so a stalled body cannot hang
    a card forever. fetchT returns the Response (headers); jget/tget read. */
@@ -722,7 +722,7 @@ function loadWx(){
 }
 var GOV_URL="https://kodibro.github.io/dhivehi-weather/data/gov.json";
 var govLastTry=0;
-/* Rainbow proxy, with an honest Open-Meteo minutely_15 fallback (v2.1.33):
+/* Rainbow proxy, with an honest Open-Meteo minutely_15 fallback (v2.1.34):
    precipitation is mm per 15 min, shown as a stepped mm/h rate and labelled
    as the 15-min model wherever it renders — never dressed as Rainbow. */
 function loadRainbow(){
@@ -953,7 +953,7 @@ function renderSea(){
     stat(t("tide"),'<span class="num">'+(m.sea_level_height_msl>=0?"+":"")+num(m.sea_level_height_msl,2)+' m</span>')+
     '</div><p class="note">Open-Meteo Marine · '+esc(t("updated"))+' <span class="num">'+fmtTime(new Date(D.at||Date.now()))+'</span></p>';
 }
-/* ---------- tide (v2.1.31, merged v2.1.33): high/low restored from the old app, new design.
+/* ---------- tide (v2.1.31, merged v2.1.34): high/low restored from the old app, new design.
    Source is the Open-Meteo Marine hourly sea_level_height_msl already fetched
    in marineUrl (3 days). Extrema are derived from the hourly values with
    parabolic interpolation; the curve is a Catmull-Rom spline through the same
@@ -1061,7 +1061,7 @@ function renderTide(){
     var anchor=h===0?"start":h===24?"end":"middle";
     axis+='<line x1="'+cx.toFixed(1)+'" x2="'+cx.toFixed(1)+'" y1="'+(padT+plotH)+'" y2="'+(padT+plotH+5)+'" stroke="rgba(20,100,140,.4)"/>'+
       '<text x="'+cx.toFixed(1)+'" y="'+(Hh-19)+'" text-anchor="'+anchor+'" font-size="12" font-weight="700" fill="rgba(18,48,63,.88)">'+(h===0?esc(t("nowWord")):"+"+h+"h")+"</text>"+
-      '<text x="'+cx.toFixed(1)+'" y="'+(Hh-4)+'" text-anchor="'+anchor+'" font-size="11" fill="rgba(30,70,90,.62)">'+fmtTime(new Date(ms))+"</text>";
+      '<text x="'+cx.toFixed(1)+'" y="'+(Hh-4)+'" text-anchor="'+anchor+'" font-size="11" fill="rgba(30,70,90,.85)">'+fmtTime(new Date(ms))+"</text>";
   });
   var svg='<svg viewBox="0 0 '+W+" "+Hh+'" role="img" aria-label="'+esc(t("tideTitle"))+'">'+
     '<defs><linearGradient id="tideGrad" x1="0" y1="0" x2="0" y2="1">'+
@@ -2206,7 +2206,7 @@ function initMap(){
      Earth outlines only. */
   baseTile=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     {maxZoom:17,maxNativeZoom:17,attribution:"Imagery © Esri, Maxar, Earthstar Geographics · Land/outlines © Natural Earth"}).addTo(map);
-  /* basemap honesty (v2.1.33): if no basemap tile ever paints, say so with
+  /* basemap honesty (v2.1.34): if no basemap tile ever paints, say so with
      Retry instead of a silent dark map; a later good tile clears it */
   var baseOk=0,baseErr=0;
   function baseFail(){
@@ -4522,7 +4522,7 @@ $$("[data-collapse]").forEach(function(b){b.onclick=function(){
   document.addEventListener("click",function(e){
     if(e.target&&e.target.closest&&e.target.closest("[data-retry-all]"))loadAll();
   });
-  /* Service worker (v2.1.33): https / localhost only, and NEVER on
+  /* Service worker (v2.1.34): https / localhost only, and NEVER on
      127.0.0.1 — the EXE serves the page there and a cached shell could
      stale-trap EXE updates. sw.js is network-first for the page itself. */
   if("serviceWorker" in navigator&&
