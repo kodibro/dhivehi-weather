@@ -291,6 +291,19 @@ h1,h2,h3{letter-spacing:-.02em}
 .tiderow.hi .dot{background:var(--teal)}.tiderow.lo .dot{background:#0284c7}
 .tiderow.past{opacity:.45}
 .tiderow.next{border-color:var(--accent);background:rgba(245,158,11,.16)}
+
+/* v2.1.34 Thaana readability: Faseyha renders small, scale tide+guide up */
+html[lang="dv"] [data-panel="tide"]{font-size:1.16em;line-height:1.95}
+html[lang="dv"] .tidelabel{font-size:1.02em}
+html[lang="dv"] .tidecard .k{font-size:1.05em;line-height:1.9}
+html[lang="dv"] .tidecard .hh{font-size:1.02em;line-height:1.9}
+html[lang="dv"] .tidelabel2{font-size:1.08em}
+html[lang="dv"] .tiderow{font-size:1.05em;line-height:1.9;padding:9px 18px}
+html[lang="dv"] .tidepill{font-size:1.12em;line-height:1.9}
+html[lang="dv"] [data-panel="tide"] .note{font-size:1.02em;line-height:1.95}
+html[lang="dv"] footer .appguide{font-size:1.14em;line-height:1.95}
+html[lang="dv"] footer .appguide h3{font-size:1.18em;line-height:1.9}
+.tiderow.past{opacity:.62}
 </style>
 </head>
 <body>
@@ -504,7 +517,7 @@ modelSrc:"ފޯރުކާސްޓު މޮޑެލް (Open-Meteo) — މިތަނަށް ހ
 verdict:"🌊 ކަނޑުގެ ހާލަތު — ބޯޓާއި މަސްވެރިކަން",verdictSub:"ވައި، ވައިރޯޅި އަދި ރާޅުގެ އުސްމިނުން ކަނޑުގެ ހާލަތު ބުނެދޭނެ. MMS ގެ އިންޒާރަށް އެންމެ ފުރަތަމަ ތަބާވޭ.",
 safe:"ރައްކާތެރި",caution:"ސަމާލުވުން",rough:"ކަނޑު ގަދަ",vSafe:"ކުދި ބޯޓުތަކާއި މަސްވެރިކަމަށް ރަނގަޅު.",vCaution:"ނިކުމެވޭނެ، އެކަމަކު ކަނޑު ގަދަވާނެ. ކުދި ބޯޓުތައް ސަމާލުވުން.",vRough:"ކަނޑު ގަދަ — ކުދި ބޯޓުތައް ނުނިކުމޭ. MMS ގެ އިންޒާރަށް ތަބާވޭ.",
 rain4:"🌧️ ވާރޭ — ކުރިއަށް އޮތް 4 ގަޑިއިރު",sea:"🌊 ކަނޑާއި ދިޔަވަރު",wave:"ރާޅުގެ އުސްމިން",waveDir:"ރާޅު އަންނަ މިސްރާބު",wavePeriod:"ރާޅުތަކުގެ ދެމެދު ވަގުތު",sst:"ކަނޑުފެނުގެ ފިނިހޫނުމިން",swell:"ސްވެލް ރާޅު",current:"ފެން ދާރަ",tide:"ކަނޑުގެ ސަތަހަ (މޮޑެލް)",
-tideTitle:"🌊 ދިޔަވަރު · ކަނޑުގެ ސަތަހަ · ކުރިއަށް އޮތް 24 ގަޑިއިރު",seaLevelNow:"މިހާރުގެ ކަނޑުގެ ސަތަހަ",rising:"ކަނޑު އަރަމުން",falling:"ކަނޑު ބާމުން",highNow:"މިހާރު އުސް ދިޔަވަރު",lowNow:"މިހާރު ދަށް ދިޔަވަރު",nextHigh:"އަންނަ އުސް ދިޔަވަރު",nextLow:"އަންނަ ދަށް ދިޔަވަރު",highTide:"އުސް ދިޔަވަރު",lowTide:"ދަށް ދިޔަވަރު",todayTides:"މިއަދުގެ ދިޔަވަރުތައް",aboveAvg:"މިއަދުގެ އެވަރެޖަށްވުރެ އުސް",belowAvg:"މިއަދުގެ އެވަރެޖަށްވުރެ ދަށް",tideDrag:"ވަގުތު ބަލަން ކާވް އެދި ދަމާލާ ނުވަތަ ސްކްރޯލް ކުރޭ",tideAvgNote:"ޑޭޝް ރޮނގު = މިއަދުގެ އެވަރެޖު ކަނޑުގެ ސަތަހަ",tideSrc:"Open-Meteo Marine މޮޑެލް",tideFail:"ދިޔަވަރުގެ މައުލޫމާތު މިހާރު ނުލިބޭ.",nowBtn:"● މިހާރު",
+tideTitle:"🌊 ދިޔަވަރު · ކަނޑުގެ ސަތަހަ · ކުރިއަށް އޮތް 24 ގަޑިއިރު",seaLevelNow:"މިހާރުގެ ކަނޑުގެ ސަތަހަ",rising:"ދިޔަވަރު ބޮޑުވަމުން",falling:"ދިޔަވަރު މަދުވަމުން",highNow:"މިހާރު ދިޔަވަރު ބޮޑުވުން",lowNow:"މިހާރު ދިޔަވަރު މަދުވުން",nextHigh:"އަންނަ ދިޔަވަރު ބޮޑުވުން",nextLow:"އަންނަ ދިޔަވަރު މަދުވުން",highTide:"ދިޔަވަރު ބޮޑުވުން",lowTide:"ދިޔަވަރު މަދުވުން",todayTides:"މިއަދުގެ ދިޔަވަރުތައް",aboveAvg:"މިއަދުގެ އެވަރެޖަށްވުރެ އުސް",belowAvg:"މިއަދުގެ އެވަރެޖަށްވުރެ ދަށް",tideDrag:"ވަގުތު ބަލަން ރޮނގު އެދި ދަމާލާ ނުވަތަ ސްކްރޯލް ކުރޭ",tideAvgNote:"ޑޭޝް ރޮނގު = މިއަދުގެ އެވަރެޖު ކަނޑުގެ ސަތަހަ",tideSrc:"Open-Meteo Marine މޮޑެލް",tideFail:"ދިޔަވަރުގެ މައުލޫމާތު މިހާރު ނުލިބޭ.",nowBtn:"● މިހާރު",
 modelsFail:"މޮޑެލްތަކުގެ މައުލޫމާތު މިހާރު ނުލިބޭ.",metarFail:"VRMM މަޝާހަދާ މައުލޫމާތު މިހާރު ނުލިބޭ.",aqFail:"ވައިގެ ފެންވަރުގެ މައުލޫމާތު މިހާރު ނުލިބޭ.",rainFail:"ވާރޭގެ މައުލޫމާތު މިހާރު ނުލިބޭ.",
 alerts:"⚠️ ސަރުކާރުގެ އިންޒާރު (MMS)",noAlerts:"🟢 މިހާރު MMS ގެ އިންޒާރެއް ނެތް",alertChecking:"MMS ގެ އިންޒާރު ބަލަމުން…",lastAlert:"ފަހުން ލިބުނު އިންޒާރު",expiredWord:"މުއްދަތު ހަމަވީ",checkedWord:"ބެލީ",issuedWord:"ނެރީ",alertWord:"އިންޒާރު",alertsFail:"MMS ގެ އިންޒާރު މިހާރު ނުކިޔޭ — ހަދާފައިވާ މައުލޫމާތެއް ނުދައްކާނެ. ރަސްމީ ފީޑު ބަލާ:",
 valid:"ބާރުގައި އޮތް މުއްދަތު",area:"ސަރަހައްދު",official:"ރަސްމީ MMS CAP ފީޑު",
