@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T06:39:28.075759Z",
-  "generatedAt": "2026-12-28T06:39:28.075759Z",
+  "checkedAt": "2026-12-28T06:44:02.555132Z",
+  "generatedAt": "2026-12-28T06:44:02.555132Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Thaana akuru ge reethi kamai athu liyumaa vaththarukan, dhuniyey ge samaalukan",
+      "url": "https://dhauru.com/post/news/47590",
+      "publishedAt": "2026-12-28T06:43:54Z"
+    },
+    {
+      "source": "Dhauru",
+      "title": "Kunahandhoo in 180 ruh nagaa beyru kuran ulheythee kanboduvun",
+      "url": "https://dhauru.com/post/news/47591",
+      "publishedAt": "2026-12-28T06:43:21Z"
+    },
     {
       "source": "VOICE",
       "title": "ރަޝްފޯޑް ވިއްކާލުމުގެ ވިސްނުމެއް ނެތް ކަމަށް ޕޮޗެޓީނޯ ބުނެފި",
@@ -151,18 +163,6 @@
       "title": "ހިޒްބުﷲގެ ޗީފް އޮފް ސްޓާފް ބިލާލް މަރާލައިފި ކަމަށް އިޒްރޭލުން ބުނެފި",
       "url": "https://dhuvas.mv/story/hezbollah-ge-chief-of-staff-bilal-maraalaifi-kamah-israel-in-bunefi-281220260744",
       "publishedAt": "2026-12-28T02:44:58Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "US in Iran aa eku seedha vaahakathah beyvvumah hushahalhaifi",
-      "url": "https://dhauru.com/post/world/47585",
-      "publishedAt": "2026-12-28T02:37:18Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Hasina ge supporterun India border ga evvaan fashaifi",
-      "url": "https://dhauru.com/post/world/47584",
-      "publishedAt": "2026-12-28T02:33:11Z"
     }
   ],
   "x": {
