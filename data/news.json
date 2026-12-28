@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T14:10:06.420492Z",
-  "generatedAt": "2026-12-28T14:10:06.420492Z",
+  "checkedAt": "2026-12-28T14:14:40.174781Z",
+  "generatedAt": "2026-12-28T14:14:40.174781Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އުމްރާއަށް ގޮސް އުޅުނު ދިވެއްސަކު ނިޔާވެއްޖެ",
+      "url": "https://dhuvas.mv/story/umra-ah-gos-ulhunu-dhivessaku-niyaavejje-281220261857",
+      "publishedAt": "2026-12-28T13:57:06Z"
+    },
     {
       "source": "VOICE",
       "title": "ދުއްވާފައި ދިޔަ ޕިކަޕެއްގައި ހުރި ކުލަ ފާޓާތަކެއް ބޮޑުތަކުރުފާނުމަގަށް ބަންޑުން ވެއްޖެ",
@@ -157,12 +163,6 @@
       "title": "ރައީސް އޮފީހުން ތާނައިން ކުރި ޓްވީޓެއް މުޅި ދުނިޔެއަށް ވައިރަލްވެ، ބޭރު މީހުން ތާނައާއިމެދު ހައިރާންކަމެއްގައި",
       "url": "https://dhuvas.mv/story/raees-offeehun-thaanain-kuri-tweet-eh-mulhi-dhuniyeah-viral-ve-beyrumeehun-281220261101",
       "publishedAt": "2026-12-28T06:01:26Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ވާރިސުން މަރުގެ ދިޔަ ބޭނުން ނުވުމުން ކުއްޖަކު ނިޔާވި އެކްސިޑެންޓާއި ގުޅިގެން ހަ މަހުގެ ޖަލު ހުކުމެއް",
-      "url": "https://dhuvas.mv/story/vaarisun-maruge-dhiya-beynun-nuvumun-kujjaku-niyaavi-accident-aai-gulhigen-6-281220261042",
-      "publishedAt": "2026-12-28T05:42:06Z"
     }
   ],
   "x": {
