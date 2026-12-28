@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T05:08:23.451635Z",
-  "generatedAt": "2026-12-28T05:08:23.451635Z",
+  "checkedAt": "2026-12-28T05:12:51.715342Z",
+  "generatedAt": "2026-12-28T05:12:51.715342Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކުޑަކުއްޖަކު މަރުވި އެކްސިޑެންޓާ ގުޅިގެން، ހަ މަހަށް ޖަލަށް",
+      "url": "https://voice.mv/story/kuda-kujjaku-maruvi-accident-aai-gulhigen-6-mahah-jalah-281220261010",
+      "publishedAt": "2026-12-28T05:10:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ހަސީނާ ބަންގްލަދޭޝް ބޯޑަރާއި ދިމާލަށް ދަތުރުކުރަމުންދާތީ ސަލާމަތީ ފިޔަވަޅުތައް ވަރުގަދަކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "އެންޓަރޕްރައިޒް އައްޑޫ ޕްރޮގްރާމް އިފްތިތާޙުކޮށްފި",
       "url": "https://voice.mv/story/enterprise-addu-program-miadhu-ifthithaah-kohffi-271220262130",
       "publishedAt": "2026-12-27T16:30:19Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބިސްބުރު އަތުން ނިއު، ހަނިގޮތަކަށް މޮޅުވެއްޖެ",
-      "url": "https://voice.mv/story/biss-buru-athun-new-hanigothakah-molhuvejje-271220262107",
-      "publishedAt": "2026-12-27T16:07:56Z"
     }
   ],
   "x": {
