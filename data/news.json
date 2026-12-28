@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T19:19:13.227757Z",
-  "generatedAt": "2026-12-28T19:19:13.227757Z",
+  "checkedAt": "2026-12-28T19:23:56.565499Z",
+  "generatedAt": "2026-12-28T19:23:56.565499Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -30,7 +30,8 @@
     },
     {
       "name": "Adhadhu",
-      "status": "ok",
+      "status": "unavailable",
+      "error": "The read operation timed out",
       "count": 0
     },
     {
