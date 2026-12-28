@@ -1,0 +1,19 @@
+{
+  "name": "dhivehi-weather-android",
+  "version": "2.1.30",
+  "private": true,
+  "description": "Android wrapper build for Dhivehi Weather",
+  "scripts": {
+    "prepare-web": "node scripts/prepare-web.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "hls.js": "1.5.13",
+    "leaflet": "1.9.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

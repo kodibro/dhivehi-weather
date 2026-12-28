@@ -1,0 +1,12 @@
+{
+  "appId": "com.kodibro.dhivehiweather",
+  "appName": "Dhivehi Weather",
+  "webDir": "www",
+  "backgroundColor": "#06283d",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
