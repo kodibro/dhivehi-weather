@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://dhivehi-weather.pages.dev/og-image.png">
 
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
-<!-- Dhivehi Weather v2.1.34 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.36 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
 <style>
@@ -260,7 +260,7 @@ a{color:#0369a1}
 .card,.panel,section{border-radius:24px!important}
 body{font-size:16px}
 h1,h2,h3{letter-spacing:-.02em}
-/* tide panel (v2.1.31, merged v2.1.34, light colours) */
+/* tide panel (v2.1.31, merged v2.1.36, light colours) */
 .tidehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .tidelabel{color:var(--muted);font-size:.85em;font-weight:700;letter-spacing:.04em}
 .tidebig{font-size:2.9em;font-weight:800;line-height:1.05}
@@ -292,7 +292,7 @@ h1,h2,h3{letter-spacing:-.02em}
 .tiderow.past{opacity:.45}
 .tiderow.next{border-color:var(--accent);background:rgba(245,158,11,.16)}
 
-/* v2.1.34 Thaana readability: Faseyha renders small, scale tide+guide up */
+/* v2.1.36 Thaana readability: Faseyha renders small, scale tide+guide up */
 html[lang="dv"] [data-panel="tide"]{font-size:1.16em;line-height:1.95}
 html[lang="dv"] .tidelabel{font-size:1.02em}
 html[lang="dv"] .tidecard .k{font-size:1.05em;line-height:1.9}
@@ -304,6 +304,12 @@ html[lang="dv"] [data-panel="tide"] .note{font-size:1.02em;line-height:1.95}
 html[lang="dv"] footer .appguide{font-size:1.14em;line-height:1.95}
 html[lang="dv"] footer .appguide h3{font-size:1.18em;line-height:1.9}
 .tiderow.past{opacity:.62}
+/* v2.1.36 moon position */
+.moonbox{margin-top:14px;background:linear-gradient(180deg,rgba(219,234,254,.65),rgba(255,255,255,.55));border:1px solid rgba(30,64,175,.22);border-radius:18px;padding:12px 16px}
+.moonbox h3{margin:0 0 4px;font-size:1.05em;color:#1e3a8a}
+.moonflex{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.moonnote{color:var(--muted);font-weight:700}
+html[lang="dv"] .moonbox{font-size:1.14em;line-height:1.95}
 </style>
 </head>
 <body>
@@ -321,7 +327,7 @@ html[lang="dv"] footer .appguide h3{font-size:1.18em;line-height:1.9}
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.34</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.36</span></div>
     <div class="tools">
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
@@ -432,13 +438,13 @@ html[lang="dv"] footer .appguide h3{font-size:1.18em;line-height:1.9}
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.34</p>
+    <p class="num">Dhivehi Weather v2.1.36</p>
   </footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.34 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.36 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
@@ -492,7 +498,7 @@ srcTemp:"Model temperature (Open-Meteo) — hourly forecast; press play to watch
 frameAt:"Frame",agoMin:"min ago",nowWord:"now",tapHint:"Tap the map for values there.",
 cams:"📷 Live cameras",camsSub:"Tap a camera to play. If a feed is down it says OFFLINE — old footage is never shown.",
 live:"● LIVE",photo:"◉ PHOTO",off:"○ OFFLINE",tapPlay:"Tap to play live",connecting:"… connecting",camOff:"This camera is offline right now.",camRetry:"↻ Retry",
-sun:"☀️ Sun, moon & air",sunrise:"Sunrise",sunset:"Sunset",moon:"Moon",aqi:"Air quality (US AQI)",pm25:"PM2.5",
+sun:"☀️ Sun, moon & air",sunrise:"Sunrise",sunset:"Sunset",moon:"Moon",moonrise:"Moonrise",moonset:"Moonset",moonPos:"Moon position now",moonBelow:"Moon is below the horizon now",moonNextRise:"next moonrise",moonAlt:"Altitude",moonAz:"Azimuth",moonCalc:"Moon position calculated for this place (approx.)",moonPhases:["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"],dirs8:["N","NE","E","SE","S","SW","W","NW"],aqi:"Air quality (US AQI)",pm25:"PM2.5",
 fish:"🎣 Fishing conditions",fishBest:"Calmest window next 24h",fishNote:"From model wind + waves for this place. Check MMS before going out.",fishSiteTitle:"Dhivehi Fishing",fishSiteSub:"Sea conditions now, the best fishing time, what fish to target, methods and the 7-day outlook.",fishSiteBtn:"Open Dhivehi Fishing ↗",
 dlTitle:"Get Dhivehi Weather on your PC",dlWin:"⬇ Download for PC (EXE) · Windows 10/11 · portable",appTitle:"📱 Use as an app on your phone",appIos:"iPhone: open in Safari → Share ⬆ → Add to Home Screen",appAndroid:"Android: open in Chrome → ⋮ menu → Install app / Add to Home screen",appOffline:"Works like an app — last weather shows even offline.",dlPcNote:"Portable — no install. Download it, then double-click to open. First run Windows may show “Windows protected your PC” — tap More info → Run anyway.",
 foot:"Live in your browser: Open-Meteo forecast (MET Norway backup when its limit is hit), marine & map grids, Rainbow rain nowcast, VRMM METAR observation, MMS official alerts, NASA GIBS Himawari satellite, Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0, Esri imagery base, darkened (no labels), Natural Earth land and outlines (no labels). No account, no server of ours.",
@@ -534,7 +540,7 @@ srcTemp:"މޮޑެލުން ލަފާކުރާ ފިނިހޫނުމިން (Open-Meteo)
 frameAt:"ފްރޭމް",agoMin:"މިނެޓް ކުރިން",nowWord:"މިހާރު",tapHint:"އެ ތަނުގެ ނަންބަރު ބަލަން މެޕަށް ފިތާލާ.",
 cams:"📷 ލައިވް ކެމެރާތައް",camsSub:"ކުޅުވަން ކެމެރާއަށް ފިތާލާ. ފީޑު ބަންދުނަމަ އޮފްލައިން ކަމަށް ދައްކާނެ — ދާދިވެފައިވާ ވީޑިއޯއެއް ނުދައްކާނެ.",
 live:"● ލައިވް",photo:"◉ ފޮޓޯ",off:"○ އޮފްލައިން",tapPlay:"ލައިވް ބަލަން ފިތާލާ",connecting:"… ގުޅެމުން",camOff:"މި ކެމެރާ މިހާރު އޮފްލައިން.",camRetry:"↻ އަލުން ބަލާ",
-sun:"☀️ އިރު، ހަނދާއި ވައި",sunrise:"އިރުއަރާ ގަޑި",sunset:"އިރުއޮއްސޭ ގަޑި",moon:"ހަނދު",aqi:"ވައިގެ ފެންވަރު (US AQI)",pm25:"PM2.5",
+sun:"☀️ އިރު، ހަނދާއި ވައި",sunrise:"އިރުއަރާ ގަޑި",sunset:"އިރުއޮއްސޭ ގަޑި",moon:"ހަނދު",moonrise:"ހަނދު އަރާ ގަޑި",moonset:"ހަނދު އޮއްސޭ ގަޑި",moonPos:"މިހާރު ހަނދު އޮތް ތަން",moonBelow:"މިހާރު ހަނދު އޮތީ އުޑުގެ ދަށުގައި",moonNextRise:"އަންނަ ހަނދު އަރާ ގަޑި",moonAlt:"އުސްމިން",moonAz:"ދިމާ",moonCalc:"މިތަނަށް ހަނދުގެ ތަން ހިސާބުކޮށްފައި (އާންމުކޮށް)",moonPhases:["އައު ހަނދު","ބޮޑުވަމުންދާ ހަނދުކޮޅު","ފުރަތަމަ ބައި","ބޮޑުވަމުންދާ ހަނދު","ފުރިހަމަ ހަނދު","މަދުވަމުންދާ ހަނދު","ފަހު ބައި","މަދުވަމުންދާ ހަނދުކޮޅު"],dirs8:["އުތުރު","އުތުރު އިރުމަތި","އިރުމަތި","ދެކުނު އިރުމަތި","ދެކުނު","ދެކުނު ހުޅަނގު","ހުޅަނގު","އުތުރު ހުޅަނގު"],aqi:"ވައިގެ ފެންވަރު (US AQI)",pm25:"PM2.5",
 fish:"🎣 މަސްވެރިކަމުގެ ހާލަތު",fishBest:"މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު (24 ގަޑިއިރު)",fishNote:"މިތަނުގެ މޮޑެލް ވައި އާއި ރާޅުން. ނިކުތުމުގެ ކުރިން MMS ގެ އިންޒާރު ބަލާ.",fishSiteTitle:"ދިވެހި މަސްވެރިކަން",fishSiteSub:"މިހާރުގެ ކަނޑުގެ ހާލަތު، މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު، އަމާޒުކުރެވޭ މަސް، މަސްވެރިކަން ކުރާ ގޮތްތައް އަދި ކުރިއަށް އޮތް 7 ދުވަހުގެ ހާލަތު.",fishSiteBtn:"ދިވެހި މަސްވެރިކަން ހުޅުވާ ↗",
 dlTitle:"PC ގައި ދިވެހި މޫސުން ބޭނުންކުރޭ",dlWin:"⬇ PC އަށް ޑައުންލޯޑް ކުރޭ (EXE) · Windows 10/11",appTitle:"📱 ފޯނުގައި އެޕެއްގެ ގޮތުގައި ބޭނުންކުރޭ",appIos:"iPhone: Safari ގައި ހުޅުވާ → Share ⬆ → Add to Home Screen",appAndroid:"Android: Chrome ގައި ހުޅުވާ → ⋮ މެނޫ → Install app / Add to Home screen",appOffline:"އެޕެއްގެ ގޮތުގައި މަސައްކަތްކުރާނެ — އޮފްލައިންގައިވެސް އެންމެ ފަހުގެ މޫސުން ދައްކާނެ.",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑް ކޮށް ދެފަހަރު ފިތާލައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway އަށް ފިތާލާ.",
 foot:"ބްރައުޒަރުގައި ލައިވް: Open-Meteo ފޯރުކާސްޓު އާއި ކަނޑުގެ މައުލޫމާތު، Rainbow ވާރޭ، VRMM METAR މަޝާހަދާ، MMS ގެ ރަސްމީ އިންޒާރު، NASA GIBS Himawari ސެޓެލައިޓް، ވާރޭ: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0، Natural Earth ސަރަހައްދުތައް، ލޭބަލެއް ނެތް Esri މެޕް. އެކައުންޓެއް ނެތް.",
@@ -571,7 +577,7 @@ function condIcon(code,isDay){
   if(code>=45)return"🌫️";if(code===3)return"☁️";if(code===2)return isDay?"⛅":"☁️";
   if(code===1)return isDay?"🌤️":"🌙";return isDay?"☀️":"🌙";}
 function condText(code){return t("cond")[code]||t("cond")[2]}
-/* v2.1.34: real abort on timeout (the old timer only rejected the promise
+/* v2.1.36: real abort on timeout (the old timer only rejected the promise
    and left the request running), timer always cleared, and the body read
    (json/text) sits inside the same deadline so a stalled body cannot hang
    a card forever. fetchT returns the Response (headers); jget/tget read. */
@@ -735,7 +741,7 @@ function loadWx(){
 }
 var GOV_URL="https://kodibro.github.io/dhivehi-weather/data/gov.json";
 var govLastTry=0;
-/* Rainbow proxy, with an honest Open-Meteo minutely_15 fallback (v2.1.34):
+/* Rainbow proxy, with an honest Open-Meteo minutely_15 fallback (v2.1.36):
    precipitation is mm per 15 min, shown as a stepped mm/h rate and labelled
    as the 15-min model wherever it renders — never dressed as Rainbow. */
 function loadRainbow(){
@@ -966,7 +972,7 @@ function renderSea(){
     stat(t("tide"),'<span class="num">'+(m.sea_level_height_msl>=0?"+":"")+num(m.sea_level_height_msl,2)+' m</span>')+
     '</div><p class="note">Open-Meteo Marine · '+esc(t("updated"))+' <span class="num">'+fmtTime(new Date(D.at||Date.now()))+'</span></p>';
 }
-/* ---------- tide (v2.1.31, merged v2.1.34): high/low restored from the old app, new design.
+/* ---------- tide (v2.1.31, merged v2.1.36): high/low restored from the old app, new design.
    Source is the Open-Meteo Marine hourly sea_level_height_msl already fetched
    in marineUrl (3 days). Extrema are derived from the hourly values with
    parabolic interpolation; the curve is a Catmull-Rom spline through the same
@@ -1331,7 +1337,49 @@ function moonPhase(d){
   var age=((d.getTime()-known)/86400e3)%syn;if(age<0)age+=syn;
   var illum=Math.round((1-Math.cos(2*Math.PI*age/syn))/2*100);
   var icons=["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"];
-  return{icon:icons[Math.floor(age/syn*8)%8],illum:illum,age:age};
+  var idx=Math.floor(age/syn*8)%8;
+  return{icon:icons[idx],illum:illum,age:age,phaseIdx:idx};
+}
+/* Moon position: standard low-precision astronomical calc (SunCalc-type
+   formulas, own implementation). Approx to ~0.3° — labelled approx. */
+function moonCoords(date){
+  var rad=Math.PI/180,dayMs=86400e3,J1970=2440588,J2000=2451545;
+  var d=date.valueOf()/dayMs-0.5+J1970-J2000;
+  var M=rad*(134.963+13.064993*d),L=rad*(218.316+13.176396*d),F=rad*(93.272+13.229350*d);
+  var lon=L+rad*6.289*Math.sin(M),lat=rad*5.128*Math.sin(F),dist=385001-20905*Math.cos(M);
+  var e=rad*23.4397;
+  var ra=Math.atan2(Math.sin(lon)*Math.cos(e)-Math.tan(lat)*Math.sin(e),Math.cos(lon));
+  var dec=Math.asin(Math.sin(lat)*Math.cos(e)+Math.cos(lat)*Math.sin(e)*Math.sin(lon));
+  return{ra:ra,dec:dec,dist:dist,d:d};
+}
+function moonPos(date,lat,lon){
+  var rad=Math.PI/180,c=moonCoords(date);
+  var lw=rad*-lon,phi=rad*lat;
+  var sidereal=rad*(280.16+360.9856235*c.d)-lw;
+  var H=sidereal-c.ra;
+  var alt=Math.asin(Math.sin(phi)*Math.sin(c.dec)+Math.cos(phi)*Math.cos(c.dec)*Math.cos(H));
+  alt+=rad*0.017/Math.tan(alt+rad*10.26/(alt/rad+5.10)); /* refraction */
+  var az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(c.dec)*Math.cos(phi));
+  az=(az/rad+180+360)%360; /* from north, clockwise */
+  return{alt:alt/rad,az:az,dist:c.dist};
+}
+function moonEvents(now,lat,lon){
+  /* scan +-36h in 10-min steps for horizon crossings (alt=0), bisect refine */
+  var step=10*60e3,t0=now.getTime()-12*3600e3,prevT=t0,prevA=moonPos(new Date(t0),lat,lon).alt;
+  var rise=null,set=null,nextRise=null;
+  for(var tt=t0+step;tt<=now.getTime()+36*3600e3;tt+=step){
+    var a=moonPos(new Date(tt),lat,lon).alt;
+    if((prevA<0&&a>=0)||(prevA>=0&&a<0)){
+      var lo=prevT,hi=tt;
+      for(var i=0;i<24;i++){var mid=(lo+hi)/2,ma=moonPos(new Date(mid),lat,lon).alt;
+        if((prevA<0)===(ma<0))lo=mid;else hi=mid;}
+      var ev=new Date((lo+hi)/2);
+      if(prevA<0){ /* rise */ if(ev<=now)rise=ev; else if(!nextRise)nextRise=ev; }
+      else if(ev<=now||!set)set=ev;
+    }
+    prevT=tt;prevA=a;
+  }
+  return{rise:rise,set:set,nextRise:nextRise};
 }
 function renderSunFish(){
   var sun=$("#sunBody"),fish=$("#fishBody");
@@ -1340,6 +1388,31 @@ function renderSunFish(){
     var frac=Math.min(1,Math.max(0,(now-sr)/(ss-sr)));
     var ang=Math.PI*(1-frac),cx=110+88*Math.cos(ang),cy=96-78*Math.sin(ang);
     var mp=moonPhase(now),aq=D.aq&&D.aq.current;
+    var mpos=moonPos(now,place.lat,place.lon),mev=moonEvents(now,place.lat,place.lon);
+    var phases=T[lang].moonPhases||T.en.moonPhases,dirs8=T[lang].dirs8||T.en.dirs8;
+    var azDir=dirs8[Math.round(mpos.az/45)%8];
+    var up=mpos.alt>0;
+    /* moon arc: x by azimuth E(90)->S(180)->W(270) mapped, y by altitude */
+    var mx=110+88*Math.max(-1,Math.min(1,(mpos.az-180)/90));
+    var my=96-78*Math.max(0,Math.min(1,mpos.alt/80));
+    var moonHtml='<div class="moonbox"><h3>🌙 '+esc(t("moonPos"))+'</h3><div class="moonflex">'+
+      '<svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true" style="direction:ltr">'+
+      '<path d="M22 96 A88 78 0 0 1 198 96" fill="none" stroke="rgba(59,90,246,.55)" stroke-width="3" stroke-dasharray="5 6"/>'+
+      '<line x1="8" y1="96" x2="212" y2="96" stroke="rgba(30,64,175,.45)" stroke-width="2"/>'+
+      '<text x="22" y="108" text-anchor="middle" font-size="11" fill="#1e3a8a">E</text>'+
+      '<text x="110" y="108" text-anchor="middle" font-size="11" fill="#1e3a8a">S</text>'+
+      '<text x="198" y="108" text-anchor="middle" font-size="11" fill="#1e3a8a">W</text>'+
+      (up?'<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="13" fill="#e0e7ff" stroke="#3b5af6" stroke-width="2"/><text x="'+mx.toFixed(1)+'" y="'+(my+5).toFixed(1)+'" text-anchor="middle" font-size="15">'+mp.icon+'</text>'
+         :'<text x="110" y="58" text-anchor="middle" font-size="24">'+mp.icon+'</text>')+
+      '</svg><div class="kv" style="flex:1">'+
+      stat(t("moon"),mp.icon+' '+esc(phases[mp.phaseIdx])+' · <span class="num">'+mp.illum+'%</span>')+
+      (up?stat(t("moonAlt"),'<span class="num">'+mpos.alt.toFixed(0)+'°</span>')+
+          stat(t("moonAz"),'<span class="num">'+mpos.az.toFixed(0)+'°</span> '+esc(azDir))
+         :stat(t("moonPos"),esc(t("moonBelow"))))+
+      (mev.rise?stat(t("moonrise"),'<span class="num">'+fmtTime(mev.rise)+'</span>'):"")+
+      (mev.set?stat(t("moonset"),'<span class="num">'+fmtTime(mev.set)+'</span>'):"")+
+      (!up&&mev.nextRise?stat(t("moonNextRise"),'<span class="num">'+fmtDay(mev.nextRise)+' '+fmtTime(mev.nextRise)+'</span>'):"")+
+      '</div></div><p class="note moonote">'+esc(t("moonCalc"))+'</p></div>';
     sun.innerHTML='<div class="arcwrap"><svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">'+
       '<path d="M22 96 A88 78 0 0 1 198 96" fill="none" stroke="rgba(255,201,60,.55)" stroke-width="3" stroke-dasharray="5 6"/>'+
       '<line x1="8" y1="96" x2="212" y2="96" stroke="rgba(170,220,245,.5)" stroke-width="2"/>'+
@@ -1349,7 +1422,7 @@ function renderSunFish(){
       stat(t("sunset"),'<span class="num">'+fmtTime(ss)+'</span>')+
       stat(t("moon"),mp.icon+' <span class="num">'+mp.illum+'%</span>')+
       (aq?stat(t("aqi"),'<span class="num">'+num(aq.us_aqi)+'</span>')+stat(t("pm25"),'<span class="num">'+num(aq.pm2_5,1)+' µg/m³</span>'):"")+
-      '</div></div>'+(!aq&&D.errors&&D.errors.aq?'<p class="note">⚠️ '+esc(t("aqFail"))+'</p>':"");
+      '</div></div>'+moonHtml+(!aq&&D.errors&&D.errors.aq?'<p class="note">⚠️ '+esc(t("aqFail"))+'</p>':"");
   }else sun.innerHTML='<p class="note">⚠️ '+esc(t("wxFail"))+retryBtn()+'</p>';
   if(D.wx){
     var H=D.wx.hourly,idx=hourIndex(H.time),best=null;
@@ -2219,7 +2292,7 @@ function initMap(){
      Earth outlines only. */
   baseTile=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     {maxZoom:17,maxNativeZoom:17,attribution:"Imagery © Esri, Maxar, Earthstar Geographics · Land/outlines © Natural Earth"}).addTo(map);
-  /* basemap honesty (v2.1.34): if no basemap tile ever paints, say so with
+  /* basemap honesty (v2.1.36): if no basemap tile ever paints, say so with
      Retry instead of a silent dark map; a later good tile clears it */
   var baseOk=0,baseErr=0;
   function baseFail(){
@@ -4535,7 +4608,7 @@ $$("[data-collapse]").forEach(function(b){b.onclick=function(){
   document.addEventListener("click",function(e){
     if(e.target&&e.target.closest&&e.target.closest("[data-retry-all]"))loadAll();
   });
-  /* Service worker (v2.1.34): https / localhost only, and NEVER on
+  /* Service worker (v2.1.36): https / localhost only, and NEVER on
      127.0.0.1 — the EXE serves the page there and a cached shell could
      stale-trap EXE updates. sw.js is network-first for the page itself. */
   if("serviceWorker" in navigator&&
