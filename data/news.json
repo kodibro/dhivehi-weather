@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T17:18:49.324919Z",
-  "generatedAt": "2026-12-28T17:18:49.324919Z",
+  "checkedAt": "2026-12-28T17:23:22.981847Z",
+  "generatedAt": "2026-12-28T17:23:22.981847Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އާދިއްތަ ދުވަހު ރާއްޖެއަށް ރެކޯޑް އަދަދަކަށް ފަތުރުވެރިން ޒިޔާރަތްކޮށްފި",
+      "url": "https://voice.mv/story/aadhittha-dhuvahu-record-adhadhakah-fathuruverin-ziyaarayy-kohffi-281220262217",
+      "publishedAt": "2026-12-28T17:17:39Z"
+    },
     {
       "source": "VOICE",
       "title": "ސީއެޗްއެސްސީން މުއައްޒަފުންތަކެއްގެ 1.5 މިލިއަން ރުފިޔާ ވަގަށް ނެގި މައްސަލައެއް",
@@ -127,12 +133,6 @@
       "title": "އާ އަހަރުގެ ބަންދާ ދިމާކޮށް އަމްބާނީގެ އަގުބޮޑު ޖެޓް ރާއްޖެ އަތުވެއްޖެ",
       "url": "https://voice.mv/story/aa-aharuge-bandhaa-dhimaakoh-ambani-ge-agubodu-jet-raajje-athuvejje-281220261628",
       "publishedAt": "2026-12-28T11:28:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހައްޖު ކޯޕަރޭޝަނުގެ ހަވާލުގައި އުމުރާއަށް ގޮސް ހުރި އަންހެނަކު ނިޔާވެއްޖެ",
-      "url": "https://voice.mv/story/hajju-coporation-ge-havaalugai-umra-ah-gos-huri-anhenaku-niyaavejje-281220261607",
-      "publishedAt": "2026-12-28T11:07:04Z"
     },
     {
       "source": "Dhauru",
