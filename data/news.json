@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T05:12:51.715342Z",
-  "generatedAt": "2026-12-28T05:12:51.715342Z",
+  "checkedAt": "2026-12-28T05:17:42.765516Z",
+  "generatedAt": "2026-12-28T05:17:42.765516Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -57,10 +56,34 @@
   ],
   "items": [
     {
+      "source": "Sun Online",
+      "title": "Gina dhuvasthakeh vandhen nusaafukoh othumah fahu Rajjeyge vai saafuvaan fashaifi",
+      "url": "https://sun.mv/232602",
+      "publishedAt": "2026-12-28T05:12:41Z"
+    },
+    {
       "source": "VOICE",
       "title": "ކުޑަކުއްޖަކު މަރުވި އެކްސިޑެންޓާ ގުޅިގެން، ހަ މަހަށް ޖަލަށް",
       "url": "https://voice.mv/story/kuda-kujjaku-maruvi-accident-aai-gulhigen-6-mahah-jalah-281220261010",
       "publishedAt": "2026-12-28T05:10:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "License nethi, raajjeygai fenaai narudhama ge masahkaiy kurun manaakoh, 5 lakka rufiyaa aa hama ah joorimanaa kuranee",
+      "url": "https://sun.mv/232599",
+      "publishedAt": "2026-12-28T05:07:56Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Kujjaku maruvi accident aai gulhigen 6 mahuge jalu hukumeh: Vaarisun bunee maruge dhiya beynun nuvaakamah",
+      "url": "https://sun.mv/232601",
+      "publishedAt": "2026-12-28T05:05:20Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Hafthaaehge therey gai scam ge 37 massala, 220,000 Ruffiya hoadhaifi",
+      "url": "https://sun.mv/232603",
+      "publishedAt": "2026-12-28T05:00:42Z"
     },
     {
       "source": "VOICE",
@@ -75,10 +98,22 @@
       "publishedAt": "2026-12-28T04:31:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Fethumaai iruossumaai loabeege vaguthuthah: Mbappe Raajjeyge chuttee dhakkaalaifi",
+      "url": "https://sun.mv/232600",
+      "publishedAt": "2026-12-28T04:28:37Z"
+    },
+    {
       "source": "VOICE",
       "title": "އާސެނަލް ހިފަހައްޓައި، ކްރިސްޓަލް ޕެލަސްއިން ތާވަލުގެ ފުލުން ސަލާމަތްވެއްޖެ",
       "url": "https://voice.mv/story/arsenal-hifahattai-cristal-palace-table-ge-fulun-salaamayy-vejje-281220260850",
       "publishedAt": "2026-12-28T03:50:02Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Chip export control billugai soi nukuravvaane kamah Trump vidhaalhuvejje",
+      "url": "https://sun.mv/232596",
+      "publishedAt": "2026-12-28T03:42:24Z"
     },
     {
       "source": "Dhauru",
