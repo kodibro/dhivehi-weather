@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T11:32:21.065808Z",
-  "generatedAt": "2026-12-28T11:32:21.065808Z",
+  "checkedAt": "2026-12-28T11:37:14.519931Z",
+  "generatedAt": "2026-12-28T11:37:14.519931Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -69,10 +68,28 @@
       "publishedAt": "2026-12-28T11:07:04Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Appointment hehdhumah fahu ves doctor ah dhakkan naanna meehun gina: Hulhumale Hospital",
+      "url": "https://sun.mv/232621",
+      "publishedAt": "2026-12-28T10:57:36Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Ranking match gai Bishkek athun balive, Lanka ge Hidaramani ah 7 vana",
+      "url": "https://sun.mv/232622",
+      "publishedAt": "2026-12-28T10:47:56Z"
+    },
+    {
       "source": "VOICE",
       "title": "އައްޑޫގެ ތަރައްޤީއަށް ހުރަސްއެޅުމުގެ ފުރުސަތު އެއްވެސް ފަރާތަކަށް ނުދޭނަން: ސައީދު",
       "url": "https://voice.mv/story/addu-ge-tharaggee-ah-huraselhumuge-furusathu-evves-faraathakah-nudheynan-saeed-281220261541",
       "publishedAt": "2026-12-28T10:41:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Goachaai flat list aanmu kurun lasvanee,  form hushahelhi meehun ge ehen boahiyaavahikameh oiy tho yageen kuraathee: Housing ministry",
+      "url": "https://sun.mv/232620",
+      "publishedAt": "2026-12-28T10:24:58Z"
     },
     {
       "source": "Dhauru",
@@ -93,6 +110,12 @@
       "publishedAt": "2026-12-28T09:54:20Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Mi aharu 75.03 insahtha meehun vote laafai vey: Election Commission",
+      "url": "https://sun.mv/232616",
+      "publishedAt": "2026-12-28T09:42:37Z"
+    },
+    {
       "source": "VOICE",
       "title": "މިއުދަނގޫ ޒަމާނުގައި ދަރިންގެ ގައިގައި ހެޔޮ އާދަތައް އަށަގަންނަވާނީ ކިހިނެއް؟",
       "url": "https://voice.mv/story/mi-udhagoo-zamaanugai-sharon-ge-gaifa-heno-aadhathah-ashagannavaanee-kihine-281220261437",
@@ -105,10 +128,22 @@
       "publishedAt": "2026-12-28T09:35:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Fuluhehge athugai dhaiy alhai, aniyaa kuri massala ehgai meehaku jalah laan hukum kohfi",
+      "url": "https://sun.mv/232618",
+      "publishedAt": "2026-12-28T09:34:24Z"
+    },
+    {
       "source": "Dhauru",
       "title": "Parliament uvaalandhen Malaysia ge sarukaaru dhemionnaanae: Rasgefaanu",
       "url": "https://dhauru.com/post/world/47596",
       "publishedAt": "2026-12-28T09:15:23Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Dhaulathuge ammdhanee 39.8 billion ruffiyya ah araifi",
+      "url": "https://sun.mv/232619",
+      "publishedAt": "2026-12-28T09:14:21Z"
     },
     {
       "source": "Dhauru",
