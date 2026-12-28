@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T04:31:31.014936Z",
-  "generatedAt": "2026-12-28T04:31:31.014936Z",
+  "checkedAt": "2026-12-28T04:35:59.451286Z",
+  "generatedAt": "2026-12-28T04:35:59.451286Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މިދިޔަ ހަފުތާ ސްކޭމްގެ 37 މައްސަލައެއް ފުލުހުންނަށް ހުށަހަޅައިފި",
+      "url": "https://voice.mv/story/midhiya-hafthaa-scam-ge-37-massalaeh-fuluhunnah-hushahalhaifi-281220260931",
+      "publishedAt": "2026-12-28T04:31:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އާސެނަލް ހިފަހައްޓައި، ކްރިސްޓަލް ޕެލަސްއިން ތާވަލުގެ ފުލުން ސަލާމަތްވެއްޖެ",
@@ -157,12 +163,6 @@
       "title": "މަސްމާރުކޭޓް ސަރަހައްދު ލޮނުފެން ހޮޅި ފަޅައިގެން ގޮސް ހަލާކުވި ބައި މަރާމާތުކުރަނީ",
       "url": "https://voice.mv/story/masmaarukeytu-sarahaddhu-lonufen-holhi-falhaigengos-halaakuvi-bai-271220262043",
       "publishedAt": "2026-12-27T15:43:32Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އަމްރު އެމްޑީޕީގެ ރިޔާސީ ޕްރައިމަރީގައި ވާދަކުރެއްވުމަށް ނިންމަވައިފި",
-      "url": "https://voice.mv/story/amru-mdp-ge-riyaasee-primary-ga-vaadha-kurehvumah-ninmavaifi-271220261903",
-      "publishedAt": "2026-12-27T14:03:04Z"
     }
   ],
   "x": {
