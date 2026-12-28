@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T18:28:10.273752Z",
-  "generatedAt": "2026-12-28T18:28:10.273752Z",
+  "checkedAt": "2026-12-28T18:32:45.153392Z",
+  "generatedAt": "2026-12-28T18:32:45.153392Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "މެދުއިރުމަތީ މައްސަލަ ފެށުނު ފަހުން އެންމެ ގިނަ ފަތުރުވެރިން ރާއްޖެ އައީ އިއްޔެ: ވަޒީރު",
+      "url": "https://dhuvas.mv/story/medhuirumathee-massala-feshunu-fahun-emme-gina-fathuruverin-raajje-aee-iyye-281220262327",
+      "publishedAt": "2026-12-28T18:27:56Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ރާއްޖޭގެ ފަތުރުވެރިކަން ބޮއިކޮޓްކުރަން ކުރި މަސައްކަތް،ތާނަ އަކުރުގެ \"ނަލަ\" ކަމުން ފަނޑުވެއްޖެ",
@@ -115,12 +121,6 @@
       "title": "ފްލެޓާއި ގޯތި ލިބޭ މީހުންގެ ލިސްޓު އިއުލާނު ކުރުން ފަސްކޮށްފި",
       "url": "https://dhuvas.mv/story/flat-aai-goathi-libey-meehunge-list-iulaanu-kurun-faskoffi-281220261929",
       "publishedAt": "2026-12-28T14:29:25Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އުމްރާއަށް ގޮސް އުޅުނު ދިވެއްސަކު ނިޔާވެއްޖެ",
-      "url": "https://dhuvas.mv/story/umra-ah-gos-ulhunu-dhivessaku-niyaavejje-281220261857",
-      "publishedAt": "2026-12-28T13:57:06Z"
     },
     {
       "source": "VOICE",
