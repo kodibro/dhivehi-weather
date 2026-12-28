@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T08:11:01.044332Z",
-  "generatedAt": "2026-12-28T08:11:01.044332Z",
+  "checkedAt": "2026-12-28T08:15:37.614060Z",
+  "generatedAt": "2026-12-28T08:15:37.614060Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެމެރިކާގެ އަސްކަރިއްޔާއިން ކިއުބާއަށް ހަމަލާދީފި",
+      "url": "https://voice.mv/story/america-ge-askariyyaa-in-cuba-ah-hamalaa-dheefi-281220261309",
+      "publishedAt": "2026-12-28T08:09:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Bangladesh ah etherevumuge hudhdhaeh nudhin; Anekkaves massahkaiy kuraanan: Hasina",
@@ -151,12 +157,6 @@
       "title": "ހަސީނާއަށް ބަންގްލަދޭޝަށް އެތެރެ ނުވެވުނު",
       "url": "https://voice.mv/story/hasina-ah-bangladesh-ah-ethere-nuvevunu-281220261023",
       "publishedAt": "2026-12-28T05:23:08Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކުޑަކުއްޖަކު މަރުވި އެކްސިޑެންޓާ ގުޅިގެން، ހަ މަހަށް ޖަލަށް",
-      "url": "https://voice.mv/story/kuda-kujjaku-maruvi-accident-aai-gulhigen-6-mahah-jalah-281220261010",
-      "publishedAt": "2026-12-28T05:10:00Z"
     },
     {
       "source": "Dhuvas",
