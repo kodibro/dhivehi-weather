@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T06:02:22.070611Z",
-  "generatedAt": "2026-12-28T06:02:22.070611Z",
+  "checkedAt": "2026-12-28T06:07:03.295159Z",
+  "generatedAt": "2026-12-28T06:07:03.295159Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -36,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ސޯޝަލް މީޑިއާގައި ތާނަ އަކުރު ފެނި، އޭގެ ރީތިކަމަށް ތައުރީފު އޮހެނީ",
+      "url": "https://voice.mv/story/social-media-gai-thaana-akuru-feni-eyge-reethi-kamah-thaureef-ohenee-281220261105",
+      "publishedAt": "2026-12-28T06:05:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ވާރިސުން މަރުގެ ދިޔަ ބޭނުން ނުވުމުން ކުއްޖަކު ނިޔާވި އެކްސިޑެންޓާއި ގުޅިގެން ހަ މަހުގެ ޖަލު ހުކުމެއް",
@@ -157,12 +163,6 @@
       "title": "ނޭޕާލުގައި ޕްރައިވެޓް ހެލިކޮޕްޓަރެއް ވެއްޓި ހަތަރު މީހަކު މަރުވެއްޖެ",
       "url": "https://dhuvas.mv/story/neypaalugai-private-helicopter-eh-vetti-4-meehaku-maruvejje-271220262255",
       "publishedAt": "2026-12-27T17:55:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެންޓަރޕްރައިޒް އައްޑޫ ޕްރޮގްރާމް އިފްތިތާޙުކޮށްފި",
-      "url": "https://voice.mv/story/enterprise-addu-program-miadhu-ifthithaah-kohffi-271220262130",
-      "publishedAt": "2026-12-27T16:30:19Z"
     }
   ],
   "x": {
