@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T03:40:38.586785Z",
-  "generatedAt": "2026-12-28T03:40:38.586785Z",
+  "checkedAt": "2026-12-28T03:45:06.854110Z",
+  "generatedAt": "2026-12-28T03:45:06.854110Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -55,24 +56,6 @@
     }
   ],
   "items": [
-    {
-      "source": "Sun Online",
-      "title": "Salman ge film 'Monster'ge furathama look rasmeekoh dhakkaalaifi",
-      "url": "https://sun.mv/232594",
-      "publishedAt": "2026-12-28T03:38:44Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Magboolu franchise 'Dhoom'ge 4 vana bayah Ranbir soikoffi?",
-      "url": "https://sun.mv/232590",
-      "publishedAt": "2026-12-28T03:37:21Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Moon flower 41",
-      "url": "https://sun.mv/232545",
-      "publishedAt": "2026-12-28T03:36:06Z"
-    },
     {
       "source": "Dhauru",
       "title": "China ah chip control kura bill ga soe kuran Trump dhekolhu hedhiyas gaanoonakah vaan furusathu dheefi",
@@ -122,22 +105,10 @@
       "publishedAt": "2026-12-27T19:30:41Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Midhiya mahu drug court ah 85 massala eh, emme ginain dhauvaa koffaivanee 26 aai 40 aharaa dhemedhuge meehunnah",
-      "url": "https://sun.mv/232595",
-      "publishedAt": "2026-12-27T18:56:57Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Addu ge SME thakah lui dhey portal ifthithaahu kohffi",
       "url": "https://dhauru.com/post/business/47582",
       "publishedAt": "2026-12-27T18:32:52Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Bangladesh boarder aa hama ah, Hasina ah furihama ah security dheynan: West Bengal",
-      "url": "https://sun.mv/232593",
-      "publishedAt": "2026-12-27T18:28:12Z"
     },
     {
       "source": "Dhauru",
@@ -156,12 +127,6 @@
       "title": "އެސްޓީއޯގެ ޓްރޭޑް ފައިނޭންސް ޕްރޮޖެކްޓަށް އޯޕެކް ފަންޑުން 30 މިލިއަން ޑޮލަރު ދީފި",
       "url": "https://dhuvas.mv/story/sto-ge-trade-finance-project-ah-opec-fund-in-30-million-dollar-dheefi-271220262251",
       "publishedAt": "2026-12-27T17:51:47Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Drug etherekurumuge thuhumathuvi bidheysee meehaa bunee thakethi genaee meehaku bunumun kamah; edhunee deport kuran",
-      "url": "https://sun.mv/232589",
-      "publishedAt": "2026-12-27T17:34:27Z"
     },
     {
       "source": "Dhuvas",
