@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T12:25:19.315780Z",
-  "generatedAt": "2026-12-28T12:25:19.315780Z",
+  "checkedAt": "2026-12-28T12:29:55.884762Z",
+  "generatedAt": "2026-12-28T12:29:55.884762Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "އެމެރިކާއިން ކިއުބާއަށް ދިން ހަމަލާތައް، ރަޝިއާ އާއި ޗައިނާއިން ކުށްވެރިކޮށްފި",
+      "url": "https://voice.mv/story/america-in-cuba-ah-dhin-hamalaatah-russia-aai-china-in-kuhvverikohffi-281220261630",
+      "publishedAt": "2026-12-28T12:30:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "އާ އަހަރުގެ ބަންދާ ދިމާކޮށް އަމްބާނީގެ އަގުބޮޑު ޖެޓް ރާއްޖެ އަތުވެއްޖެ",
       "url": "https://voice.mv/story/aa-aharuge-bandhaa-dhimaakoh-ambani-ge-agubodu-jet-raajje-athuvejje-281220261628",
       "publishedAt": "2026-12-28T11:28:00Z"
@@ -97,12 +103,6 @@
       "title": "މިއުދަނގޫ ޒަމާނުގައި ދަރިންގެ ގައިގައި ހެޔޮ އާދަތައް އަށަގަންނަވާނީ ކިހިނެއް؟",
       "url": "https://voice.mv/story/mi-udhagoo-zamaanugai-sharon-ge-gaifa-heno-aadhathah-ashagannavaanee-kihine-281220261437",
       "publishedAt": "2026-12-28T09:37:03Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެމްޕީއެލް ކިއުގައި އޮޕަރޭޓްކުރާ އުޅަނދުތަކަށް ހާއްސަ ދެ ސަރަހައްދެއް ކަނޑައަޅައިފި",
-      "url": "https://voice.mv/story/mpl-queue-gai-operate-kuraa-ulhandhu-thakah-haassa-dhe-sarahahdheh-kanda-alhaifi-281220261435",
-      "publishedAt": "2026-12-28T09:35:00Z"
     },
     {
       "source": "Dhauru",
