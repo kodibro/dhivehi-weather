@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T06:57:47.587637Z",
-  "generatedAt": "2026-12-28T06:57:47.587637Z",
+  "checkedAt": "2026-12-28T07:05:05.395022Z",
+  "generatedAt": "2026-12-28T07:05:05.395022Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރައީސް އޮފީހުގެ ޕޯސްޓަކަށް 6 މިލިޔަން ވިއު، ޝައުގުވެރިކަން އަތުލައިގަތީ ދިވެހިބަސް",
+      "url": "https://voice.mv/story/raees-office-postakah-6-million-views-shauguverikan-libunee-dhivehi-bahah-281220261144",
+      "publishedAt": "2026-12-28T06:44:45Z"
+    },
     {
       "source": "Dhauru",
       "title": "Thaana akuru ge reethi kamai athu liyumaa vaththarukan, dhuniyey ge samaalukan",
@@ -133,12 +139,6 @@
       "title": "މިދިޔަ ހަފުތާ ސްކޭމްގެ 37 މައްސަލައެއް ފުލުހުންނަށް ހުށަހަޅައިފި",
       "url": "https://voice.mv/story/midhiya-hafthaa-scam-ge-37-massalaeh-fuluhunnah-hushahalhaifi-281220260931",
       "publishedAt": "2026-12-28T04:31:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އާސެނަލް ހިފަހައްޓައި، ކްރިސްޓަލް ޕެލަސްއިން ތާވަލުގެ ފުލުން ސަލާމަތްވެއްޖެ",
-      "url": "https://voice.mv/story/arsenal-hifahattai-cristal-palace-table-ge-fulun-salaamayy-vejje-281220260850",
-      "publishedAt": "2026-12-28T03:50:02Z"
     },
     {
       "source": "Dhauru",
