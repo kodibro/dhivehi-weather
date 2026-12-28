@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T02:30:07.607604Z",
-  "generatedAt": "2026-12-28T02:30:07.607604Z",
+  "checkedAt": "2026-12-28T02:34:44.503648Z",
+  "generatedAt": "2026-12-28T02:34:44.503648Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Hasina ge supporterun India border ga evvaan fashaifi",
+      "url": "https://dhauru.com/post/world/47584",
+      "publishedAt": "2026-12-28T02:33:11Z"
+    },
     {
       "source": "VOICE",
       "title": "އެފްއޭއެމް ފުޓްސަލް ޗެމްޕިއަންޝިޕް ނޯތު ރީޖަން ލީގުގެ ޗެމްޕިއަންކަން އިނގުރައިދޫއަށް",
@@ -157,12 +163,6 @@
       "title": "ޗީފް ގަވަމަންޓް ސްޕޯކްސްޕާސަންގެ މަގާމުން މުންދު އިސްތިއުފާދެއްވައިފި",
       "url": "https://voice.mv/story/cheaf-government-sportsperson-ge-magaamun-mundhu-isthiufa-dhevvaifi-271220261723",
       "publishedAt": "2026-12-27T12:23:34Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Hulhumale' in flat libunu kamah bune olhuvaalaigen zaathee mauloomaathu hoadhan link fonuvanee",
-      "url": "https://dhauru.com/post/news/47577",
-      "publishedAt": "2026-12-27T10:34:46Z"
     }
   ],
   "x": {
