@@ -1,4 +1,4 @@
-/* Dhivehi Weather service worker v2.1.36.
+/* Dhivehi Weather service worker v2.1.37.
    - Page (navigation / index.html): NETWORK-FIRST, cache only as offline
      fallback, so a new deploy is never stale-trapped behind an old shell.
    - App-shell assets (manifest, icons): stale-while-revalidate.
@@ -12,7 +12,7 @@
    Registered by the page only on https / localhost, never on 127.0.0.1
    (the EXE serves there; a cached shell could stale-trap EXE updates). */
 "use strict";
-var VERSION = "v2.1.36";
+var VERSION = "v2.1.37";
 var SHELL_CACHE = "dw-shell-" + VERSION;
 var API_CACHE = "dw-api-" + VERSION;
 var SHELL = [
