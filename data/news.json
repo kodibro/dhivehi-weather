@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T05:52:52.138980Z",
-  "generatedAt": "2026-12-28T05:52:52.138980Z",
+  "checkedAt": "2026-12-28T05:57:39.147939Z",
+  "generatedAt": "2026-12-28T05:57:39.147939Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ވާރިސުން މަރުގެ ދިޔަ ބޭނުން ނުވުމުން ކުއްޖަކު ނިޔާވި އެކްސިޑެންޓާއި ގުޅިގެން ހަ މަހުގެ ޖަލު ހުކުމެއް",
+      "url": "https://dhuvas.mv/story/vaarisun-maruge-dhiya-beynun-nuvumun-kujjaku-niyaavi-accident-aai-gulhigen-6-281220261042",
+      "publishedAt": "2026-12-28T05:42:06Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މަސްމާރުކޭޓު ކައިރިން ހަލާކުވި ލޮނު ހޮޅީގެ ބަދަލުގައި އައު ހޮޅިއެއް އެޅުމުގެ މަސައްކަތް ފަށައިފި",
@@ -151,12 +157,6 @@
       "title": "ނޭޕާލުގައި ޕްރައިވެޓް ހެލިކޮޕްޓަރެއް ވެއްޓި ހަތަރު މީހަކު މަރުވެއްޖެ",
       "url": "https://dhuvas.mv/story/neypaalugai-private-helicopter-eh-vetti-4-meehaku-maruvejje-271220262255",
       "publishedAt": "2026-12-27T17:55:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އެސްޓީއޯގެ ޓްރޭޑް ފައިނޭންސް ޕްރޮޖެކްޓަށް އޯޕެކް ފަންޑުން 30 މިލިއަން ޑޮލަރު ދީފި",
-      "url": "https://dhuvas.mv/story/sto-ge-trade-finance-project-ah-opec-fund-in-30-million-dollar-dheefi-271220262251",
-      "publishedAt": "2026-12-27T17:51:47Z"
     },
     {
       "source": "VOICE",
