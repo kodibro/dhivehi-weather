@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-28T16:13:27.232063Z",
-  "generatedAt": "2026-12-28T16:13:27.232063Z",
+  "checkedAt": "2026-12-28T16:18:02.389956Z",
+  "generatedAt": "2026-12-28T16:18:02.389956Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -420,7 +420,7 @@
       "windKmh": 19.7,
       "gustKmh": 24.5,
       "directionDeg": 58,
-      "pressureHpa": 1013.5,
+      "pressureHpa": 1013.6,
       "tempC": 28.8,
       "table5day": [
         {
@@ -462,8 +462,8 @@
       "lon": 73.07,
       "windKmh": 18.9,
       "gustKmh": 24.5,
-      "directionDeg": 77,
-      "pressureHpa": 1013.4,
+      "directionDeg": 79,
+      "pressureHpa": 1013.5,
       "tempC": 29.4,
       "table5day": [
         {
@@ -503,10 +503,10 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 19.2,
+      "windKmh": 19.4,
       "gustKmh": 25.2,
-      "directionDeg": 48,
-      "pressureHpa": 1013.4,
+      "directionDeg": 47,
+      "pressureHpa": 1013.5,
       "tempC": 29.0,
       "table5day": [
         {
@@ -546,11 +546,11 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 17.0,
+      "windKmh": 16.5,
       "gustKmh": 22.3,
       "directionDeg": 54,
-      "pressureHpa": 1013.1,
-      "tempC": 29.7,
+      "pressureHpa": 1013.3,
+      "tempC": 29.6,
       "table5day": [
         {
           "date": "2026-12-28",
@@ -589,10 +589,10 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 8.1,
-      "gustKmh": 14.4,
-      "directionDeg": 66,
-      "pressureHpa": 1013.3,
+      "windKmh": 7.3,
+      "gustKmh": 13.7,
+      "directionDeg": 73,
+      "pressureHpa": 1013.5,
       "tempC": 28.7,
       "table5day": [
         {
@@ -632,11 +632,11 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 5.4,
-      "gustKmh": 10.1,
-      "directionDeg": 53,
-      "pressureHpa": 1013.2,
-      "tempC": 29.8,
+      "windKmh": 7.3,
+      "gustKmh": 11.5,
+      "directionDeg": 46,
+      "pressureHpa": 1013.4,
+      "tempC": 29.6,
       "table5day": [
         {
           "date": "2026-12-28",
