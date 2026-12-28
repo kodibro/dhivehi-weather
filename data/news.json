@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-28T08:15:37.614060Z",
-  "generatedAt": "2026-12-28T08:15:37.614060Z",
+  "checkedAt": "2026-12-28T08:20:14.304358Z",
+  "generatedAt": "2026-12-28T08:20:14.304358Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,9 +58,21 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "މިއަހަރުގެ ބަޖެޓް އަމާޒް ހާސިލްވެއްޖެ: މާލީ ވުޒާރާ",
+      "url": "https://voice.mv/story/aamdhanee-ge-gothugai-39-8bn-rufiyaa-libi-budget-ge-amaaz-haasilvejje-281220261316",
+      "publishedAt": "2026-12-28T08:16:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "އެމެރިކާގެ އަސްކަރިއްޔާއިން ކިއުބާއަށް ހަމަލާދީފި",
       "url": "https://voice.mv/story/america-ge-askariyyaa-in-cuba-ah-hamalaa-dheefi-281220261309",
       "publishedAt": "2026-12-28T08:09:00Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ގޭޓު ނުހުޅުވުމުން ބަންގްލަދޭޝްއަށް ނުވަދެވުނު، އަންނަ މަހު އަނެއްކާވެސް މަސައްކަތް ކުރާނަން: ހަސީނާ",
+      "url": "https://dhuvas.mv/story/gate-nuhulhuvumun-bangladesh-ah-nuvadhevunu-anna-mahu-anekkaaves-masaikaiy-281220261257",
+      "publishedAt": "2026-12-28T07:57:09Z"
     },
     {
       "source": "Dhauru",
@@ -151,18 +163,6 @@
       "title": "Kudakujjaku maruvi accident eh ge massalaagai 6 mahah jalah laan hukumkohfi",
       "url": "https://dhauru.com/post/news/47588",
       "publishedAt": "2026-12-28T05:26:47Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހަސީނާއަށް ބަންގްލަދޭޝަށް އެތެރެ ނުވެވުނު",
-      "url": "https://voice.mv/story/hasina-ah-bangladesh-ah-ethere-nuvevunu-281220261023",
-      "publishedAt": "2026-12-28T05:23:08Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކެންސަރު ފަދަ ބައްޔެއް ނެތް ކަމަށް ހީކުރުމުގެ ނުރައްކާ، އަލާމާތެއް ނުފެނުނަސް ސްކްރީން ކުރޭ!",
-      "url": "https://dhuvas.mv/story/cancer-fadha-bayyeh-neh-kamah-heekurumuge-nurakkaa-alaamaatheh-nufenunas-screen-281220260752",
-      "publishedAt": "2026-12-28T02:52:41Z"
     }
   ],
   "x": {
