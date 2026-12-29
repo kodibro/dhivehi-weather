@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T11:08:08.084798Z",
-  "generatedAt": "2026-12-29T11:08:08.084798Z",
+  "checkedAt": "2026-12-29T11:12:43.575563Z",
+  "generatedAt": "2026-12-29T11:12:43.575563Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "VIDEO STORY - December ga thiyaagi masverikameh",
+      "url": "https://dhauru.com/post/video-story/47616",
+      "publishedAt": "2026-12-29T11:10:29Z"
+    },
     {
       "source": "Dhauru",
       "title": "Raees Office ge Ikram India ah vanumuge hudhdha nudhee anburaa fonuvaalaifi",
@@ -121,12 +127,6 @@
       "title": "Dhiraagu postpaid ah aa roaming add-on thakeh",
       "url": "https://dhauru.com/post/business/47611",
       "publishedAt": "2026-12-29T09:17:34Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "REPORT: Anekkaa ves India-Raajjey ge tholhun, masrahu hoonu",
-      "url": "https://dhauru.com/post/report/47609",
-      "publishedAt": "2026-12-29T09:12:22Z"
     },
     {
       "source": "VOICE",
