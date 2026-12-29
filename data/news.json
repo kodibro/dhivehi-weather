@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T04:45:41.038777Z",
-  "generatedAt": "2026-12-29T04:45:41.038777Z",
+  "checkedAt": "2026-12-29T04:50:10.267454Z",
+  "generatedAt": "2026-12-29T04:50:10.267454Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ގްލޯބަލް ސޮކާގެ އެންމެމޮޅު ގޯލް ކީޕަރުގެ އެވޯޑް ޑޭވިޑް ރާޔާއަށް",
+      "url": "https://voice.mv/story/global-soccer-ge-enme-molhu-goal-keeper-ge-award-arsenal-ge-raya-ah-291220260945",
+      "publishedAt": "2026-12-29T04:45:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އެވޯޑާ ހަވާލުވުމަށްފަހު ލީޑަރުންނަށް ރޮނާލްޑޯގެ އިލްތިމާސް؛ ހަނގުރާމަތައް ހުއްޓާލަދީ",
@@ -121,12 +127,6 @@
       "title": "ސީއެޗްއެސްސީން މުއައްޒަފުންތަކެއްގެ 1.5 މިލިއަން ރުފިޔާ ވަގަށް ނެގި މައްސަލައެއް",
       "url": "https://voice.mv/story/chsc-in-vakivi-bidheysee-muvazzafunge-namugai-olhuvaalaigen-1-5-million-rufiyaa-281220262204",
       "publishedAt": "2026-12-28T17:04:54Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެމެރިކާއިން ކިއުބާއަށް ހަމަލާދިންއިރު 10 ކިލޯ މީޓަރު ކައިރީ ދިވެހި ދަރިވަރުން!",
-      "url": "https://voice.mv/story/america-in-miadhu-cuba-ah-hamalaa-dhin-iru-10-kilometer-kairee-dhivehi-kiyavaa-281220262107",
-      "publishedAt": "2026-12-28T16:07:00Z"
     },
     {
       "source": "Dhuvas",
