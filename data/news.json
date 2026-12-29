@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T08:01:11.448288Z",
-  "generatedAt": "2026-12-29T08:01:11.448288Z",
+  "checkedAt": "2026-12-29T08:05:56.163104Z",
+  "generatedAt": "2026-12-29T08:05:56.163104Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރާއްޖޭގެ މީޑިއާ ރެގިއުލޭޓްކުރުން ވަރަށް މުހިންމު: ޢަބްދުއްރަހީމް",
+      "url": "https://voice.mv/story/raajjey-ge-media-regulate-kuran-varah-muhinmmu-abdulraheem-291220261304",
+      "publishedAt": "2026-12-29T08:04:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޝިއާއު މަރާލި މައްސަލައިގައި ޝާހިލް މެރުމަށް ހުކުމްކޮށްފި",
@@ -151,12 +157,6 @@
       "title": "ސްކޫލް ޔުނީފޯމް ބެޖުގެ ފެންވަރު ދަށްވެ، ކުރީގެ ފުރިހަމަކަން ގެއްލެނީ",
       "url": "https://voice.mv/story/school-badge-jehumuge-fenvaru-dahve-kureege-furihama-kan-gellenee-291220260835",
       "publishedAt": "2026-12-29T03:35:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އައްޑޫސިޓީ ހިތަދޫގައި ތޫނު އެއްޗަކުން މީހަކަށް ހަމަލާދީ ޒަހަމްކޮށްލައިފި",
-      "url": "https://voice.mv/story/addu-city-hithadhoo-gai-thoonu-echakun-meehakah-hamalaadhee-zaham-kohllaifi-291220260822",
-      "publishedAt": "2026-12-29T03:22:47Z"
     },
     {
       "source": "Dhauru",
