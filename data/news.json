@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T09:33:54.686989Z",
-  "generatedAt": "2026-12-29T09:33:54.686989Z",
+  "checkedAt": "2026-12-29T09:38:26.879635Z",
+  "generatedAt": "2026-12-29T09:38:26.879635Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ކިއުބާއަށް ދިން އަސްކަރީ ހަމަލާ ދިވެހި ސަރުކާރުން ކުށްވެރިކޮށްފި",
+      "url": "https://voice.mv/story/cuba-ah-dhin-askaree-hamalaa-dhivehi-sarukaarun-kuhvverikohffi-291220261430",
+      "publishedAt": "2026-12-29T09:30:20Z"
+    },
     {
       "source": "VOICE",
       "title": "ކްރޫޒްލައިނާއެއްގެ ފަތުރުވެރިއަކަށް ސްޓްރޯކެއް ޖެހުމުން ކޯސްޓްގާޑުން އެމީހާ ކުޅުދުއްފުއްޓަށް ގެންގޮސްދީފި",
@@ -157,12 +163,6 @@
       "title": "އެއް އަހަރުގެ ފިއްތުންތަކަށްފަހު ހަމަލާ: ކިއުބާ އާއި އެމެރިކާގެ ގުޅުން ކެނޑުނުގޮތް",
       "url": "https://dhuvas.mv/story/1-aharuge-fihthunthakahfahu-hamalaa-cuba-aai-america-gulhun-kendunu-goiy-291220261113",
       "publishedAt": "2026-12-29T06:13:51Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ގްލޯބަލް ސޮކާގެ އެންމެމޮޅު ގޯލް ކީޕަރުގެ އެވޯޑް ޑޭވިޑް ރާޔާއަށް",
-      "url": "https://voice.mv/story/global-soccer-ge-enme-molhu-goal-keeper-ge-award-arsenal-ge-raya-ah-291220260945",
-      "publishedAt": "2026-12-29T04:45:00Z"
     }
   ],
   "x": {
