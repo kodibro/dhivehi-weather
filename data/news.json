@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T08:15:09.612181Z",
-  "generatedAt": "2026-12-29T08:15:09.612181Z",
+  "checkedAt": "2026-12-29T08:19:43.749730Z",
+  "generatedAt": "2026-12-29T08:19:43.749730Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މިއަހަރަކީ ކުޅިވަރުގެ ތެރެއިން މުއައްޒަފުންގެ ގުޅުން ރަނގަޅުވެގެން ދިޔަ އަހަރެއް: އެޗްޑީސީ",
+      "url": "https://voice.mv/story/mi-aharakee-kulhivaruge-therein-muazzafunge-gulhun-rangalhuvegen-dhiya-ahareh-291220261316",
+      "publishedAt": "2026-12-29T08:16:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ރާއްޖޭގެ މީޑިއާ ރެގިއުލޭޓްކުރުން ވަރަށް މުހިންމު: ޢަބްދުއްރަހީމް",
@@ -151,12 +157,6 @@
       "title": "އެވޯޑާ ހަވާލުވުމަށްފަހު ލީޑަރުންނަށް ރޮނާލްޑޯގެ އިލްތިމާސް؛ ހަނގުރާމަތައް ހުއްޓާލަދީ",
       "url": "https://voice.mv/story/award-aa-havaaluvumah-fahu-leaderunnah-ronaldo-ge-ilthimaas-hanguraama-tah-291220260908",
       "publishedAt": "2026-12-29T04:08:05Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސްކޫލް ޔުނީފޯމް ބެޖުގެ ފެންވަރު ދަށްވެ، ކުރީގެ ފުރިހަމަކަން ގެއްލެނީ",
-      "url": "https://voice.mv/story/school-badge-jehumuge-fenvaru-dahve-kureege-furihama-kan-gellenee-291220260835",
-      "publishedAt": "2026-12-29T03:35:00Z"
     },
     {
       "source": "Dhauru",
