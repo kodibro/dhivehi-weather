@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T09:47:35.159117Z",
-  "generatedAt": "2026-12-29T09:47:35.159117Z",
+  "checkedAt": "2026-12-29T09:52:21.705925Z",
+  "generatedAt": "2026-12-29T09:52:21.705925Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,6 +58,18 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ކ.ހުރާއިން ބަންޑާރަ ގޯތި ލިބޭ ފަރާތްތަކުގެ ދާއިމީ ލިސްޓް އާންމުކޮށްފި",
+      "url": "https://voice.mv/story/k-hura-in-bandaara-goathi-libey-meehunge-dhaaimee-list-iulaan-kohffi-291220261447",
+      "publishedAt": "2026-12-29T09:47:29Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "ދިވެހި ދަރިވަރުންނަށް ލަންކާގެ ކޭއައިޔޫ ޔުނިވަސިޓީން ކިޔެވުމުގެ މަގު ފަހިކޮށްދީފި",
+      "url": "https://dhuvas.mv/story/dhivehi-dharivarunnah-lankaagekiu-university-in-kiyevumuge-magu-fahikodhdheefi-291220261444",
+      "publishedAt": "2026-12-29T09:44:00Z"
+    },
+    {
+      "source": "VOICE",
       "title": "ކިއުބާއަށް ދިން އަސްކަރީ ހަމަލާ ދިވެހި ސަރުކާރުން ކުށްވެރިކޮށްފި",
       "url": "https://voice.mv/story/cuba-ah-dhin-askaree-hamalaa-dhivehi-sarukaarun-kuhvverikohffi-291220261430",
       "publishedAt": "2026-12-29T09:30:20Z"
@@ -111,12 +123,6 @@
       "publishedAt": "2026-12-29T07:14:00Z"
     },
     {
-      "source": "VOICE",
-      "title": "ގޫގުލްގެ ކޭބަލެއް ރާއްޖޭގައި އެޅުމަކީ އެ ކުންފުނީގެ އިތުބާރު ރާއްޖެއަށް އޮތްކަން ދައްކުވައިދޭ ކަމެއް: ސައީދު",
-      "url": "https://voice.mv/story/google-ge-cable-eh-raajje-gai-elhumakee-e-kunfuneege-ithubaaru-raajje-ah-oiykan-291220261028",
-      "publishedAt": "2026-12-29T07:11:00Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ޝިއާއު މަރާލި މައްސަލައިގައި ސާހިލް މެރުމަށް ހުކުމްކޮށްފި",
       "url": "https://dhuvas.mv/story/shiaau-maraali-massalaigai-saahil-merumah-hukumkoffi-291220261206",
@@ -157,12 +163,6 @@
       "title": "Amaazakee Addu gai vazeefaa ufadhaane viyafaarithakah lui dhinun: Saeed",
       "url": "https://dhauru.com/post/business/47607",
       "publishedAt": "2026-12-29T06:24:05Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އެއް އަހަރުގެ ފިއްތުންތަކަށްފަހު ހަމަލާ: ކިއުބާ އާއި އެމެރިކާގެ ގުޅުން ކެނޑުނުގޮތް",
-      "url": "https://dhuvas.mv/story/1-aharuge-fihthunthakahfahu-hamalaa-cuba-aai-america-gulhun-kendunu-goiy-291220261113",
-      "publishedAt": "2026-12-29T06:13:51Z"
     }
   ],
   "x": {
