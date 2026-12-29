@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T16:38:59.885757Z",
-  "generatedAt": "2026-12-29T16:38:59.885757Z",
+  "checkedAt": "2026-12-29T16:43:45.471662Z",
+  "generatedAt": "2026-12-29T16:43:45.471662Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ބޭރު ފައިސާ މާރުނުކުރުމުން ކޮންމެ ދުވަހަކު، ކުރާ ޖޫރިމަނާ ފަސްކޮށްފި",
+      "url": "https://voice.mv/story/beyrufaisaa-maarunukurumun-konme-dhuvahaku-kuraa-joorimanaa-faskohffi-291220262130",
+      "publishedAt": "2026-12-29T16:30:39Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ކިއުބާގައި ތިބި ދިވެހިން ވޮޝިންގޓަން އެމްބަސީގައި ރަޖިސްޓްރީވުމަށް އެދިއްޖެ",
@@ -157,12 +163,6 @@
       "title": "ކ.ހުރާއިން ބަންޑާރަ ގޯތި ލިބޭ ފަރާތްތަކުގެ ދާއިމީ ލިސްޓް އާންމުކޮށްފި",
       "url": "https://voice.mv/story/k-hura-in-bandaara-goathi-libey-meehunge-dhaaimee-list-iulaan-kohffi-291220261447",
       "publishedAt": "2026-12-29T09:47:29Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކިއުބާއަށް ދިން އަސްކަރީ ހަމަލާ ދިވެހި ސަރުކާރުން ކުށްވެރިކޮށްފި",
-      "url": "https://voice.mv/story/cuba-ah-dhin-askaree-hamalaa-dhivehi-sarukaarun-kuhvverikohffi-291220261430",
-      "publishedAt": "2026-12-29T09:30:20Z"
     }
   ],
   "x": {
