@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T10:24:40.192081Z",
-  "generatedAt": "2026-12-29T10:24:40.192081Z",
+  "checkedAt": "2026-12-29T10:29:30.063342Z",
+  "generatedAt": "2026-12-29T10:29:30.063342Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ހޯރްމުޒް ކަނޑުއޮޅިން އުޅަނދަކަށް ދިން ހަމަލާއެއްގައި އިންޑިއާ ފަޅުވެރިއަކު މަރުވެއްޖެ",
+      "url": "https://voice.mv/story/hurmuz-kanduolhin-dhathurukuri-ulhandhakah-dhin-hamalaagai-india-falhuveriaku-291220261520",
+      "publishedAt": "2026-12-29T10:20:53Z"
+    },
     {
       "source": "Dhauru",
       "title": "Hanifarah vanumuge fee thah bodukoh usooluthah harukashi kohfi",
@@ -127,12 +133,6 @@
       "title": "ރާއްޖޭގެ މީޑިއާ ރެގިއުލޭޓްކުރުން ވަރަށް މުހިންމު: ޢަބްދުއްރަހީމް",
       "url": "https://voice.mv/story/raajjey-ge-media-regulate-kuran-varah-muhinmmu-abdulraheem-291220261304",
       "publishedAt": "2026-12-29T08:04:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޝިއާއު މަރާލި މައްސަލައިގައި ޝާހިލް މެރުމަށް ހުކުމްކޮށްފި",
-      "url": "https://voice.mv/story/shiaau-maraali-massalaigai-shaahil-merumah-hukum-koffi-291220261226",
-      "publishedAt": "2026-12-29T07:26:24Z"
     },
     {
       "source": "Dhuvas",
