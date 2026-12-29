@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T09:01:17.477525Z",
-  "generatedAt": "2026-12-29T09:01:17.477525Z",
+  "checkedAt": "2026-12-29T09:05:57.034437Z",
+  "generatedAt": "2026-12-29T09:05:57.034437Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Cuba ah dhin hamala dhifaaukuran Trump ah bodethi pressure thakeh",
+      "url": "https://dhauru.com/post/world/47610",
+      "publishedAt": "2026-12-29T09:04:22Z"
+    },
     {
       "source": "VOICE",
       "title": "މިއަހަރަކީ ކުޅިވަރުގެ ތެރެއިން މުއައްޒަފުންގެ ގުޅުން ރަނގަޅުވެގެން ދިޔަ އަހަރެއް: އެޗްޑީސީ",
@@ -157,12 +163,6 @@
       "title": "އެވޯޑާ ހަވާލުވުމަށްފަހު ލީޑަރުންނަށް ރޮނާލްޑޯގެ އިލްތިމާސް؛ ހަނގުރާމަތައް ހުއްޓާލަދީ",
       "url": "https://voice.mv/story/award-aa-havaaluvumah-fahu-leaderunnah-ronaldo-ge-ilthimaas-hanguraama-tah-291220260908",
       "publishedAt": "2026-12-29T04:08:05Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Dhathikurumuge fiyavalhuthaka bandhu uvaalumun noonee US aa mashvaraa nukuraanan: Iran",
-      "url": "https://dhauru.com/post/world/47601",
-      "publishedAt": "2026-12-29T02:38:24Z"
     }
   ],
   "x": {
