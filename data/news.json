@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T08:38:34.833352Z",
-  "generatedAt": "2026-12-29T08:38:34.833352Z",
+  "checkedAt": "2026-12-29T08:43:07.284423Z",
+  "generatedAt": "2026-12-29T08:43:07.284423Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,12 +57,6 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "Sun Poll: Vazeerunge isthiufaa aa eku gina meehun dhekenee sarukaarah ithubaaru dhahvaane kamah",
-      "url": "https://sun.mv/232671",
-      "publishedAt": "2026-12-29T08:35:08Z"
-    },
-    {
       "source": "VOICE",
       "title": "މިއަހަރަކީ ކުޅިވަރުގެ ތެރެއިން މުއައްޒަފުންގެ ގުޅުން ރަނގަޅުވެގެން ދިޔަ އަހަރެއް: އެޗްޑީސީ",
       "url": "https://voice.mv/story/mi-aharakee-kulhivaruge-therein-muazzafunge-gulhun-rangalhuvegen-dhiya-ahareh-291220261316",
@@ -74,22 +69,10 @@
       "publishedAt": "2026-12-29T08:04:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Google submarine cable elhumakee, raajjey gai efadha masakkaiy kurumaa gulhey gothun beyruge shaugu ithuruvaa kameh: Saeed",
-      "url": "https://sun.mv/232665",
-      "publishedAt": "2026-12-29T07:54:46Z"
-    },
-    {
       "source": "VOICE",
       "title": "ޝިއާއު މަރާލި މައްސަލައިގައި ޝާހިލް މެރުމަށް ހުކުމްކޮށްފި",
       "url": "https://voice.mv/story/shiaau-maraali-massalaigai-shaahil-merumah-hukum-koffi-291220261226",
       "publishedAt": "2026-12-29T07:26:24Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "BREAKING: Shiau ge gaathilu, Saahil maran koffi",
-      "url": "https://sun.mv/232668",
-      "publishedAt": "2026-12-29T07:23:05Z"
     },
     {
       "source": "Dhuvas",
@@ -116,12 +99,6 @@
       "publishedAt": "2026-12-29T07:01:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Cuba ah America ge hamalaa: Raajjein kuhverikohfi",
-      "url": "https://sun.mv/232667",
-      "publishedAt": "2026-12-29T06:58:06Z"
-    },
-    {
       "source": "Dhauru",
       "title": "BREAKING - Shiau ge gaathil Saahil maran court in hukumkohfi",
       "url": "https://dhauru.com/post/news/47606",
@@ -132,12 +109,6 @@
       "title": "ކިއުބާއަށް އެމެރިކާ ދިން އަސްކަރީ ހަމަލާ ދިވެހި ސަރުކާރުން ކުށްވެރިކޮށްފި",
       "url": "https://dhuvas.mv/story/cuba-ah-america-in-dhin-askaree-hamalaa-dhivehi-sarukaarun-kuvverikoffi-291220261137",
       "publishedAt": "2026-12-29T06:37:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Dhivehi dharivarunnah Lanka in mathee thauleemuge aa furusathuthakeh hulhuvaalan ehbas vejje",
-      "url": "https://sun.mv/232666",
-      "publishedAt": "2026-12-29T06:31:40Z"
     },
     {
       "source": "Dhauru",
@@ -156,12 +127,6 @@
       "title": "Amaazakee Addu gai vazeefaa ufadhaane viyafaarithakah lui dhinun: Saeed",
       "url": "https://dhauru.com/post/business/47607",
       "publishedAt": "2026-12-29T06:24:05Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Anhen World cup ge Final Kulhunu Lucy aai Ona ge Khaassa Session eh  Raajjey gai fashaifi",
-      "url": "https://sun.mv/232663",
-      "publishedAt": "2026-12-29T06:15:57Z"
     },
     {
       "source": "Dhuvas",
