@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-29T18:44:53.162544Z",
-  "generatedAt": "2026-12-29T18:44:53.162544Z",
-  "error": "atoll Noonu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-29T18:49:53.329013Z",
+  "generatedAt": "2026-12-29T18:49:53.329013Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -159,9 +159,9 @@
     }
   ],
   "bridge": {
-    "windKmh": 23.1,
-    "windMph": 14.35,
-    "gustKmh": 31.7,
+    "windKmh": 23.9,
+    "windMph": 14.85,
+    "gustKmh": 31.3,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -211,9 +211,9 @@
       "lon": 73.3,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2026-12-31T18:00",
+      "peakGustKmh": 30.6,
+      "rain48mm": 0.4,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
