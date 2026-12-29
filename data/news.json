@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T06:51:56.247799Z",
-  "generatedAt": "2026-12-29T06:51:56.247799Z",
+  "checkedAt": "2026-12-29T06:56:36.738849Z",
+  "generatedAt": "2026-12-29T06:56:36.738849Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "BREAKING - Shiau ge gaathil Saahil maran court in hukumkohfi",
+      "url": "https://dhauru.com/post/news/47606",
+      "publishedAt": "2026-12-29T06:55:57Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ކިއުބާއަށް އެމެރިކާ ދިން އަސްކަރީ ހަމަލާ ދިވެހި ސަރުކާރުން ކުށްވެރިކޮށްފި",
@@ -145,12 +151,6 @@
       "title": "Dhathikurumuge fiyavalhuthaka bandhu uvaalumun noonee US aa mashvaraa nukuraanan: Iran",
       "url": "https://dhauru.com/post/world/47601",
       "publishedAt": "2026-12-29T02:38:24Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "'Cuba akee US ah oiy seedha nurakkaleh'; Cuba in haarijee gulhun kandaalaifi",
-      "url": "https://dhauru.com/post/world/47600",
-      "publishedAt": "2026-12-29T02:29:48Z"
     },
     {
       "source": "VOICE",
