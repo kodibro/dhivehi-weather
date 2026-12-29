@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T11:36:03.606515Z",
-  "generatedAt": "2026-12-29T11:36:03.606515Z",
+  "checkedAt": "2026-12-29T11:40:37.388124Z",
+  "generatedAt": "2026-12-29T11:40:37.388124Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ދިރާގު ކަސްޓަމަރުންނަށް ހާއްސަ ރޯމިންގ އެޑޯންތަކެއް",
+      "url": "https://dhuvas.mv/story/dhiraagu-customers-ah-haassa-roaming-add-ons-thakeh-291220261637",
+      "publishedAt": "2026-12-29T11:37:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ނޮވެންބަރު މަހު ޒަކާތު ފަންޑުން 6.7 މިލިޔަން ރުފިޔާ ދޫކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "ޝިއާއު މަރާލި މައްސަލައިގައި ސާހިލް މެރުމަށް ހުކުމްކޮށްފި",
       "url": "https://dhuvas.mv/story/shiaau-maraali-massalaigai-saahil-merumah-hukumkoffi-291220261206",
       "publishedAt": "2026-12-29T07:06:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކެންސަރު ބޭހެއްގެ ފޭކު ބެޗްތަކެއް ދައުރުވަމުންދާތީ ވިއްކުމާއި ބޭނުންކުރުން މަނާކޮށްފި",
-      "url": "https://dhuvas.mv/story/cancer-beyhehge-fake-batch-thakeh-dhauruvamundhaathee-vikkumaai-beynun-kurun-291220261201",
-      "publishedAt": "2026-12-29T07:01:00Z"
     }
   ],
   "x": {
