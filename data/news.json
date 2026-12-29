@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-29T08:33:50.068650Z",
-  "generatedAt": "2026-12-29T08:33:50.068650Z",
+  "checkedAt": "2026-12-29T08:38:34.833352Z",
+  "generatedAt": "2026-12-29T08:38:34.833352Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -55,6 +55,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Sun Online",
+      "title": "Sun Poll: Vazeerunge isthiufaa aa eku gina meehun dhekenee sarukaarah ithubaaru dhahvaane kamah",
+      "url": "https://sun.mv/232671",
+      "publishedAt": "2026-12-29T08:35:08Z"
+    },
     {
       "source": "VOICE",
       "title": "މިއަހަރަކީ ކުޅިވަރުގެ ތެރެއިން މުއައްޒަފުންގެ ގުޅުން ރަނގަޅުވެގެން ދިޔަ އަހަރެއް: އެޗްޑީސީ",
@@ -162,12 +168,6 @@
       "title": "އެއް އަހަރުގެ ފިއްތުންތަކަށްފަހު ހަމަލާ: ކިއުބާ އާއި އެމެރިކާގެ ގުޅުން ކެނޑުނުގޮތް",
       "url": "https://dhuvas.mv/story/1-aharuge-fihthunthakahfahu-hamalaa-cuba-aai-america-gulhun-kendunu-goiy-291220261113",
       "publishedAt": "2026-12-29T06:13:51Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Olhigen baarugadha beys dhevi maabandu meehehge haalu serious vi kamah bunaa massalaeh Thinadhoo hospital in balan fashaifi",
-      "url": "https://sun.mv/232662",
-      "publishedAt": "2026-12-29T06:05:31Z"
     },
     {
       "source": "Dhauru",
