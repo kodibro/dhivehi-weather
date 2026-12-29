@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-29T22:59:39.519173Z",
-  "generatedAt": "2026-12-29T22:59:39.519173Z",
+  "checkedAt": "2026-12-29T23:04:24.384916Z",
+  "generatedAt": "2026-12-29T23:04:24.384916Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -159,9 +159,9 @@
     }
   ],
   "bridge": {
-    "windKmh": 17.5,
-    "windMph": 10.87,
-    "gustKmh": 29.2,
+    "windKmh": 16.1,
+    "windMph": 10.0,
+    "gustKmh": 28.4,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -417,9 +417,9 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 17.5,
-      "gustKmh": 29.2,
-      "directionDeg": 58,
+      "windKmh": 16.1,
+      "gustKmh": 28.4,
+      "directionDeg": 54,
       "pressureHpa": 1012.2,
       "tempC": 26.8,
       "table5day": [
@@ -462,7 +462,7 @@
       "lon": 73.07,
       "windKmh": 13.5,
       "gustKmh": 18.0,
-      "directionDeg": 8,
+      "directionDeg": 9,
       "pressureHpa": 1012.2,
       "tempC": 29.0,
       "table5day": [
@@ -503,11 +503,11 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 12.6,
-      "gustKmh": 16.9,
+      "windKmh": 13.2,
+      "gustKmh": 17.6,
       "directionDeg": 31,
       "pressureHpa": 1011.8,
-      "tempC": 28.8,
+      "tempC": 28.9,
       "table5day": [
         {
           "date": "2026-12-30",
@@ -546,11 +546,11 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 7.2,
-      "gustKmh": 15.5,
-      "directionDeg": 77,
-      "pressureHpa": 1012.2,
-      "tempC": 26.9,
+      "windKmh": 8.3,
+      "gustKmh": 14.8,
+      "directionDeg": 94,
+      "pressureHpa": 1012.4,
+      "tempC": 26.7,
       "table5day": [
         {
           "date": "2026-12-30",
@@ -589,10 +589,10 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 1.9,
-      "gustKmh": 9.7,
-      "directionDeg": 331,
-      "pressureHpa": 1012.1,
+      "windKmh": 2.2,
+      "gustKmh": 10.1,
+      "directionDeg": 305,
+      "pressureHpa": 1012.2,
       "tempC": 27.3,
       "table5day": [
         {
@@ -632,10 +632,10 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 4.5,
+      "windKmh": 4.9,
       "gustKmh": 9.7,
-      "directionDeg": 270,
-      "pressureHpa": 1012.0,
+      "directionDeg": 272,
+      "pressureHpa": 1012.1,
       "tempC": 27.9,
       "table5day": [
         {
@@ -674,76 +674,76 @@
   "forecast3h": {
     "slots": [
       {
-        "time": "2026-12-29T23:00",
-        "tempC": 29.1,
-        "windKmh": 20.3,
-        "directionDeg": 55,
-        "humidityPct": null,
-        "rainMm": 0.2,
-        "code": 51
-      },
-      {
-        "time": "2026-12-30T02:00",
-        "tempC": 28.7,
-        "windKmh": 16.2,
-        "directionDeg": 40,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 1
-      },
-      {
-        "time": "2026-12-30T05:00",
-        "tempC": 27.0,
-        "windKmh": 15.3,
-        "directionDeg": 53,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 0
-      },
-      {
-        "time": "2026-12-30T08:00",
-        "tempC": 27.8,
-        "windKmh": 19.6,
-        "directionDeg": 42,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 2
-      },
-      {
-        "time": "2026-12-30T11:00",
-        "tempC": 28.0,
-        "windKmh": 19.6,
-        "directionDeg": 41,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 1
-      },
-      {
-        "time": "2026-12-30T14:00",
-        "tempC": 28.5,
-        "windKmh": 15.0,
-        "directionDeg": 56,
-        "humidityPct": null,
-        "rainMm": 0.2,
-        "code": 51
-      },
-      {
-        "time": "2026-12-30T17:00",
+        "time": "2026-12-30T00:00",
         "tempC": 28.8,
-        "windKmh": 14.6,
-        "directionDeg": 60,
-        "humidityPct": null,
-        "rainMm": 0.0,
-        "code": 2
-      },
-      {
-        "time": "2026-12-30T20:00",
-        "tempC": 28.7,
-        "windKmh": 17.4,
-        "directionDeg": 57,
+        "windKmh": 20.2,
+        "directionDeg": 47,
         "humidityPct": null,
         "rainMm": 0.2,
         "code": 51
+      },
+      {
+        "time": "2026-12-30T03:00",
+        "tempC": 27.0,
+        "windKmh": 22.0,
+        "directionDeg": 66,
+        "humidityPct": null,
+        "rainMm": 0.8,
+        "code": 53
+      },
+      {
+        "time": "2026-12-30T06:00",
+        "tempC": 27.2,
+        "windKmh": 15.1,
+        "directionDeg": 49,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 1
+      },
+      {
+        "time": "2026-12-30T09:00",
+        "tempC": 28.0,
+        "windKmh": 20.7,
+        "directionDeg": 37,
+        "humidityPct": null,
+        "rainMm": 0.0,
+        "code": 1
+      },
+      {
+        "time": "2026-12-30T12:00",
+        "tempC": 28.0,
+        "windKmh": 18.3,
+        "directionDeg": 49,
+        "humidityPct": null,
+        "rainMm": 0.3,
+        "code": 51
+      },
+      {
+        "time": "2026-12-30T15:00",
+        "tempC": 28.6,
+        "windKmh": 15.9,
+        "directionDeg": 61,
+        "humidityPct": null,
+        "rainMm": 0.1,
+        "code": 51
+      },
+      {
+        "time": "2026-12-30T18:00",
+        "tempC": 28.7,
+        "windKmh": 15.2,
+        "directionDeg": 63,
+        "humidityPct": null,
+        "rainMm": 0.1,
+        "code": 51
+      },
+      {
+        "time": "2026-12-30T21:00",
+        "tempC": 28.6,
+        "windKmh": 18.0,
+        "directionDeg": 52,
+        "humidityPct": null,
+        "rainMm": 0.5,
+        "code": 53
       }
     ],
     "note": "Open-Meteo forecast — MMS publishes no structured 3-hourly feed."
@@ -820,7 +820,7 @@
       "rainMm": 16.8
     }
   ],
-  "rain24mm": 0.7,
+  "rain24mm": 0.8,
   "hotlines": [
     {
       "name": "NDMA (emergency)",
