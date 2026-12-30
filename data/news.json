@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T18:03:18.229390Z",
-  "generatedAt": "2026-12-30T18:03:18.229390Z",
+  "checkedAt": "2026-12-30T18:07:54.013840Z",
+  "generatedAt": "2026-12-30T18:07:54.013840Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Raees India ah\" Gondi kokko sarukaarakah nuveveyne",
+      "url": "https://dhauru.com/post/news/47636",
+      "publishedAt": "2026-12-30T18:04:33Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އާރްޓީއެލްގެ ފެރީއެއްގައި އަލިފާން ރޯވެ، އަޑިއަށް ހިނގައްޖެ",
@@ -157,12 +163,6 @@
       "title": "ތުރުކީގެ ޓްރެބްޒޮންގައި ސަލާހު ދިރިއުޅޭ ގެ ހުންނަ މަގަށް އޭނާގެ ނަންދީ ބޯޑުތައް ހަރުކޮށްފި",
       "url": "https://dhuvas.mv/story/turkey-ge-trabzon-gai-salah-dhiriulhey-ge-hunna-magah-eynage-nan-dhee-board-301220261502",
       "publishedAt": "2026-12-30T10:02:04Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Ikram India in vana nudhee fonuvaali massalaagai HRCM ge kanboduvun",
-      "url": "https://dhauru.com/post/news/47629",
-      "publishedAt": "2026-12-30T09:36:05Z"
     }
   ],
   "x": {
