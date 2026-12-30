@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T06:00:04.480869Z",
-  "generatedAt": "2026-12-30T06:00:04.480869Z",
+  "checkedAt": "2026-12-30T06:05:30.425200Z",
+  "generatedAt": "2026-12-30T06:05:30.425200Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ހާވަރޑް މެޑިކަލް ސްކޫލްގެ ޕްރޮފެސަރަކު އިސްލާމްދީން ޤަބޫލުކޮށްފި",
+      "url": "https://voice.mv/story/harvard-medical-school-ge-professor-aku-islam-dheen-gaboolu-koffi-301220261101",
+      "publishedAt": "2026-12-30T06:01:00Z"
+    },
     {
       "source": "VOICE",
       "title": "މެލޭޝިއާއަށް ދަތުރުކުރާ ދިވެހިން ސްކޭމްތަކަށް ސަމާލުވުމަށް އިލްތިމާސްކޮށްފި",
@@ -139,12 +145,6 @@
       "title": "Dollar maarunukuraa resort thah konme dhuvahaku joorimanaa kurun March mahah faskohfi",
       "url": "https://dhauru.com/post/news/47621",
       "publishedAt": "2026-12-29T17:30:35Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބޭރު ފައިސާ މާރުނުކުރުމުން، ކޮންމެ ދުވަހަކު ކުރާ ޖޫރިމަނާ ފަސްކޮށްފި",
-      "url": "https://voice.mv/story/beyrufaisaa-maarunukurumun-konme-dhuvahaku-kuraa-joorimanaa-faskohffi-291220262130",
-      "publishedAt": "2026-12-29T16:30:39Z"
     },
     {
       "source": "Dhuvas",
