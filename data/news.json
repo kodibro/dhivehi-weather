@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T13:31:44.555128Z",
-  "generatedAt": "2026-12-30T13:31:44.555128Z",
+  "checkedAt": "2026-12-30T13:36:40.772129Z",
+  "generatedAt": "2026-12-30T13:36:40.772129Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ބޭރުފައިސާ މާރުކުރަންޖެހޭ މިންވަރު 20 އިންސައްތައަށް ދަށްކުރުމަށް އެމްއެމްއޭއިން ހުށަހަޅަނީ",
+      "url": "https://voice.mv/story/beyrufaisa-maarukuran-jehey-minvaru-20-ah-dha-ah-kurumah-mma-in-hushahalhanee-301220261829",
+      "publishedAt": "2026-12-30T13:29:44Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އަރަބިއްޔާގެ އާ އިމާރާތުގައި ކިޔަވައިދޭނީ އެއް ދަންފަޅިއަށް، އާ ދިރާސީ އަހަރު ހުޅުވާނެ",
@@ -145,12 +151,6 @@
       "title": "އެންމެ އެދެވޭ ނަތީޖާ ނެރެވޭނީ އެއް ދަންފަޅިއަކަށް ސްކޫލްތައް ތަރުތީބުކޮށްގެން: މިނިސްޓަރު",
       "url": "https://voice.mv/story/enme-edhevey-natheejaa-nereveynee-eh-dhanfalhi-akah-school-thah-tharutheebu-301220261436",
       "publishedAt": "2026-12-30T09:36:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ހާރިޖީ މުއާމަލާތްތައް ދަނީ އޮންނަ އުސޫލުން، ބަދަލެއް ނާދޭ: ހާރިޖިއްޔާ",
-      "url": "https://voice.mv/story/khaarijee-muaamalaathtah-dhanee-onna-usoolun-badhaleh-naadhey-dhivehi-301220261430",
-      "publishedAt": "2026-12-30T09:30:00Z"
     },
     {
       "source": "Dhauru",
