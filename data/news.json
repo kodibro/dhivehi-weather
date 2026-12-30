@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T18:07:54.013840Z",
-  "generatedAt": "2026-12-30T18:07:54.013840Z",
+  "checkedAt": "2026-12-30T18:12:35.814965Z",
+  "generatedAt": "2026-12-30T18:12:35.814965Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އަދުލުވެރި ވެރިކަމެއް ކުރަން އަޅަންޖެހުނު ކޮންމެ ފިޔަވަޅެއް އަޅަމުންދާނަން: ރައީސް",
+      "url": "https://voice.mv/story/adhuluveri-verikameh-kuran-alhan-jehunu-konme-fiyavaleh-alhamundhaanan-raees-301220262305",
+      "publishedAt": "2026-12-30T18:05:12Z"
+    },
     {
       "source": "Dhauru",
       "title": "Raees India ah\" Gondi kokko sarukaarakah nuveveyne",
@@ -145,12 +151,6 @@
       "title": "ޑްރޯން ޝޯއާއި ހަވާ އެރުވުމާއެކު ހުޅުމާލޭގައި އާ އަހަރު ކުލަގަދަކޮށް ފާހަގަކުރަނީ",
       "url": "https://dhuvas.mv/story/drone-show-aai-havaa-eruvumaai-eku-hulhumale-gai-aa-aharu-kulagadha-koh-faahaga-301220261603",
       "publishedAt": "2026-12-30T11:03:57Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ގދ.ތިނަދޫ ރޭޕް މައްސަލާގައި ހައްޔަރުކުރި މީހުން އަދިވެސް ތިބީ ބަންދުގައި: ފުލުހުން",
-      "url": "https://voice.mv/story/gdh-thinadhoo-rape-massalaiga-hayyarukuri-meehun-adhives-thibee-fuluhunge-301220261553",
-      "publishedAt": "2026-12-30T10:53:00Z"
     },
     {
       "source": "Dhauru",
