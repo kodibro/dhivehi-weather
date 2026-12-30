@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2026-12-30T12:21:53.507165Z",
-  "generatedAt": "2026-12-30T12:21:53.507165Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2026-12-30T12:26:26.529947Z",
+  "generatedAt": "2026-12-30T12:26:26.529947Z",
+  "error": "atoll Noonu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -159,9 +159,9 @@
     }
   ],
   "bridge": {
-    "windKmh": 15.5,
-    "windMph": 9.63,
-    "gustKmh": 22.3,
+    "windKmh": 13.0,
+    "windMph": 8.08,
+    "gustKmh": 20.5,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -175,8 +175,8 @@
       "lon": 73.0,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-31T23:00",
-      "peakGustKmh": 24.1,
+      "worstHour": "2026-12-31T04:00",
+      "peakGustKmh": 27.7,
       "rain48mm": 0.5,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
@@ -187,8 +187,8 @@
       "lon": 73.0,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-31T18:00",
-      "peakGustKmh": 23.8,
+      "worstHour": "2027-01-01T01:00",
+      "peakGustKmh": 25.2,
       "rain48mm": 0.6,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
@@ -211,9 +211,9 @@
       "lon": 73.3,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T01:00",
-      "peakGustKmh": 28.4,
-      "rain48mm": 0.4,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -223,9 +223,9 @@
       "lon": 72.9,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T01:00",
-      "peakGustKmh": 28.8,
-      "rain48mm": 1.2,
+      "worstHour": "2027-01-01T08:00",
+      "peakGustKmh": 33.5,
+      "rain48mm": 1.0,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -235,9 +235,9 @@
       "lon": 73.0,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T05:00",
-      "peakGustKmh": 38.5,
-      "rain48mm": 0.6,
+      "worstHour": "2027-01-01T07:00",
+      "peakGustKmh": 40.0,
+      "rain48mm": 4.0,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -247,9 +247,9 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T12:00",
-      "peakGustKmh": 40.3,
-      "rain48mm": 1.7,
+      "worstHour": "2027-01-01T09:00",
+      "peakGustKmh": 42.1,
+      "rain48mm": 2.9,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -259,9 +259,9 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T07:00",
-      "peakGustKmh": 48.2,
-      "rain48mm": 2.3,
+      "worstHour": "2027-01-01T06:00",
+      "peakGustKmh": 48.6,
+      "rain48mm": 2.9,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -271,9 +271,9 @@
       "lon": 72.9,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T12:00",
-      "peakGustKmh": 42.8,
-      "rain48mm": 7.8,
+      "worstHour": "2027-01-01T07:00",
+      "peakGustKmh": 45.0,
+      "rain48mm": 9.8,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -283,9 +283,9 @@
       "lon": 72.9,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T12:00",
-      "peakGustKmh": 43.6,
-      "rain48mm": 7.0,
+      "worstHour": "2026-12-31T16:00",
+      "peakGustKmh": 51.1,
+      "rain48mm": 17.0,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -295,9 +295,9 @@
       "lon": 73.5,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-31T20:00",
+      "worstHour": "2026-12-31T22:00",
       "peakGustKmh": 45.7,
-      "rain48mm": 12.7,
+      "rain48mm": 16.9,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -308,8 +308,8 @@
       "alertLevel": null,
       "alertSource": null,
       "worstHour": "2026-12-31T21:00",
-      "peakGustKmh": 44.6,
-      "rain48mm": 14.9,
+      "peakGustKmh": 44.3,
+      "rain48mm": 24.2,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -320,8 +320,8 @@
       "alertLevel": null,
       "alertSource": null,
       "worstHour": "2026-12-31T22:00",
-      "peakGustKmh": 41.0,
-      "rain48mm": 18.0,
+      "peakGustKmh": 46.8,
+      "rain48mm": 24.6,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -331,9 +331,9 @@
       "lon": 73.0,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-31T20:00",
-      "peakGustKmh": 41.0,
-      "rain48mm": 16.5,
+      "worstHour": "2026-12-31T22:00",
+      "peakGustKmh": 45.4,
+      "rain48mm": 26.0,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -343,9 +343,9 @@
       "lon": 73.2,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T01:00",
-      "peakGustKmh": 42.5,
-      "rain48mm": 22.1,
+      "worstHour": "2026-12-31T22:00",
+      "peakGustKmh": 42.1,
+      "rain48mm": 23.6,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -355,9 +355,9 @@
       "lon": 73.4,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2026-12-31T15:00",
-      "peakGustKmh": 39.2,
-      "rain48mm": 27.3,
+      "worstHour": "2026-12-31T17:00",
+      "peakGustKmh": 41.8,
+      "rain48mm": 22.8,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -367,9 +367,9 @@
       "lon": 73.4,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": "2026-12-31T17:00",
-      "peakGustKmh": 34.2,
-      "rain48mm": 21.4,
+      "worstHour": "2026-12-31T16:00",
+      "peakGustKmh": 33.8,
+      "rain48mm": 37.9,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -379,9 +379,9 @@
       "lon": 73.2,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": "2026-12-31T18:00",
-      "peakGustKmh": 33.8,
-      "rain48mm": 21.2,
+      "worstHour": "2026-12-31T05:00",
+      "peakGustKmh": 46.8,
+      "rain48mm": 29.3,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -391,9 +391,9 @@
       "lon": 73.4,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": "2027-01-01T04:00",
-      "peakGustKmh": 27.7,
-      "rain48mm": 24.4,
+      "worstHour": "2026-12-31T06:00",
+      "peakGustKmh": 37.8,
+      "rain48mm": 27.6,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -403,9 +403,9 @@
       "lon": 73.2,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": "2026-12-31T22:00",
-      "peakGustKmh": 27.0,
-      "rain48mm": 13.8,
+      "worstHour": "2026-12-31T15:00",
+      "peakGustKmh": 31.7,
+      "rain48mm": 29.7,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     }
@@ -417,41 +417,41 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 15.5,
-      "gustKmh": 22.3,
-      "directionDeg": 64,
-      "pressureHpa": 1010.8,
-      "tempC": 28.7,
+      "windKmh": 13.0,
+      "gustKmh": 20.5,
+      "directionDeg": 42,
+      "pressureHpa": 1010.6,
+      "tempC": 29.0,
       "table5day": [
         {
           "date": "2026-12-30",
-          "maxGustKmh": 22.0,
-          "rainMm": 0.9
+          "maxGustKmh": 23.7,
+          "rainMm": 0.5
         },
         {
           "date": "2026-12-31",
-          "maxGustKmh": 33.6,
-          "rainMm": 2.4
+          "maxGustKmh": 38.0,
+          "rainMm": 2.9
         },
         {
           "date": "2027-01-01",
-          "maxGustKmh": 38.0,
-          "rainMm": 2.7
+          "maxGustKmh": 37.4,
+          "rainMm": 9.4
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 35.7,
-          "rainMm": 13.7
+          "maxGustKmh": 32.8,
+          "rainMm": 17.0
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 29.9,
-          "rainMm": 33.3
+          "maxGustKmh": 29.0,
+          "rainMm": 26.1
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 34.9,
-          "rainMm": 3.0
+          "maxGustKmh": 34.6,
+          "rainMm": 13.5
         }
       ]
     },
@@ -460,40 +460,40 @@
       "atoll": "Haa Dhaalu Atoll",
       "lat": 6.62,
       "lon": 73.07,
-      "windKmh": 12.2,
-      "gustKmh": 17.6,
-      "directionDeg": 19,
-      "pressureHpa": 1010.9,
-      "tempC": 29.1,
+      "windKmh": 15.8,
+      "gustKmh": 20.9,
+      "directionDeg": 21,
+      "pressureHpa": 1010.3,
+      "tempC": 29.4,
       "table5day": [
         {
           "date": "2026-12-30",
-          "maxGustKmh": 13.7,
+          "maxGustKmh": 15.9,
           "rainMm": 0.0
         },
         {
           "date": "2026-12-31",
-          "maxGustKmh": 18.3,
-          "rainMm": 0.2
+          "maxGustKmh": 18.2,
+          "rainMm": 0.3
         },
         {
           "date": "2027-01-01",
-          "maxGustKmh": 24.0,
-          "rainMm": 0.1
+          "maxGustKmh": 24.5,
+          "rainMm": 0.2
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 20.1,
+          "maxGustKmh": 21.0,
           "rainMm": 0.0
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 19.3,
+          "maxGustKmh": 16.1,
           "rainMm": 0.0
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 16.2,
+          "maxGustKmh": 20.3,
           "rainMm": 0.0
         }
       ]
@@ -503,41 +503,41 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 22.0,
-      "gustKmh": 29.2,
-      "directionDeg": 48,
-      "pressureHpa": 1010.8,
-      "tempC": 29.2,
+      "windKmh": 24.3,
+      "gustKmh": 32.8,
+      "directionDeg": 45,
+      "pressureHpa": 1010.6,
+      "tempC": 29.4,
       "table5day": [
         {
           "date": "2026-12-30",
-          "maxGustKmh": 23.3,
-          "rainMm": 0.9
+          "maxGustKmh": 25.8,
+          "rainMm": 0.4
         },
         {
           "date": "2026-12-31",
           "maxGustKmh": 29.1,
-          "rainMm": 12.1
+          "rainMm": 12.7
         },
         {
           "date": "2027-01-01",
-          "maxGustKmh": 30.1,
-          "rainMm": 25.8
+          "maxGustKmh": 30.2,
+          "rainMm": 20.0
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 28.5,
-          "rainMm": 20.7
+          "maxGustKmh": 32.9,
+          "rainMm": 14.7
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 20.9,
-          "rainMm": 20.7
+          "maxGustKmh": 19.2,
+          "rainMm": 12.1
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 24.0,
-          "rainMm": 3.3
+          "maxGustKmh": 31.8,
+          "rainMm": 4.5
         }
       ]
     },
@@ -546,41 +546,41 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 11.5,
-      "gustKmh": 17.6,
-      "directionDeg": 89,
-      "pressureHpa": 1011.1,
-      "tempC": 28.1,
+      "windKmh": 16.2,
+      "gustKmh": 23.4,
+      "directionDeg": 54,
+      "pressureHpa": 1010.9,
+      "tempC": 29.6,
       "table5day": [
         {
           "date": "2026-12-30",
-          "maxGustKmh": 16.3,
-          "rainMm": 3.1
+          "maxGustKmh": 18.4,
+          "rainMm": 3.2
         },
         {
           "date": "2026-12-31",
-          "maxGustKmh": 25.5,
-          "rainMm": 7.4
+          "maxGustKmh": 26.6,
+          "rainMm": 17.3
         },
         {
           "date": "2027-01-01",
-          "maxGustKmh": 20.2,
-          "rainMm": 20.9
+          "maxGustKmh": 21.3,
+          "rainMm": 19.0
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 12.5,
-          "rainMm": 10.9
+          "maxGustKmh": 17.4,
+          "rainMm": 26.0
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 14.8,
-          "rainMm": 6.9
+          "maxGustKmh": 15.7,
+          "rainMm": 6.4
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 23.9,
-          "rainMm": 6.3
+          "maxGustKmh": 22.8,
+          "rainMm": 5.7
         }
       ]
     },
@@ -589,41 +589,41 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 6.1,
-      "gustKmh": 11.2,
-      "directionDeg": 24,
-      "pressureHpa": 1011.2,
-      "tempC": 28.1,
+      "windKmh": 0.6,
+      "gustKmh": 13.3,
+      "directionDeg": 72,
+      "pressureHpa": 1011.5,
+      "tempC": 26.7,
       "table5day": [
         {
           "date": "2026-12-30",
-          "maxGustKmh": 8.9,
-          "rainMm": 8.6
+          "maxGustKmh": 12.8,
+          "rainMm": 12.9
         },
         {
           "date": "2026-12-31",
-          "maxGustKmh": 17.9,
-          "rainMm": 8.5
+          "maxGustKmh": 22.9,
+          "rainMm": 8.9
         },
         {
           "date": "2027-01-01",
-          "maxGustKmh": 20.7,
-          "rainMm": 16.9
+          "maxGustKmh": 20.3,
+          "rainMm": 14.2
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 20.8,
-          "rainMm": 12.8
+          "maxGustKmh": 14.8,
+          "rainMm": 13.8
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 15.9,
-          "rainMm": 4.5
+          "maxGustKmh": 13.6,
+          "rainMm": 12.1
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 16.0,
-          "rainMm": 16.8
+          "maxGustKmh": 18.7,
+          "rainMm": 9.0
         }
       ]
     },
@@ -632,40 +632,40 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 6.8,
-      "gustKmh": 11.9,
-      "directionDeg": 27,
-      "pressureHpa": 1011.2,
-      "tempC": 28.3,
+      "windKmh": 8.1,
+      "gustKmh": 16.6,
+      "directionDeg": 55,
+      "pressureHpa": 1011.3,
+      "tempC": 27.3,
       "table5day": [
         {
           "date": "2026-12-30",
-          "maxGustKmh": 9.4,
-          "rainMm": 3.5
+          "maxGustKmh": 11.3,
+          "rainMm": 8.8
         },
         {
           "date": "2026-12-31",
-          "maxGustKmh": 17.5,
-          "rainMm": 4.5
+          "maxGustKmh": 21.6,
+          "rainMm": 14.9
         },
         {
           "date": "2027-01-01",
-          "maxGustKmh": 15.9,
-          "rainMm": 11.7
+          "maxGustKmh": 14.9,
+          "rainMm": 18.8
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 14.2,
-          "rainMm": 21.9
+          "maxGustKmh": 14.7,
+          "rainMm": 21.2
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 12.9,
-          "rainMm": 7.5
+          "maxGustKmh": 13.2,
+          "rainMm": 8.2
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 16.1,
+          "maxGustKmh": 16.0,
           "rainMm": 12.6
         }
       ]
@@ -675,75 +675,75 @@
     "slots": [
       {
         "time": "2026-12-30T13:00",
-        "tempC": 28.6,
-        "windKmh": 18.9,
-        "directionDeg": 50,
+        "tempC": 28.9,
+        "windKmh": 21.0,
+        "directionDeg": 39,
         "humidityPct": null,
         "rainMm": 0.0,
         "code": 0
       },
       {
         "time": "2026-12-30T16:00",
-        "tempC": 28.8,
-        "windKmh": 17.8,
-        "directionDeg": 60,
+        "tempC": 28.9,
+        "windKmh": 16.3,
+        "directionDeg": 38,
         "humidityPct": null,
         "rainMm": 0.0,
-        "code": 0
+        "code": 1
       },
       {
         "time": "2026-12-30T19:00",
-        "tempC": 28.8,
-        "windKmh": 16.3,
-        "directionDeg": 57,
+        "tempC": 29.0,
+        "windKmh": 13.1,
+        "directionDeg": 49,
         "humidityPct": null,
         "rainMm": 0.0,
-        "code": 0
+        "code": 3
       },
       {
         "time": "2026-12-30T22:00",
-        "tempC": 28.7,
-        "windKmh": 16.1,
-        "directionDeg": 42,
+        "tempC": 29.0,
+        "windKmh": 11.5,
+        "directionDeg": 49,
         "humidityPct": null,
         "rainMm": 0.1,
         "code": 51
       },
       {
         "time": "2026-12-31T01:00",
-        "tempC": 28.5,
-        "windKmh": 14.8,
-        "directionDeg": 26,
+        "tempC": 28.8,
+        "windKmh": 14.9,
+        "directionDeg": 20,
         "humidityPct": null,
         "rainMm": 0.0,
-        "code": 2
+        "code": 3
       },
       {
         "time": "2026-12-31T04:00",
         "tempC": 28.6,
-        "windKmh": 15.2,
-        "directionDeg": 6,
+        "windKmh": 14.0,
+        "directionDeg": 24,
         "humidityPct": null,
         "rainMm": 0.1,
         "code": 51
       },
       {
         "time": "2026-12-31T07:00",
-        "tempC": 27.4,
-        "windKmh": 22.4,
-        "directionDeg": 36,
+        "tempC": 28.6,
+        "windKmh": 25.4,
+        "directionDeg": 19,
         "humidityPct": null,
         "rainMm": 0.5,
         "code": 53
       },
       {
         "time": "2026-12-31T10:00",
-        "tempC": 28.4,
-        "windKmh": 18.4,
-        "directionDeg": 20,
+        "tempC": 28.7,
+        "windKmh": 27.1,
+        "directionDeg": 33,
         "humidityPct": null,
         "rainMm": 0.0,
-        "code": 1
+        "code": 3
       }
     ],
     "note": "Open-Meteo forecast — MMS publishes no structured 3-hourly feed."
@@ -772,51 +772,51 @@
     },
     {
       "date": "2026-12-30",
-      "tmaxC": 29.2,
+      "tmaxC": 29.3,
       "tminC": 28.4,
-      "windMaxKmh": 22.0,
+      "windMaxKmh": 23.7,
       "rainMm": 0.9
     },
     {
       "date": "2026-12-31",
-      "tmaxC": 29.3,
-      "tminC": 27.4,
-      "windMaxKmh": 33.6,
+      "tmaxC": 29.1,
+      "tminC": 27.8,
+      "windMaxKmh": 38.0,
       "rainMm": 2.4
     },
     {
       "date": "2027-01-01",
       "tmaxC": 29.4,
-      "tminC": 26.8,
-      "windMaxKmh": 38.0,
+      "tminC": 25.8,
+      "windMaxKmh": 37.4,
       "rainMm": 2.7
     },
     {
       "date": "2027-01-02",
-      "tmaxC": 29.3,
-      "tminC": 26.5,
-      "windMaxKmh": 35.7,
+      "tmaxC": 28.7,
+      "tminC": 26.3,
+      "windMaxKmh": 32.8,
       "rainMm": 13.7
     },
     {
       "date": "2027-01-03",
-      "tmaxC": 28.9,
-      "tminC": 26.0,
-      "windMaxKmh": 29.9,
+      "tmaxC": 28.8,
+      "tminC": 26.1,
+      "windMaxKmh": 29.0,
       "rainMm": 33.3
     },
     {
       "date": "2027-01-04",
-      "tmaxC": 29.0,
-      "tminC": 27.5,
-      "windMaxKmh": 34.9,
+      "tmaxC": 28.8,
+      "tminC": 26.7,
+      "windMaxKmh": 34.6,
       "rainMm": 3.0
     },
     {
       "date": "2027-01-05",
-      "tmaxC": 28.6,
+      "tmaxC": 28.7,
       "tminC": 26.7,
-      "windMaxKmh": 33.9,
+      "windMaxKmh": 30.1,
       "rainMm": 18.3
     }
   ],
