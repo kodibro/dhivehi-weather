@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>window.__dwBIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__dwBIP=e});</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dhivehi Weather">
@@ -21,7 +22,7 @@
 <meta name="twitter:image" content="https://dhivehi-weather.pages.dev/og-image.png">
 
 <meta name="description" content="Dhivehi-first live weather for the Maldives: MMS alerts, rain nowcast, sea conditions, live cameras and forecast map.">
-<!-- Dhivehi Weather v2.1.37 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
+<!-- Dhivehi Weather v2.1.38 — ONE codebase, ONE version for web, GitHub Pages and the Android APK wrap.
      Fully static, relative paths only, no server, no API keys. The APK wraps these exact files. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
 <style>
@@ -232,6 +233,20 @@ footer .dl a{background:var(--glass2);border:1px solid var(--line);border-radius
 footer .dl a.pc{background:var(--accent);border-color:var(--accent);color:#20303c;font-size:1.08em;padding:14px 28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 footer .dl a.pc:hover{filter:brightness(1.06)}
 footer .appguide{max-width:560px;margin:14px auto;text-align:start;background:rgba(255,255,255,.55);border:1px solid var(--line,#cfe3ee);border-radius:14px;padding:12px 16px}footer .appguide h3{margin:0 0 6px;font-size:1.02em}footer .appguide p{margin:4px 0}
+/* v2.1.38 install-as-app */
+.installbtn{background:#0b6fa4!important;color:#fff!important;border:1px solid #0b6fa4!important;font-weight:800;cursor:pointer;min-height:40px}
+.installbtn.installed{background:#137333!important;border-color:#137333!important}
+footer .installbtn{border-radius:14px;padding:13px 26px;font-size:1.06em;margin:8px auto 4px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(11,111,164,.35)}
+#installSheet{position:fixed;inset:0;z-index:80;background:rgba(3,18,30,.66);display:none;align-items:flex-end;justify-content:center}
+#installSheet.show{display:flex}
+.iscard{background:#fff;color:#17303f;border-radius:22px 22px 0 0;max-width:520px;width:100%;padding:22px 22px calc(22px + env(safe-area-inset-bottom));text-align:start;box-shadow:0 -12px 50px rgba(0,0,0,.4)}
+@media(min-width:640px){#installSheet{align-items:center;padding:18px}.iscard{border-radius:22px}}
+.iscard h3{margin:0 0 10px;font-size:1.2em}.iscard ol{margin:8px 0;padding-inline-start:1.5em;line-height:2}
+.iscard .isarrow{font-size:1.6em;text-align:center;animation:isBounce 1s infinite alternate}
+@keyframes isBounce{from{transform:translateY(0)}to{transform:translateY(7px)}}
+.iscard .isclose{width:100%;min-height:48px;border:0;border-radius:14px;background:#0b6fa4;color:#fff;font-weight:800;font-size:1em;cursor:pointer;margin-top:12px}
+html[lang="dv"] .iscard{font-size:1.12em;line-height:1.9}
+
 footer .dltitle{font-weight:800;font-size:1.12em;color:var(--ink);margin:6px 0 2px}
 footer .dlnote{max-width:640px;margin:4px auto 10px;color:var(--muted);font-size:.92em;line-height:1.5}
 #welcome{position:fixed;inset:0;z-index:60;background:rgba(3,18,30,.82);display:none;align-items:center;justify-content:center;padding:18px}
@@ -260,7 +275,7 @@ a{color:#0369a1}
 .card,.panel,section{border-radius:24px!important}
 body{font-size:16px}
 h1,h2,h3{letter-spacing:-.02em}
-/* tide panel (v2.1.31, merged v2.1.37, light colours) */
+/* tide panel (v2.1.31, merged v2.1.38, light colours) */
 .tidehead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .tidelabel{color:var(--muted);font-size:.85em;font-weight:700;letter-spacing:.04em}
 .tidebig{font-size:2.9em;font-weight:800;line-height:1.05}
@@ -292,7 +307,7 @@ h1,h2,h3{letter-spacing:-.02em}
 .tiderow.past{opacity:.45}
 .tiderow.next{border-color:var(--accent);background:rgba(245,158,11,.16)}
 
-/* v2.1.37 Thaana readability: Faseyha renders small, scale tide+guide up */
+/* v2.1.38 Thaana readability: Faseyha renders small, scale tide+guide up */
 html[lang="dv"] [data-panel="tide"]{font-size:1.16em;line-height:1.95}
 html[lang="dv"] .tidelabel{font-size:1.02em}
 html[lang="dv"] .tidecard .k{font-size:1.05em;line-height:1.9}
@@ -304,7 +319,7 @@ html[lang="dv"] [data-panel="tide"] .note{font-size:1.02em;line-height:1.95}
 html[lang="dv"] footer .appguide{font-size:1.14em;line-height:1.95}
 html[lang="dv"] footer .appguide h3{font-size:1.18em;line-height:1.9}
 .tiderow.past{opacity:.62}
-/* v2.1.37 sun+moon one sky drawing */
+/* v2.1.38 sun+moon one sky drawing */
 .skybox{background:linear-gradient(180deg,rgba(186,230,253,.55),rgba(255,255,255,.45) 62%,rgba(226,232,240,.65));border:1px solid rgba(30,64,175,.22);border-radius:18px;padding:12px 16px}
 .skybox h3{margin:0 0 4px;font-size:1.05em;color:#1e3a8a}
 .skyflex{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
@@ -330,8 +345,9 @@ html[lang="dv"] .skybox{font-size:1.14em;line-height:1.95}
 </div>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.37</span></div>
+    <div class="brand"><span id="brand">ދިވެހި މޫސުން</span> <span class="ver num">v2.1.38</span></div>
     <div class="tools">
+      <button class="pill installbtn" id="installBtn" type="button"></button>
       <a class="pill ndma" href="tel:115">NDMA <span class="num">115</span></a>
       <button class="pill" id="langBtn">English</button>
       <button class="pill" id="unitBtn"><span class="num">°C · km/h</span></button>
@@ -437,17 +453,18 @@ html[lang="dv"] .skybox{font-size:1.14em;line-height:1.95}
     <div class="dl">
       <a class="pc" href="https://github.com/kodibro/dhivehi-weather/releases/latest/download/DhivehiWeather.exe" id="dlWin"></a>
     </div>
-    <div class="appguide"><h3 id="appTitle"></h3><p id="appIos"></p><p id="appAndroid"></p><p id="appOffline"></p></div>
+    <div class="appguide"><h3 id="appTitle"></h3><button class="installbtn" id="installBtn2" type="button"></button><p id="appIos"></p><p id="appAndroid"></p><p id="appOffline"></p></div>
     <p class="dlnote" id="dlPcNote"></p>
     <p id="footNote"></p>
     <p><b id="footWarn"></b></p>
-    <p class="num">Dhivehi Weather v2.1.37</p>
+    <p class="num">Dhivehi Weather v2.1.38</p>
   </footer>
 </div>
+<div id="installSheet" role="dialog" aria-modal="true" aria-labelledby="isTitle"><div class="iscard"><h3 id="isTitle"></h3><div id="isBody"></div><div class="isarrow" id="isArrow">⬇</div><button class="isclose" id="isClose" type="button"></button></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
 "use strict";
-/* Dhivehi Weather v2.1.37 — one file, one version: web = GitHub Pages = APK wrap.
+/* Dhivehi Weather v2.1.38 — one file, one version: web = GitHub Pages = APK wrap.
    Default place is Hulhumalé. GPS only when the user taps. No IP location, ever.
    One data model per place: every panel reads the same fetched objects, each
    labelled with its source and time, so numbers cannot disagree silently. */
@@ -503,7 +520,7 @@ cams:"📷 Live cameras",camsSub:"Tap a camera to play. If a feed is down it say
 live:"● LIVE",photo:"◉ PHOTO",off:"○ OFFLINE",tapPlay:"Tap to play live",connecting:"… connecting",camOff:"This camera is offline right now.",camRetry:"↻ Retry",
 sun:"☀️ Sun, moon & air",sunrise:"Sunrise",sunset:"Sunset",moon:"Moon",moonrise:"Moonrise",moonset:"Moonset",moonPos:"Moon position now",skyPos:"Sun & moon now — one sky",sunWord:"Sun",belowWord:"Below horizon",moonBelow:"Moon is below the horizon now",moonNextRise:"next moonrise",moonAlt:"Altitude",moonAz:"Azimuth",moonCalc:"Moon position calculated for this place (approx.)",moonPhases:["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"],dirs8:["N","NE","E","SE","S","SW","W","NW"],aqi:"Air quality (US AQI)",pm25:"PM2.5",
 fish:"🎣 Fishing conditions",fishBest:"Calmest window next 24h",fishNote:"From model wind + waves for this place. Check MMS before going out.",fishSiteTitle:"Dhivehi Fishing",fishSiteSub:"Sea conditions now, the best fishing time, what fish to target, methods and the 7-day outlook.",fishSiteBtn:"Open Dhivehi Fishing ↗",
-dlTitle:"Get Dhivehi Weather on your PC",dlWin:"⬇ Download for PC (EXE) · Windows 10/11 · portable",appTitle:"📱 Use as an app on your phone",appIos:"iPhone: open in Safari → Share ⬆ → Add to Home Screen",appAndroid:"Android: open in Chrome → ⋮ menu → Install app / Add to Home screen",appOffline:"Works like an app — last weather shows even offline.",dlPcNote:"Portable — no install. Download it, then double-click to open. First run Windows may show “Windows protected your PC” — tap More info → Run anyway.",
+dlTitle:"Get Dhivehi Weather on your PC",dlWin:"⬇ Download for PC (EXE) · Windows 10/11 · portable",appTitle:"📱 Use as an app on your phone",appIos:"iPhone: open in Safari → Share ⬆ → Add to Home Screen",appAndroid:"Android: open in Chrome → ⋮ menu → Install app / Add to Home screen",appOffline:"Works like an app — last weather shows even offline.",installBtn:"📲 Install as app",installedBtn:"✓ Installed",isClose:"Got it",isIosTitle:"📲 Install on iPhone",isIosBody:"<ol><li>Tap <b>Share ⬆</b> at the bottom of Safari</li><li>Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b> — done ✓</li></ol><p>Apple does not allow one-tap install, so these 3 taps are needed.</p>",isIosOtherTitle:"📲 Open in Safari first",isIosOtherBody:"<p>On iPhone, installing works only from <b>Safari</b>. Open <b>dhivehi-weather.pages.dev</b> in Safari, then tap Install as app again.</p>",isAndroidTitle:"📲 Install on Android",isAndroidBody:"<ol><li>Tap Chrome <b>⋮ menu</b> (top right)</li><li>Tap <b>Install app</b> / <b>Add to Home screen</b></li><li>Tap <b>Install</b> — done ✓</li></ol>",isDeskTitle:"📲 Install as app",isDeskBody:"<ol><li>Click the <b>install icon</b> in the browser address bar, or open the browser <b>⋮ menu</b></li><li>Choose <b>Install Dhivehi Weather</b></li></ol><p>On phone: Android Chrome installs in one tap from this button; iPhone Safari needs Share → Add to Home Screen.</p>",dlPcNote:"Portable — no install. Download it, then double-click to open. First run Windows may show “Windows protected your PC” — tap More info → Run anyway.",
 foot:"Live in your browser: Open-Meteo forecast (MET Norway backup when its limit is hit), marine & map grids, Rainbow rain nowcast, VRMM METAR observation, MMS official alerts, NASA GIBS Himawari satellite, Rain: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0, Esri imagery base, darkened (no labels), Natural Earth land and outlines (no labels). No account, no server of ours.",
 footWarn:"Never trust a forecast over an official warning. Follow MMS and NDMA for safety.",
 wxFail:"Weather could not be loaded. Check your connection and tap Refresh — no numbers are invented.",
@@ -545,7 +562,7 @@ cams:"📷 ލައިވް ކެމެރާތައް",camsSub:"ކުޅުވަން ކެމެ
 live:"● ލައިވް",photo:"◉ ފޮޓޯ",off:"○ އޮފްލައިން",tapPlay:"ލައިވް ބަލަން ފިތާލާ",connecting:"… ގުޅެމުން",camOff:"މި ކެމެރާ މިހާރު އޮފްލައިން.",camRetry:"↻ އަލުން ބަލާ",
 sun:"☀️ އިރު، ހަނދާއި ވައި",sunrise:"އިރުއަރާ ގަޑި",sunset:"އިރުއޮއްސޭ ގަޑި",moon:"ހަނދު",moonrise:"ހަނދު އަރާ ގަޑި",moonset:"ހަނދު އޮއްސޭ ގަޑި",moonPos:"މިހާރު ހަނދު އޮތް ތަން",skyPos:"މިހާރު އިރާއި ހަނދު — އެއް އުޑު",sunWord:"އިރު",belowWord:"އުޑުގެ ދަށުގައި",moonBelow:"މިހާރު ހަނދު އޮތީ އުޑުގެ ދަށުގައި",moonNextRise:"އަންނަ ހަނދު އަރާ ގަޑި",moonAlt:"އުސްމިން",moonAz:"ދިމާ",moonCalc:"މިތަނަށް ހަނދުގެ ތަން ހިސާބުކޮށްފައި (އާންމުކޮށް)",moonPhases:["އައު ހަނދު","ބޮޑުވަމުންދާ ހަނދުކޮޅު","ފުރަތަމަ ބައި","ބޮޑުވަމުންދާ ހަނދު","ފުރިހަމަ ހަނދު","މަދުވަމުންދާ ހަނދު","ފަހު ބައި","މަދުވަމުންދާ ހަނދުކޮޅު"],dirs8:["އުތުރު","އުތުރު އިރުމަތި","އިރުމަތި","ދެކުނު އިރުމަތި","ދެކުނު","ދެކުނު ހުޅަނގު","ހުޅަނގު","އުތުރު ހުޅަނގު"],aqi:"ވައިގެ ފެންވަރު (US AQI)",pm25:"PM2.5",
 fish:"🎣 މަސްވެރިކަމުގެ ހާލަތު",fishBest:"މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު (24 ގަޑިއިރު)",fishNote:"މިތަނުގެ މޮޑެލް ވައި އާއި ރާޅުން. ނިކުތުމުގެ ކުރިން MMS ގެ އިންޒާރު ބަލާ.",fishSiteTitle:"ދިވެހި މަސްވެރިކަން",fishSiteSub:"މިހާރުގެ ކަނޑުގެ ހާލަތު، މަސްވެރިކަމަށް އެންމެ ރަނގަޅު ވަގުތު، އަމާޒުކުރެވޭ މަސް، މަސްވެރިކަން ކުރާ ގޮތްތައް އަދި ކުރިއަށް އޮތް 7 ދުވަހުގެ ހާލަތު.",fishSiteBtn:"ދިވެހި މަސްވެރިކަން ހުޅުވާ ↗",
-dlTitle:"PC ގައި ދިވެހި މޫސުން ބޭނުންކުރޭ",dlWin:"⬇ PC އަށް ޑައުންލޯޑް ކުރޭ (EXE) · Windows 10/11",appTitle:"📱 ފޯނުގައި އެޕެއްގެ ގޮތުގައި ބޭނުންކުރޭ",appIos:"iPhone: Safari ގައި ހުޅުވާ → Share ⬆ → Add to Home Screen",appAndroid:"Android: Chrome ގައި ހުޅުވާ → ⋮ މެނޫ → Install app / Add to Home screen",appOffline:"އެޕެއްގެ ގޮތުގައި މަސައްކަތްކުރާނެ — އޮފްލައިންގައިވެސް އެންމެ ފަހުގެ މޫސުން ދައްކާނެ.",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑް ކޮށް ދެފަހަރު ފިތާލައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway އަށް ފިތާލާ.",
+dlTitle:"PC ގައި ދިވެހި މޫސުން ބޭނުންކުރޭ",dlWin:"⬇ PC އަށް ޑައުންލޯޑް ކުރޭ (EXE) · Windows 10/11",appTitle:"📱 ފޯނުގައި އެޕެއްގެ ގޮތުގައި ބޭނުންކުރޭ",appIos:"iPhone: Safari ގައި ހުޅުވާ → Share ⬆ → Add to Home Screen",appAndroid:"Android: Chrome ގައި ހުޅުވާ → ⋮ މެނޫ → Install app / Add to Home screen",appOffline:"އެޕެއްގެ ގޮތުގައި މަސައްކަތްކުރާނެ — އޮފްލައިންގައިވެސް އެންމެ ފަހުގެ މޫސުން ދައްކާނެ.",installBtn:"📲 އެޕެއްގެ ގޮތުގައި އިންސްޓޯލް ކުރޭ",installedBtn:"✓ އިންސްޓޯލް ކުރެވިއްޖެ",isClose:"އެނގިއްޖެ",isIosTitle:"📲 iPhone ގައި އިންސްޓޯލް ކުރޭ",isIosBody:"<ol><li>Safari ގެ ދަށުގައި <b>Share ⬆</b> އަށް ފިތާލާ</li><li><b>Add to Home Screen</b> އަށް ފިތާލާ</li><li><b>Add</b> އަށް ފިތާލާ — ނިމިއްޖެ ✓</li></ol><p>Apple އިން އެއް ފިތުމުން އިންސްޓޯލް ކުރުމަށް ހުއްދަ ނުދޭ، އެހެންކަމުން މި 3 ފިތުން ބޭނުންވޭ.</p>",isIosOtherTitle:"📲 ފުރަތަމަ Safari ގައި ހުޅުވާ",isIosOtherBody:"<p>iPhone ގައި އިންސްޓޯލް ކުރެވޭނީ <b>Safari</b> އިން މަތިންނެވެ. <b>dhivehi-weather.pages.dev</b> Safari ގައި ހުޅުވައިގެން އަލުން އިންސްޓޯލް ބަޓަނަށް ފިތާލާ.</p>",isAndroidTitle:"📲 Android ގައި އިންސްޓޯލް ކުރޭ",isAndroidBody:"<ol><li>Chrome <b>⋮ މެނޫ</b> އަށް ފިތާލާ</li><li><b>Install app</b> / <b>Add to Home screen</b> އަށް ފިތާލާ</li><li><b>Install</b> އަށް ފިތާލާ — ނިމިއްޖެ ✓</li></ol>",isDeskTitle:"📲 އެޕެއްގެ ގޮތުގައި އިންސްޓޯލް ކުރޭ",isDeskBody:"<ol><li>ބްރައުޒަރުގެ އެޑްރެސް ބާރުގައި <b>install icon</b> އަށް ފިތާލާ، ނުވަތަ <b>⋮ މެނޫ</b> ހުޅުވާ</li><li><b>Install Dhivehi Weather</b> ހޮވާ</li></ol>",dlPcNote:"އިންސްޓޯލް ކުރުމެއް ނެތް — ޑައުންލޯޑް ކޮށް ދެފަހަރު ފިތާލައިގެން ހުޅުވާ. ފުރަތަމަ ފަހަރު Windows އިން “Windows protected your PC” ދައްކައިފިނަމަ More info → Run anyway އަށް ފިތާލާ.",
 foot:"ބްރައުޒަރުގައި ލައިވް: Open-Meteo ފޯރުކާސްޓު އާއި ކަނޑުގެ މައުލޫމާތު، Rainbow ވާރޭ، VRMM METAR މަޝާހަދާ، MMS ގެ ރަސްމީ އިންޒާރު، NASA GIBS Himawari ސެޓެލައިޓް، ވާރޭ: LibreWXR (NOAA RRQPE/ECMWF) CC-BY-4.0، Natural Earth ސަރަހައްދުތައް، ލޭބަލެއް ނެތް Esri މެޕް. އެކައުންޓެއް ނެތް.",
 footWarn:"ފޯރުކާސްޓަށްވުރެ ރަސްމީ އިންޒާރަށް އިތުބާރުކުރޭ. MMS އާއި NDMA ގެ އިރުޝާދަށް ތަބާވޭ.",
 wxFail:"މޫސުމުގެ މައުލޫމާތު ނުލިބުނު. ކަނެކްޝަން ބަލައި އަޕްޑޭޓްކުރޭ އަށް ފިތާލާ — ހަދާފައިވާ ނަންބަރެއް ނުދައްކާނެ.",
@@ -580,7 +597,7 @@ function condIcon(code,isDay){
   if(code>=45)return"🌫️";if(code===3)return"☁️";if(code===2)return isDay?"⛅":"☁️";
   if(code===1)return isDay?"🌤️":"🌙";return isDay?"☀️":"🌙";}
 function condText(code){return t("cond")[code]||t("cond")[2]}
-/* v2.1.37: real abort on timeout (the old timer only rejected the promise
+/* v2.1.38: real abort on timeout (the old timer only rejected the promise
    and left the request running), timer always cleared, and the body read
    (json/text) sits inside the same deadline so a stalled body cannot hang
    a card forever. fetchT returns the Response (headers); jget/tget read. */
@@ -744,7 +761,7 @@ function loadWx(){
 }
 var GOV_URL="https://kodibro.github.io/dhivehi-weather/data/gov.json";
 var govLastTry=0;
-/* Rainbow proxy, with an honest Open-Meteo minutely_15 fallback (v2.1.37):
+/* Rainbow proxy, with an honest Open-Meteo minutely_15 fallback (v2.1.38):
    precipitation is mm per 15 min, shown as a stepped mm/h rate and labelled
    as the 15-min model wherever it renders — never dressed as Rainbow. */
 function loadRainbow(){
@@ -975,7 +992,7 @@ function renderSea(){
     stat(t("tide"),'<span class="num">'+(m.sea_level_height_msl>=0?"+":"")+num(m.sea_level_height_msl,2)+' m</span>')+
     '</div><p class="note">Open-Meteo Marine · '+esc(t("updated"))+' <span class="num">'+fmtTime(new Date(D.at||Date.now()))+'</span></p>';
 }
-/* ---------- tide (v2.1.31, merged v2.1.37): high/low restored from the old app, new design.
+/* ---------- tide (v2.1.31, merged v2.1.38): high/low restored from the old app, new design.
    Source is the Open-Meteo Marine hourly sea_level_height_msl already fetched
    in marineUrl (3 days). Extrema are derived from the hourly values with
    parabolic interpolation; the curve is a Catmull-Rom spline through the same
@@ -1505,7 +1522,7 @@ function applyLang(){
   $("#camsTitle").textContent=t("cams");$("#camsSub").textContent=t("camsSub");
   $("#sunTitle").textContent=t("sun");$("#fishTitle").textContent=t("fish");
   $("#fishSiteTitle").textContent=t("fishSiteTitle");$("#fishSiteSub").textContent=t("fishSiteSub");$("#fishSiteBtn").textContent=t("fishSiteBtn");
-  $("#dlTitle").textContent=t("dlTitle");$("#dlWin").textContent=t("dlWin");$("#dlPcNote").textContent=t("dlPcNote");$("#appTitle").textContent=t("appTitle");$("#appIos").textContent=t("appIos");$("#appAndroid").textContent=t("appAndroid");$("#appOffline").textContent=t("appOffline");
+  $("#dlTitle").textContent=t("dlTitle");$("#dlWin").textContent=t("dlWin");$("#dlPcNote").textContent=t("dlPcNote");$("#appTitle").textContent=t("appTitle");$("#appIos").textContent=t("appIos");$("#appAndroid").textContent=t("appAndroid");$("#appOffline").textContent=t("appOffline");paintInstall();
   $("#footNote").textContent=t("foot");$("#footWarn").textContent=t("footWarn");
   $$("[data-collapse]").forEach(function(b){
     var p=b.closest(".panel");b.textContent=p.classList.contains("closed")?"＋":"－";});
@@ -2324,7 +2341,7 @@ function initMap(){
      Earth outlines only. */
   baseTile=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     {maxZoom:17,maxNativeZoom:17,attribution:"Imagery © Esri, Maxar, Earthstar Geographics · Land/outlines © Natural Earth"}).addTo(map);
-  /* basemap honesty (v2.1.37): if no basemap tile ever paints, say so with
+  /* basemap honesty (v2.1.38): if no basemap tile ever paints, say so with
      Retry instead of a silent dark map; a later good tile clears it */
   var baseOk=0,baseErr=0;
   function baseFail(){
@@ -4635,12 +4652,55 @@ $$("[data-collapse]").forEach(function(b){b.onclick=function(){
   $("#wSkip").onclick=done;
   $("#welcome").className="show";paint();
 })();
+/* ---------- install as app (v2.1.38) ---------- */
+var dwInstalled=false;
+function dwStandalone(){try{return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}}
+function dwIsIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function dwIsSafariIOS(){return dwIsIOS()&&/safari/i.test(navigator.userAgent)&&!/crios|fxios|edgios|opios/i.test(navigator.userAgent)}
+function paintInstall(){
+  var done=dwStandalone()||dwInstalled;
+  ["#installBtn","#installBtn2"].forEach(function(sel){var b=$(sel);if(!b)return;
+    b.textContent=done?t("installedBtn"):t("installBtn");
+    b.classList.toggle("installed",done);b.setAttribute("aria-disabled",done?"true":"false");});
+  var c=$("#isClose");if(c)c.textContent=t("isClose");
+}
+function openInstallSheet(kind){
+  var title,body;
+  if(kind==="ios"){title=t("isIosTitle");body=t("isIosBody")}
+  else if(kind==="iosother"){title=t("isIosOtherTitle");body=t("isIosOtherBody")}
+  else if(kind==="android"){title=t("isAndroidTitle");body=t("isAndroidBody")}
+  else{title=t("isDeskTitle");body=t("isDeskBody")}
+  $("#isTitle").textContent=title;$("#isBody").innerHTML=body;
+  $("#isArrow").style.display=(kind==="ios")?"block":"none";
+  $("#installSheet").classList.add("show");paintInstall();
+}
+function dwInstallClick(){
+  if(dwStandalone()||dwInstalled)return;
+  var bip=window.__dwBIP;
+  if(bip&&bip.prompt){bip.prompt();
+    if(bip.userChoice)bip.userChoice.then(function(r){
+      if(r&&r.outcome==="accepted"){dwInstalled=true;window.__dwBIP=null;paintInstall()}
+    }).catch(function(e){console.warn('[dw] install choice',e)});
+    return;}
+  if(dwIsIOS())openInstallSheet(dwIsSafariIOS()?"ios":"iosother");
+  else if(/android/i.test(navigator.userAgent))openInstallSheet("android");
+  else openInstallSheet("desk");
+}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__dwBIP=e;paintInstall()});
+window.addEventListener("appinstalled",function(){dwInstalled=true;window.__dwBIP=null;paintInstall();
+  var sh=$("#installSheet");if(sh)sh.classList.remove("show")});
+document.addEventListener("DOMContentLoaded",function(){
+  ["#installBtn","#installBtn2"].forEach(function(sel){var b=$(sel);if(b)b.addEventListener("click",dwInstallClick)});
+  var c=$("#isClose");if(c)c.addEventListener("click",function(){$("#installSheet").classList.remove("show")});
+  var sh=$("#installSheet");if(sh)sh.addEventListener("click",function(e){if(e.target===sh)sh.classList.remove("show")});
+  paintInstall();
+});
 /* ---------- init: cache instantly, then live in parallel; refresh 15 min ---------- */
 (function init(){
   document.addEventListener("click",function(e){
     if(e.target&&e.target.closest&&e.target.closest("[data-retry-all]"))loadAll();
   });
-  /* Service worker (v2.1.37): https / localhost only, and NEVER on
+  /* Service worker (v2.1.38): https / localhost only, and NEVER on
      127.0.0.1 — the EXE serves the page there and a cached shell could
      stale-trap EXE updates. sw.js is network-first for the page itself. */
   if("serviceWorker" in navigator&&
