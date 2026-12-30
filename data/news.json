@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T08:56:32.093754Z",
-  "generatedAt": "2026-12-30T08:56:32.093754Z",
+  "checkedAt": "2026-12-30T09:01:02.254064Z",
+  "generatedAt": "2026-12-30T09:01:02.254064Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ދިވެހިންގެ ކަރާމަތާއި އަސާސީ ހައްޤުތަކަށް އިހްތިރާމްކުރުމަށް އެޗްއާރުސީއެމުން އިންޑިއާއަށް ގޮވާލައިފި",
+      "url": "https://voice.mv/story/dhivehinge-karaamathaai-asaasee-haqquthakah-ihuthiraam-kurumah-hrcm-in-india-ah-301220261400",
+      "publishedAt": "2026-12-30T09:00:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޑީކެޑްސް ނެކްސްޓް ޖެން ކަޕްގެ ދަނޑުގައި ވިޔަފާރި ބެނާ ބަދަލުގައި ދީނީ ނަސޭހަތް",
@@ -127,12 +133,6 @@
       "title": "Cuba hamala gairu gaanoonee: 100 ah vure gina gaanoonee maahirun",
       "url": "https://dhauru.com/post/world/47625",
       "publishedAt": "2026-12-30T05:50:01Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ސަފާރީއެއްގައި ބަނގުރަލުގެ ވިޔަފާރިކުރި ބަޔަކު ހައްޔަރުކޮށްފި",
-      "url": "https://voice.mv/story/safari-ehgai-banguraluge-viyafaari-kuri-bayaku-hayyaru-koffi-301220261050",
-      "publishedAt": "2026-12-30T05:50:00Z"
     },
     {
       "source": "Dhuvas",
