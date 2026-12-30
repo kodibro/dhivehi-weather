@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T10:34:44.679827Z",
-  "generatedAt": "2026-12-30T10:34:44.679827Z",
+  "checkedAt": "2026-12-30T10:39:25.746242Z",
+  "generatedAt": "2026-12-30T10:39:25.746242Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މިނިސްޓަރު ފެންވަރުގައި ޖާބިރު ރައީސުލްޖުމްހޫރިއްޔާގެ ޓޫރިޒަމް މަންދޫބަކަށް އައްޔަނުކޮށްފި",
+      "url": "https://voice.mv/story/minister-fenvarugai-jabir-raeesuljumhooriyyaage-tourism-mandhoobakah-301220261518",
+      "publishedAt": "2026-12-30T10:18:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Minister fenvaru gai, Raees ge tourism advisor akah Jabir ayyankohfi",
@@ -133,12 +139,6 @@
       "title": "އުރީދޫ ފަން ރަން އަންނަ ޖެނުއަރީ 29 ގައި ބާއްވަނީ",
       "url": "https://voice.mv/story/ooredoo-fun-run-anna-january-29-gai-baavvanee-301220261225",
       "publishedAt": "2026-12-30T07:25:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބޭރަށް ދަތުރުކުރާ ދިވެހިން ޓްރެވަލް އިންޝުއަރެންސް ނެގުމަށް އިލްތިމާސްކޮށްފި",
-      "url": "https://voice.mv/story/beyrah-dhathuru-kuraa-dhivehin-travel-insurance-negumah-ilthimaas-koffi-301220261218",
-      "publishedAt": "2026-12-30T07:18:00Z"
     },
     {
       "source": "Dhuvas",
