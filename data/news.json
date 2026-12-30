@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T06:23:47.422022Z",
-  "generatedAt": "2026-12-30T06:23:47.422022Z",
+  "checkedAt": "2026-12-30T06:28:23.994562Z",
+  "generatedAt": "2026-12-30T06:28:23.994562Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އިކްރާމް އިންޑިއާއަށް ނޭރުވި މައްސަލަ ބަލަމުންދާ ކަމަށް އެ ގައުމުން ބުނެފި",
+      "url": "https://dhuvas.mv/story/ikran-india-ah-neyruvi-massala-balamundhaa-kamah-e-gaumun-bunefi-301220261102",
+      "publishedAt": "2026-12-30T06:02:34Z"
+    },
     {
       "source": "VOICE",
       "title": "ހާވަރޑް މެޑިކަލް ސްކޫލްގެ ޕްރޮފެސަރަކު އިސްލާމްދީން ޤަބޫލުކޮށްފި",
@@ -157,12 +163,6 @@
       "title": "Ikram India ah vana nudhee fonuvaali massala balamun dhaa kamah India in bunefi",
       "url": "https://dhauru.com/post/news/47620",
       "publishedAt": "2026-12-29T15:05:55Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އިންޑިއާއަށް ދިއުމުން ފޯނު އަތުލައި ކާނެ ބޯނެ އެއްޗެއް ނުދީ ނަމާދެއްވެސް ކުރަން ފުރުސަތު ނުދީ އަނބުރާ ފޮނުވާލި: އިކްރާމް",
-      "url": "https://dhuvas.mv/story/india-ah-dhiumun-foanu-athulai-kaane-boane-ehccheh-nudhee-namaadhehves-kuran-291220261756",
-      "publishedAt": "2026-12-29T12:56:00Z"
     }
   ],
   "x": {
