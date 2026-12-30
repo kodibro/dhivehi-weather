@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T06:46:50.805521Z",
-  "generatedAt": "2026-12-30T06:46:50.805521Z",
+  "checkedAt": "2026-12-30T06:51:39.676789Z",
+  "generatedAt": "2026-12-30T06:51:39.676789Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ރާއްޖެއިން ބޭރަށް ދަތުރު ކުރާ ފަރާތްތަކުން ވިސާއާ މޫސުމަށް ސަމާލުވުމަށް އިލްތިމާސްކޮށްފި",
+      "url": "https://dhuvas.mv/story/raajjein-beyrah-dhathuru-kuraa-faraaiythakun-visa-aai-moosumah-samaalu-vumah-301220261132",
+      "publishedAt": "2026-12-30T06:32:59Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އިކްރާމް އިންޑިއާއަށް ނޭރުވި މައްސަލަ ބަލަމުންދާ ކަމަށް އެ ގައުމުން ބުނެފި",
@@ -151,12 +157,6 @@
       "title": "Dollar maarunukuraa resort thah konme dhuvahaku joorimanaa kurun March mahah faskohfi",
       "url": "https://dhauru.com/post/news/47621",
       "publishedAt": "2026-12-29T17:30:35Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކިއުބާގައި ތިބި ދިވެހިން ވޮޝިންގޓަން އެމްބަސީގައި ރަޖިސްޓްރީވުމަށް އެދިއްޖެ",
-      "url": "https://dhuvas.mv/story/cuba-gai-thibi-dhivehin-voshingtan-embaseegai-rajistreevumah-edhijje-291220262117",
-      "publishedAt": "2026-12-29T16:17:00Z"
     },
     {
       "source": "Dhauru",
