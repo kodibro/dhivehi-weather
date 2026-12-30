@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T10:02:27.424729Z",
-  "generatedAt": "2026-12-30T10:02:27.424729Z",
+  "checkedAt": "2026-12-30T10:06:59.851821Z",
+  "generatedAt": "2026-12-30T10:06:59.851821Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Minister fenvaru gai, Raees ge tourism advisor akah Jabir ayyankohfi",
+      "url": "https://dhauru.com/post/news/47630",
+      "publishedAt": "2026-12-30T10:03:01Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ޖާބިރަށް ޓޫރިޒަމް އެޑްވައިޒަރުކަން މިނިސްޓަރު ފެންވަރުގައި ދީފި",
@@ -157,12 +163,6 @@
       "title": "Cuba hamala gairu gaanoonee: 100 ah vure gina gaanoonee maahirun",
       "url": "https://dhauru.com/post/world/47625",
       "publishedAt": "2026-12-30T05:50:01Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Hawks in Kamadhoo chuttee package thakeh tha'aarafkoffi",
-      "url": "https://dhauru.com/post/business/47624",
-      "publishedAt": "2026-12-30T05:19:04Z"
     }
   ],
   "x": {
