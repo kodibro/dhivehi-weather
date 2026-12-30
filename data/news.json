@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T09:42:31.428892Z",
-  "generatedAt": "2026-12-30T09:42:31.428892Z",
+  "checkedAt": "2026-12-30T09:47:04.910901Z",
+  "generatedAt": "2026-12-30T09:47:04.910901Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -80,12 +81,6 @@
       "publishedAt": "2026-12-30T09:30:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "India- Raajje: Aa usooleh neiykan foreign ministry in saafu koh dheefi",
-      "url": "https://sun.mv/232712",
-      "publishedAt": "2026-12-30T09:16:42Z"
-    },
-    {
       "source": "Dhauru",
       "title": "India himeneyhen gaumuthaka muaamalaaiy kurumah aa usooleh nuhadhan: Foreign Ministry",
       "url": "https://dhauru.com/post/news/47628",
@@ -104,40 +99,10 @@
       "publishedAt": "2026-12-30T09:00:00Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Mi aharu BML in 985 Million dollar vikkaifi",
-      "url": "https://sun.mv/232711",
-      "publishedAt": "2026-12-30T08:53:27Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Roadhamahah genna haafizunnah 45 dhuvahuge haassa visa eh dheyn iulaanukoffi",
-      "url": "https://sun.mv/232710",
-      "publishedAt": "2026-12-30T08:37:49Z"
-    },
-    {
       "source": "VOICE",
       "title": "ޑީކެޑްސް ނެކްސްޓް ޖެން ކަޕްގެ ދަނޑުގައި ވިޔަފާރި ބެނާ ބަދަލުގައި ދީނީ ނަސޭހަތް",
       "url": "https://voice.mv/story/dekeds-nextgen-cupge-dhandugai-viyafaari-banner-badhalugai-dheenee-nasheyhayy-301220261334",
       "publishedAt": "2026-12-30T08:34:00Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Male' bandharaai Hithadhoo bandharaa dhemedhu schedule cargo khidhumaiy fashan thayaaruvanee",
-      "url": "https://sun.mv/232709",
-      "publishedAt": "2026-12-30T08:19:41Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Chutty ah beyrah dhaa dhivehin Visa aai Insuarance kashavaru kuran edhijje",
-      "url": "https://sun.mv/232708",
-      "publishedAt": "2026-12-30T07:52:44Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Baazaarugai bihaai fiyaage agu heyovaan fashaifi, case adhi basthaa 550 RF ah",
-      "url": "https://sun.mv/232707",
-      "publishedAt": "2026-12-30T07:30:24Z"
     },
     {
       "source": "Dhuvas",
