@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T13:22:29.900107Z",
-  "generatedAt": "2026-12-30T13:22:29.900107Z",
+  "checkedAt": "2026-12-30T13:27:05.808741Z",
+  "generatedAt": "2026-12-30T13:27:05.808741Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އަރަބިއްޔާގެ އާ އިމާރާތުގައި ކިޔަވައިދޭނީ އެއް ދަންފަޅިއަށް، އާ ދިރާސީ އަހަރު ހުޅުވާނެ",
+      "url": "https://dhuvas.mv/story/arabiyyaage-aa-imaaraathugai-kiyavaidheyny-1-dhanfalhi-ah-aa-dhiraasee-aharu-301220261802",
+      "publishedAt": "2026-12-30T13:02:37Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އެމްއެންޔޫގެ ފުރަތަމަ ސެކިއުރިޓީ ރިސާޗް ފެލޯޝިޕް ފުރިހަމަކުރި ފެލޯއަށް ސެޓްފިކެޓް ދީފި",
@@ -144,12 +150,6 @@
       "source": "VOICE",
       "title": "ހާރިޖީ މުއާމަލާތްތައް ދަނީ އޮންނަ އުސޫލުން، ބަދަލެއް ނާދޭ: ހާރިޖިއްޔާ",
       "url": "https://voice.mv/story/khaarijee-muaamalaathtah-dhanee-onna-usoolun-badhaleh-naadhey-dhivehi-301220261430",
-      "publishedAt": "2026-12-30T09:30:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ދޯންޏެއްގައި 2327 ފުޅި، 4431 ދަޅު އަދި ތިން ޕެކެޓު ބަނގުރާ އުފުލަމުންދިޔަ ހަ މީހަކު ހައްޔަރު",
-      "url": "https://dhuvas.mv/story/dhoangnehgai-2327-fulhi-4431-dhalhu-adhi-3-packet-banguraa-ufulamundhiya-6-301220261430",
       "publishedAt": "2026-12-30T09:30:00Z"
     },
     {
