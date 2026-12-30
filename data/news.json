@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T12:59:26.194928Z",
-  "generatedAt": "2026-12-30T12:59:26.194928Z",
+  "checkedAt": "2026-12-30T13:03:55.195120Z",
+  "generatedAt": "2026-12-30T13:03:55.195120Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އެމްއެންޔޫގެ ފުރަތަމަ ސެކިއުރިޓީ ރިސާޗް ފެލޯޝިޕް ފުރިހަމަކުރި ފެލޯއަށް ސެޓްފިކެޓް ދީފި",
+      "url": "https://dhuvas.mv/story/mnu-ge-furathama-security-research-fellowship-furihama-kuri-furathama-fellow-ah-301220261745",
+      "publishedAt": "2026-12-30T12:45:28Z"
+    },
     {
       "source": "VOICE",
       "title": "އެމްއެންޔޫގެ ފުރަތަމަ ސެކިއުރިޓީ ރިސާޗް ފެލޯޝިޕް ފުރިހަމަކޮށް ސެޓްފިކެޓް ދީފި",
@@ -157,12 +163,6 @@
       "title": "Nolhivaranfarun ruh kendi mahsalagai meehaku hayyarukoffi",
       "url": "https://dhauru.com/post/news/47627",
       "publishedAt": "2026-12-30T09:01:45Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ގދ. ތިނަދޫގައި މާބަނޑު އަންހެނަކަށް ނުބައި ބޭހެއް ދިން މައްސަލަ ބަލަން ފަށައިފި",
-      "url": "https://dhuvas.mv/story/gdh-thinadhoo-gai-maabandu-anhenakah-nubai-beyheh-dhin-massala-balan-fashaifi-301220261225",
-      "publishedAt": "2026-12-30T07:25:55Z"
     }
   ],
   "x": {
