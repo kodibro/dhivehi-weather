@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T02:31:32.297126Z",
-  "generatedAt": "2026-12-30T02:31:32.297126Z",
+  "checkedAt": "2026-12-30T02:36:19.260397Z",
+  "generatedAt": "2026-12-30T02:36:19.260397Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -36,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Cuba hamalaathaka gulhigen UN ga France aa UK in US aa dhekolhu hadhaifi",
+      "url": "https://dhauru.com/post/world/47622",
+      "publishedAt": "2026-12-30T02:36:21Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ޑޮލަރު މާރުކުރުމުގެ ޖޫރިމަނާ އުސޫލަށް އަމަލުކުރުން މާޗާ ހަމައަށް ފަސްކޮށްފި",
@@ -145,12 +151,6 @@
       "title": "ސިންގަޕޫރުގައި ހުންނަ ރާއްޖޭގެ ސަފީރު، ލުވެއިޒް އިސްތިއުފާ ދެއްވައިފި",
       "url": "https://voice.mv/story/singapore-gai-hunna-raajjey-ge-safeer-luvaiz-isthiufa-dhevvaifi-291220261615",
       "publishedAt": "2026-12-29T11:15:33Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "VIDEO STORY - December ga thiyaagi masverikameh",
-      "url": "https://dhauru.com/post/video-story/47616",
-      "publishedAt": "2026-12-29T11:10:29Z"
     },
     {
       "source": "VOICE",
