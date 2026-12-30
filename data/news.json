@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T14:55:26.853481Z",
-  "generatedAt": "2026-12-30T14:55:26.853481Z",
+  "checkedAt": "2026-12-30T15:00:02.770835Z",
+  "generatedAt": "2026-12-30T15:00:02.770835Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Lh. atholhu gai dhathuru kuramun dhiya RTL launch ferry eh roave andhanee",
+      "url": "https://dhauru.com/post/news/47634",
+      "publishedAt": "2026-12-30T14:57:52Z"
+    },
     {
       "source": "VOICE",
       "title": "ޒަކާތު ފަންޑުން 17 ދަރިވަރަކަށް މަތީ ތަޢުލީމުގެ ސްކޮލަޝިޕް ދީފި",
@@ -157,12 +163,6 @@
       "title": "India himeneyhen gaumuthaka muaamalaaiy kurumah aa usooleh nuhadhan: Foreign Ministry",
       "url": "https://dhauru.com/post/news/47628",
       "publishedAt": "2026-12-30T09:05:22Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Nolhivaranfarun ruh kendi mahsalagai meehaku hayyarukoffi",
-      "url": "https://dhauru.com/post/news/47627",
-      "publishedAt": "2026-12-30T09:01:45Z"
     }
   ],
   "x": {
