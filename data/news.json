@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T04:26:40.350678Z",
-  "generatedAt": "2026-12-30T04:26:40.350678Z",
+  "checkedAt": "2026-12-30T04:31:13.701350Z",
+  "generatedAt": "2026-12-30T04:31:13.701350Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ފުޓްބޯޅަ ލެޖެންޑް، ޖޭޖޭ އޮކޯޗާ ބަލައި ދިޔަ ޖެޓް ވެއްޓި ބަޔަކު މަރުވެއްޖެ",
+      "url": "https://voice.mv/story/football-legend-jay-jay-okocha-balai-dhiya-jet-vetti-bayaku-maruvejje-301220260923",
+      "publishedAt": "2026-12-30T04:23:37Z"
+    },
     {
       "source": "Dhauru",
       "title": "Hasina Bangladesh ah dhaan ulhunee amilla ah: India",
@@ -157,12 +163,6 @@
       "title": "ހޯރްމުޒް ކަނޑުއޮޅިން އުޅަނދަކަށް ދިން ހަމަލާއެއްގައި އިންޑިއާ ފަޅުވެރިއަކު މަރުވެއްޖެ",
       "url": "https://voice.mv/story/hurmuz-kanduolhin-dhathurukuri-ulhandhakah-dhin-hamalaagai-india-falhuveriaku-291220261520",
       "publishedAt": "2026-12-29T10:20:53Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ކ.ހުރާއިން ބަންޑާރަ ގޯތި ލިބޭ ފަރާތްތަކުގެ ދާއިމީ ލިސްޓް އާންމުކޮށްފި",
-      "url": "https://voice.mv/story/k-hura-in-bandaara-goathi-libey-meehunge-dhaaimee-list-iulaan-kohffi-291220261447",
-      "publishedAt": "2026-12-29T09:47:29Z"
     }
   ],
   "x": {
