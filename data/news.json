@@ -1,13 +1,14 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T08:05:57.528478Z",
-  "generatedAt": "2026-12-30T08:05:57.528478Z",
+  "checkedAt": "2026-12-30T08:10:27.181211Z",
+  "generatedAt": "2026-12-30T08:10:27.181211Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "ok",
-      "count": 6
+      "status": "unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "count": 0
     },
     {
       "name": "Mihaaru",
@@ -35,7 +36,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
@@ -56,18 +57,6 @@
   ],
   "items": [
     {
-      "source": "Sun Online",
-      "title": "Chutty ah beyrah dhaa dhivehin Visa aai Insuarance kashavaru kuran edhijje",
-      "url": "https://sun.mv/232708",
-      "publishedAt": "2026-12-30T07:52:44Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Baazaarugai bihaai fiyaage agu heyovaan fashaifi, case adhi basthaa 550 RF ah",
-      "url": "https://sun.mv/232707",
-      "publishedAt": "2026-12-30T07:30:24Z"
-    },
-    {
       "source": "VOICE",
       "title": "އުރީދޫ ފަން ރަން އަންނަ ޖެނުއަރީ 29 ގައި ބާއްވަނީ",
       "url": "https://voice.mv/story/ooredoo-fun-run-anna-january-29-gai-baavvanee-301220261225",
@@ -86,22 +75,10 @@
       "publishedAt": "2026-12-30T07:16:55Z"
     },
     {
-      "source": "Sun Online",
-      "title": "India ge ithuru fathuruverinnah maruhabaa kiyan thayyaaru: Minister Ameen",
-      "url": "https://sun.mv/232706",
-      "publishedAt": "2026-12-30T07:16:16Z"
-    },
-    {
       "source": "Dhauru",
       "title": "India meehun himeneyhen Raajjeyn abadhuves touristunnah maruhabaa kiyaane; ekan badhaleh nuvey: Ameen",
       "url": "https://dhauru.com/post/business/47626",
       "publishedAt": "2026-12-30T07:07:18Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "162 million dollar ge server scam gai Nvidia ge CEO ge kureege loabiveriyaage kunfunyakah dhauvaakoffi",
-      "url": "https://sun.mv/232705",
-      "publishedAt": "2026-12-30T07:05:33Z"
     },
     {
       "source": "Dhuvas",
@@ -110,22 +87,10 @@
       "publishedAt": "2026-12-30T06:52:52Z"
     },
     {
-      "source": "Sun Online",
-      "title": "Dhivehin thakaaeku, indonesia gai thaashivi flight ah eheetherikan dhinumuge inthizaamuthah fahikohdhinin : Foreign ministry",
-      "url": "https://sun.mv/232704",
-      "publishedAt": "2026-12-30T06:49:05Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ރާއްޖެއިން ބޭރަށް ދަތުރު ކުރާ ފަރާތްތަކުން ވިސާއާ މޫސުމަށް ސަމާލުވުމަށް އިލްތިމާސްކޮށްފި",
       "url": "https://dhuvas.mv/story/raajjein-beyrah-dhathuru-kuraa-faraaiythakun-visa-aai-moosumah-samaalu-vumah-301220261132",
       "publishedAt": "2026-12-30T06:32:59Z"
-    },
-    {
-      "source": "Sun Online",
-      "title": "Bangladesh ge hamanujehunthakugai maruvi meehunge adhadhu 17 ah araifi",
-      "url": "https://sun.mv/232703",
-      "publishedAt": "2026-12-30T06:19:17Z"
     },
     {
       "source": "Dhuvas",
