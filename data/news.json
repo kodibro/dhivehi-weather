@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T05:55:01.878748Z",
-  "generatedAt": "2026-12-30T05:55:01.878748Z",
+  "checkedAt": "2026-12-30T06:00:04.480869Z",
+  "generatedAt": "2026-12-30T06:00:04.480869Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މެލޭޝިއާއަށް ދަތުރުކުރާ ދިވެހިން ސްކޭމްތަކަށް ސަމާލުވުމަށް އިލްތިމާސްކޮށްފި",
+      "url": "https://voice.mv/story/malaysia-ah-dhathuru-kuraa-dhivehin-scam-thakah-samaalu-vumah-ilthimaas-koffi-301220261056",
+      "publishedAt": "2026-12-30T05:56:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Cuba hamala gairu gaanoonee: 100 ah vure gina gaanoonee maahirun",
@@ -151,12 +157,6 @@
       "title": "Ikram India ah vana nudhee fonuvaali massala balamun dhaa kamah India in bunefi",
       "url": "https://dhauru.com/post/news/47620",
       "publishedAt": "2026-12-29T15:05:55Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އިކްރާމް އިންޑިއާއަށް އެތެރެ ނުވެވުނު މައްސަލަ، ކަންކުރީ ވަރަށް ދެރަވަރުކޮށް: އިކްރާމް",
-      "url": "https://voice.mv/story/ikram-india-ah-ethere-nuvevunu-massala-kan-hingai-dhiyaee-varah-dheravarukoh-291220261825",
-      "publishedAt": "2026-12-29T13:25:00Z"
     },
     {
       "source": "Dhuvas",
