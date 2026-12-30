@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T11:02:32.710817Z",
-  "generatedAt": "2026-12-30T11:02:32.710817Z",
+  "checkedAt": "2026-12-30T11:07:03.435124Z",
+  "generatedAt": "2026-12-30T11:07:03.435124Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޑްރޯން ޝޯ އާއި ހަވާރުވުމާއެކު، ހުޅުމާލޭގައި އާ އަހަރު ކުލަގަދަކޮށް ފާހަގަކުރަނީ",
+      "url": "https://voice.mv/story/drone-show-aai-havaaeruvumaaeku-hulhumale-gai-aa-aharu-kulagadhakoh-faahaga-301220261606",
+      "publishedAt": "2026-12-30T11:06:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ގދ.ތިނަދޫ ރޭޕް މައްސަލާގައި ހައްޔަރުކުރި މީހުން އަދިވެސް ތިބީ ބަންދުގައި: ފުލުހުން",
@@ -127,12 +133,6 @@
       "title": "ދިވެހިންގެ ކަރާމަތާއި އަސާސީ ހައްޤުތަކަށް އިހްތިރާމްކުރުމަށް އެޗްއާރުސީއެމުން އިންޑިއާއަށް ގޮވާލައިފި",
       "url": "https://voice.mv/story/dhivehinge-karaamathaai-asaasee-haqquthakah-ihuthiraam-kurumah-hrcm-in-india-ah-301220261400",
       "publishedAt": "2026-12-30T09:00:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ޑީކެޑްސް ނެކްސްޓް ޖެން ކަޕްގެ ދަނޑުގައި ވިޔަފާރި ބެނާ ބަދަލުގައި ދީނީ ނަސޭހަތް",
-      "url": "https://voice.mv/story/dekeds-nextgen-cupge-dhandugai-viyafaari-banner-badhalugai-dheenee-nasheyhayy-301220261334",
-      "publishedAt": "2026-12-30T08:34:00Z"
     },
     {
       "source": "Dhuvas",
