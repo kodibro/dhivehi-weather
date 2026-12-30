@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-30T11:20:42.138691Z",
-  "generatedAt": "2026-12-30T11:20:42.138691Z",
+  "checkedAt": "2026-12-30T11:25:12.668398Z",
+  "generatedAt": "2026-12-30T11:25:12.668398Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އުރީދޫ ފަން ރަން ބާއްވާ އާ ތާރީހަކީ ޖެނުއަރީ 29",
+      "url": "https://dhuvas.mv/story/ooredoo-fun-run-baavvaa-aa-thaareehaky-january-29-301220261613",
+      "publishedAt": "2026-12-30T11:13:26Z"
+    },
     {
       "source": "VOICE",
       "title": "ޑްރޯން ޝޯ އާއި ހަވާ އެރުވުމާއެކު، ހުޅުމާލޭގައި އާ އަހަރު ކުލަގަދަކޮށް ފާހަގަކުރަނީ",
@@ -145,12 +151,6 @@
       "title": "ގދ. ތިނަދޫގައި މާބަނޑު އަންހެނަކަށް ނުބައި ބޭހެއް ދިން މައްސަލަ ބަލަން ފަށައިފި",
       "url": "https://dhuvas.mv/story/gdh-thinadhoo-gai-maabandu-anhenakah-nubai-beyheh-dhin-massala-balan-fashaifi-301220261225",
       "publishedAt": "2026-12-30T07:25:55Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ހަވާއީގެ ކީލައުއެއާ އަލިފާން ފަރުބަދައިން ރެކޯޑް މިންވަރަކަށް ދިޔާ އަލިފާން ފައިބައިފި",
-      "url": "https://dhuvas.mv/story/hawaii-ge-kilauea-alifaan-farubadhain-record-minvarakah-dhiyaa-alifaan-faibaifi-301220261216",
-      "publishedAt": "2026-12-30T07:16:55Z"
     },
     {
       "source": "Dhauru",
