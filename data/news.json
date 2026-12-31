@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T03:53:12.394819Z",
-  "generatedAt": "2026-12-31T03:53:12.394819Z",
+  "checkedAt": "2026-12-31T03:57:57.171145Z",
+  "generatedAt": "2026-12-31T03:57:57.171145Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -63,6 +62,30 @@
       "publishedAt": "2026-12-31T03:45:00Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Naazuku hangadah faruvaakuran jehilunveytha? Skincare feshumuge kurin mikankan dheneganey",
+      "url": "https://sun.mv/232732",
+      "publishedAt": "2026-12-31T03:31:52Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "AI beynunkohgen janavaaruthakaa vaahakadhekkeyne goiy hoadhumah 10 million dollaruge mubaaraatheh iulaankohfi",
+      "url": "https://sun.mv/232733",
+      "publishedAt": "2026-12-31T03:30:41Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Pakistan thari akaa eku lavakiyumun, filmy dhaairaage is baehgge faadukiyun Neetu ah",
+      "url": "https://sun.mv/232731",
+      "publishedAt": "2026-12-31T03:28:30Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "'Dar-E-Nijat' ge fahu episode, khaasakuranee India adhi Bangladesh ah: Umera Ahmed",
+      "url": "https://sun.mv/232730",
+      "publishedAt": "2026-12-31T03:26:51Z"
+    },
+    {
       "source": "VOICE",
       "title": "އަވަށްޓެރިންނެއް ކަމަކު ރާއްޖެ ކޮންޓްރޯލްކުރުމުގެ ފުރުސަތެއް ދެން ނުދޭނަން: ރައީސް",
       "url": "https://voice.mv/story/avatterinneh-kamaku-raajje-controll-kurumuge-furusateh-dhen-nudheynan-raees-311220260823",
@@ -81,10 +104,22 @@
       "publishedAt": "2026-12-31T02:34:16Z"
     },
     {
+      "source": "Sun Online",
+      "title": "CAVA mubarathuge Champion kamaeku Zhetysu AVC Womens Champions league ah Qualify vejje",
+      "url": "https://sun.mv/232729",
+      "publishedAt": "2026-12-31T01:22:39Z"
+    },
+    {
       "source": "Dhuvas",
       "title": "އަވަށްޓެރިންނަށް އިހުތިރާމް ކުރާނަން، އެކަމަކު ދާހިލީ ކަންކަމަށް ނުފޫޒު ފޯރުވުމުގެ ފުރުސަތު ނުދޭނަން: ރައީސް",
       "url": "https://dhuvas.mv/story/avatterinnah-ihuthiraam-kuraanan-ekamaku-dhaahilee-kankamah-nufoozu-foaruvumuge-301220262329",
       "publishedAt": "2026-12-30T18:29:00Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Raajje control kuran avatteri aku eba ulhey; ihuthiraam kuriyas raiy rongu huras kuriyaka nudheynan: Raees",
+      "url": "https://sun.mv/232728",
+      "publishedAt": "2026-12-30T18:08:28Z"
     },
     {
       "source": "VOICE",
