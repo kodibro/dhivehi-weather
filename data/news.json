@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T02:32:48.813850Z",
-  "generatedAt": "2026-12-31T02:32:48.813850Z",
+  "checkedAt": "2026-12-31T02:37:21.799263Z",
+  "generatedAt": "2026-12-31T02:37:21.799263Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Inthihaabee dhaairaathah alun kanda'alhai gaanoonu hadhaa majilis fulhaakuran India in commission eh hadhaifi",
+      "url": "https://dhauru.com/post/world/47638",
+      "publishedAt": "2026-12-31T02:34:16Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އަވަށްޓެރިންނަށް އިހުތިރާމް ކުރާނަން، އެކަމަކު ދާހިލީ ކަންކަމަށް ނުފޫޒު ފޯރުވުމުގެ ފުރުސަތު ނުދޭނަން: ރައީސް",
@@ -157,12 +163,6 @@
       "title": "ޑްރޯން ޝޯއާއި ހަވާ އެރުވުމާއެކު ހުޅުމާލޭގައި އާ އަހަރު ކުލަގަދަކޮށް ފާހަގަކުރަނީ",
       "url": "https://dhuvas.mv/story/drone-show-aai-havaa-eruvumaai-eku-hulhumale-gai-aa-aharu-kulagadha-koh-faahaga-301220261603",
       "publishedAt": "2026-12-30T11:03:57Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Minister fenvaru gai, Raees ge tourism advisor akah Jabir ayyankohfi",
-      "url": "https://dhauru.com/post/news/47630",
-      "publishedAt": "2026-12-30T10:03:01Z"
     }
   ],
   "x": {
