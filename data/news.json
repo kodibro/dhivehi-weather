@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T06:17:18.521121Z",
-  "generatedAt": "2026-12-31T06:17:18.521121Z",
+  "checkedAt": "2026-12-31T06:21:49.418760Z",
+  "generatedAt": "2026-12-31T06:21:49.418760Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މިއަހަރު ހަރަދުތައް ބަޖެޓްކުރި ވަރަށްވުރެ ދަށް: ފިނޭންސް",
+      "url": "https://voice.mv/story/mi-aharu-kharadhutah-budget-kuri-varahvure-dah-finance-311220261116",
+      "publishedAt": "2026-12-31T06:16:13Z"
+    },
     {
       "source": "Dhauru",
       "title": "VIDEO STORY - Aharuge vindhu 2026",
@@ -145,12 +151,6 @@
       "title": "އާރްޓީއެލްގެ ފެރީއެއްގައި އަލިފާން ރޯވެ، އަޑިއަށް ހިނގައްޖެ",
       "url": "https://dhuvas.mv/story/rtl-ferry-eggai-alifaan-roave-adiah-hingajje-301220262223",
       "publishedAt": "2026-12-30T17:23:48Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މާފިލާފުށި ކައިރިން ދަތުރު ކުރަމުންދިޔަ އާރުޓީއެލް ލޯންޗެއްގައި އަލިފާނުގެ ހާދިސާއެއް",
-      "url": "https://voice.mv/story/maafilaafushi-kairin-dhathurukuramundhiya-rtl-ferry-eh-gai-alifaan-roavejje-301220261957",
-      "publishedAt": "2026-12-30T14:57:06Z"
     },
     {
       "source": "Dhuvas",
