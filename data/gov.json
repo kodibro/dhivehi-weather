@@ -2,21 +2,35 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-31T16:48:10.093803Z",
-  "generatedAt": "2026-12-31T16:48:10.093803Z",
+  "checkedAt": "2026-12-31T16:52:54.822766Z",
+  "generatedAt": "2026-12-31T16:52:54.822766Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
     "headline": "Alert white",
-    "description": "Heavy rain and thunderstorms with gusts of 35 mph expected.",
-    "area": "From Gaafu Alif Atoll to Addu City",
-    "onset": "2026-12-22T22:00:00Z",
-    "expires": "2026-12-23T04:00:00Z",
-    "issuedAt": "2026-12-22T21:36:32Z",
-    "url": "https://cap.meteorology.gov.mv/rss/alerts/3533"
+    "description": "Heavy rain and thunderstorms expected.",
+    "area": "From Gaafu Dhaalu Atoll to Addu City",
+    "onset": "2026-12-31T17:00:00Z",
+    "expires": "2026-12-31T21:00:00Z",
+    "issuedAt": "2026-12-31T16:49:20Z",
+    "url": "https://cap.meteorology.gov.mv/rss/alerts/3534"
   },
   "alerts": [
+    {
+      "headline": "Alert white",
+      "level": "White",
+      "description": "Heavy rain and thunderstorms expected.",
+      "issuedAt": "2026-12-31T16:49:20Z",
+      "url": "https://cap.meteorology.gov.mv/rss/alerts/3534",
+      "area": "From Gaafu Dhaalu Atoll to Addu City",
+      "onset": "2026-12-31T17:00:00Z",
+      "expires": "2026-12-31T21:00:00Z",
+      "event": "Thunderstorms, Heavy rain",
+      "severity": "Minor",
+      "latMin": -0.885151,
+      "latMax": 0.53996
+    },
     {
       "headline": "Alert white",
       "level": "White",
@@ -142,20 +156,6 @@
       "severity": "Minor",
       "latMin": -0.885151,
       "latMax": 2.21073
-    },
-    {
-      "headline": "Alert Green",
-      "level": "Green",
-      "description": "Tropical Cyclone “KAANI” has weakened into a Deep Depression and now lies approximately 273 km west-northwest of Kahdhoo. The system is expected to continue moving west-northwestwards away from the Maldives and weaken further. The weather associated with the system is no longer expected to have a significant impact over the Maldives area. Hence, Alert Green (normal weather) is declared effective from 0400 hrs on 12 Dec 2026.",
-      "issuedAt": "2026-12-11T22:29:54Z",
-      "url": "https://cap.meteorology.gov.mv/rss/alerts/3523",
-      "area": "Over the country",
-      "onset": "2026-12-11T23:00:00Z",
-      "expires": "2026-12-12T05:00:00Z",
-      "event": "Tropical Cyclone",
-      "severity": "Minor",
-      "latMin": -1.078476,
-      "latMax": 7.317017
     }
   ],
   "bridge": {
