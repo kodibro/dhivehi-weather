@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T04:16:21.370210Z",
-  "generatedAt": "2026-12-31T04:16:21.370210Z",
+  "checkedAt": "2026-12-31T04:20:56.661350Z",
+  "generatedAt": "2026-12-31T04:20:56.661350Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ވިލާގެ 13 މެޗުގެ ރެކޯޑު މުގުރާލުމަށްފަހު، ފަހަތުން އަރައި ލިވަޕޫލުން ބޮޑު މޮޅެއް ހޯދައިފި",
+      "url": "https://voice.mv/story/villa-ge-13-match-ge-record-muguraalumahfahu-fahathun-arai-liverpool-in-bodu-311220260919",
+      "publishedAt": "2026-12-31T04:19:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "REPORT: Anna aharu tourism number thah rangalhu vaane; ekamaku marketing harudhanaa kuran jehey",
@@ -133,12 +139,6 @@
       "title": "ޒަކާތު ފަންޑުން 17 ދަރިވަރަކަށް މަތީ ތަޢުލީމުގެ ސްކޮލަޝިޕް ދީފި",
       "url": "https://voice.mv/story/zakath-fundun-17-dharivarakah-mathee-thauleem-ge-scholarship-dheefi-301220261942",
       "publishedAt": "2026-12-30T14:42:58Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ބޭރުފައިސާ މާރުކުރަންޖެހޭ މިންވަރު 20 އިންސައްތައަށް ދަށްކުރުމަށް އެމްއެމްއޭއިން ހުށަހަޅަނީ",
-      "url": "https://voice.mv/story/beyrufaisa-maarukuran-jehey-minvaru-20-ah-dha-ah-kurumah-mma-in-hushahalhanee-301220261829",
-      "publishedAt": "2026-12-30T13:29:44Z"
     },
     {
       "source": "Dhuvas",
