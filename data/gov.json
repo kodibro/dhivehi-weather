@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-31T01:05:31.501265Z",
-  "generatedAt": "2026-12-31T01:05:31.501265Z",
-  "error": "atoll Gaafu Alif forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-31T01:10:48.827783Z",
+  "generatedAt": "2026-12-31T01:10:48.827783Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -367,9 +367,9 @@
       "lon": 73.4,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2027-01-01T22:00",
+      "peakGustKmh": 36.0,
+      "rain48mm": 35.9,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -421,7 +421,7 @@
       "gustKmh": 16.2,
       "directionDeg": 16,
       "pressureHpa": 1011.6,
-      "tempC": 28.4,
+      "tempC": 28.1,
       "table5day": [
         {
           "date": "2026-12-31",
@@ -507,7 +507,7 @@
       "gustKmh": 32.0,
       "directionDeg": 41,
       "pressureHpa": 1011.1,
-      "tempC": 29.0,
+      "tempC": 29.5,
       "table5day": [
         {
           "date": "2026-12-31",
@@ -550,7 +550,7 @@
       "gustKmh": 18.4,
       "directionDeg": 38,
       "pressureHpa": 1011.3,
-      "tempC": 27.1,
+      "tempC": 28.1,
       "table5day": [
         {
           "date": "2026-12-31",
@@ -593,7 +593,7 @@
       "gustKmh": 14.4,
       "directionDeg": 359,
       "pressureHpa": 1011.2,
-      "tempC": 28.1,
+      "tempC": 29.2,
       "table5day": [
         {
           "date": "2026-12-31",
@@ -636,7 +636,7 @@
       "gustKmh": 14.8,
       "directionDeg": 51,
       "pressureHpa": 1010.8,
-      "tempC": 28.2,
+      "tempC": 28.7,
       "table5day": [
         {
           "date": "2026-12-31",
@@ -675,7 +675,7 @@
     "slots": [
       {
         "time": "2026-12-31T02:00",
-        "tempC": 28.6,
+        "tempC": 28.8,
         "windKmh": 18.2,
         "directionDeg": 23,
         "humidityPct": null,
@@ -684,7 +684,7 @@
       },
       {
         "time": "2026-12-31T05:00",
-        "tempC": 27.8,
+        "tempC": 29.2,
         "windKmh": 11.6,
         "directionDeg": 37,
         "humidityPct": null,
@@ -693,7 +693,7 @@
       },
       {
         "time": "2026-12-31T08:00",
-        "tempC": 29.4,
+        "tempC": 28.0,
         "windKmh": 29.6,
         "directionDeg": 30,
         "humidityPct": null,
@@ -702,7 +702,7 @@
       },
       {
         "time": "2026-12-31T11:00",
-        "tempC": 29.5,
+        "tempC": 28.3,
         "windKmh": 33.6,
         "directionDeg": 52,
         "humidityPct": null,
@@ -711,7 +711,7 @@
       },
       {
         "time": "2026-12-31T14:00",
-        "tempC": 29.3,
+        "tempC": 28.2,
         "windKmh": 30.1,
         "directionDeg": 51,
         "humidityPct": null,
@@ -720,7 +720,7 @@
       },
       {
         "time": "2026-12-31T17:00",
-        "tempC": 29.0,
+        "tempC": 28.7,
         "windKmh": 21.4,
         "directionDeg": 39,
         "humidityPct": null,
@@ -729,7 +729,7 @@
       },
       {
         "time": "2026-12-31T20:00",
-        "tempC": 27.7,
+        "tempC": 29.0,
         "windKmh": 18.7,
         "directionDeg": 23,
         "humidityPct": null,
@@ -738,7 +738,7 @@
       },
       {
         "time": "2026-12-31T23:00",
-        "tempC": 27.9,
+        "tempC": 28.7,
         "windKmh": 20.1,
         "directionDeg": 38,
         "humidityPct": null,
