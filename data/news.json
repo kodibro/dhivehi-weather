@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T13:20:38.478379Z",
-  "generatedAt": "2026-12-31T13:20:38.478379Z",
+  "checkedAt": "2026-12-31T13:25:12.114911Z",
+  "generatedAt": "2026-12-31T13:25:12.114911Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މާލެ އަދި ހުޅުމާލޭގެ 3 ސަރަހައްދަކުން މިރޭ ހަވާ އަރުވަނީ",
+      "url": "https://voice.mv/story/male-adhi-hulhumale-ge-3-sarahaddhakun-mirey-havaa-aruvanee-311220261824",
+      "publishedAt": "2026-12-31T13:24:00Z"
+    },
     {
       "source": "VOICE",
       "title": "މާލީ އެހީއަށް ޝަރުތު ހަމަވި 61 މީޑިއާއަކަށް ބަޖެޓުން ފައިސާ ދޫކުރަނީ",
@@ -133,12 +139,6 @@
       "title": "އެމްއޭސީއެލްގެ ބޯޑަށް އިޢާދު ޙަމީދު އައްޔަނުކޮށްފި",
       "url": "https://voice.mv/story/macl-ge-board-ah-iaadh-hameed-ayyanukohffi-311220261352",
       "publishedAt": "2026-12-31T08:52:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ލޯނުތައް އަދާކުރުމަށް ސަރުކާރުން 11.4 ބިލިއަން ރުފިޔާ ޚަރަދުކޮށްފި",
-      "url": "https://voice.mv/story/loan-tah-adhaa-kurumah-sarukaarun-11-4bn-rufiyaa-kharadhu-kohffi-311220261328",
-      "publishedAt": "2026-12-31T08:28:00Z"
     },
     {
       "source": "Dhuvas",
