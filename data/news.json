@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T02:37:21.799263Z",
-  "generatedAt": "2026-12-31T02:37:21.799263Z",
+  "checkedAt": "2026-12-31T02:42:00.690164Z",
+  "generatedAt": "2026-12-31T02:42:00.690164Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Hasina enburi dhiuma gulhey hamanujehunthakah fahu, Bangladesh ga salaamathee operation eh",
+      "url": "https://dhauru.com/post/world/47639",
+      "publishedAt": "2026-12-31T02:39:23Z"
+    },
     {
       "source": "Dhauru",
       "title": "Inthihaabee dhaairaathah alun kanda'alhai gaanoonu hadhaa majilis fulhaakuran India in commission eh hadhaifi",
@@ -139,12 +145,6 @@
       "title": "USD maaru kuran jehey minvaru 20% ah dhah kuran MMA in husha'halhanee",
       "url": "https://dhauru.com/post/business/47632",
       "publishedAt": "2026-12-30T12:24:04Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Ooredoo in Meedhoo ge miskiythah maraamaathukuran ehee vanee",
-      "url": "https://dhauru.com/post/business/47631",
-      "publishedAt": "2026-12-30T11:42:03Z"
     },
     {
       "source": "Dhuvas",
