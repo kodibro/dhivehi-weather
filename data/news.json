@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T10:27:46.116319Z",
-  "generatedAt": "2026-12-31T10:27:46.116319Z",
+  "checkedAt": "2026-12-31T10:32:28.344661Z",
+  "generatedAt": "2026-12-31T10:32:28.344661Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ބަދަލު ހޯދަން ނިޔާވި މީހާގެ ވާރިސުންނާ ދެކޮޅަށް ކުރި ދައުވާ ބޭރުކޮށްލައިފި",
+      "url": "https://voice.mv/story/badhalu-hoadhan-niyaavi-meehaage-vaarisunnaa-dhekolah-kuri-dhauva-beyrukohllaifi-311220261518",
+      "publishedAt": "2026-12-31T10:18:04Z"
+    },
     {
       "source": "Dhauru",
       "title": "MACL ge boad director akah Adalath ge Iyaad ayyanu kohffi",
@@ -139,12 +145,6 @@
       "title": "މާލެއާ ވިލިމާލޭ މަގު ހެދުމުގެ އަމަލީ މަސައްކަތް ފެށުމުގެ އެއްބަސްވުމުގައި ސޮއިކޮށްފި",
       "url": "https://dhuvas.mv/story/male-aai-vilimale-magu-hedhumuge-amalee-masaikaiy-feshumuge-ebbasvumugai-soi-311220261155",
       "publishedAt": "2026-12-31T06:55:43Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އިކްރާމް ފޮނުވާލުމުގައި ސިޔާސީ މަޤްޞަދެއް ނެތް: ޝާޝީ ތަރޫރު",
-      "url": "https://voice.mv/story/ikram-fonuvaalumugai-siyaasee-magsadeh-neth-shashi-tharoor-311220261135",
-      "publishedAt": "2026-12-31T06:35:34Z"
     },
     {
       "source": "Dhuvas",
