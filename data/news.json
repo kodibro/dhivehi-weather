@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T20:53:17.301307Z",
-  "generatedAt": "2026-12-31T20:53:17.301307Z",
+  "checkedAt": "2026-12-31T20:57:59.158822Z",
+  "generatedAt": "2026-12-31T20:57:59.158822Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "މިނިވަންކަން ރައްކާތެރިކުރުމަކީ ކޮންމެ ދިވެއްސެއްގެ މަސްއޫލިއްޔަތެއް: ރައީސް",
+      "url": "https://dhuvas.mv/story/minivankan-rakkaatheri-kurumakee-komme-dhivessehge-massooliyyatheh-raees-010120270152",
+      "publishedAt": "2026-12-31T20:52:19Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މި ނިމުނު 2026 ވަނަ އަހަރަކީ ތާރީޚުގައި އެންމެ ގިނަ ދަރަނި އަދާކުރި އަހަރު: ރައީސް",
@@ -133,12 +139,6 @@
       "title": "އުރީދޫން އާ އަހަރާ ދިމާކޮށް 27 ރުފިޔާއަށް 27 ޖީބީ ޑޭޓާ ދެނީ",
       "url": "https://dhuvas.mv/story/ooredoo-in-aa-aharaai-dhimaakoh-27-rufiyaa-ah-27-gb-data-dheny-311220261654",
       "publishedAt": "2026-12-31T11:54:22Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އާ އަހަރު ފާހަގަ ކުރަން މިރޭ މާލެއާ ހުޅުމާލެ އެކެއް އަދި ތިނެއްގައި ހަވާ އަރުވާނެ",
-      "url": "https://dhuvas.mv/story/aa-aharu-faahaga-kuran-mirey-male-aai-hulhumale-1-adhi-3-gai-havaa-aruvaane-311220261641",
-      "publishedAt": "2026-12-31T11:41:34Z"
     },
     {
       "source": "Dhauru",
