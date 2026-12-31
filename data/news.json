@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T08:27:28.450023Z",
-  "generatedAt": "2026-12-31T08:27:28.450023Z",
+  "checkedAt": "2026-12-31T08:32:11.254464Z",
+  "generatedAt": "2026-12-31T08:32:11.254464Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -55,6 +55,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ލޯނުތައް އަދާކުރުމަށް ސަރުކާރުން 11.4 ބިލިއަން ރުފިޔާ ޚަރަދުކޮށްފި",
+      "url": "https://voice.mv/story/loan-tah-adhaa-kurumah-sarukaarun-11-4bn-rufiyaa-kharadhu-kohffi-311220261328",
+      "publishedAt": "2026-12-31T08:28:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Ooredoo in lakkaige inaamu hoadhun mireyge niyalah eba oiy",
@@ -192,12 +198,6 @@
       "title": "ޖާވާ ކައިރިއަށް ބިންހެލުމެއް: ސުނާމީގެ ބިރެއް ނެތް ކަމަށް އިންޑޮނޭޝިއާއާއި ލަންކާއިން ބުނެފި",
       "url": "https://dhuvas.mv/story/java-kairiah-binhelumeh-tsunami-ge-bireh-neh-kamah-indonesia-aai-lanka-in-bunefi-311220261023",
       "publishedAt": "2026-12-31T05:23:47Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މެންޗެސްޓަރ ޔުނައިޓެޑް އަހަރު ނިންމާލީ މޮޅަކުން",
-      "url": "https://voice.mv/story/manchester-united-aharu-ninmaalee-molhakun-311220260933",
-      "publishedAt": "2026-12-31T04:33:00Z"
     }
   ],
   "x": {
