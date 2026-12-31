@@ -1,14 +1,13 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T12:05:43.354972Z",
-  "generatedAt": "2026-12-31T12:05:43.354972Z",
+  "checkedAt": "2026-12-31T12:10:37.336389Z",
+  "generatedAt": "2026-12-31T12:10:37.336389Z",
   "sources": [
     {
       "name": "Sun Online",
-      "status": "unavailable",
-      "error": "HTTP Error 403: Forbidden",
-      "count": 0
+      "status": "ok",
+      "count": 6
     },
     {
       "name": "Mihaaru",
@@ -36,7 +35,7 @@
     {
       "name": "Dhiyares",
       "status": "unavailable",
-      "error": "HTTP Error 404: Not Found",
+      "error": "HTTP Error 403: Forbidden",
       "count": 0
     },
     {
@@ -93,10 +92,46 @@
       "publishedAt": "2026-12-31T10:32:49Z"
     },
     {
+      "source": "Sun Online",
+      "title": "Eye Care ''Year-End Sale'': Fiyavalhu Resort Giveaway ge furathama naseebuveriyaa iulaanukoffi!",
+      "url": "https://sun.mv/232758",
+      "publishedAt": "2026-12-31T10:19:08Z"
+    },
+    {
       "source": "VOICE",
       "title": "ބަދަލު ހޯދަން ނިޔާވި މީހާގެ ވާރިސުންނާ ދެކޮޅަށް ކުރި ދައުވާ ބޭރުކޮށްލައިފި",
       "url": "https://voice.mv/story/badhalu-hoadhan-niyaavi-meehaage-vaarisunnaa-dhekolah-kuri-dhauva-beyrukohllaifi-311220261518",
       "publishedAt": "2026-12-31T10:18:04Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Aa aharu faahaga kurumuge harakaaiythakaa gulhigen traffic flow ah badhalu thakeh",
+      "url": "https://sun.mv/232757",
+      "publishedAt": "2026-12-31T10:12:33Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Dhiraagun aa aharah aa offer thakeh!",
+      "url": "https://sun.mv/232752",
+      "publishedAt": "2026-12-31T10:09:42Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Avahterinnaa medhu adhaavaatherivumun diplomacy ah gellunvaane: Khaleel",
+      "url": "https://sun.mv/232759",
+      "publishedAt": "2026-12-31T10:04:33Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Accident ehggai libunu aniyaathakah badhalu hoadhan niyaavi meehage vaarisun govain court ah",
+      "url": "https://sun.mv/232750",
+      "publishedAt": "2026-12-31T09:48:28Z"
+    },
+    {
+      "source": "Sun Online",
+      "title": "Pension ge gothugai 2.08 billion rufiyaa dhookoffi",
+      "url": "https://sun.mv/232756",
+      "publishedAt": "2026-12-31T09:44:32Z"
     },
     {
       "source": "Dhauru",
