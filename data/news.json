@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T12:28:12.635930Z",
-  "generatedAt": "2026-12-31T12:28:12.635930Z",
+  "checkedAt": "2026-12-31T12:32:59.484987Z",
+  "generatedAt": "2026-12-31T12:32:59.484987Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ފުލުހުންނާއި ބޭންކުތަކާ ދެމެދު ވަގުތުން ވަގުތަށް މައުލޫމާތު ބަދަލުކުރެވޭ ގޮތް ހަދައިފި",
+      "url": "https://voice.mv/story/fuluhunnaai-bank-thakaai-dhemedhu-vaguthun-vagutah-mauloomaath-badhalukurevey-311220261714",
+      "publishedAt": "2026-12-31T12:31:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އުރީދޫން އާ އަހަރާ ދިމާކޮށް 27 ރުފިޔާއަށް 27 ޖީބީ ޑޭޓާ ދެނީ",
@@ -151,12 +157,6 @@
       "title": "އިންޑިއާ ގެއެއްގެ ފާހާނާ ތަށީގެ ތެރެއިން ވަދެވުނީ ބަނގުރާ ގުދަނަކަށް!",
       "url": "https://dhuvas.mv/story/india-geeggai-faahaanaa-thashee-therein-vadhevuny-banguraa-gudhanakah-311220261223",
       "publishedAt": "2026-12-31T07:23:04Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ވިލިމާލެ މަގު ހެދުމުގެ މަސައްކަތް ކުރިއަށްގެންދިއުމަށް ޗައިނާ އާއެކު ސޮއިކޮށްފި",
-      "url": "https://voice.mv/story/villimale-magu-hedhumuge-massakath-kuriah-gendhiumah-china-aaeku-soikohffi-311220261214",
-      "publishedAt": "2026-12-31T07:14:00Z"
     },
     {
       "source": "Dhuvas",
