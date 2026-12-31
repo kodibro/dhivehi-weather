@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "error",
-  "updateFailed": true,
-  "checkedAt": "2026-12-31T08:17:57.967586Z",
-  "generatedAt": "2026-12-31T08:17:57.967586Z",
-  "error": "atoll Raa forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "status": "ok",
+  "updateFailed": false,
+  "checkedAt": "2026-12-31T08:22:52.880843Z",
+  "generatedAt": "2026-12-31T08:22:52.880843Z",
+  "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -223,9 +223,9 @@
       "lon": 72.9,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": null,
-      "peakGustKmh": null,
-      "rain48mm": null,
+      "worstHour": "2027-01-02T08:00",
+      "peakGustKmh": 44.3,
+      "rain48mm": 1.8,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
