@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T08:50:56.225713Z",
-  "generatedAt": "2026-12-31T08:50:56.225713Z",
+  "checkedAt": "2026-12-31T08:55:25.033914Z",
+  "generatedAt": "2026-12-31T08:55:25.033914Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެމްއޭސީއެލްގެ ބޯޑަށް އިޢާދު ޚަމީދު އައްޔަނުކޮށްފި",
+      "url": "https://voice.mv/story/macl-ge-board-ah-iaadh-hameed-ayyanukohffi-311220261352",
+      "publishedAt": "2026-12-31T08:52:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ލޯނުތައް އަދާކުރުމަށް ސަރުކާރުން 11.4 ބިލިއަން ރުފިޔާ ޚަރަދުކޮށްފި",
@@ -133,12 +139,6 @@
       "title": "މި އަހަރު ޕެންޝަންތަކާއި އިނާޔަތްތަކުގެ ގޮތުގައި 2.08 ބިލިއަން ރުފިޔާ ދޫކޮށްފި",
       "url": "https://dhuvas.mv/story/miaharu-pension-thakaai-inaayaiythakuge-gothugai-2-08-billion-rufiyaa-dhookoffi-311220261135",
       "publishedAt": "2026-12-31T06:35:14Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "މިއަހަރު ހަރަދުތައް ބަޖެޓްކުރި ވަރަށްވުރެ ދަށް: ފިނޭންސް",
-      "url": "https://voice.mv/story/mi-aharu-kharadhutah-budget-kuri-varahvure-dah-finance-311220261116",
-      "publishedAt": "2026-12-31T06:16:13Z"
     },
     {
       "source": "Dhauru",
