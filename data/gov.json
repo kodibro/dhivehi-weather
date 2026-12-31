@@ -2,8 +2,8 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2026-12-31T11:10:22.803518Z",
-  "generatedAt": "2026-12-31T11:10:22.803518Z",
+  "checkedAt": "2026-12-31T11:14:54.499337Z",
+  "generatedAt": "2026-12-31T11:14:54.499337Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
@@ -547,8 +547,8 @@
       "lat": 0.53,
       "lon": 73.0,
       "windKmh": 22.6,
-      "gustKmh": 30.6,
-      "directionDeg": 11,
+      "gustKmh": 30.2,
+      "directionDeg": 13,
       "pressureHpa": 1009.5,
       "tempC": 28.9,
       "table5day": [
@@ -589,11 +589,11 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 17.6,
+      "windKmh": 16.8,
       "gustKmh": 27.0,
-      "directionDeg": 14,
-      "pressureHpa": 1009.7,
-      "tempC": 28.3,
+      "directionDeg": 12,
+      "pressureHpa": 1009.8,
+      "tempC": 28.1,
       "table5day": [
         {
           "date": "2026-12-31",
@@ -632,11 +632,11 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 10.8,
-      "gustKmh": 27.7,
-      "directionDeg": 11,
+      "windKmh": 11.2,
+      "gustKmh": 26.6,
+      "directionDeg": 10,
       "pressureHpa": 1010.0,
-      "tempC": 27.4,
+      "tempC": 27.5,
       "table5day": [
         {
           "date": "2026-12-31",
