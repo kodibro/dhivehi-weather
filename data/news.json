@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T05:35:28.505135Z",
-  "generatedAt": "2026-12-31T05:35:28.505135Z",
+  "checkedAt": "2026-12-31T05:40:11.383912Z",
+  "generatedAt": "2026-12-31T05:40:11.383912Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ޖާވާ ކައިރިއަށް ބިންހެލުމެއް: ސުނާމީގެ ބިރެއް ނެތް ކަމަށް އިންޑޮނޭޝިއާއާއި ލަންކާއިން ބުނެފި",
+      "url": "https://dhuvas.mv/story/java-kairiah-binhelumeh-tsunami-ge-bireh-neh-kamah-indonesia-aai-lanka-in-bunefi-311220261023",
+      "publishedAt": "2026-12-31T05:23:47Z"
+    },
     {
       "source": "Dhauru",
       "title": "2026ge Vindhu - Aharuge mi bodethi haadhisaathah: Haaskamuge Therein Unmeedhu",
@@ -157,12 +163,6 @@
       "title": "އުރީދޫ ފަން ރަން ބާއްވާ އާ ތާރީހަކީ ޖެނުއަރީ 29",
       "url": "https://dhuvas.mv/story/ooredoo-fun-run-baavvaa-aa-thaareehaky-january-29-301220261613",
       "publishedAt": "2026-12-30T11:13:26Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ޑްރޯން ޝޯއާއި ހަވާ އެރުވުމާއެކު ހުޅުމާލޭގައި އާ އަހަރު ކުލަގަދަކޮށް ފާހަގަކުރަނީ",
-      "url": "https://dhuvas.mv/story/drone-show-aai-havaa-eruvumaai-eku-hulhumale-gai-aa-aharu-kulagadha-koh-faahaga-301220261603",
-      "publishedAt": "2026-12-30T11:03:57Z"
     }
   ],
   "x": {
