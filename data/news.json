@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2026-12-31T07:31:11.388222Z",
-  "generatedAt": "2026-12-31T07:31:11.388222Z",
+  "checkedAt": "2026-12-31T07:35:51.284728Z",
+  "generatedAt": "2026-12-31T07:35:51.284728Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -56,6 +56,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މަޓާޓޯގެ ސީއީއޯގެ މަގާމަށް އަސްރާ ނަސީމް އައްޔަންކޮށްފި",
+      "url": "https://voice.mv/story/matatoa-ge-ceo-ge-magaamah-ashra-naseem-ayyanukohffi-311220261234",
+      "publishedAt": "2026-12-31T07:34:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ވިލިމާލެ މަގު ހެދުމުގެ މަސައްކަތް ކުރިއަށްގެންދިއުމަށް ޗައިނާ އާއެކު ސޮއިކޮށްފި",
@@ -145,12 +151,6 @@
       "title": "މެންޗެސްޓަރ ޔުނައިޓެޑް އަހަރު ނިންމާލީ މޮޅަކުން",
       "url": "https://voice.mv/story/manchester-united-aharu-ninmaalee-molhakun-311220260933",
       "publishedAt": "2026-12-31T04:33:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ވިލާގެ 13 މެޗުގެ ރެކޯޑު މުގުރާލުމަށްފަހު، ފަހަތުން އަރައި ލިވަޕޫލުން ބޮޑު މޮޅެއް ހޯދައިފި",
-      "url": "https://voice.mv/story/villa-ge-13-match-ge-record-muguraalumahfahu-fahathun-arai-liverpool-in-bodu-311220260919",
-      "publishedAt": "2026-12-31T04:19:00Z"
     },
     {
       "source": "Dhauru",
