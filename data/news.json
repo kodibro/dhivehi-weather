@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T15:11:35.351074Z",
-  "generatedAt": "2027-01-01T15:11:35.351074Z",
+  "checkedAt": "2027-01-01T15:16:01.445180Z",
+  "generatedAt": "2027-01-01T15:16:01.445180Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ބަންގްލަދޭޝާއެކު އޮތް ގުޅުން އައު އަހަރު އިތުރަށް ވަރުގަދަކުރާނެ ކަމަށް ރައީސް ވިދާޅުވެއްޖެ",
+      "url": "https://dhuvas.mv/story/bangladheyshaaeku-oiy-gulhun-au-aharu-ithurah-varugadhakuraane-kamah-raees-010120272007",
+      "publishedAt": "2027-01-01T15:07:00Z"
+    },
     {
       "source": "Dhauru",
       "title": "Raajje akee muhinmmu avahtteri eh, gulhun ithurah badhahi kuraanan: India",
@@ -158,12 +164,6 @@
       "title": "ލަންދޫއިން ފިރިހެނަކު ގެއްލިގެން ހޯދަނީ",
       "url": "https://dhuvas.mv/story/landhoo-in-firihenaku-gelligen-hoadhany-311220261748",
       "publishedAt": "2026-12-31T12:48:52Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އުރީދޫން އާ އަހަރާ ދިމާކޮށް 27 ރުފިޔާއަށް 27 ޖީބީ ޑޭޓާ ދެނީ",
-      "url": "https://dhuvas.mv/story/ooredoo-in-aa-aharaai-dhimaakoh-27-rufiyaa-ah-27-gb-data-dheny-311220261654",
-      "publishedAt": "2026-12-31T11:54:22Z"
     }
   ],
   "x": {
