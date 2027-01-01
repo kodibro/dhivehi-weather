@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2027-01-01T17:39:23.517643Z",
-  "generatedAt": "2027-01-01T17:39:23.517643Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2027-01-01T17:43:47.998723Z",
+  "generatedAt": "2027-01-01T17:43:47.998723Z",
+  "error": "atoll Alif Alif forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -271,9 +271,9 @@
       "lon": 72.9,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": "2027-01-02T15:00",
-      "peakGustKmh": 44.6,
-      "rain48mm": 22.9,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
