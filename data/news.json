@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T06:01:08.659787Z",
-  "generatedAt": "2027-01-01T06:01:08.659787Z",
+  "checkedAt": "2027-01-01T06:05:32.002138Z",
+  "generatedAt": "2027-01-01T06:05:32.002138Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Kudhi viyafaari thakun etherekuraa raw material in 10 aharah duty maafukohfi",
+      "url": "https://dhauru.com/post/news/47655",
+      "publishedAt": "2027-01-01T06:04:59Z"
+    },
     {
       "source": "VOICE",
       "title": "ރާއްޖޭގެ ދެކުނަށް މޫސުން ގޯސްވެއްޖެ",
@@ -158,12 +164,6 @@
       "title": "Aa aharah Medianet ge M+ in 15% discount",
       "url": "https://dhauru.com/post/business/47651",
       "publishedAt": "2026-12-31T11:17:47Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Ooredoo in aa aharah MVR 27 ah 27GB ge data",
-      "url": "https://dhauru.com/post/business/47650",
-      "publishedAt": "2026-12-31T10:38:21Z"
     }
   ],
   "x": {
