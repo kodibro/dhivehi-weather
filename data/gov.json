@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2027-01-01T06:41:40.464062Z",
-  "generatedAt": "2027-01-01T06:41:40.464062Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2027-01-01T06:46:06.428148Z",
+  "generatedAt": "2027-01-01T06:46:06.428148Z",
+  "error": "atoll Baa forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Laamu Gan failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Addu City failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -159,9 +159,9 @@
     }
   ],
   "bridge": {
-    "windKmh": 36.0,
-    "windMph": 22.37,
-    "gustKmh": 45.4,
+    "windKmh": 36.4,
+    "windMph": 22.62,
+    "gustKmh": 46.1,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -235,9 +235,9 @@
       "lon": 73.0,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": "2027-01-02T05:00",
-      "peakGustKmh": 47.5,
-      "rain48mm": 1.0,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -368,7 +368,7 @@
       "alertLevel": null,
       "alertSource": null,
       "worstHour": "2027-01-01T07:00",
-      "peakGustKmh": 36.0,
+      "peakGustKmh": 41.8,
       "rain48mm": 48.5,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
@@ -379,8 +379,8 @@
       "lon": 73.2,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T08:00",
-      "peakGustKmh": 38.5,
+      "worstHour": "2027-01-01T15:00",
+      "peakGustKmh": 35.3,
       "rain48mm": 50.0,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
@@ -392,7 +392,7 @@
       "alertLevel": null,
       "alertSource": null,
       "worstHour": "2027-01-01T08:00",
-      "peakGustKmh": 35.6,
+      "peakGustKmh": 30.2,
       "rain48mm": 37.2,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
@@ -403,8 +403,8 @@
       "lon": 73.2,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-01T09:00",
-      "peakGustKmh": 27.7,
+      "worstHour": "2027-01-01T08:00",
+      "peakGustKmh": 30.6,
       "rain48mm": 37.6,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
@@ -417,40 +417,40 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 36.0,
-      "gustKmh": 45.4,
-      "directionDeg": 63,
-      "pressureHpa": 1011.9,
-      "tempC": 28.9,
+      "windKmh": 33.6,
+      "gustKmh": 45.0,
+      "directionDeg": 60,
+      "pressureHpa": 1011.7,
+      "tempC": 29.0,
       "table5day": [
         {
           "date": "2027-01-01",
-          "maxGustKmh": 37.7,
+          "maxGustKmh": 35.3,
           "rainMm": 1.6
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 34.9,
+          "maxGustKmh": 33.8,
           "rainMm": 17.2
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 30.7,
+          "maxGustKmh": 32.8,
           "rainMm": 11.0
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 32.4,
+          "maxGustKmh": 34.8,
           "rainMm": 12.1
         },
         {
           "date": "2027-01-05",
-          "maxGustKmh": 33.6,
+          "maxGustKmh": 35.2,
           "rainMm": 6.9
         },
         {
           "date": "2027-01-06",
-          "maxGustKmh": 28.0,
+          "maxGustKmh": 29.3,
           "rainMm": 12.6
         }
       ]
@@ -460,40 +460,40 @@
       "atoll": "Haa Dhaalu Atoll",
       "lat": 6.62,
       "lon": 73.07,
-      "windKmh": 11.9,
-      "gustKmh": 15.8,
-      "directionDeg": 25,
-      "pressureHpa": 1012.2,
+      "windKmh": 11.0,
+      "gustKmh": 16.6,
+      "directionDeg": 11,
+      "pressureHpa": 1012.1,
       "tempC": 29.0,
       "table5day": [
         {
           "date": "2027-01-01",
-          "maxGustKmh": 19.3,
+          "maxGustKmh": 17.9,
           "rainMm": 0.0
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 20.9,
+          "maxGustKmh": 18.9,
           "rainMm": 0.1
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 15.8,
+          "maxGustKmh": 15.3,
           "rainMm": 0.0
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 16.6,
+          "maxGustKmh": 17.5,
           "rainMm": 0.0
         },
         {
           "date": "2027-01-05",
-          "maxGustKmh": 24.6,
+          "maxGustKmh": 25.3,
           "rainMm": 1.5
         },
         {
           "date": "2027-01-06",
-          "maxGustKmh": 30.1,
+          "maxGustKmh": 33.9,
           "rainMm": 13.2
         }
       ]
@@ -503,83 +503,48 @@
       "atoll": "Laamu Atoll",
       "lat": 1.92,
       "lon": 73.55,
-      "windKmh": 26.7,
-      "gustKmh": 34.9,
-      "directionDeg": 65,
-      "pressureHpa": 1012.1,
-      "tempC": 27.7,
-      "table5day": [
-        {
-          "date": "2027-01-01",
-          "maxGustKmh": 29.1,
-          "rainMm": 31.4
-        },
-        {
-          "date": "2027-01-02",
-          "maxGustKmh": 26.5,
-          "rainMm": 18.9
-        },
-        {
-          "date": "2027-01-03",
-          "maxGustKmh": 26.5,
-          "rainMm": 17.7
-        },
-        {
-          "date": "2027-01-04",
-          "maxGustKmh": 24.6,
-          "rainMm": 12.5
-        },
-        {
-          "date": "2027-01-05",
-          "maxGustKmh": 21.1,
-          "rainMm": 2.4
-        },
-        {
-          "date": "2027-01-06",
-          "maxGustKmh": 19.3,
-          "rainMm": 8.7
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Thinadhoo",
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 15.5,
-      "gustKmh": 23.8,
-      "directionDeg": 81,
-      "pressureHpa": 1012.0,
+      "windKmh": 15.6,
+      "gustKmh": 27.0,
+      "directionDeg": 84,
+      "pressureHpa": 1011.8,
       "tempC": 27.9,
       "table5day": [
         {
           "date": "2027-01-01",
-          "maxGustKmh": 29.1,
+          "maxGustKmh": 27.9,
           "rainMm": 14.7
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 23.9,
+          "maxGustKmh": 21.4,
           "rainMm": 32.7
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 18.8,
+          "maxGustKmh": 18.6,
           "rainMm": 24.9
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 19.1,
+          "maxGustKmh": 15.4,
           "rainMm": 5.5
         },
         {
           "date": "2027-01-05",
-          "maxGustKmh": 18.6,
+          "maxGustKmh": 18.8,
           "rainMm": 2.1
         },
         {
           "date": "2027-01-06",
-          "maxGustKmh": 15.8,
+          "maxGustKmh": 15.0,
           "rainMm": 10.8
         }
       ]
@@ -589,40 +554,40 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 10.5,
-      "gustKmh": 19.8,
-      "directionDeg": 123,
-      "pressureHpa": 1012.2,
+      "windKmh": 14.6,
+      "gustKmh": 24.8,
+      "directionDeg": 109,
+      "pressureHpa": 1012.0,
       "tempC": 27.5,
       "table5day": [
         {
           "date": "2027-01-01",
-          "maxGustKmh": 23.1,
+          "maxGustKmh": 18.8,
           "rainMm": 23.0
         },
         {
           "date": "2027-01-02",
-          "maxGustKmh": 16.2,
+          "maxGustKmh": 21.4,
           "rainMm": 25.8
         },
         {
           "date": "2027-01-03",
-          "maxGustKmh": 13.3,
+          "maxGustKmh": 12.4,
           "rainMm": 11.0
         },
         {
           "date": "2027-01-04",
-          "maxGustKmh": 15.3,
+          "maxGustKmh": 13.0,
           "rainMm": 8.0
         },
         {
           "date": "2027-01-05",
-          "maxGustKmh": 16.1,
+          "maxGustKmh": 13.5,
           "rainMm": 4.2
         },
         {
           "date": "2027-01-06",
-          "maxGustKmh": 16.5,
+          "maxGustKmh": 12.6,
           "rainMm": 9.9
         }
       ]
@@ -632,43 +597,8 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 8.7,
-      "gustKmh": 16.2,
-      "directionDeg": 127,
-      "pressureHpa": 1012.2,
-      "tempC": 27.3,
-      "table5day": [
-        {
-          "date": "2027-01-01",
-          "maxGustKmh": 22.0,
-          "rainMm": 33.6
-        },
-        {
-          "date": "2027-01-02",
-          "maxGustKmh": 13.0,
-          "rainMm": 26.5
-        },
-        {
-          "date": "2027-01-03",
-          "maxGustKmh": 13.1,
-          "rainMm": 8.3
-        },
-        {
-          "date": "2027-01-04",
-          "maxGustKmh": 14.9,
-          "rainMm": 15.0
-        },
-        {
-          "date": "2027-01-05",
-          "maxGustKmh": 16.3,
-          "rainMm": 2.1
-        },
-        {
-          "date": "2027-01-06",
-          "maxGustKmh": 19.5,
-          "rainMm": 16.2
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     }
   ],
   "forecast3h": {
