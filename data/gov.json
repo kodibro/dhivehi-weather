@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2027-01-01T09:42:42.584792Z",
-  "generatedAt": "2027-01-01T09:42:42.584792Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2027-01-01T09:47:09.762022Z",
+  "generatedAt": "2027-01-01T09:47:09.762022Z",
+  "error": "island Addu City failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -159,9 +159,9 @@
     }
   ],
   "bridge": {
-    "windKmh": 33.2,
-    "windMph": 20.63,
-    "gustKmh": 45.4,
+    "windKmh": 32.6,
+    "windMph": 20.26,
+    "gustKmh": 44.6,
     "limitMph": 40.0,
     "limitKmh": 64.37,
     "closed": false,
@@ -417,10 +417,10 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 33.2,
-      "gustKmh": 45.4,
+      "windKmh": 32.6,
+      "gustKmh": 44.6,
       "directionDeg": 47,
-      "pressureHpa": 1009.9,
+      "pressureHpa": 1009.8,
       "tempC": 28.8,
       "table5day": [
         {
@@ -460,10 +460,10 @@
       "atoll": "Haa Dhaalu Atoll",
       "lat": 6.62,
       "lon": 73.07,
-      "windKmh": 14.2,
-      "gustKmh": 19.4,
-      "directionDeg": 61,
-      "pressureHpa": 1010.1,
+      "windKmh": 13.8,
+      "gustKmh": 19.1,
+      "directionDeg": 63,
+      "pressureHpa": 1010.0,
       "tempC": 29.0,
       "table5day": [
         {
@@ -504,10 +504,10 @@
       "lat": 1.92,
       "lon": 73.55,
       "windKmh": 29.5,
-      "gustKmh": 40.7,
+      "gustKmh": 42.5,
       "directionDeg": 64,
-      "pressureHpa": 1010.1,
-      "tempC": 27.0,
+      "pressureHpa": 1010.0,
+      "tempC": 27.2,
       "table5day": [
         {
           "date": "2027-01-01",
@@ -546,9 +546,9 @@
       "atoll": "Gaafu Dhaalu Atoll",
       "lat": 0.53,
       "lon": 73.0,
-      "windKmh": 13.2,
-      "gustKmh": 22.7,
-      "directionDeg": 83,
+      "windKmh": 12.8,
+      "gustKmh": 22.3,
+      "directionDeg": 75,
       "pressureHpa": 1010.4,
       "tempC": 26.5,
       "table5day": [
@@ -589,11 +589,11 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 12.7,
-      "gustKmh": 22.7,
-      "directionDeg": 105,
-      "pressureHpa": 1010.3,
-      "tempC": 26.5,
+      "windKmh": 11.8,
+      "gustKmh": 23.8,
+      "directionDeg": 111,
+      "pressureHpa": 1010.2,
+      "tempC": 26.6,
       "table5day": [
         {
           "date": "2027-01-01",
@@ -632,43 +632,8 @@
       "atoll": "Addu Atoll",
       "lat": -0.64,
       "lon": 73.17,
-      "windKmh": 10.0,
-      "gustKmh": 15.1,
-      "directionDeg": 67,
-      "pressureHpa": 1010.4,
-      "tempC": 27.3,
-      "table5day": [
-        {
-          "date": "2027-01-01",
-          "maxGustKmh": 23.1,
-          "rainMm": 37.4
-        },
-        {
-          "date": "2027-01-02",
-          "maxGustKmh": 15.7,
-          "rainMm": 16.5
-        },
-        {
-          "date": "2027-01-03",
-          "maxGustKmh": 11.7,
-          "rainMm": 12.3
-        },
-        {
-          "date": "2027-01-04",
-          "maxGustKmh": 13.7,
-          "rainMm": 11.6
-        },
-        {
-          "date": "2027-01-05",
-          "maxGustKmh": 13.0,
-          "rainMm": 0.6
-        },
-        {
-          "date": "2027-01-06",
-          "maxGustKmh": 14.8,
-          "rainMm": 8.4
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     }
   ],
   "forecast3h": {
