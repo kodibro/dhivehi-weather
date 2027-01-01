@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T14:03:58.474544Z",
-  "generatedAt": "2027-01-01T14:03:58.474544Z",
+  "checkedAt": "2027-01-01T14:08:19.844414Z",
+  "generatedAt": "2027-01-01T14:08:19.844414Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރާއްޖެއާއެކު އޮންނަ ގުޅުން ވަރުގަދަ ކުރުމުގައި ދެމިއޮންނާނަން: އިންޑިއާ",
+      "url": "https://voice.mv/story/raajje-aaeku-onna-gulhun-varugadhakurumugai-dhemionnaanan-india-010120271900",
+      "publishedAt": "2027-01-01T14:00:23Z"
+    },
     {
       "source": "Dhauru",
       "title": "Hotelier Maldives Awards 2027 ah nan hushahalhan hulhuvaalaifi",
@@ -134,12 +140,6 @@
       "title": "ކޮންމެ މެހުމާނަކަށް ދިވެހީންގެ \"ސަނީ ސައިޑް\" ދައްކާލުން އާ އަހަރުގެ ޢަޒުމަކަށް ހަދަން ރައީސް ގޮވާލައްވައިފި",
       "url": "https://dhuvas.mv/story/komme-mehemaanakah-dhiveheenge-sunny-side-dhakkaalun-au-aharuge-azumakah-hadhan-010120270143",
       "publishedAt": "2026-12-31T20:43:18Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ދުނިޔޭގެ ފެންވަރުގައި ރާއްޖެ ހޯދާފައިވާ ރީތި ނަން ހިފެހެއްޓުމަކީ އެންމެންގެ ޒިންމާއެއް: ރައީސް",
-      "url": "https://voice.mv/story/dhuniye-ge-fenvarugai-raajje-hoadhaafaivaa-reethi-nan-hifehettumakee-enmenge-010120270013",
-      "publishedAt": "2026-12-31T19:13:25Z"
     },
     {
       "source": "Dhuvas",
