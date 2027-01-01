@@ -2,21 +2,35 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2027-01-01T18:07:11.800813Z",
-  "generatedAt": "2027-01-01T18:07:11.800813Z",
+  "checkedAt": "2027-01-01T18:11:38.451126Z",
+  "generatedAt": "2027-01-01T18:11:38.451126Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
     "headline": "Alert white",
     "description": "Strong winds of 19 – 24 mph with rough seas expected.",
-    "area": "From Noonu Atoll to Thaa Atoll",
-    "onset": "2027-01-01T12:30:00Z",
-    "expires": "2027-01-01T18:30:00Z",
-    "issuedAt": "2027-01-01T12:06:44Z",
-    "url": "https://cap.meteorology.gov.mv/rss/alerts/3538"
+    "area": "From Baa Atoll to Thaa Atoll",
+    "onset": "2027-01-01T18:30:00Z",
+    "expires": "2027-01-01T23:30:00Z",
+    "issuedAt": "2027-01-01T18:08:46Z",
+    "url": "https://cap.meteorology.gov.mv/rss/alerts/3539"
   },
   "alerts": [
+    {
+      "headline": "Alert white",
+      "level": "White",
+      "description": "Strong winds of 19 – 24 mph with rough seas expected.",
+      "issuedAt": "2027-01-01T18:08:46Z",
+      "url": "https://cap.meteorology.gov.mv/rss/alerts/3539",
+      "area": "From Baa Atoll to Thaa Atoll",
+      "onset": "2027-01-01T18:30:00Z",
+      "expires": "2027-01-01T23:30:00Z",
+      "event": "Wind, Rough Seas",
+      "severity": "Minor",
+      "latMin": 2.10048,
+      "latMax": 5.31758
+    },
     {
       "headline": "Alert white",
       "level": "White",
@@ -142,20 +156,6 @@
       "severity": "Minor",
       "latMin": -0.885151,
       "latMax": 2.21073
-    },
-    {
-      "headline": "Alert white",
-      "level": "White",
-      "description": "Heavy rain and thunderstorms expected.",
-      "issuedAt": "2026-12-17T12:50:40Z",
-      "url": "https://cap.meteorology.gov.mv/rss/alerts/3528",
-      "area": "From Gaafu Alif Atoll to Gaafu Dhaalu Atoll",
-      "onset": "2026-12-17T13:00:00Z",
-      "expires": "2026-12-17T17:00:00Z",
-      "event": "Thunderstorms, Heavy rain",
-      "severity": "Minor",
-      "latMin": 0.11699,
-      "latMax": 0.99585
     }
   ],
   "bridge": {
