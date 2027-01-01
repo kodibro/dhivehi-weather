@@ -2,21 +2,35 @@
   "version": 1,
   "status": "ok",
   "updateFailed": false,
-  "checkedAt": "2027-01-01T12:03:14.418924Z",
-  "generatedAt": "2027-01-01T12:03:14.418924Z",
+  "checkedAt": "2027-01-01T12:07:37.909376Z",
+  "generatedAt": "2027-01-01T12:07:37.909376Z",
   "error": null,
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
     "headline": "Alert white",
     "description": "Strong winds of 19 – 24 mph with rough seas expected.",
-    "area": "From Lhaviyani Atoll to Thaa Atoll",
-    "onset": "2027-01-01T06:30:00Z",
-    "expires": "2027-01-01T12:30:00Z",
-    "issuedAt": "2027-01-01T06:14:42Z",
-    "url": "https://cap.meteorology.gov.mv/rss/alerts/3537"
+    "area": "From Noonu Atoll to Thaa Atoll",
+    "onset": "2027-01-01T12:30:00Z",
+    "expires": "2027-01-01T18:30:00Z",
+    "issuedAt": "2027-01-01T12:06:44Z",
+    "url": "https://cap.meteorology.gov.mv/rss/alerts/3538"
   },
   "alerts": [
+    {
+      "headline": "Alert white",
+      "level": "White",
+      "description": "Strong winds of 19 – 24 mph with rough seas expected.",
+      "issuedAt": "2027-01-01T12:06:44Z",
+      "url": "https://cap.meteorology.gov.mv/rss/alerts/3538",
+      "area": "From Noonu Atoll to Thaa Atoll",
+      "onset": "2027-01-01T12:30:00Z",
+      "expires": "2027-01-01T18:30:00Z",
+      "event": "Wind, Rough Seas",
+      "severity": "Minor",
+      "latMin": 2.10048,
+      "latMax": 6.04184
+    },
     {
       "headline": "Alert white",
       "level": "White",
@@ -142,20 +156,6 @@
       "severity": "Minor",
       "latMin": 0.11699,
       "latMax": 0.99585
-    },
-    {
-      "headline": "Alert white",
-      "level": "White",
-      "description": "Heavy rain and thunderstorms with gusts of 35 mph expected.",
-      "issuedAt": "2026-12-16T19:09:18Z",
-      "url": "https://cap.meteorology.gov.mv/rss/alerts/3527",
-      "area": "From Gaafu Alif Atoll to Addu City",
-      "onset": "2026-12-16T19:15:00Z",
-      "expires": "2026-12-17T01:15:00Z",
-      "event": "Thunderstorms, Gust, Heavy rain",
-      "severity": "Minor",
-      "latMin": -0.885151,
-      "latMax": 0.99585
     }
   ],
   "bridge": {
@@ -197,8 +197,8 @@
       "name": "Shaviyani",
       "lat": 6.2,
       "lon": 73.1,
-      "alertLevel": null,
-      "alertSource": null,
+      "alertLevel": "White",
+      "alertSource": "Alert white",
       "worstHour": "2027-01-02T08:00",
       "peakGustKmh": 36.4,
       "rain48mm": 0.1,
