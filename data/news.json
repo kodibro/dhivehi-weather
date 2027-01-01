@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T02:28:28.535054Z",
-  "generatedAt": "2027-01-01T02:28:28.535054Z",
+  "checkedAt": "2027-01-01T02:32:59.175635Z",
+  "generatedAt": "2027-01-01T02:32:59.175635Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -30,7 +30,8 @@
     },
     {
       "name": "Adhadhu",
-      "status": "ok",
+      "status": "unavailable",
+      "error": "HTTP Error 404: Not Found",
       "count": 0
     },
     {
