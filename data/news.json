@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T05:38:09.066051Z",
-  "generatedAt": "2027-01-01T05:38:09.066051Z",
+  "checkedAt": "2027-01-01T05:43:33.785103Z",
+  "generatedAt": "2027-01-01T05:43:33.785103Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ރާއްޖޭގެ ދެކުނަށް މޫސުން ގޯސްވެއްޖެ",
+      "url": "https://voice.mv/story/raajjey-ge-dhekunah-moosun-goasvejje-010120271028",
+      "publishedAt": "2027-01-01T05:28:01Z"
+    },
     {
       "source": "VOICE",
       "title": "އެންމެފަހުން ޔުނައިޓެޑްގެ ޒުވާން ތަރި ގެބްރިއަލް ރެއާލްމެޑްރިޑަށް",
@@ -122,12 +128,6 @@
       "title": "ކުރިއަށްއޮތް ތިން ދުވަހު ޓީމޫ އޯޑަރު ޖެހުމަށް ބީއެމްއެލުން ފަހި ފުރުސަތެއް ދީފި",
       "url": "https://voice.mv/story/kuri-ah-oth-3-dhuvahu-temu-in-order-jehumah-bml-in-fahi-furusateh-dheefi-311220262053",
       "publishedAt": "2026-12-31T15:53:13Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެމްޑަބްލިއުއެސްސީގެ \"އެޑަލީ\" ކެމްޕެއިނުން ހަތަރު ނަސީބުވެރިން ހޮވައިފި",
-      "url": "https://voice.mv/story/mwsc-edaali-campaign-ge-4-naseebuverin-hovaifi-311220262049",
-      "publishedAt": "2026-12-31T15:49:27Z"
     },
     {
       "source": "Dhauru",
