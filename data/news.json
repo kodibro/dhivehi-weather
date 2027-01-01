@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T04:35:35.809958Z",
-  "generatedAt": "2027-01-01T04:35:35.809958Z",
+  "checkedAt": "2027-01-01T04:40:01.536150Z",
+  "generatedAt": "2027-01-01T04:40:01.536150Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Aa aharu ge amaazakee fathuruverinnah dhivehin ge ujaalaa faraaiy dhekkun: Raees",
+      "url": "https://dhauru.com/post/news/47654",
+      "publishedAt": "2027-01-01T04:37:58Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "މިއަދުން ފެށިގެން ކުދި ވިޔަފާރިތަކަށް ރޯ މެޓީރިއަލްސް ޑިއުޓީ ނުނަގައި އެތެރެކުރެވޭނެ",
+      "url": "https://voice.mv/story/miadhun-feshigen-kudhi-fiyafaarithakah-raw-materials-duty-nunagai-ethere-010120270931",
+      "publishedAt": "2027-01-01T04:31:31Z"
+    },
     {
       "source": "Dhauru",
       "title": "BML in aa aharah TEMU ah dhuvaalaku $1 million ah ithurukoffi",
@@ -130,12 +142,6 @@
       "publishedAt": "2026-12-31T13:24:00Z"
     },
     {
-      "source": "VOICE",
-      "title": "މާލީ އެހީއަށް ޝަރުތު ހަމަވި 61 މީޑިއާއަކަށް ބަޖެޓުން ފައިސާ ދޫކުރަނީ",
-      "url": "https://voice.mv/story/maalee-ehee-ah-sharuthu-hama-vi-61-media-akah-budget-in-faisaa-dhookuranee-311220261802",
-      "publishedAt": "2026-12-31T13:02:00Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "ލަންދޫއިން ފިރިހެނަކު ގެއްލިގެން ހޯދަނީ",
       "url": "https://dhuvas.mv/story/landhoo-in-firihenaku-gelligen-hoadhany-311220261748",
@@ -158,12 +164,6 @@
       "title": "Ooredoo in aa aharah MVR 27 ah 27GB ge data",
       "url": "https://dhauru.com/post/business/47650",
       "publishedAt": "2026-12-31T10:38:21Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "MACL ge boad director akah Adalath ge Iyaad ayyanu kohffi",
-      "url": "https://dhauru.com/post/news/47649",
-      "publishedAt": "2026-12-31T09:38:38Z"
     }
   ],
   "x": {
