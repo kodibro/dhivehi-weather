@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T14:08:19.844414Z",
-  "generatedAt": "2027-01-01T14:08:19.844414Z",
+  "checkedAt": "2027-01-01T14:12:48.800586Z",
+  "generatedAt": "2027-01-01T14:12:48.800586Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -58,8 +58,14 @@
   ],
   "items": [
     {
+      "source": "Dhauru",
+      "title": "Photo Gallery: 2027 ge aa aharuge ufaa faalhukurumuge manzaruthah",
+      "url": "https://dhauru.com/post/news/47658",
+      "publishedAt": "2027-01-01T14:10:09Z"
+    },
+    {
       "source": "VOICE",
-      "title": "ރާއްޖެއާއެކު އޮންނަ ގުޅުން ވަރުގަދަ ކުރުމުގައި ދެމިއޮންނާނަން: އިންޑިއާ",
+      "title": "ރާއްޖެއާއެކު އޮންނަ ގުޅުން ވަރުގަދަ ކުރުމުގައި ދެމިއޮންނާނަން: ޖައިސްވާލް",
       "url": "https://voice.mv/story/raajje-aaeku-onna-gulhun-varugadhakurumugai-dhemionnaanan-india-010120271900",
       "publishedAt": "2027-01-01T14:00:23Z"
     },
@@ -146,12 +152,6 @@
       "title": "ޓީމޫއިން ވިޔަފާރިކުރުމަށް ބީއެމްއެލްއިން ދުވާލަކު އެއް މިލިއަން ޑޮލަރު ދޫކުރަނީ",
       "url": "https://dhuvas.mv/story/temu-in-viyafaari-kurumah-bml-in-dhuvaalaku-1-million-dollar-dhookurany-311220262116",
       "publishedAt": "2026-12-31T16:16:24Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "VIDEO STORY - 2026 ge vindhu: Lens in hithah",
-      "url": "https://dhauru.com/post/video-story/47652",
-      "publishedAt": "2026-12-31T14:26:56Z"
     },
     {
       "source": "Dhuvas",
