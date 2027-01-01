@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T17:12:25.578489Z",
-  "generatedAt": "2027-01-01T17:12:25.578489Z",
+  "checkedAt": "2027-01-01T17:16:46.366662Z",
+  "generatedAt": "2027-01-01T17:16:46.366662Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އިއްޒުއްދީން މަގުގައި ތާރުއަޅައި ނިންމައި އާންމު ދަތުރުފަތުރަށް ހުޅުވާލައިފި",
+      "url": "https://dhuvas.mv/story/izzudhdheen-magugai-thaarualhai-ninmai-aanmu-dhathuru-fathurah-hulhuvaalaifi-010120272213",
+      "publishedAt": "2027-01-01T17:13:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އެންމެ ހާލުގައި އުޅޭ ފަރާތްތަކަށް ނުފޫޒެއް ނެތި ފްލެޓް ލިބޭނެކަމުގެ ޔަގީންކަންދެން: ރައީސް",
@@ -158,12 +164,6 @@
       "title": "މި ނިމުނު 2026 ވަނަ އަހަރަކީ ތާރީޚުގައި އެންމެ ގިނަ ދަރަނި އަދާކުރި އަހަރު: ރައީސް",
       "url": "https://dhuvas.mv/story/mi-nimunu-2026-vana-aharakee-thaareehugai-emme-gina-dharani-adhaakuri-aharu-010120270148",
       "publishedAt": "2026-12-31T20:48:38Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކޮންމެ މެހުމާނަކަށް ދިވެހީންގެ \"ސަނީ ސައިޑް\" ދައްކާލުން އާ އަހަރުގެ ޢަޒުމަކަށް ހަދަން ރައީސް ގޮވާލައްވައިފި",
-      "url": "https://dhuvas.mv/story/komme-mehemaanakah-dhiveheenge-sunny-side-dhakkaalun-au-aharuge-azumakah-hadhan-010120270143",
-      "publishedAt": "2026-12-31T20:43:18Z"
     }
   ],
   "x": {
