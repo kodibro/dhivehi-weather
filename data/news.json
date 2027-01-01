@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T15:33:35.357909Z",
-  "generatedAt": "2027-01-01T15:33:35.357909Z",
+  "checkedAt": "2027-01-01T15:37:58.697288Z",
+  "generatedAt": "2027-01-01T15:37:58.697288Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ތިނަދޫ ރޭޕް މައްސަލާގައި ހައްޔަރުކުރި މީހުން ގޮޅި ހަލާކުކޮށް ފިލަން މަސައްކަތްކޮށްފި",
+      "url": "https://dhuvas.mv/story/thinadhoo-reyp-massalaagai-hayyarukuri-meehun-golhi-halaakukoh-filan-010120272021",
+      "publishedAt": "2027-01-01T15:21:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ބަންގްލަދޭޝާއެކު އޮތް ގުޅުން އައު އަހަރު އިތުރަށް ވަރުގަދަކުރާނެ ކަމަށް ރައީސް ވިދާޅުވެއްޖެ",
@@ -158,12 +164,6 @@
       "title": "ޓީމޫއިން ވިޔަފާރިކުރުމަށް ބީއެމްއެލްއިން ދުވާލަކު އެއް މިލިއަން ޑޮލަރު ދޫކުރަނީ",
       "url": "https://dhuvas.mv/story/temu-in-viyafaari-kurumah-bml-in-dhuvaalaku-1-million-dollar-dhookurany-311220262116",
       "publishedAt": "2026-12-31T16:16:24Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ލަންދޫއިން ފިރިހެނަކު ގެއްލިގެން ހޯދަނީ",
-      "url": "https://dhuvas.mv/story/landhoo-in-firihenaku-gelligen-hoadhany-311220261748",
-      "publishedAt": "2026-12-31T12:48:52Z"
     }
   ],
   "x": {
