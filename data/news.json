@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-01T18:38:01.995175Z",
-  "generatedAt": "2027-01-01T18:38:01.995175Z",
+  "checkedAt": "2027-01-01T18:42:55.395943Z",
+  "generatedAt": "2027-01-01T18:42:55.395943Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -59,6 +59,12 @@
   "items": [
     {
       "source": "Dhuvas",
+      "title": "ކަޝްމީރު ސްނޯ ހާދިސާތަކުގައި މަރުވި އަދަދު 72 އަށް !",
+      "url": "https://dhuvas.mv/story/kashmir-snow-haadhisaathakugai-maruvi-adhadhu-72-ah-010120272334",
+      "publishedAt": "2027-01-01T18:34:00Z"
+    },
+    {
+      "source": "Dhuvas",
       "title": "ލ. ހިތަދޫ ކަނބަލުންނަށް ދިވެހި ސިފައިން ކުރިއަށްގެންދިޔަ މޫދު ކަސްރަތު ޕްރޮގްރާމް ނިންމާލައިފި",
       "url": "https://dhuvas.mv/story/l-hithadhoo-kanbalunnah-dhivehi-sifain-kuriahgendhiya-moodhu-kasrathu-program-010120272236",
       "publishedAt": "2027-01-01T17:36:00Z"
@@ -92,12 +98,6 @@
       "title": "ތިނަދޫ ރޭޕް މައްސަލާގައި ހައްޔަރުކުރި މީހުން ގޮޅި ހަލާކުކޮށް ފިލަން މަސައްކަތްކޮށްފި",
       "url": "https://dhuvas.mv/story/thinadhoo-reyp-massalaagai-hayyarukuri-meehun-golhi-halaakukoh-filan-010120272021",
       "publishedAt": "2027-01-01T15:21:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ބަންގްލަދޭޝާއެކު އޮތް ގުޅުން އައު އަހަރު އިތުރަށް ވަރުގަދަކުރާނެ ކަމަށް ރައީސް ވިދާޅުވެއްޖެ",
-      "url": "https://dhuvas.mv/story/bangladheyshaaeku-oiy-gulhun-au-aharu-ithurah-varugadhakuraane-kamah-raees-010120272007",
-      "publishedAt": "2027-01-01T15:07:00Z"
     },
     {
       "source": "Dhauru",
