@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T05:00:39.694687Z",
-  "generatedAt": "2027-01-02T05:00:39.694687Z",
+  "checkedAt": "2027-01-02T05:05:07.049223Z",
+  "generatedAt": "2027-01-02T05:05:07.049223Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އދ. ގެ އިޤްތިޞާދީ އަދި އިޖުތިމާޢީ މަޖިލީހުގެ މެންބަރުކަމާ ރާއްޖެއިން ރަސްމީކޮށް ހަވާލުވެއްޖެ",
+      "url": "https://voice.mv/story/un-ge-igthisaadhee-adhi-ijuthimaaee-majileehuge-member-kamaa-raajjein-rashmeekoh-020120270959",
+      "publishedAt": "2027-01-02T04:59:01Z"
+    },
     {
       "source": "VOICE",
       "title": "އެމެރިކާ އަދި އިސްރާއީލުގެ އަސްކަރީ ތަންތަނަށް އީރާނުގެ ރައްދު ހަމަލާތަކެއް",
@@ -128,12 +134,6 @@
       "title": "Raajje akee muhinmmu avahtteri eh, gulhun ithurah badhahi kuraanan: India",
       "url": "https://dhauru.com/post/news/47660",
       "publishedAt": "2027-01-01T14:54:08Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރޭޕް މައްސަލާގައި ހައްޔަރުކުރި މީހުން ގޮޅި ފަޅާލައި ފިލަން އުޅެފި",
-      "url": "https://voice.mv/story/rape-massalaagai-hayyarukuri-meehun-golhi-falhaalan-ulhefi-010120271935",
-      "publishedAt": "2027-01-01T14:35:00Z"
     },
     {
       "source": "Dhauru",
