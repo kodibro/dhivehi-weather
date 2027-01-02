@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T17:26:02.457048Z",
-  "generatedAt": "2027-01-02T17:26:02.457048Z",
+  "checkedAt": "2027-01-02T17:30:29.818789Z",
+  "generatedAt": "2027-01-02T17:30:29.818789Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,18 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ބްރައިޓަން އަތުން ބަލިވެ، ޔުނައިޓެޑަށް އަނެއްކާވެސް ހާސްކަން",
+      "url": "https://voice.mv/story/brighton-athun-balive-united-ah-anehkkaaves-haaskan-020120272224",
+      "publishedAt": "2027-01-02T17:24:02Z"
+    },
+    {
+      "source": "Dhuvas",
+      "title": "އީރާނު މަސްރަހު: މަރުވި އަދަދު 150 އިން މައްޗަށް - ވަހީދީ ދިރިހުރިކަން ސާބިތުކޮށްދިނުމަށް އޯޑިއޯ އިންޓަވިއުއެއް",
+      "url": "https://dhuvas.mv/story/iran-masrahu-maruvi-adhadhu-150-in-mahchah-vahidi-dhirihurikan-020120272222",
+      "publishedAt": "2027-01-02T17:22:45Z"
+    },
     {
       "source": "VOICE",
       "title": "ދުންފުހުގެ ސަބަބުން ވައިގެ ނުސާފުކަން ވަރަށްބޮޑަށް އިތުރުވެއްޖެ",
@@ -124,12 +136,6 @@
       "publishedAt": "2027-01-02T12:30:00Z"
     },
     {
-      "source": "VOICE",
-      "title": "ޢަބްދުﷲ ޝާހިދު ބަންދުން ދޫކޮށްލައިފި",
-      "url": "https://voice.mv/story/abdulla-shahid-bandhun-dhookohllaifi-020120271704",
-      "publishedAt": "2027-01-02T12:04:03Z"
-    },
-    {
       "source": "Dhuvas",
       "title": "މެދުއިރުމަތީގެ ހާލަތާ ގުޅިގެން ފަތުރުވެރިކަން ހިމާޔަތްކުރުމަށް ގުޅިގެން މަސައްކަތްކުރުމަށް އެޑްވައިޒަރު ޖާބިރު ގޮވާލައިފި",
       "url": "https://dhuvas.mv/story/medhuirumatheege-haalathaa-gulhigen-fathuruverikan-himaayaiykurumah-gulhigen-020120271653",
@@ -158,12 +164,6 @@
       "title": "އީރާނުގެ ސުޕްރީމް ލީޑަރު ދިރިހުރި ކަމާއިމެދު ޓްރަމްޕް ސުވާލު އުފައްދައިފި",
       "url": "https://dhuvas.mv/story/iran-ge-supreme-leader-dhiri-huri-kamaaimedhu-trump-suvaalu-ufahdhaifi-020120271209",
       "publishedAt": "2027-01-02T07:09:28Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ޒަހަމްތަކަކާއެކު އައްޑޫސިޓީން މީހަކު ފެނުނު މައްސަލައިގާ ހަތަރު މީހަކު ހޯދަން އިއުލާނުކޮށްފި",
-      "url": "https://dhuvas.mv/story/zahamthakakaaeku-addu-city-in-meehaku-fenunu-massalaigaa-4-meehaku-hoadhan-020120271134",
-      "publishedAt": "2027-01-02T06:34:00Z"
     }
   ],
   "x": {
