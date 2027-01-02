@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T17:39:38.816385Z",
-  "generatedAt": "2027-01-02T17:39:38.816385Z",
+  "checkedAt": "2027-01-02T17:44:05.751710Z",
+  "generatedAt": "2027-01-02T17:44:05.751710Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "ހާމެނެއީ ދުނިޔޭގައި ނެތްކަމަށް ވަރަށް ޔަޤީންކަމާއެކު ޓްރަމްޕް ބުނެފި",
+      "url": "https://dhuvas.mv/story/khamenei-dhuniyeygai-neiy-kamah-varah-yageen-kamaaeku-trump-bunefi-020120272236",
+      "publishedAt": "2027-01-02T17:36:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ބްރައިޓަން އަތުން ބަލިވެ، ޔުނައިޓެޑަށް އަނެއްކާވެސް ހާސްކަން",
@@ -158,12 +164,6 @@
       "title": "މ. ކޮޅުފުށީގައި ނުވަ އަހަރުގެ ކުއްޖަކު ގެނބިގެން ނިޔާވެއްޖެ",
       "url": "https://dhuvas.mv/story/m-kolhufusheegai-nuva-aharuge-kujjaku-genbigen-niyaavejje-020120271420",
       "publishedAt": "2027-01-02T09:20:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އީރާނުގެ ސުޕްރީމް ލީޑަރު ދިރިހުރި ކަމާއިމެދު ޓްރަމްޕް ސުވާލު އުފައްދައިފި",
-      "url": "https://dhuvas.mv/story/iran-ge-supreme-leader-dhiri-huri-kamaaimedhu-trump-suvaalu-ufahdhaifi-020120271209",
-      "publishedAt": "2027-01-02T07:09:28Z"
     }
   ],
   "x": {
