@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2027-01-02T04:23:24.474326Z",
-  "generatedAt": "2027-01-02T04:23:24.474326Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2027-01-02T04:27:47.920219Z",
+  "generatedAt": "2027-01-02T04:27:47.920219Z",
+  "error": "island Male failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Kulhudhuffushi failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -417,86 +417,16 @@
       "atoll": "Kaafu Atoll",
       "lat": 4.18,
       "lon": 73.51,
-      "windKmh": 35.7,
-      "gustKmh": 45.4,
-      "directionDeg": 51,
-      "pressureHpa": 1014.4,
-      "tempC": 29.4,
-      "table5day": [
-        {
-          "date": "2027-01-02",
-          "maxGustKmh": 36.1,
-          "rainMm": 4.1
-        },
-        {
-          "date": "2027-01-03",
-          "maxGustKmh": 37.6,
-          "rainMm": 29.0
-        },
-        {
-          "date": "2027-01-04",
-          "maxGustKmh": 32.2,
-          "rainMm": 36.1
-        },
-        {
-          "date": "2027-01-05",
-          "maxGustKmh": 31.8,
-          "rainMm": 2.8
-        },
-        {
-          "date": "2027-01-06",
-          "maxGustKmh": 29.6,
-          "rainMm": 9.0
-        },
-        {
-          "date": "2027-01-07",
-          "maxGustKmh": 22.1,
-          "rainMm": 3.9
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Kulhudhuffushi",
       "atoll": "Haa Dhaalu Atoll",
       "lat": 6.62,
       "lon": 73.07,
-      "windKmh": 6.7,
-      "gustKmh": 10.4,
-      "directionDeg": 36,
-      "pressureHpa": 1015.4,
-      "tempC": 28.4,
-      "table5day": [
-        {
-          "date": "2027-01-02",
-          "maxGustKmh": 13.7,
-          "rainMm": 0.0
-        },
-        {
-          "date": "2027-01-03",
-          "maxGustKmh": 16.3,
-          "rainMm": 0.0
-        },
-        {
-          "date": "2027-01-04",
-          "maxGustKmh": 11.3,
-          "rainMm": 0.0
-        },
-        {
-          "date": "2027-01-05",
-          "maxGustKmh": 25.1,
-          "rainMm": 0.8
-        },
-        {
-          "date": "2027-01-06",
-          "maxGustKmh": 24.2,
-          "rainMm": 10.8
-        },
-        {
-          "date": "2027-01-07",
-          "maxGustKmh": 21.6,
-          "rainMm": 8.1
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Laamu Gan",
