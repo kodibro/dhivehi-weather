@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T06:03:59.762585Z",
-  "generatedAt": "2027-01-02T06:03:59.762585Z",
+  "checkedAt": "2027-01-02T06:08:22.014894Z",
+  "generatedAt": "2027-01-02T06:08:22.014894Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -59,6 +59,12 @@
   "items": [
     {
       "source": "VOICE",
+      "title": "ފާރިސީ ކަނޑުއޮޅި އާއި އޮމާން ކަނޑުގެ ބަނދަރުތަކަށް ތެޔޮ ބޯޓުފަހަރު ވަނުން އީރާނުން މަނާކޮށްފި",
+      "url": "https://voice.mv/story/faarisee-kandu-olhi-aai-oman-kanduge-bandharuthakah-theyo-boat-faharu-vanun-020120271101",
+      "publishedAt": "2027-01-02T06:01:21Z"
+    },
+    {
+      "source": "VOICE",
       "title": "އެމެރިކާގެ އަސްކަރިއްޔާއަށް ނިސްބަތްވާ ގޮތް ނޭނގޭ ފޮށްޓެއް އުނގޫފާރަށް ލައްގައިފި",
       "url": "https://voice.mv/story/america-ge-askariyyaa-ah-nisbayvvaa-goth-neygey-fotteh-ungoofaarah-laggaifi-020120271035",
       "publishedAt": "2027-01-02T05:35:03Z"
@@ -86,12 +92,6 @@
       "title": "އީރާނުގައި ތިބި އިންޑިއާގެ ރައްޔިތުން ގެއިން ނުނިކުމެ ތިބުމަށް އިލްތިމާސްކޮށްފި",
       "url": "https://voice.mv/story/iran-gai-thibi-india-ge-rayyithun-gein-nunikume-thibumah-ilthimaas-kohffi-020120270942",
       "publishedAt": "2027-01-02T04:42:28Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އީރާނުން ކުއްލި ހާލަތަކަށް ތައްޔާރުވެއްޖެ، އިމްތިހާނުތައްވެސް ކެންސަލް",
-      "url": "https://voice.mv/story/iran-in-kulli-haalathakah-thayyaaruvejje-school-imthihaan-tah-ves-cancel-020120270928",
-      "publishedAt": "2027-01-02T04:28:39Z"
     },
     {
       "source": "Dhuvas",
