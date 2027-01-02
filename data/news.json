@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T13:13:14.085035Z",
-  "generatedAt": "2027-01-02T13:13:14.085035Z",
+  "checkedAt": "2027-01-02T13:17:37.215899Z",
+  "generatedAt": "2027-01-02T13:17:37.215899Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޝާހިދު ބަންދުން ދޫކޮށްލި މައްސަލަ ޕީޖީން އިސްތިއުނާފުކުރަން ނިންމައިފި",
+      "url": "https://voice.mv/story/shahid-bandhun-dhookohlli-massala-pg-in-isthiunaaf-kuran-ninmaifi-020120271811",
+      "publishedAt": "2027-01-02T13:11:30Z"
+    },
     {
       "source": "Dhauru",
       "title": "Shahid bandhu kohdheyn PG in High Court gai edhenee",
@@ -140,12 +146,6 @@
       "title": "ދިވެހިރާއްޖެ ފަހަތުން އިނގިރޭސިވިލާތުންވެސް ޖެނަރޭޝަނަލް ބޭން އެއް",
       "url": "https://voice.mv/story/dhivehiraajje-fahathun-engireysinves-generation-ban-eh-thaaraff-kohffi-020120271539",
       "publishedAt": "2027-01-02T10:39:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ފުރަން ދިއުމުގެ ކުރިން ފްލައިޓްގެ އެންމެ ފަހުގެ މަޢުލޫމާތު ހޯދުމަށް އިލްތިމާސްކޮށްފި",
-      "url": "https://voice.mv/story/furan-dhiumuge-kurin-flight-ge-enme-fahuge-mauloomaath-hoadhumah-ilthimaaskohffi-020120271457",
-      "publishedAt": "2027-01-02T10:01:00Z"
     },
     {
       "source": "Dhuvas",
