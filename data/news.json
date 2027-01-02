@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T11:43:50.895328Z",
-  "generatedAt": "2027-01-02T11:43:50.895328Z",
+  "checkedAt": "2027-01-02T11:48:30.161392Z",
+  "generatedAt": "2027-01-02T11:48:30.161392Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Shahid bandhun dhookolumah court in amurukoffi",
+      "url": "https://dhauru.com/post/news/47668",
+      "publishedAt": "2027-01-02T11:47:33Z"
+    },
     {
       "source": "VOICE",
       "title": "ރާއްޖެ އަންނަ އެއްވެސް ފްލައިޓެއް އަދި ކެންސަލެއް ނުވޭ، ނަމަވެސް މިއީ އުނދަގޫ ހާލަތެއް: އަމީން",
@@ -152,12 +158,6 @@
       "title": "އުނގޫފާރު ގޮނޑުދޮށަށް ޔޫއެސް މިލިޓަރީ ޖަހާފައިވާ ފޮއްޓެއް ލައްގައިފި",
       "url": "https://dhuvas.mv/story/ungoofaaru-gondudhoshah-us-military-jahaafaivaa-fotteh-laggaifi-020120271123",
       "publishedAt": "2027-01-02T06:23:32Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Hamalaathaka eku flight thakah burooaraifi; Dubai ge check-in medhukandaalaifi",
-      "url": "https://dhauru.com/post/world/47662",
-      "publishedAt": "2027-01-02T06:17:59Z"
     },
     {
       "source": "Dhuvas",
