@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T07:11:30.068766Z",
-  "generatedAt": "2027-01-02T07:11:30.068766Z",
+  "checkedAt": "2027-01-02T07:16:06.063391Z",
+  "generatedAt": "2027-01-02T07:16:06.063391Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhuvas",
+      "title": "އީރާނުގެ ސުޕްރީމް ލީޑަރު ދިރިހުރި ކަމާއިމެދު ޓްރަމްޕް ސުވާލު އުފައްދައިފި",
+      "url": "https://dhuvas.mv/story/iran-ge-supreme-leader-dhiri-huri-kamaaimedhu-trump-suvaalu-ufahdhaifi-020120271209",
+      "publishedAt": "2027-01-02T07:09:28Z"
+    },
     {
       "source": "VOICE",
       "title": "އީރާން މައްސަލާގައި ސުލްހަވެރި ހައްލެއް ހޯދައި، އަމާންކަން ގާއިމްކުރަންޖެހޭ",
@@ -146,12 +152,6 @@
       "title": "އައު އަހަރުގެ ފުރަތަމަ ދުވަސް - އިޒްރޭލުގެ ހަމަލާތަކުގައި ޣައްޒާއިން މިއަދު 12 މީހަކު ޝަހީދުކޮށްލައިފި",
       "url": "https://dhuvas.mv/story/au-aharuge-furathama-dhuvas-israel-ge-hamalathakugai-gaza-in-miadhu-12-meehaku-010120272346",
       "publishedAt": "2027-01-01T18:46:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "ކަޝްމީރު ސްނޯ ހާދިސާތަކުގައި މަރުވި އަދަދު 72 އަށް !",
-      "url": "https://dhuvas.mv/story/kashmir-snow-haadhisaathakugai-maruvi-adhadhu-72-ah-010120272334",
-      "publishedAt": "2027-01-01T18:34:00Z"
     },
     {
       "source": "Dhauru",
