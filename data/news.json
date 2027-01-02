@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T17:48:30.803073Z",
-  "generatedAt": "2027-01-02T17:48:30.803073Z",
+  "checkedAt": "2027-01-02T17:52:55.395089Z",
+  "generatedAt": "2027-01-02T17:52:55.395089Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އީރާނުގެ އެންމެ މަތީ ވެރިޔާ އަވަހާރަ ވެފައިވާކަމަށް ކަމަށް ޓްރަމްޕް ވިދާޅުވެއްޖެ",
+      "url": "https://voice.mv/story/iran-ge-enme-mathee-veriyaa-avahaara-vefaivaakamah-trump-vidhaaluvejje-020120272244",
+      "publishedAt": "2027-01-02T17:44:26Z"
+    },
     {
       "source": "Dhuvas",
       "title": "ހާމެނެއީ ދުނިޔޭގައި ނެތްކަމަށް ވަރަށް ޔަޤީންކަމާއެކު ޓްރަމްޕް ބުނެފި",
@@ -134,12 +140,6 @@
       "title": "Ihavandhippolhu bandharu gai aharu dhuvahah beynun vaa theyo gudhaneh alhan Abu Dhabi kunfunin ebbasvejje",
       "url": "https://dhauru.com/post/news/47669",
       "publishedAt": "2027-01-02T12:35:20Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އީރާން މައްސަލަ އިތުރަށް ގޯސްވެދާނެތީ އިޓަލީން ކަންބޮޑުވެއްޖެ",
-      "url": "https://voice.mv/story/iran-massala-ithurah-goasvedhaanethee-020120271730",
-      "publishedAt": "2027-01-02T12:30:00Z"
     },
     {
       "source": "Dhuvas",
