@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T17:08:13.674768Z",
-  "generatedAt": "2027-01-02T17:08:13.674768Z",
+  "checkedAt": "2027-01-02T17:12:42.102523Z",
+  "generatedAt": "2027-01-02T17:12:42.102523Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ދުންފުހުގެ ސަބަބުން ވައިގެ ނުސާފުކަން ވަރަށްބޮޑަށް އިތުރުވެއްޖެ",
+      "url": "https://voice.mv/story/dunfuhuge-sababun-vaige-nusaafu-kan-ithuruveje-020120272209",
+      "publishedAt": "2027-01-02T17:09:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އީރާނުގެ އިތުރު މިސައިލްތަކެއް ތެލްއަވީވަށް އަންނަކަމަށް އިސްރާއީލުން ބުނެފި",
@@ -134,12 +140,6 @@
       "title": "ރާއްޖެ އަންނަ ފްލައިޓެއް ކެންސަލްނުވޭ - ޑިލޭތައް ބޮޑު: މިނިސްޓަރު އަމީން",
       "url": "https://dhuvas.mv/story/raajje-anna-flight-eh-adhi-cancel-eh-nuvey-delaythah-bodu-vazeeru-020120271648",
       "publishedAt": "2027-01-02T11:48:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ދިމާވެދާނެ ހާލަތަކުން އަރައިގަތުމަށް ޕްލޭންތައް ކުރެވިފައި އެބަހުރި: މާލީ ވަޒީރު",
-      "url": "https://voice.mv/story/dhimaavedhaane-haalathakun-araigathumah-plan-tah-kurevifai-ebahuri-020120271644",
-      "publishedAt": "2027-01-02T11:44:43Z"
     },
     {
       "source": "Dhuvas",
