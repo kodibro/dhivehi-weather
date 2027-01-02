@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T07:07:01.971077Z",
-  "generatedAt": "2027-01-02T07:07:01.971077Z",
+  "checkedAt": "2027-01-02T07:11:30.068766Z",
+  "generatedAt": "2027-01-02T07:11:30.068766Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އީރާން މައްސަލާގައި ސުލްހަވެރި ހައްލެއް ހޯދައި، އަމާންކަން ގާއިމްކުރަންޖެހޭ",
+      "url": "https://voice.mv/story/iran-massalaagai-sulhaveri-halleh-hoadhai-sarahaddhee-amaankan-gaaimkuran-020120271209",
+      "publishedAt": "2027-01-02T07:09:00Z"
+    },
     {
       "source": "VOICE",
       "title": "މެދުއިރުމަތީގެ ހަނގުރާމައިގެ ޙާލަތު ގޯސްވުމުން ވަޒީރުންގެ ކޮމެޓީން ފިޔަވަޅުތަކާ މެދު މަޝްވަރާކޮށްފި",
@@ -122,12 +128,6 @@
       "title": "އިޕްސްވިޗާ ދެކޮޅަށް ނިކުންނަ މެޗުގައި ސަކާ ފެނިދާނެ: އާޓެޓާ",
       "url": "https://voice.mv/story/ipswich-aa-dhekolah-nikunna-mach-gai-saka-fenidhaane-arteta-020120271011",
       "publishedAt": "2027-01-02T05:11:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އދ. ގެ އިޤްތިޞާދީ އަދި އިޖުތިމާޢީ މަޖިލީހުގެ މެންބަރުކަމާ ރާއްޖެއިން ރަސްމީކޮށް ހަވާލުވެއްޖެ",
-      "url": "https://voice.mv/story/un-ge-igthisaadhee-adhi-ijuthimaaee-majileehuge-member-kamaa-raajjein-rashmeekoh-020120270959",
-      "publishedAt": "2027-01-02T04:59:01Z"
     },
     {
       "source": "Dhuvas",
