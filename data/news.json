@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T12:31:43.979799Z",
-  "generatedAt": "2027-01-02T12:31:43.979799Z",
+  "checkedAt": "2027-01-02T12:36:22.739498Z",
+  "generatedAt": "2027-01-02T12:36:22.739498Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,18 @@
     }
   ],
   "items": [
+    {
+      "source": "Dhauru",
+      "title": "Ihavandhippolhu bandharu gai aharu dhuvahah beynun vaa theyo gudhaneh alhan Abu Dhabi kunfunin ebbasvejje",
+      "url": "https://dhauru.com/post/news/47669",
+      "publishedAt": "2027-01-02T12:35:20Z"
+    },
+    {
+      "source": "VOICE",
+      "title": "އީރާން މައްސަލަ އިތުރަށް ގޯސްވެދާނެތީ އިޓަލީން ކަންބޮޑުވެއްޖެ",
+      "url": "https://voice.mv/story/iran-massala-ithurah-goasvedhaanethee-020120271730",
+      "publishedAt": "2027-01-02T12:30:00Z"
+    },
     {
       "source": "VOICE",
       "title": "ޢަބްދުﷲ ޝާހިދު ބަންދުން ދޫކޮށްލައިފި",
@@ -124,12 +136,6 @@
       "publishedAt": "2027-01-02T09:20:00Z"
     },
     {
-      "source": "VOICE",
-      "title": "ކޮޅުފުށީގައި 9 އަހަރުގެ ކުއްޖަކު ގެނބިގެން މަރުވެއްޖެ",
-      "url": "https://voice.mv/story/kolhufusheegai-9-aharuge-kuhjjaku-gebigen-maruvejje-020120271402",
-      "publishedAt": "2027-01-02T09:02:57Z"
-    },
-    {
       "source": "Dhauru",
       "title": "Hithadhoo maaraamaaree aa gulhey 4 meehun hoadhanee",
       "url": "https://dhauru.com/post/news/47666",
@@ -158,12 +164,6 @@
       "title": "Iran ge aa hamalaaga US in alah enme varugadha bomb beynunkoffi",
       "url": "https://dhauru.com/post/world/47664",
       "publishedAt": "2027-01-02T06:30:26Z"
-    },
-    {
-      "source": "Dhauru",
-      "title": "Aa hamalaathakuga Iran ge leader avahaaravun gaaiy: US adhi Israel",
-      "url": "https://dhauru.com/post/world/47663",
-      "publishedAt": "2027-01-02T06:24:36Z"
     }
   ],
   "x": {
