@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T03:51:49.856142Z",
-  "generatedAt": "2027-01-02T03:51:49.856142Z",
+  "checkedAt": "2027-01-02T03:56:11.099229Z",
+  "generatedAt": "2027-01-02T03:56:11.099229Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -59,6 +59,12 @@
   "items": [
     {
       "source": "Dhuvas",
+      "title": "އައު އަހަރުގެ ލަނޑުދަނޑިތައް ކާމިޔާބުކުރަން އެހީއެއް",
+      "url": "https://dhuvas.mv/story/au-aharuge-landudhandithah-kaamiyaabukuran-ehee-eh-020120270841",
+      "publishedAt": "2027-01-02T03:41:00Z"
+    },
+    {
+      "source": "Dhuvas",
       "title": "އީރާނު އެމެރިކާ ހަނގުރާމަ އަލުން ފަށައިފި - ދެކޮޅުންވެސް ހަމަލާ ބަދަލުކުރުން ފަތިހުން ފެށިގެން ކުރިއަށް",
       "url": "https://dhuvas.mv/story/iran-america-hanguraama-alun-fashaifi-dhekolhunves-hamalaa-badhalukurun-fathihun-020120270715",
       "publishedAt": "2027-01-02T02:15:44Z"
@@ -86,12 +92,6 @@
       "title": "އދ. ގެ އިކޯސޮކް މެންބަރުކަމާ ރާއްޖެ ހަވާލުވެއްޖެ - މިއީ ރާއްޖެއަށް އެ ގޮނޑި ލިބުނު ފުރަތަމަ ފަހަރު",
       "url": "https://dhuvas.mv/story/dh-ge-ikoasok-menbarukamaa-raajje-havaaluvejje-e-gondi-libunu-furathama-faharu-010120272228",
       "publishedAt": "2027-01-01T17:28:00Z"
-    },
-    {
-      "source": "Dhuvas",
-      "title": "އިއްޒުއްދީން މަގުގައި ތާރުއަޅައި ނިންމައި އާންމު ދަތުރުފަތުރަށް ހުޅުވާލައިފި",
-      "url": "https://dhuvas.mv/story/izzudhdheen-magugai-thaarualhai-ninmai-aanmu-dhathuru-fathurah-hulhuvaalaifi-010120272213",
-      "publishedAt": "2027-01-01T17:13:00Z"
     },
     {
       "source": "VOICE",
