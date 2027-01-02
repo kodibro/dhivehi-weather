@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T16:58:53.215744Z",
-  "generatedAt": "2027-01-02T16:58:53.215744Z",
+  "checkedAt": "2027-01-02T17:03:23.303333Z",
+  "generatedAt": "2027-01-02T17:03:23.303333Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އީރާނުގެ އިތުރު މިސައިލްތަކެއް ތެލްއަވީވަށް އަންނަކަމަށް އިސްރާއީލުން ބުނެފި",
+      "url": "https://voice.mv/story/iran-ge-ithuru-missel-thakeh-telaviv-ah-annakamah-israel-in-bunefi-020120272202",
+      "publishedAt": "2027-01-02T17:02:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އެމެރިކާ އާއި އިސްރާއީލަކީ ދުނިޔޭގެ ސުލްހައަށް ހުރި ނުރައްކަލެއް: ކިއުބާ",
@@ -134,12 +140,6 @@
       "title": "ދިމާވެދާނެ ހާލަތަކުން އަރައިގަތުމަށް ޕްލޭންތައް ކުރެވިފައި އެބަހުރި: މާލީ ވަޒީރު",
       "url": "https://voice.mv/story/dhimaavedhaane-haalathakun-araigathumah-plan-tah-kurevifai-ebahuri-020120271644",
       "publishedAt": "2027-01-02T11:44:43Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ރާއްޖެ އަންނަ އެއްވެސް ފްލައިޓެއް އަދި ކެންސަލެއް ނުވޭ، ނަމަވެސް މިއީ އުނދަގޫ ހާލަތެއް: އަމީން",
-      "url": "https://voice.mv/story/raajje-anna-evves-flight-eh-adhi-cancel-nuvey-namaves-mee-undhagoo-haalaten-020120271634",
-      "publishedAt": "2027-01-02T11:34:00Z"
     },
     {
       "source": "Dhuvas",
