@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T16:36:12.668195Z",
-  "generatedAt": "2027-01-02T16:36:12.668195Z",
+  "checkedAt": "2027-01-02T16:40:33.621629Z",
+  "generatedAt": "2027-01-02T16:40:33.621629Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "އެމެރިކާ އާއި އިސްރާއީލަކީ ދުނިޔޭގެ ސުލްހައަށް ހުރި ނުރައްކަލެއް: ކިއުބާ",
+      "url": "https://voice.mv/story/america-aai-israel-akee-dhuniye-ge-sulha-ah-huri-nurakkaleh-cuba-020120272113",
+      "publishedAt": "2027-01-02T16:13:05Z"
+    },
     {
       "source": "Dhauru",
       "title": "Thelu ge agu hifahattan 100 million dollar ge ehee huree hamajehifai: Minister Zareer",
@@ -140,12 +146,6 @@
       "title": "ހާމަނާއީ ދުނިޔޭގައި އެބަ ހުރި ކަމަށް އީރާނުން ސަރަހައްދީ ވެރީންނަށް އަންގައިފި",
       "url": "https://dhuvas.mv/story/khamenei-dhuniyeygai-eba-huri-kamah-iran-in-sarahadhdhee-vereennah-angaifi-020120271633",
       "publishedAt": "2027-01-02T11:33:00Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "ދިވެހިރާއްޖެ ފަހަތުން އިނގިރޭސިވިލާތުންވެސް ޖެނަރޭޝަނަލް ބޭން އެއް",
-      "url": "https://voice.mv/story/dhivehiraajje-fahathun-engireysinves-generation-ban-eh-thaaraff-kohffi-020120271539",
-      "publishedAt": "2027-01-02T10:39:00Z"
     },
     {
       "source": "Dhuvas",
