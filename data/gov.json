@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2027-01-02T12:49:49.626180Z",
-  "generatedAt": "2027-01-02T12:49:49.626180Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2027-01-02T12:54:14.801465Z",
+  "generatedAt": "2027-01-02T12:54:14.801465Z",
+  "error": "atoll Vaavu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>; island Fuvahmulah failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -295,9 +295,9 @@
       "lon": 73.5,
       "alertLevel": "White",
       "alertSource": "Alert white",
-      "worstHour": "2027-01-02T21:00",
-      "peakGustKmh": 44.6,
-      "rain48mm": 62.0,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
@@ -589,43 +589,8 @@
       "atoll": "Gnaviyani Atoll",
       "lat": -0.3,
       "lon": 73.43,
-      "windKmh": 11.7,
-      "gustKmh": 20.9,
-      "directionDeg": 53,
-      "pressureHpa": 1012.7,
-      "tempC": 26.2,
-      "table5day": [
-        {
-          "date": "2027-01-02",
-          "maxGustKmh": 14.0,
-          "rainMm": 13.2
-        },
-        {
-          "date": "2027-01-03",
-          "maxGustKmh": 18.2,
-          "rainMm": 11.3
-        },
-        {
-          "date": "2027-01-04",
-          "maxGustKmh": 14.9,
-          "rainMm": 46.1
-        },
-        {
-          "date": "2027-01-05",
-          "maxGustKmh": 7.8,
-          "rainMm": 0.4
-        },
-        {
-          "date": "2027-01-06",
-          "maxGustKmh": 13.6,
-          "rainMm": 6.3
-        },
-        {
-          "date": "2027-01-07",
-          "maxGustKmh": 12.4,
-          "rainMm": 7.2
-        }
-      ]
+      "windKmh": null,
+      "table5day": []
     },
     {
       "name": "Addu City",
