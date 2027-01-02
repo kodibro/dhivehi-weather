@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T06:58:11.399916Z",
-  "generatedAt": "2027-01-02T06:58:11.399916Z",
+  "checkedAt": "2027-01-02T07:02:36.984591Z",
+  "generatedAt": "2027-01-02T07:02:36.984591Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "މެދުއިރުމަތީގެ ހަނގުރާމައިގެ ޙާލަތު ގޯސްވުމުން ވަޒީރުންގެ ކޮމެޓީން ފިޔަވަޅުތަކާ މެދު މަޝްވަރާކޮށްފި",
+      "url": "https://voice.mv/story/medhuirumatheege-hanguraamaige-haalathu-goasvumun-vazeerun-ge-committen-020120271201",
+      "publishedAt": "2027-01-02T07:01:00Z"
+    },
     {
       "source": "VOICE",
       "title": "އދ. ދަނގެތިން އައިޑީކާޑު ޕްރިންޓްކޮށް ދޫކުރުމުގެ ޚިދުމަތް ދޭން ފަށައިފި",
@@ -122,12 +128,6 @@
       "title": "އދ. ގެ އިޤްތިޞާދީ އަދި އިޖުތިމާޢީ މަޖިލީހުގެ މެންބަރުކަމާ ރާއްޖެއިން ރަސްމީކޮށް ހަވާލުވެއްޖެ",
       "url": "https://voice.mv/story/un-ge-igthisaadhee-adhi-ijuthimaaee-majileehuge-member-kamaa-raajjein-rashmeekoh-020120270959",
       "publishedAt": "2027-01-02T04:59:01Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އެމެރިކާ އަދި އިސްރާއީލުގެ އަސްކަރީ ތަންތަނަށް އީރާނުގެ ރައްދު ހަމަލާތަކެއް",
-      "url": "https://voice.mv/story/arabi-binthakugai-huri-america-adhi-israel-thanthanah-raddhu-hamalaathakeh-020120270953",
-      "publishedAt": "2027-01-02T04:53:00Z"
     },
     {
       "source": "Dhuvas",
