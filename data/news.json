@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T12:11:18.215837Z",
-  "generatedAt": "2027-01-02T12:11:18.215837Z",
+  "checkedAt": "2027-01-02T12:15:42.757195Z",
+  "generatedAt": "2027-01-02T12:15:42.757195Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ޢަބްދުﷲ ޝާހިދު ބަންދުން ދޫކޮށްލައިފި",
+      "url": "https://voice.mv/story/abdulla-shahid-bandhun-dhookohllaifi-020120271704",
+      "publishedAt": "2027-01-02T12:04:03Z"
+    },
     {
       "source": "Dhuvas",
       "title": "މެދުއިރުމަތީގެ ހާލަތާ ގުޅިގެން ފަތުރުވެރިކަން ހިމާޔަތްކުރުމަށް ގުޅިގެން މަސައްކަތްކުރުމަށް އެޑްވައިޒަރު ޖާބިރު ގޮވާލައިފި",
@@ -122,12 +128,6 @@
       "title": "ކޮޅުފުށީގައި 9 އަހަރުގެ ކުއްޖަކު ގެނބިގެން މަރުވެއްޖެ",
       "url": "https://voice.mv/story/kolhufusheegai-9-aharuge-kuhjjaku-gebigen-maruvejje-020120271402",
       "publishedAt": "2027-01-02T09:02:57Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އީރާނުން ސައުދީއަށް ފޮނުވާލި ބެލިސްޓިކް މިސައިލެއް ވައިގެ ތެރެއަށް ގޮއްވާލައިފި",
-      "url": "https://voice.mv/story/iranun-saudi-ah-fonuvaali-belistic-missail-eh-vaige-thereyah-govvaalaifi-020120271344",
-      "publishedAt": "2027-01-02T08:44:00Z"
     },
     {
       "source": "Dhauru",
