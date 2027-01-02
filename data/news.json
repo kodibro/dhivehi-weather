@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "ok",
-  "checkedAt": "2027-01-02T07:20:28.208031Z",
-  "generatedAt": "2027-01-02T07:20:28.208031Z",
+  "checkedAt": "2027-01-02T07:24:50.456848Z",
+  "generatedAt": "2027-01-02T07:24:50.456848Z",
   "sources": [
     {
       "name": "Sun Online",
@@ -57,6 +57,12 @@
     }
   ],
   "items": [
+    {
+      "source": "VOICE",
+      "title": "ސްރީލަންކަން އެއާލައިނުން މެދުއިރުމައްޗަށް ކުރާ ދަތުރުތައް ވަގުތީގޮތުން ހުއްޓާލައިފި",
+      "url": "https://voice.mv/story/srilankan-airline-in-medhuirumacha-ah-kuraa-dhathurutah-vagutheegothun-020120271222",
+      "publishedAt": "2027-01-02T07:22:00Z"
+    },
     {
       "source": "Dhuvas",
       "title": "އީރާނުގެ ސުޕްރީމް ލީޑަރު ދިރިހުރި ކަމާއިމެދު ޓްރަމްޕް ސުވާލު އުފައްދައިފި",
@@ -128,12 +134,6 @@
       "title": "އެމެރިކާގެ އަސްކަރިއްޔާއަށް ނިސްބަތްވާ ގޮތް ނޭނގޭ ފޮށްޓެއް އުނގޫފާރަށް ލައްގައިފި",
       "url": "https://voice.mv/story/america-ge-askariyyaa-ah-nisbayvvaa-goth-neygey-fotteh-ungoofaarah-laggaifi-020120271035",
       "publishedAt": "2027-01-02T05:35:03Z"
-    },
-    {
-      "source": "VOICE",
-      "title": "އިޕްސްވިޗާ ދެކޮޅަށް ނިކުންނަ މެޗުގައި ސަކާ ފެނިދާނެ: އާޓެޓާ",
-      "url": "https://voice.mv/story/ipswich-aa-dhekolah-nikunna-mach-gai-saka-fenidhaane-arteta-020120271011",
-      "publishedAt": "2027-01-02T05:11:00Z"
     },
     {
       "source": "Dhuvas",
