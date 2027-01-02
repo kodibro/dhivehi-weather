@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "status": "ok",
-  "updateFailed": false,
-  "checkedAt": "2027-01-02T11:53:12.602210Z",
-  "generatedAt": "2027-01-02T11:53:12.602210Z",
-  "error": null,
+  "status": "error",
+  "updateFailed": true,
+  "checkedAt": "2027-01-02T11:57:34.106527Z",
+  "generatedAt": "2027-01-02T11:57:34.106527Z",
+  "error": "atoll Gaafu Dhaalu forecast failed: <urlopen error _ssl.c:1063: The handshake operation timed out>",
   "source": "MMS CAP feed (official) + Open-Meteo forecast (model-derived parts labelled)",
   "nowInEffect": {
     "level": "White",
@@ -379,9 +379,9 @@
       "lon": 73.2,
       "alertLevel": null,
       "alertSource": null,
-      "worstHour": "2027-01-02T21:00",
-      "peakGustKmh": 24.1,
-      "rain48mm": 29.7,
+      "worstHour": null,
+      "peakGustKmh": null,
+      "rain48mm": null,
       "cycloneTrackKm": null,
       "derivedNote": "Worst hour / peak gust / rain are Open-Meteo model forecast, not official MMS figures."
     },
